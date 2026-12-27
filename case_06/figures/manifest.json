@@ -1,0 +1,16 @@
+[
+  {
+    "layer": 1,
+    "filename": "fig1_layer1_plain_english.png",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Confounder Matching Attenuates 83% of Diseases",
+    "caption": "Across 4,324 American Gut Project participants, matching on host variables reduces microbiome PERMANOVA F-statistics in 15/18 testable diseases (83.3%) under Q-weighted, uniform, and Mahalanobis matching (paper benchmark: 13/19).",
+    "func": "plot_layer1_plain_english"
+  },
+  {
+    "layer": 2,
+    "filename": "fig2_layer2_t2d_ibd_and_corr.png",
+    "title": "Figure 2 \u00b7 T2D Attenuation vs. Persistent IBD & Table S4B Replication",
+    "caption": "Left: Matching attenuates T2D Canberra F from 1.79 to 1.37 (p=0.006), while IBD (F=1.77, p=0.002) and alcohol consumption (F=1.84, p=0.002) remain strong. Right: Unmatched and matched F-statistics correlate at r=0.895 and r=0.894 with Supplementary Table 4B.",
+    "func": "plot_layer2_t2d_ibd_and_corr"
+  }
+]

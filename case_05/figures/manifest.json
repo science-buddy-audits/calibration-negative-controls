@@ -1,0 +1,16 @@
+[
+  {
+    "layer": 1,
+    "filename": "fig1_layer1_plain_english.png",
+    "title": "Figure 1 \u00b7 Plain-English Summary: ANCOM-BC Controls FDR Where Competitors Inflate",
+    "caption": "Across 600 Poisson-Gamma and Global Patterns simulations, ANCOM-BC keeps mean FDR at 0.005\u20130.050 (80.5%\u201385.3% power), whereas edgeR (0.226) and ZIG (0.460) inflate false discoveries 4.5\u00d7\u20139.2\u00d7 above target.",
+    "func": "plot_layer1_plain_english"
+  },
+  {
+    "layer": 2,
+    "filename": "fig2_layer2_stress_and_bias.png",
+    "title": "Figure 2 \u00b7 Fresh Python Stress Tests & Sampling-Fraction Bias Removal",
+    "caption": "Left: Fresh Python reimplementation confirms low FDR under nominal, correlated (\u03c1=0.5), and 40% asymmetric shifts, with an expected boundary failure only at extreme 60% all-up shift. Right: ANCOM-BC eliminates sampling-fraction residual variance (0.00013 vs. TSS 0.17821).",
+    "func": "plot_layer2_stress_and_bias"
+  }
+]

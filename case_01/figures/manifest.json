@@ -1,0 +1,16 @@
+[
+  {
+    "layer": 1,
+    "filename": "fig1_layer1_plain_english.png",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Cross-Country CRC Signatures Replicate Cleanly",
+    "caption": "Multi-study leave-one-country-out models achieve mean AUROC 0.839 (species) and 0.833 (KEGG) across 5 discovery cohorts and 0.802 across 3 completely unseen external cohorts (IT1, IT2, JP), beating single-study transfer (0.743).",
+    "func": "plot_layer1_plain_english"
+  },
+  {
+    "layer": 2,
+    "filename": "fig2_layer2_per_cohort_and_specificity.png",
+    "title": "Figure 2 \u00b7 Per-Cohort AUROC Across 8 Countries & Cross-Disease Specificity",
+    "caption": "Left: Every discovery (LOSO) and external validation cohort achieves strong CRC discrimination (0.734\u20130.925). Right: Pooling training studies cuts external control FPR from 18.8% to 9.1% and non-CRC disease FPR from 26.3% to 20.5%.",
+    "func": "plot_layer2_per_cohort_and_specificity"
+  }
+]

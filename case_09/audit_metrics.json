@@ -1,0 +1,16 @@
+{
+  "code_defects_count": 4,
+  "example_wilc_200perm_mean_fp": 0.06,
+  "het_nb_n200_wilc_bh05": 1.0,
+  "het_nb_n50_welch_raw_bh05": 0.015,
+  "het_nb_n50_wilc_bh05": 0.731,
+  "lihc_nondeg_var_ratio_gt2": 0.755485,
+  "luad_extreme_overlap_wilc_mean_fp": 9.6,
+  "luad_nondeg_var_ratio_gt2": 0.580528,
+  "luad_paired_flip_nblog_mean_fp": 2.1,
+  "tcga_6cohort_prop_paired": 1.0,
+  "tcga_6cohort_total_samples": 802,
+  "tcga_iqr_rand_nblog_mean_fp": 0.0,
+  "tcga_iqr_rand_wilc_mean_fp": 0.0,
+  "verdict_support": "fragile"
+}

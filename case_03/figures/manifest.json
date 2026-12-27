@@ -1,0 +1,16 @@
+[
+  {
+    "layer": 1,
+    "filename": "fig1_layer1_plain_english.png",
+    "title": "Figure 1 \u00b7 Plain-English Summary: MaAsLin 2 Beats ZIB/CPLM Yet Exceeds 0.05 Nominal FDR",
+    "caption": "MaAsLin 2's default longitudinal model (LM.TSS.LOG) has much lower FDR than ZIB (0.556) and CPLM (0.628), but still exceeds the nominal 0.05 FDR target across 71%\u201380% of author-supplied SparseDOSSA simulation cells (mean 0.080\u20130.180).",
+    "func": "plot_layer1_plain_english"
+  },
+  {
+    "layer": 2,
+    "filename": "fig2_layer2_bovatus_and_multiverse.png",
+    "title": "Figure 2 \u00b7 B. ovatus Sign Reversal & HMP2 Diagnosis Discovery Sensitivity",
+    "caption": "Left: B. ovatus (described in text as increased in UC/CD dysbiosis) is negative across every model including the authors' own R expected_results_run1. Right: HMP2 diagnosis hits drop sharply from pooled to unpooled BH (51 \u2192 28) and under site fixed effects (22 \u2192 6).",
+    "func": "plot_layer2_bovatus_and_multiverse"
+  }
+]

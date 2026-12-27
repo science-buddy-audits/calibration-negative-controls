@@ -1,0 +1,16 @@
+[
+  {
+    "layer": 1,
+    "filename": "fig1_layer1_plain_english.png",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Wilcoxon Fails Under Unequal Tumor-Normal Variance",
+    "caption": "While Wilcoxon controls permutation FDR under balanced shuffles, 58%\u201376% of TCGA non-DEGs have >2\u00d7 tumor-normal variance ratios\u2014where Wilcoxon rejects equal-mean heteroskedastic Negative Binomial nulls at 73.1% (n=50) to 100.0% (n=200), vs. 1.5% for Welch t-test.",
+    "func": "plot_layer1_plain_english"
+  },
+  {
+    "layer": 2,
+    "filename": "fig2_layer2_perm_and_pairing.png",
+    "title": "Figure 2 \u00b7 TCGA Permutation Leakage, 100% Unmodeled Donor Pairing & Heteroskedastic Nulls",
+    "caption": "Left: Wilcoxon gives 0.0 mean FP on balanced IQR/random shuffles, but leaks 9.6 mean FP (max 144) under extreme-overlap TCGA-LUAD permutations. Right: All 6 staged TCGA cohorts (N=802) are 100% matched donor pairs analyzed unpaired alongside 4 verified script bugs.",
+    "func": "plot_layer2_perm_and_pairing"
+  }
+]

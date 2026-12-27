@@ -1,0 +1,38 @@
+{
+  "fig1a_ancom_mean_pct": 0.825,
+  "fig1a_denom_matched": 38,
+  "fig1a_limma_tmmwsp_mean_pct": 40.469,
+  "fig1b_ancom_mean_pct": 3.829,
+  "fig1b_denom_matched": 38,
+  "fig1b_edger_mean_pct": 32.528,
+  "fig2a_bh_sig": 50,
+  "fig2a_nom_sig": 68,
+  "fig2b_bh_sig": 68,
+  "fig2b_nom_sig": 68,
+  "fig3a_gt12_mean_pct": 17.328,
+  "fig3b_gt12_mean_pct": 38.633,
+  "fig3c_dedupA_r_pc1": 0.9993,
+  "fig3d_dedupA_r_pc1": 0.9924,
+  "fig4a_limma_tmm_grand_mean_pct": 8.185,
+  "fig4b_csv_duplicates_fig4a": true,
+  "fig4b_excel_edger_grand_mean_pct": 10.349,
+  "fig4b_excel_edger_range_pct": [
+    0.693,
+    27.865
+  ],
+  "fig4b_excel_lefse_range_pct": [
+    3.408,
+    5.092
+  ],
+  "n_samples_all41": 10425,
+  "n_samples_main38": 9405,
+  "run_ancom_group_var_null": true,
+  "supp_fig3a_top_auroc": 0.7929,
+  "supp_fig3a_top_tool": "ANCOM-II",
+  "supp_fig3b_top_auroc": 0.8077,
+  "supp_fig3b_top_tool": "ANCOM-II",
+  "supp_table1_metagenomeseq_fold": 0.991,
+  "supp_table1_metagenomeseq_p": "0.028",
+  "table2_aldex2_fold": 1.353,
+  "table2_edger_fold": 1.105
+}

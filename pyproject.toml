@@ -1,0 +1,23 @@
+[project]
+name = "calibration-negative-controls"
+version = "0.1.0"
+description = "Negative-Control Calibration Audits (Expected-Robust Studies)"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "matplotlib==3.11.2",
+    "numpy==1.26.4",
+    "openpyxl==3.1.5",
+    "pandas==2.2.0",
+    "scikit-learn==1.7.0",
+    "scipy==1.16.0",
+    "statsmodels==0.15.0",
+]
+
+[dependency-groups]
+dev = [
+    "jupyterlab>=4.0.0",
+]
+
+[tool.uv]
+package = false
