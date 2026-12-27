@@ -38,8 +38,9 @@ def _apply_style() -> None:
     )
 
 
-def load_metrics(path: Path = METRICS_PATH) -> dict[str, Any]:
-    return json.loads(path.read_text(encoding="utf-8"))
+def load_metrics(path: Path | None = None) -> dict[str, Any]:
+    p = Path(path) if path is not None else METRICS_PATH
+    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:

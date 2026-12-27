@@ -10,7 +10,7 @@
     "layer": 2,
     "filename": "fig2_layer2_overlap_and_null_fdr.png",
     "title": "Figure 2 \u00b7 Consensus Overlap, BH-FDR Survival & Null-Permutation FDR",
-    "caption": "Left: Prevalence filtering more than doubles >12-tool overlap (17.3% \u2192 38.6%), and 100% of filtered Fig 2B correlations survive BH-FDR. Right: Null-permutation FDR exceeds 5% for edgeR (10.35%) and limma TMM (8.18%), while ANCOM-II stays at 0.006%.",
+    "caption": "Left: Prevalence filtering more than doubles >12-tool overlap (17.3% \u2192 38.6%), and 100% of filtered Fig 2B correlations survive BH-FDR. Right: Null-permutation FDR exceeds 5% for edgeR (10.35%) and limma TMM (8.19%), while ANCOM-II stays at 0.006%.",
     "func": "plot_layer2_overlap_and_null_fdr"
   }
 ]

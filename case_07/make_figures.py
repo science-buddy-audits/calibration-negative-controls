@@ -2,6 +2,7 @@
 """Generate standardized 300-DPI tiered figures for nc_v1 case_07 (Nearing et al., Nature Communications 2022)."""
 from __future__ import annotations
 
+from decimal import Decimal, ROUND_HALF_UP
 import json
 import os
 from pathlib import Path
@@ -37,8 +38,9 @@ def _apply_style() -> None:
     )
 
 
-def load_metrics(path: Path = METRICS_PATH) -> dict[str, Any]:
-    return json.loads(path.read_text(encoding="utf-8"))
+def load_metrics(path: Path | None = None) -> dict[str, Any]:
+    p = Path(path) if path is not None else METRICS_PATH
+    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
@@ -61,8 +63,9 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
     y = np.arange(len(labels))[::-1]
     ax.barh(y, vals, color=["#b91c1c", "#d97706", "#0d9488", "#0f766e"], height=0.56)
     for yi, v in zip(y, vals):
+        vr = Decimal(f"{v:.6f}").quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
         ax.text(
-            v + 0.9, yi, f"{v:.2f}%", va="center", fontweight="bold", fontsize=9.0, color="#0f172a",
+            v + 0.9, yi, f"{vr}%", va="center", fontweight="bold", fontsize=9.0, color="#0f172a",
             bbox=dict(facecolor="white", edgecolor="none", pad=1.2),
         )
     ax.set_yticks(y)
@@ -107,7 +110,11 @@ def plot_layer2_overlap_and_null_fdr(metrics: dict[str, Any]) -> plt.Figure:
     bars = ax2.bar(x2, n_vals, color=["#b91c1c", "#d97706", "#64748b", "#0f766e"], width=0.52)
     ax2.axhline(5.0, color="#334155", linestyle="--", linewidth=1.0, label="5% Nominal FDR")
     for r, v in zip(bars, n_vals):
-        lbl = f"{v:.3f}%" if v < 0.1 else f"{v:.2f}%"
+        if v < 0.1:
+            lbl = f"{v:.3f}%"
+        else:
+            vr = Decimal(f"{v:.6f}").quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+            lbl = f"{vr}%"
         ax2.text(r.get_x() + r.get_width() / 2, v + 0.35, lbl, ha="center", va="bottom", fontsize=8.1, fontweight="bold", bbox=dict(facecolor="white", edgecolor="none", pad=0.8))
     ax2.set_xticks(x2)
     ax2.set_xticklabels(n_labels, fontsize=8.2)
@@ -130,7 +137,7 @@ FIGURES: list[dict[str, Any]] = [
         "layer": 2,
         "filename": "fig2_layer2_overlap_and_null_fdr.png",
         "title": "Figure 2 · Consensus Overlap, BH-FDR Survival & Null-Permutation FDR",
-        "caption": "Left: Prevalence filtering more than doubles >12-tool overlap (17.3% → 38.6%), and 100% of filtered Fig 2B correlations survive BH-FDR. Right: Null-permutation FDR exceeds 5% for edgeR (10.35%) and limma TMM (8.18%), while ANCOM-II stays at 0.006%.",
+        "caption": "Left: Prevalence filtering more than doubles >12-tool overlap (17.3% → 38.6%), and 100% of filtered Fig 2B correlations survive BH-FDR. Right: Null-permutation FDR exceeds 5% for edgeR (10.35%) and limma TMM (8.19%), while ANCOM-II stays at 0.006%.",
         "func": "plot_layer2_overlap_and_null_fdr",
     },
 ]

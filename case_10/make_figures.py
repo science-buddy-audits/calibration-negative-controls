@@ -37,8 +37,9 @@ def _apply_style() -> None:
     )
 
 
-def load_metrics(path: Path = METRICS_PATH) -> dict[str, Any]:
-    return json.loads(path.read_text(encoding="utf-8"))
+def load_metrics(path: Path | None = None) -> dict[str, Any]:
+    p = Path(path) if path is not None else METRICS_PATH
+    return json.loads(p.read_text(encoding="utf-8"))
 
 
 def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
@@ -57,7 +58,7 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
         t2["BLCA"]["rate10"] * 100,
         t2["BRCA"]["rate10"] * 100,
         t2["HNSC"]["rate10"] * 100,
-        98.84,
+        metrics["blca_db1353_rate10"] * 100,
     ]
     y = np.arange(len(labels))[::-1]
     ax.barh(y, vals, color=["#0f766e", "#0d9488", "#2563eb", "#14b8a6"], height=0.56)
@@ -117,7 +118,14 @@ def plot_layer2_kingdoms_and_zeros(metrics: dict[str, Any]) -> plt.Figure:
         "V24 All-Zero Matrix\n(32 Cancers, n=13,508)",
         "Single-Batch UNC V24\n(28 Cancers, n=8,347)",
     ]
-    z_vals = [0.9949, 0.8818, 0.8617, 0.8211, 0.7666]
+    clf = metrics["classifiers"]
+    z_vals = [
+        metrics["kich_wgs_thiorhodospira_zero"]["voom_thio_auc"],
+        clf["M3_V24_PC2to24_Pat3CV"]["med_auc"],
+        clf["M2_V34_AllZero_Pat3CV"]["med_auc"],
+        clf["M1_V24_AllZero_Pat3CV"]["med_auc"],
+        clf["M5_SB_V24_Pat3CV"]["med_auc"],
+    ]
     y2 = np.arange(len(z_labels))[::-1]
     ax2.barh(y2, z_vals, color=["#b91c1c", "#dc2626", "#d97706", "#f59e0b", "#64748b"], height=0.56)
     ax2.axvline(0.5, color="#334155", linestyle=":", linewidth=1.0)

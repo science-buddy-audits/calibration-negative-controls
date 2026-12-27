@@ -44,7 +44,7 @@ Four core conclusions reproduce cleanly and survive sensitivity checks:
 
 1. **Different tools flag wildly different fractions of the same datasets:** Across all 38 unfiltered datasets, `limma voom (TMMwsp)` flags an average of **40.5%** of ASVs as significant whereas `ANCOM-II` flags just **0.83%**—a nearly 49-fold gap. After prevalence filtering, `edgeR` still averages 32.5% versus 3.83% for `ANCOM-II`.
 2. **Dataset attributes drive tool outputs even after multiple-testing correction:** Correlating tool hit rates with dataset properties (sample size, sequencing depth, effect size) survives Benjamini-Hochberg FDR correction across **50 of 68** unfiltered and **68 of 68 (100%)** filtered associations.
-3. **Prevalence filtering doubles consensus overlap, while null permutations expose false positives:** Agreement across >12 tools rises from **17.3% unfiltered to 38.6% filtered**. Under null permutations (no true signal), `edgeR` averages **10.35%** false discoveries (up to 27.9%) and `limma TMM` averages **8.18%**, while `ALDEx2` (0.00%) and `ANCOM-II` (0.006%) stay tightly controlled.
+3. **Prevalence filtering doubles consensus overlap, while null permutations expose false positives:** Agreement across >12 tools rises from **17.3% unfiltered to 38.6% filtered**. Under null permutations (no true signal), `edgeR` averages **10.35%** false discoveries (up to 27.9%) and `limma TMM` averages **8.19%**, while `ALDEx2` (0.00%) and `ANCOM-II` (0.006%) stay tightly controlled.
 4. **Minor auxiliary packaging caveats do not alter any conclusion:** In the GitHub repository, `Figure4B_boxplots.csv.gz` accidentally duplicates `Figure4A_boxplots.csv.gz` (19,880 rows), while the official `source_data_all.xlsx` contains the distinct 22,400-row filtered null-FDR table matching the published figure.
 
 ### Figure 1 · Plain-English Summary: 14 DA Tools Diverge by Up to 49× Across 38 Datasets
@@ -67,14 +67,14 @@ All values below are reproduced offline by `case_07/reproduce_audit.py` (`audit_
 | **Fig. 1A/1B Tool Spread** | 38/38 denominators matched | Unfilt: limma **40.47%** vs. ANCOM-II **0.83%**; Filt: edgeR **32.53%** vs. **3.83%** | ALDEx2 uniquely increases hits after filtering (7,429 → 10,323) | Holds |
 | **Fig. 2A/2B Dataset Confounders** | 126 unfilt / 112 filt pairs | BH-FDR < 0.05: **50/126** unfilt, **68/112** filt (**100%** of nominal) | Size/Depth/Range 14/14 BH-sig.; Aitchison 13/14 | Holds |
 | **Fig. 3 Overlap & PCoA** | 14 tools across 38 datasets | >12-tool overlap: **17.33% → 38.63%** after filtering | 11-family dedup PCoA `\|r_PC1\|` = **0.999** (unfilt) / **0.992** (filt) | Holds |
-| **Fig. 4A/4B Null-Perm FDR** | Excel `source_data_all.xlsx` (22,400 rows) | limma TMM **8.18%**; edgeR **10.35%** (max 27.9%); ALDEx2 **0.000%** | Minor repo caveat: `Figure4B_boxplots.csv.gz` duplicates Fig 4A | Holds |
+| **Fig. 4A/4B Null-Perm FDR** | Excel `source_data_all.xlsx` (22,400 rows) | limma TMM **8.19%**; edgeR **10.35%** (max 27.9%); ALDEx2 **0.000%** | Minor repo caveat: `Figure4B_boxplots.csv.gz` duplicates Fig 4A | Holds |
 | **Table 2 & Supp. Fig. 3** | Diarrhea (N=218) & AUROC | ALDEx2 fold **1.353** (p<0.001); ANCOM-II top AUROC **0.793 / 0.808** | All 14 tools p < 0.05 on Diarrhea consistency | Holds |
 
 ### Figure 2 · Consensus Overlap, BH-FDR Survival & Null-Permutation FDR
 
 ![Figure 2 · Consensus Overlap, BH-FDR Survival & Null-Permutation FDR](./figures/fig2_layer2_overlap_and_null_fdr.png)
 
-*Left: Prevalence filtering more than doubles >12-tool overlap (17.3% → 38.6%), and 100% of filtered Fig 2B correlations survive BH-FDR. Right: Null-permutation FDR exceeds 5% for edgeR (10.35%) and limma TMM (8.18%), while ANCOM-II stays at 0.006%.*
+*Left: Prevalence filtering more than doubles >12-tool overlap (17.3% → 38.6%), and 100% of filtered Fig 2B correlations survive BH-FDR. Right: Null-permutation FDR exceeds 5% for edgeR (10.35%) and limma TMM (8.19%), while ANCOM-II stays at 0.006%.*
 
 ## Layer 3 · Technical & Reproducibility Proof (For Domain Specialists)
 

@@ -30,7 +30,7 @@ uv run python case_06/make_figures.py
 > [!TIP]
 > **At a Glance — Three-Layer Reading Guide**
 >
-> This brief audits *Vujkovic-Cvijin et al.* (*Nature*, 2020, `PMC7677204`), which uses the American Gut Project (`N = 4,324` complete-case subjects) to show that host covariates (BMI, age, sex, alcohol, bowel movement quality) systematically confound gut microbiome disease studies.
+> This brief audits *Vujkovic-Cvijin et al.* (*Nature*, 2020, `PMC7677204`), which uses the American Gut Project (N = 4,324 complete-case subjects) to show that host covariates (BMI, age, sex, alcohol, bowel movement quality) systematically confound gut microbiome disease studies.
 >
 > - **Layer 1 (Plain English):** Independent replication confirms that confounder matching reduces microbiome disease effect sizes across 83.3% of testable diseases (15/18), reproduces T2D attenuation vs. persistent IBD signal, and confirms independent alcohol associations.
 > - **Layer 2 (Methodological Walkthrough):** Exact 18-disease matching robustness (Q-weighted, uniform, Mahalanobis), Table S4B correlations, and Aitchison marginal PERMANOVA checks.

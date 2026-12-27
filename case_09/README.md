@@ -65,7 +65,7 @@ All values below are reproduced offline by `case_09/reproduce_audit.py` (`audit_
 | Audit Check | Input / Scope | Observed Result | Control / Stress Test | Status |
 | --- | --- | --- | --- | --- |
 | **Wilcoxon Balanced Permutations** | TCGA-LIHC (N=100), LUAD (N=114) | IQR & random mean FP = **0.0** (BH<0.01) | 100-gene example (200 perms): **0.060** (BH<0.05) | Holds |
-| **Author Script Code Audit** | `xihuimeijing/DEGs_Analysis_FDR` | **4 / 4 defects** verified (`dataProcessing.sh:286` `-s=l`) | No `filterByExpr` (DESeq2), no `robust=TRUE` (edgeR), `1st-3rd` mismatch | Fragile |
+| **Author Script Code Audit** | `xihuimeijing/DEGs_Analysis_FDR` | **4 / 4 defects** verified (`dataProcessing.sh:286`, `-s=l`) | No `filterByExpr` (DESeq2), no `robust=TRUE` (edgeR), `1st-3rd` mismatch | Fragile |
 | **TCGA Donor Pairing Audit** | 6 staged TCGA cohorts (N=802) | **401 / 401 (100%)** exact tumor-normal donor pairs | Analyzed unpaired; LUAD extreme-overlap Wilc mean FP = **9.6** (max 144) | Fragile |
 | **Heteroskedastic NB Null** | Equal-mean μ=100, disp 0.2 vs 2.0 | Wilcoxon BH<0.05: **73.1%** (n=50), **100.0%** (n=200) | Welch raw t-test: **1.5%** (n=50), **0.0%** (n=200) | Fragile |
 | **Real TCGA Variance Ratio > 2×** | Non-Welch-DEGs (LIHC & LUAD) | LIHC **75.5%**, LUAD **58.1%** have var ratio > 2× | Confirms heteroskedasticity is pervasive in TCGA | Fragile |
@@ -82,5 +82,5 @@ Every metric above is deterministically reproduced offline by `uv run python cas
 
 ### 1. Executed Metrics (`case_09/reproduce_audit.py` → `audit_metrics.json`)
 - **Code Audit (`code_defects_count = 4`):** `noiseq_-s=l_bug = True` (`dataProcessing.sh` line 286), `deseq2_no_filterByExpr = True`, `edger_no_robust = True`, `perm_1st3rd_vs_1000Perm_mismatch = True`.
-- **TCGA Pairing & Permutations:** 6 staged TCGA cohorts (`tcga_6cohort_total_samples = 802`, `401` exact donor pairs, `tcga_6cohort_prop_paired = 1.0`). Balanced IQR/random permutations: Wilcoxon mean FP = 0.0, NB-Log proxy mean FP = 0.0. Example 100-gene matrix (200 perms, BH < 0.05): Wilcoxon mean FP = 0.060. Extreme-overlap TCGA-LUAD permutations: Wilcoxon mean FP = 9.6 (max 144); paired flip NB-Log mean FP = 2.1.
+- **TCGA Pairing & Permutations:** 6 staged TCGA cohorts (`tcga_6cohort_total_samples = 802`, 401 exact donor pairs, `tcga_6cohort_prop_paired = 1.0`). Balanced IQR/random permutations: Wilcoxon mean FP = 0.0, NB-Log proxy mean FP = 0.0. Example 100-gene matrix (200 perms, BH < 0.05): Wilcoxon mean FP = 0.060. Extreme-overlap TCGA-LUAD permutations: Wilcoxon mean FP = 9.6 (max 144); paired flip NB-Log mean FP = 2.1.
 - **Heteroskedasticity & NB Null:** Non-DEG variance ratio > 2×: TCGA-LIHC = 0.7555 (75.5%), TCGA-LUAD = 0.5805 (58.1%). Equal-mean heteroskedastic NB null (μ = 100, dispersion 0.2 vs. 2.0, BH < 0.05): n = 50/group Wilcoxon = 0.731 vs. Welch raw = 0.015; n = 200/group Wilcoxon = 1.000 vs. Welch raw = 0.000.
