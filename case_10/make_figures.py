@@ -103,10 +103,11 @@ def plot_layer2_kingdoms_and_zeros(metrics: dict[str, Any]) -> plt.Figure:
             )
     ax1.set_xticks(x1)
     ax1.set_xticklabels(cancers, fontsize=8.8)
-    ax1.set_ylim(80, 109)
+    ax1.set_ylim(80, 111)
+    ax1.set_yticks([80, 85, 90, 95, 100])
     ax1.set_ylabel("% Pairs ≥10× Inflated")
     ax1.set_title("A. Inflation Persists Across All Kingdoms", fontweight="bold", pad=8)
-    ax1.legend(frameon=False, loc="lower right", fontsize=8.0)
+    ax1.legend(frameon=False, loc="upper center", ncol=3, fontsize=7.6, bbox_to_anchor=(0.5, 1.01))
 
     # Panel B: All-zero Voom-SNM classification AUROCs (reproducing Gihawi's normalization-leakage finding)
     z_labels = [

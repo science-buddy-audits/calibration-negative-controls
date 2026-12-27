@@ -3,7 +3,7 @@
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
     "title": "Figure 1 \u00b7 Plain-English Summary: Cross-Country CRC Signatures Replicate Cleanly",
-    "caption": "Multi-study leave-one-country-out models achieve mean AUROC 0.839 (species) and 0.833 (KEGG) across 5 discovery cohorts and 0.802 across 3 completely unseen external cohorts (IT1, IT2, JP), beating single-study transfer (0.743).",
+    "caption": "Multi-study leave-one-country-out models achieve mean AUROC 0.839 (species) and 0.834 (KEGG) across 5 discovery cohorts and 0.802 across 3 completely unseen external cohorts (IT1, IT2, JP), beating single-study transfer (0.743).",
     "func": "plot_layer1_plain_english"
   },
   {

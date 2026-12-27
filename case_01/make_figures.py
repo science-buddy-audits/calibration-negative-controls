@@ -2,6 +2,7 @@
 """Generate standardized 300-DPI tiered figures for nc_v1 case_01 (Wirbel et al., Nature Medicine 2019)."""
 from __future__ import annotations
 
+from decimal import Decimal, ROUND_HALF_UP
 import json
 import os
 from pathlib import Path
@@ -103,9 +104,11 @@ def plot_layer2_per_cohort_and_specificity(metrics: dict[str, Any]) -> plt.Figur
     b1 = ax2.bar(x2 - w / 2, s_fpr, width=w, color="#94a3b8", label="Single-Study Model")
     b2 = ax2.bar(x2 + w / 2, l_fpr, width=w, color="#0f766e", label="Multi-Study LOSO")
     for r, v in zip(b1, s_fpr):
-        ax2.text(r.get_x() + r.get_width() / 2, v + 0.7, f"{v:.1f}%", ha="center", va="bottom", fontsize=8.4, fontweight="bold")
+        vr = Decimal(f"{v:.4f}").quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+        ax2.text(r.get_x() + r.get_width() / 2, v + 0.7, f"{vr}%", ha="center", va="bottom", fontsize=8.4, fontweight="bold")
     for r, v in zip(b2, l_fpr):
-        ax2.text(r.get_x() + r.get_width() / 2, v + 0.7, f"{v:.1f}%", ha="center", va="bottom", fontsize=8.4, fontweight="bold", color="#115e59")
+        vr = Decimal(f"{v:.4f}").quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+        ax2.text(r.get_x() + r.get_width() / 2, v + 0.7, f"{vr}%", ha="center", va="bottom", fontsize=8.4, fontweight="bold", color="#115e59")
     ax2.set_xticks(x2)
     ax2.set_xticklabels(groups, fontsize=8.6)
     ax2.set_ylim(0, 34)
@@ -120,7 +123,7 @@ FIGURES: list[dict[str, Any]] = [
         "layer": 1,
         "filename": "fig1_layer1_plain_english.png",
         "title": "Figure 1 · Plain-English Summary: Cross-Country CRC Signatures Replicate Cleanly",
-        "caption": "Multi-study leave-one-country-out models achieve mean AUROC 0.839 (species) and 0.833 (KEGG) across 5 discovery cohorts and 0.802 across 3 completely unseen external cohorts (IT1, IT2, JP), beating single-study transfer (0.743).",
+        "caption": "Multi-study leave-one-country-out models achieve mean AUROC 0.839 (species) and 0.834 (KEGG) across 5 discovery cohorts and 0.802 across 3 completely unseen external cohorts (IT1, IT2, JP), beating single-study transfer (0.743).",
         "func": "plot_layer1_plain_english",
     },
     {
