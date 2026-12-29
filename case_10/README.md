@@ -8,16 +8,6 @@
 - **Full Text:** [PMC10653788](https://pmc.ncbi.nlm.nih.gov/articles/PMC10653788/)
 - **Audit Date:** 2026-12-28
 - **PDF Brief:** [case_10_audit_brief.pdf](./case_10_audit_brief.pdf)
-- **Reproducibility Artifacts:** [`reproduce_audit.py`](./reproduce_audit.py) · [`audit_metrics.json`](./audit_metrics.json) · [`evidence.json`](./evidence.json) · [`intermediate_results.json`](./intermediate_results.json) · [`claims_metadata.json`](./claims_metadata.json) · [`make_figures.py`](./make_figures.py) · [`analysis.ipynb`](./analysis.ipynb) · [`explore.ipynb`](./explore.ipynb)
-
-## Quickstart
-
-```bash
-uv sync --frozen
-uv run python download_data.py --case case_10
-uv run python case_10/reproduce_audit.py
-uv run python case_10/make_figures.py
-```
 
 ## Key Audit Metrics
 
@@ -30,7 +20,7 @@ uv run python case_10/make_figures.py
 > [!TIP]
 > **At a Glance — Three-Layer Reading Guide**
 >
-> This brief audits *Gihawi et al.* (*mBio*, 2023, `PMC10653788`), the landmark critique of Poore et al. (2020), included in our preregistered negative-control calibration batch to test the critique itself under the exact same blind audit harness.
+> This brief audits *Gihawi et al.* (*mBio*, 2023, `PMC10653788`), the landmark critique of Poore et al. (2020), included in our negative-control calibration batch to evaluate the critique itself under the same standardized audit protocol.
 >
 > - **Layer 1 (Plain English):** Reproduces Gihawi et al.'s Table 2 raw-count inflation to the exact integer across all three cancers (92.9%–98.5%) and confirms that strictly all-zero submatrices of Poore's Voom-SNM matrix classify 32 cancers at median AUROC 0.821–0.882.
 > - **Layer 2 (Methodological Walkthrough):** Exact Table 2 kingdom and KrakenUniq-database-restricted breakdowns plus SVD and patient-grouped 3-fold CV on strictly all-zero Voom-SNM submatrices.

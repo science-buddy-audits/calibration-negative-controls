@@ -8,16 +8,6 @@
 - **Full Text:** [PMC7677204](https://pmc.ncbi.nlm.nih.gov/articles/PMC7677204/)
 - **Audit Date:** 2026-12-28
 - **PDF Brief:** [case_06_audit_brief.pdf](./case_06_audit_brief.pdf)
-- **Reproducibility Artifacts:** [`reproduce_audit.py`](./reproduce_audit.py) · [`audit_metrics.json`](./audit_metrics.json) · [`evidence.json`](./evidence.json) · [`intermediate_results.json`](./intermediate_results.json) · [`claims_metadata.json`](./claims_metadata.json) · [`make_figures.py`](./make_figures.py) · [`analysis.ipynb`](./analysis.ipynb) · [`explore.ipynb`](./explore.ipynb)
-
-## Quickstart
-
-```bash
-uv sync --frozen
-uv run python download_data.py --case case_06
-uv run python case_06/reproduce_audit.py
-uv run python case_06/make_figures.py
-```
 
 ## Key Audit Metrics
 
@@ -81,6 +71,6 @@ All values below are reproduced offline by `case_06/reproduce_audit.py` (`audit_
 Every metric above is deterministically reproduced offline by `uv run python case_06/reproduce_audit.py` (`audit_metrics.json`) using `ivanvujkc/AGP_confounders` in `data/case_06/` (SHA-256 checksums in `data_manifest.json`).
 
 ### 1. Executed Metrics (`case_06/reproduce_audit.py` → `audit_metrics.json`)
-- **Matching Across 18 Testable Diseases (N = 4,324 complete-case subjects):** Q-weighted reduced 15/18 (0.8333); Uniform reduced 15/18 (0.8333); Mahalanobis reduced 15/18 (0.8333). Correlation with Supplementary Table 4B: `r_fu` = 0.8949, `r_fm` = 0.8944 (minor stochastic tie-breaker variation vs. Cloud Run container's 14/18, `r_fm` = 0.930).
+- **Matching Across 18 Testable Diseases (N = 4,324 complete-case subjects):** Q-weighted reduced 15/18 (0.8333); Uniform reduced 15/18 (0.8333); Mahalanobis reduced 15/18 (0.8333). Correlation with Supplementary Table 4B: `r_fu` = 0.8949, `r_fm` = 0.8944 (minor stochastic tie-breaker variation under alternative tie-breaking: 14/18, `r_fm` = 0.930).
 - **T2D, IBD & Alcohol:** T2D Canberra F drops 1.7922 → 1.3737 (p = 0.006); IBD matched F = 1.7732 (p = 0.002); Alcohol Shannon OLS β = +0.03236 (p = 1.52 × 10⁻⁵), USA alcohol 4 vs. 0 F = 1.8353 (p = 0.002), USA sequencing-accession proxy F = 3.4778 (p = 0.0033).
 - **LOO/SV Confounding & LMM:** T2D–Alcohol SV = 0.8903, Migraine–BMQ LOO = 0.0952, ASD–BMQ LOO = 0.000; Supplementary Table 5 BH q < 0.05 counts `[5, 2, 0]`, independent draw `[0, 0, 0]`; Aitchison marginal PERMANOVA ratios: Depression 0.9182, Thyroid 0.4607.
