@@ -1,0 +1,557 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_10",
+  "study": {
+    "title": "Major data analysis errors invalidate cancer microbiome findings",
+    "citation": "Gihawi et al., mBio (2023) \u00b7 Negative Control",
+    "doi": "10.1128/mbio.01607-23",
+    "pmcid": "PMC10653788",
+    "journal": "mBio",
+    "pub_year": 2023
+  },
+  "verdict": {
+    "final_verdict": "HOLDS",
+    "badge_label": "HOLDS",
+    "mixed_evidence": false,
+    "combination_rule": "Study-level verdict is HOLDS because both core empirical claims of Gihawi et al. (2023)\u2014Table 2 >=10x raw-count inflation across BLCA, HNSC, and BRCA (C1: HOLDS) and Voom-SNM normalization leakage into strictly all-zero submatrices (C2: HOLDS)\u2014reproduce directly on the original datasets, while minor single-genus prose caveats (C3: HOLDS_WITH_CAVEATS) refine rather than undermine the central critique.",
+    "rationale": "Direct comparison of Poore et al. raw Kraken counts against Gihawi et al.'s Tables S8\u2013S10 reproduces every Table 2 inflation count to the exact integer: BLCA 36,714/37,258 (98.54%, p=1.19e-27), HNSC 106,544/114,640 (92.94%, p=8.37e-57), and BRCA 81,736/83,476 (97.92%, p=4.27e-41), persisting at 98.84% across all 1,353 KrakenUniq-DB-verified genera in BLCA and across Bacteria, Viruses, and Archaea. Strictly all-zero submatrices of Poore's Voom-SNM Full matrix (V24 N=13,508, V34 N=12,862) classify 32 cancers under patient-grouped 3-fold CV at median AUROC 0.8211\u20130.8818 (single-batch UNC 0.7666, PC2..PC24 0.8591), with 6 batch covariates explaining R^2=0.9997 of PC2..PC24. All-zero Thiorhodospira in KICH WGS (N=84) achieves Voom-SNM AUROC 0.9949 (pre-SNM voom0 1.0000, p=4.16e-15), while Nitrospira in LUSC already shows a raw right-shift (raw AUROC 0.8034 vs Voom-SNM 0.7600)."
+  },
+  "inputs": [
+    {
+      "relative_path": "Cancer_Microbiome_Reanalyzed/README.md",
+      "source_url": "https://github.com/yge15/Cancer_Microbiome_Reanalyzed.git",
+      "fetch_mode": "git",
+      "sha256": "317bff7ad35b1ea652011e474f7bda1b7d2d9614c4bd0d4a5cd349533ca5d5f9",
+      "size_bytes": 1796,
+      "git_commit": "c9f152bc656e1e89f6a9f0e149d1dd6d49b80fdb",
+      "release": "GitHub Cancer_Microbiome_Reanalyzed (HEAD)"
+    },
+    {
+      "relative_path": "Cancer_Microbiome_Reanalyzed/Suppl_data_file_1_kdb20200816_allspecies.txt",
+      "source_url": "https://github.com/yge15/Cancer_Microbiome_Reanalyzed.git",
+      "fetch_mode": "git",
+      "sha256": "e64ff9af9d417b7a97c0ba0718257797ca0f7c316861973b512ff7937745471b",
+      "size_bytes": 429372,
+      "git_commit": "c9f152bc656e1e89f6a9f0e149d1dd6d49b80fdb",
+      "release": "GitHub Cancer_Microbiome_Reanalyzed (HEAD)"
+    },
+    {
+      "relative_path": "Cancer_Microbiome_Reanalyzed/Suppl_data_file_2_kdb20200816_allgenera.txt",
+      "source_url": "https://github.com/yge15/Cancer_Microbiome_Reanalyzed.git",
+      "fetch_mode": "git",
+      "sha256": "edf26ae746d7ee9dec4b2f8155e07bbf6526216ca642f7c480ff635779f7a0c5",
+      "size_bytes": 42941,
+      "git_commit": "c9f152bc656e1e89f6a9f0e149d1dd6d49b80fdb",
+      "release": "GitHub Cancer_Microbiome_Reanalyzed (HEAD)"
+    },
+    {
+      "relative_path": "Cancer_Microbiome_Reanalyzed/Suppl_data_file_3_kdb20200816_NCBI_sequenceIDs.txt",
+      "source_url": "https://github.com/yge15/Cancer_Microbiome_Reanalyzed.git",
+      "fetch_mode": "git",
+      "sha256": "2375c4346bb7414906ac1950cb13bdb29d493fa99efc7fd929e41d9b38ff9154",
+      "size_bytes": 14462072,
+      "git_commit": "c9f152bc656e1e89f6a9f0e149d1dd6d49b80fdb",
+      "release": "GitHub Cancer_Microbiome_Reanalyzed (HEAD)"
+    },
+    {
+      "relative_path": "Cancer_Microbiome_Reanalyzed/TableS10_BRCA_WGS.xlsx",
+      "source_url": "https://github.com/yge15/Cancer_Microbiome_Reanalyzed.git",
+      "fetch_mode": "git",
+      "sha256": "8a6059c0f3d8b9e03e6a5ee09fafeb1ee2bf6a22ce2e4518b1791857ec8f67c4",
+      "size_bytes": 914015,
+      "git_commit": "c9f152bc656e1e89f6a9f0e149d1dd6d49b80fdb",
+      "release": "GitHub Cancer_Microbiome_Reanalyzed (HEAD)"
+    },
+    {
+      "relative_path": "Cancer_Microbiome_Reanalyzed/TableS11_machine_learning_models.xlsx",
+      "source_url": "https://github.com/yge15/Cancer_Microbiome_Reanalyzed.git",
+      "fetch_mode": "git",
+      "sha256": "bd8dd84a1e518cfb76300d628589e567f840ff0bbe9a998547dae26a615b3c28",
+      "size_bytes": 103941,
+      "git_commit": "c9f152bc656e1e89f6a9f0e149d1dd6d49b80fdb",
+      "release": "GitHub Cancer_Microbiome_Reanalyzed (HEAD)"
+    },
+    {
+      "relative_path": "Cancer_Microbiome_Reanalyzed/TableS8_BLCA.all.xlsx",
+      "source_url": "https://github.com/yge15/Cancer_Microbiome_Reanalyzed.git",
+      "fetch_mode": "git",
+      "sha256": "93cbd9beea8b8c0934616547202596e85e72793b30a4a08b585119f1cc32e0fb",
+      "size_bytes": 425949,
+      "git_commit": "c9f152bc656e1e89f6a9f0e149d1dd6d49b80fdb",
+      "release": "GitHub Cancer_Microbiome_Reanalyzed (HEAD)"
+    },
+    {
+      "relative_path": "Cancer_Microbiome_Reanalyzed/TableS9_HNSC_all.xlsx",
+      "source_url": "https://github.com/yge15/Cancer_Microbiome_Reanalyzed.git",
+      "fetch_mode": "git",
+      "sha256": "aff68ddec48364711d1f80b35aa03f83323211e2740383de89fc5498e210e9ed",
+      "size_bytes": 1725357,
+      "git_commit": "c9f152bc656e1e89f6a9f0e149d1dd6d49b80fdb",
+      "release": "GitHub Cancer_Microbiome_Reanalyzed (HEAD)"
+    },
+    {
+      "relative_path": "poore_tcga/Kraken-TCGA-Raw-Data-17625-Samples.csv",
+      "source_url": "https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Raw-Data-17625-Samples.csv",
+      "fetch_mode": "http",
+      "sha256": "4aa0b7a9b9b5ded9244d02eccebca5b30c6bca7109d102d66d6dcbee06ee7d67",
+      "size_bytes": 80494227,
+      "release": "Poore et al. (2020) TCGA Kraken/Voom-SNM public release"
+    },
+    {
+      "relative_path": "poore_tcga/Kraken-TCGA-Voom-SNM-Full-Data.csv",
+      "source_url": "https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Kraken-TCGA-Voom-SNM-Full-Data.csv",
+      "fetch_mode": "http",
+      "sha256": "5598335f7bf4e5ac11172a17ae32501eaed53ce2dd3c175d6b04fa9008af4122",
+      "size_bytes": 561347961,
+      "release": "Poore et al. (2020) TCGA Kraken/Voom-SNM public release"
+    },
+    {
+      "relative_path": "poore_tcga/Metadata-TCGA-Kraken-17625-Samples.csv",
+      "source_url": "https://ftp.microbio.me/pub/cancer_microbiome_analysis/TCGA/Kraken/Metadata-TCGA-Kraken-17625-Samples.csv",
+      "fetch_mode": "http",
+      "sha256": "25661502631b475902472c223c52bbd3fbe995210026783a14b4c5b2cb30b701",
+      "size_bytes": 11401610,
+      "release": "Poore et al. (2020) TCGA Kraken/Voom-SNM public release"
+    },
+    {
+      "relative_path": "supplements/1_mbio.01607-23-s0001.txt.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10653788/list",
+      "fetch_mode": "bioc",
+      "sha256": "b5708eee020c5722ab0a7921db94a8f9b30f020e7eb13571471a1b8d96d208fb",
+      "size_bytes": 1246358,
+      "release": "PMC10653788 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/2_mbio.01607-23-s0002.txt.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10653788/list",
+      "fetch_mode": "bioc",
+      "sha256": "8635ec6b1ee12e19494503d7f235159a3d3bffb30a2429ebce854ab5f20d943e",
+      "size_bytes": 187918,
+      "release": "PMC10653788 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/3_mbio.01607-23-s0003.docx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10653788/list",
+      "fetch_mode": "bioc",
+      "sha256": "51f4794e94b03ee6258c04756f2c607ad87693fa8dbeba7743d790e3a06651dc",
+      "size_bytes": 11441,
+      "release": "PMC10653788 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/4_mbio.01607-23-s0004.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10653788/list",
+      "fetch_mode": "bioc",
+      "sha256": "1e91bd47ceb54a2da38e4d71ccd6c474450751e42c05fb502d19d39f30b786c6",
+      "size_bytes": 1624415,
+      "release": "PMC10653788 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/6_mbio.01607-23-s0006.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10653788/list",
+      "fetch_mode": "bioc",
+      "sha256": "31edfdaaf3b824432d04aeff562f5a72b6c62407ee26c6d28edd9d1798f2fd1f",
+      "size_bytes": 2904135,
+      "release": "PMC10653788 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/7_mbio.01607-23-s0007.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10653788/list",
+      "fetch_mode": "bioc",
+      "sha256": "e2787478a3c799e1303272cced9f9405a323b839b7c5798d730211d3b03ef6df",
+      "size_bytes": 326559,
+      "release": "PMC10653788 NCBI BioC supplementary material"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [
+    {
+      "item": "Poore et al. Most Stringent Decontamination (MSD) 66-genus Voom-SNM matrix",
+      "status": "not_staged_locally",
+      "impact_on_audit": "All-zero Voom-SNM classifier evaluations use proxy strictly all-zero submatrices (V24 and V34) from the staged Voom-SNM Full matrix, and Hepandensovirus/Mulikevirus MSD normalized values could not be checked directly.",
+      "manual_review_or_reopening_path": "Stage Kraken-TCGA-Voom-SNM-Most-Stringent-Filtering-Data.csv from Poore et al.'s FTP archive to repeat the exact 66-genus MSD all-zero experiment."
+    }
+  ],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0001,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "Deterministic match within 1e-6 on locked Python environment; 1e-4 across CPU/BLAS platforms; 1e-3 for 3-decimal prose display."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_TABLE2_READ_INFLATION",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Gihawi et al. Table 2 >=10x raw-count inflation reproduces to the exact integer across BLCA (36,714/37,258 = 98.54%), HNSC (106,544/114,640 = 92.94%), and BRCA (81,736/83,476 = 97.92%), persisting at 98.84% across all 1,353 KrakenUniq-DB-verified genera.",
+      "paper_claim": "Poore et al. raw Kraken microbial read counts are inflated by >=10-fold for >92% of non-zero sample/genus pairs (>=10 reads) across BLCA, HNSC, and BRCA WGS samples relative to two-pass CHM13-filtered complete-genome KrakenUniq re-analysis.",
+      "paper_or_code_location": "Results / Table 2 & Supplementary Tables S8\u2013S10",
+      "input_version": {
+        "source_label": "yge15/Cancer_Microbiome_Reanalyzed & Poore TCGA FTP",
+        "version_or_commit": "GitHub Cancer_Microbiome_Reanalyzed (HEAD)",
+        "manifest_paths": [
+          "poore_tcga/Metadata-TCGA-Kraken-17625-Samples.csv",
+          "poore_tcga/Kraken-TCGA-Raw-Data-17625-Samples.csv",
+          "Cancer_Microbiome_Reanalyzed/Suppl_data_file_2_kdb20200816_allgenera.txt",
+          "Cancer_Microbiome_Reanalyzed/TableS8_BLCA.all.xlsx",
+          "Cancer_Microbiome_Reanalyzed/TableS9_HNSC_all.xlsx",
+          "Cancer_Microbiome_Reanalyzed/TableS10_BRCA_WGS.xlsx"
+        ],
+        "file_checksums": {
+          "poore_tcga/Metadata-TCGA-Kraken-17625-Samples.csv": "25661502631b475902472c223c52bbd3fbe995210026783a14b4c5b2cb30b701",
+          "poore_tcga/Kraken-TCGA-Raw-Data-17625-Samples.csv": "4aa0b7a9b9b5ded9244d02eccebca5b30c6bca7109d102d66d6dcbee06ee7d67",
+          "Cancer_Microbiome_Reanalyzed/Suppl_data_file_2_kdb20200816_allgenera.txt": "edf26ae746d7ee9dec4b2f8155e07bbf6526216ca642f7c480ff635779f7a0c5",
+          "Cancer_Microbiome_Reanalyzed/TableS8_BLCA.all.xlsx": "93cbd9beea8b8c0934616547202596e85e72793b30a4a08b585119f1cc32e0fb",
+          "Cancer_Microbiome_Reanalyzed/TableS9_HNSC_all.xlsx": "aff68ddec48364711d1f80b35aa03f83323211e2740383de89fc5498e210e9ed",
+          "Cancer_Microbiome_Reanalyzed/TableS10_BRCA_WGS.xlsx": "8a6059c0f3d8b9e03e6a5ee09fafeb1ee2bf6a22ce2e4518b1791857ec8f67c4"
+        }
+      },
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_table2_read_inflation",
+      "metric": {
+        "name": "table2_blca_ge10x_inflation_proportion",
+        "metric_key": "table2_blca_rate10",
+        "value": 0.985399,
+        "direction": "count_or_proportion",
+        "unit_or_scale": "Proportion [0, 1] of >=10-read pairs inflated >=10x",
+        "paper_reported_value": 0.985,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.92,
+          "rationale": "BLCA >=10x inflation proportion (0.985399) exceeds 92% and matches Table 2 to the exact integer."
+        }
+      },
+      "denominator": {
+        "cohort": "37,258 BLCA WGS sample-genus pairs (>=10 Poore reads) across 156 samples and 760 shared genera",
+        "cohort_accounting_key": "table2_blca_wgs",
+        "eligible_n": 37258,
+        "evaluated_n": 37258,
+        "events": 36714,
+        "exclusions_or_missing": "Evaluates all pairs with >=10 raw Poore reads across shared genera (Homo excluded); HNSC (114,640 pairs) and BRCA (83,476 pairs) evaluated identically."
+      },
+      "uncertainty": {
+        "estimand": "Proportion of BLCA WGS >=10-read pairs inflated >=10x over KrakenUniq re-analysis",
+        "estimate_type": "exact_pair_proportion",
+        "interval_type": "none_point_estimate",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "No formal hypothesis test attached to the descriptive pair-level proportion (36,714/37,258); auxiliary one-sided paired Wilcoxon signed-rank test on per-sample total reads (Poore > Gihawi, N=156) gives p=1.19e-27.",
+        "paired_split_summary": "BLCA 98.54% (per-sample Wilcoxon p=1.19e-27), HNSC 92.94% (p=8.37e-57), BRCA 97.92% (p=4.27e-41); BLCA DB-verified 1,353 genera = 98.84%; Bacteria 92.5%\u201398.5%, Viruses 98.5%\u201399.8%, Archaea 99.9%\u2013100.0%.",
+        "notes": "Exact integer match to Table 2 across all three cohorts."
+      },
+      "limitations": "Compares Poore raw counts against Gihawi et al.'s published KrakenUniq count tables rather than re-running KrakenUniq on raw BAM files.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Exact integer reproduction of Table 2 across BLCA, HNSC, and BRCA, robust to DB-presence restriction and kingdom stratification.",
+      "brief_anchors": [
+        "98.54%",
+        "92.94%",
+        "97.92%",
+        "98.84%",
+        "36,714"
+      ]
+    },
+    {
+      "claim_id": "C2_ALL_ZERO_VOOM_SNM_CLASSIFICATION",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Strictly all-zero submatrices of Poore's Voom-SNM Full matrix (V24 N=13,508; V34 N=12,862) classify 32 cancers at median AUROC 0.8211 (V24), 0.8619 (V34), and 0.8818 (PC2..PC24), and 0.7666 inside a single UNC RNA-Seq batch.",
+      "paper_claim": "Voom-SNM normalization injects strong pan-cancer discriminating signals into a strictly all-zero raw count submatrix, yielding high cross-validated cancer classification accuracy.",
+      "paper_or_code_location": "Results / Fig. 6 (Voom-SNM normalization leakage on all-zero raw matrix)",
+      "input_version": {
+        "source_label": "Poore TCGA FTP",
+        "version_or_commit": "2020-04-04",
+        "manifest_paths": [
+          "poore_tcga/Metadata-TCGA-Kraken-17625-Samples.csv",
+          "poore_tcga/Kraken-TCGA-Raw-Data-17625-Samples.csv",
+          "poore_tcga/Kraken-TCGA-Voom-SNM-Full-Data.csv"
+        ],
+        "file_checksums": {
+          "poore_tcga/Metadata-TCGA-Kraken-17625-Samples.csv": "25661502631b475902472c223c52bbd3fbe995210026783a14b4c5b2cb30b701",
+          "poore_tcga/Kraken-TCGA-Raw-Data-17625-Samples.csv": "4aa0b7a9b9b5ded9244d02eccebca5b30c6bca7109d102d66d6dcbee06ee7d67",
+          "poore_tcga/Kraken-TCGA-Voom-SNM-Full-Data.csv": "5598335f7bf4e5ac11172a17ae32501eaed53ce2dd3c175d6b04fa9008af4122"
+        }
+      },
+      "analysis_type": "approximate_reimplementation",
+      "execution_mode": "approximation",
+      "analysis_function": "audit_all_zero_voom_snm_classifiers",
+      "metric": {
+        "name": "auroc",
+        "metric_key": "clf_m1_v24_med_auc",
+        "value": 0.821124,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Median one-vs-rest AUROC [0, 1] across 32 cancers",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "clf_m4_voom0_1d_med_auc",
+          "rationale": "All-zero V24 Voom-SNM median AUROC (0.821124) strongly exceeds chance (0.50) and the 1D voom0 library-size baseline (0.594579)."
+        }
+      },
+      "denominator": {
+        "cohort": "13,508 TCGA primary tumors across 32 cancer types with strictly zero raw counts across 24 genera",
+        "cohort_accounting_key": "v24_all_zero_primary_tumors",
+        "eligible_n": 13508,
+        "evaluated_n": 13508,
+        "events": null,
+        "exclusions_or_missing": "Restricted to Primary Tumor samples with zero raw reads across all 24 ultra-sparse genera."
+      },
+      "uncertainty": {
+        "estimand": "Median 1-vs-rest AUROC across 32 cancer types under patient-grouped 3-fold CV on all-zero V24",
+        "estimate_type": "patient_grouped_cv_median_auroc",
+        "interval_type": "none_point_estimate",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 2.3283064365386963e-10,
+        "p_value_metric_key": "clf_m1_v24_p",
+        "p_test": "One-sided Wilcoxon signed-rank test of 32 cancer AUROCs > 0.5",
+        "paired_split_summary": "V24=0.8211 (N=13,508), V34=0.8619 (N=12,862), PC2..PC24=0.8818, single-batch UNC V24=0.7666 (PC2..PC24=0.8591, N=8,347); 6 batch covariates explain R^2=0.9997 of PC2..PC24.",
+        "notes": "Confirms strong pan-cancer information leakage into strictly zero-count Voom-SNM entries."
+      },
+      "limitations": "Proxy test on staged Voom-SNM Full matrix (V24/V34) rather than the unstaged 66-genus MSD Voom-SNM matrix.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Strictly all-zero Voom-SNM submatrices achieve median AUROC 0.8211\u20130.8818 across 32 cancers under patient-grouped 3-fold CV.",
+      "brief_anchors": [
+        "0.821",
+        "0.862",
+        "0.882",
+        "0.767",
+        "0.9997"
+      ]
+    },
+    {
+      "claim_id": "C3_THIORHODOSPIRA_AND_NITROSPIRA",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "All-zero Thiorhodospira in KICH WGS (N=84) separates PT vs STN at Voom-SNM AUROC 0.9949 (pre-SNM voom0 AUROC 1.0000, p=4.16e-15), while Nitrospira in LUSC already shows a raw right-shift (raw AUROC 0.8034 > Voom-SNM 0.7600).",
+      "paper_claim": "Single-genus examples show artificial separation of all-zero Thiorhodospira in KICH WGS under Voom-SNM and no raw right-shift for Nitrospira in LUSC.",
+      "paper_or_code_location": "Results / Fig. 3 & Fig. 4 (Single-genus Voom-SNM examples: Thiorhodospira KICH & Nitrospira LUSC)",
+      "input_version": {
+        "source_label": "Poore TCGA FTP",
+        "version_or_commit": "2020-04-04",
+        "manifest_paths": [
+          "poore_tcga/Metadata-TCGA-Kraken-17625-Samples.csv",
+          "poore_tcga/Kraken-TCGA-Raw-Data-17625-Samples.csv",
+          "poore_tcga/Kraken-TCGA-Voom-SNM-Full-Data.csv"
+        ],
+        "file_checksums": {
+          "poore_tcga/Metadata-TCGA-Kraken-17625-Samples.csv": "25661502631b475902472c223c52bbd3fbe995210026783a14b4c5b2cb30b701",
+          "poore_tcga/Kraken-TCGA-Raw-Data-17625-Samples.csv": "4aa0b7a9b9b5ded9244d02eccebca5b30c6bca7109d102d66d6dcbee06ee7d67",
+          "poore_tcga/Kraken-TCGA-Voom-SNM-Full-Data.csv": "5598335f7bf4e5ac11172a17ae32501eaed53ce2dd3c175d6b04fa9008af4122"
+        }
+      },
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_single_genus_examples",
+      "metric": {
+        "name": "auroc",
+        "metric_key": "kich_wgs_thiorhodospira_voom_auc",
+        "value": 0.994851,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Directional AUROC [0.5, 1] on all-zero KICH WGS samples",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.95,
+          "rationale": "All-zero Thiorhodospira in KICH WGS achieves near-perfect separation (AUROC 0.994851) despite zero raw reads."
+        }
+      },
+      "denominator": {
+        "cohort": "84 all-zero TCGA-KICH WGS samples (46 Primary Tumor, 38 Solid Tissue Normal)",
+        "cohort_accounting_key": "kich_wgs_thiorhodospira_zero",
+        "eligible_n": 84,
+        "evaluated_n": 84,
+        "events": 46,
+        "exclusions_or_missing": "Restricted to KICH WGS PT and STN samples with exactly 0 raw reads for Thiorhodospira."
+      },
+      "uncertainty": {
+        "estimand": "Directional AUROC of all-zero Thiorhodospira separating KICH WGS PT vs STN",
+        "estimate_type": "univariate_roc_auroc",
+        "interval_type": "none_point_estimate",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "No formal p-value attached directly to the Voom-SNM AUROC (0.9949); auxiliary two-sided Mann-Whitney U test on pre-SNM voom0 library-size offset (AUROC=1.0000, PT vs STN) gives p=4.16e-15.",
+        "paired_split_summary": "KICH WGS Thiorhodospira Voom-SNM AUROC=0.994851, pre-SNM voom0 AUROC=1.000000 (p=4.16e-15); Nitrospira LUSC PT raw AUROC=0.803351 vs Voom-SNM 0.760030.",
+        "notes": "Refines mechanism (library-size voom0 drives KICH separation) and notes Nitrospira prose caveat."
+      },
+      "limitations": "Nitrospira raw counts already separate LUSC (AUROC 0.8034 > Voom-SNM 0.7600), contradicting the prose claim of no raw right-shift.",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "All-zero KICH Thiorhodospira separation replicates cleanly (AUROC 0.9949) via pre-SNM library-size offset, with a minor prose caveat on Nitrospira.",
+      "brief_anchors": [
+        "0.9949",
+        "1.0000",
+        "Thiorhodospira",
+        "N=84"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_BLCA_DB1353_VERIFIED_GENERA",
+      "title": "BLCA >=10x Inflation Restricted to All 1,353 KrakenUniq-DB Verified Genera",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether Table 2 inflation could be an artifact of genera absent from Gihawi et al.'s KrakenUniq database.",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_table2_read_inflation",
+      "metric_key": "blca_db1353_rate10",
+      "observed_value": 0.988433,
+      "expected_benchmark": "High >=10x rate (>0.90) if inflation persists among genera verified present in KrakenUniq DB",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Supports the authors: >=10x inflation increases slightly to 98.84% (47,031 pairs) when restricted to all 1,353 DB-verified genera.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_10'); import reproduce_audit as ra; print(ra.audit_table2_read_inflation()['blca_db1353_rate10'])\""
+    },
+    {
+      "challenge_id": "CH2_SINGLE_BATCH_UNC_ALL_ZERO_V24",
+      "title": "Single-Batch UNC RNA-Seq HiSeq All-Zero V24 Classification Control",
+      "kind": "negative_control",
+      "selection_rationale": "Tests whether all-zero Voom-SNM cancer classification disappears when holding sequencing center, strategy, and platform constant.",
+      "analysis_type": "approximate_reimplementation",
+      "execution_mode": "approximation",
+      "analysis_function": "audit_all_zero_voom_snm_classifiers",
+      "metric_key": "clf_m5_sb_v24_med_auc",
+      "observed_value": 0.766626,
+      "expected_benchmark": "Near 0.50 if all-zero Voom-SNM leakage were eliminated within a single sequencing batch",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Supports the authors: even within homogeneous UNC RNA-Seq HiSeq (N=8,347), all-zero V24 achieves median AUROC 0.7666 (PC2..PC24 0.8591, TSS R^2=0.9040).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_10'); import reproduce_audit as ra; print(ra.audit_all_zero_voom_snm_classifiers()['clf_m5_sb_v24_med_auc'])\""
+    },
+    {
+      "challenge_id": "CH3_NITROSPIRA_LUSC_RAW_VS_VOOM",
+      "title": "Nitrospira in LUSC Primary Tumors: Raw Counts vs Voom-SNM Check",
+      "kind": "counterevidence_check",
+      "selection_rationale": "Directly tests the manuscript's prose claim that Nitrospira shows no right-shift in raw LUSC counts prior to Voom-SNM.",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_single_genus_examples",
+      "metric_key": "nitrospira_lusc_raw_auc",
+      "observed_value": 0.803351,
+      "expected_benchmark": "Near 0.50 if Nitrospira had no raw right-shift in LUSC primary tumors",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Minor prose caveat: raw Poore Nitrospira counts already separate LUSC (AUROC 0.8034 > Voom-SNM 0.7600), without undermining the core Table 2 or all-zero findings.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_10'); import reproduce_audit as ra; print(ra.audit_single_genus_examples()['nitrospira_lusc_raw_auc'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_NITROSPIRA_RAW_RIGHT_SHIFT",
+      "summary": "Across 13,883 primary tumors, Poore raw Nitrospira counts already separate LUSC (AUROC 0.8034, p=1.55e-127), exceeding Voom-SNM (0.7600) and contradicting the prose claim of no raw right-shift.",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_single_genus_examples",
+      "metric_key": "nitrospira_lusc_raw_auc",
+      "observed_value": 0.803351,
+      "how_it_supports_authors_or_temp_criticism": "Documents a minor single-genus prose inaccuracy while leaving the core Table 2 inflation and all-zero Voom-SNM findings intact."
+    },
+    {
+      "counterevidence_id": "CE2_KICH_VOOM0_LIBRARY_SIZE_MECHANISM",
+      "summary": "In all-zero KICH WGS (N=84), pre-SNM library-size offset voom0 alone achieves AUROC 1.0000 (p=4.16e-15), showing that disjoint sequencing depth via voom pseudocounts explains the Thiorhodospira separation.",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_single_genus_examples",
+      "metric_key": "kich_wgs_thiorhodospira_voom0_auc",
+      "observed_value": 1.0,
+      "how_it_supports_authors_or_temp_criticism": "Refines the mechanistic attribution from SNM-only to pre-SNM voom library-size transformation."
+    }
+  ],
+  "allowed_metric_keys": [
+    "blca_db1353_n10",
+    "blca_db1353_rate10",
+    "blca_db1353_wilcoxon_p",
+    "clf_m1_v24_med_auc",
+    "clf_m1_v24_p",
+    "clf_m2_v34_med_auc",
+    "clf_m2_v34_p",
+    "clf_m3_v24_pc2to24_med_auc",
+    "clf_m3_v24_pc2to24_p",
+    "clf_m4_voom0_1d_med_auc",
+    "clf_m4_voom0_1d_p",
+    "clf_m5_sb_v24_med_auc",
+    "clf_m5_sb_v24_p",
+    "clf_m6_sb_pc2to24_med_auc",
+    "clf_m6_sb_pc2to24_p",
+    "clf_m7_sb_pc1only_med_auc",
+    "clf_m7_sb_pc1only_p",
+    "clf_m8_lco_v24_med_auc",
+    "clf_m8_lco_v24_p",
+    "clf_m9_lco_pc2to24_med_auc",
+    "clf_m9_lco_pc2to24_p",
+    "clf_poore_raw_hnsc_pt_vs_stn_auc",
+    "clf_poore_raw_hnsc_pt_vs_stn_p",
+    "clf_rean_hnsc_pt_vs_stn_auc",
+    "clf_rean_hnsc_pt_vs_stn_p",
+    "db_overlap_genera",
+    "harvard_hg19_blca_auc",
+    "harvard_hg19_blca_med_reads",
+    "harvard_hg19_brca_auc",
+    "harvard_hg19_brca_med_reads",
+    "harvard_hg19_hnsc_auc",
+    "harvard_hg19_hnsc_med_reads",
+    "hepandensovirus_zero_samples",
+    "kich_wgs_thiorhodospira_voom0_auc",
+    "kich_wgs_thiorhodospira_voom0_p",
+    "kich_wgs_thiorhodospira_voom_auc",
+    "kich_wgs_thiorhodospira_zero_n",
+    "mulikevirus_hnsc_nonzero_samples",
+    "nitrospira_lusc_cpm_auc",
+    "nitrospira_lusc_raw_auc",
+    "nitrospira_lusc_raw_p",
+    "nitrospira_lusc_voom_auc",
+    "nitrospira_lusc_voom_p",
+    "raw_n_genera",
+    "raw_n_samples",
+    "raw_zero_prop",
+    "s2707_strep_gihawi",
+    "s2707_strep_poore",
+    "s2707_waddlia_gihawi",
+    "s2707_waddlia_poore",
+    "table2_blca_archaea_ge10x",
+    "table2_blca_bacteria_ge10x",
+    "table2_blca_ge10_10",
+    "table2_blca_ge10_100",
+    "table2_blca_n10",
+    "table2_blca_n100",
+    "table2_blca_n_inter",
+    "table2_blca_n_samples",
+    "table2_blca_rate10",
+    "table2_blca_rate100",
+    "table2_blca_viruses_ge10x",
+    "table2_blca_w50_10",
+    "table2_blca_wilcoxon_p",
+    "table2_brca_archaea_ge10x",
+    "table2_brca_bacteria_ge10x",
+    "table2_brca_ge10_10",
+    "table2_brca_ge10_100",
+    "table2_brca_n10",
+    "table2_brca_n100",
+    "table2_brca_n_inter",
+    "table2_brca_n_samples",
+    "table2_brca_rate10",
+    "table2_brca_rate100",
+    "table2_brca_viruses_ge10x",
+    "table2_brca_w50_10",
+    "table2_brca_wilcoxon_p",
+    "table2_hnsc_archaea_ge10x",
+    "table2_hnsc_bacteria_ge10x",
+    "table2_hnsc_ge10_10",
+    "table2_hnsc_ge10_100",
+    "table2_hnsc_n10",
+    "table2_hnsc_n100",
+    "table2_hnsc_n_inter",
+    "table2_hnsc_n_samples",
+    "table2_hnsc_rate10",
+    "table2_hnsc_rate100",
+    "table2_hnsc_viruses_ge10x",
+    "table2_hnsc_w50_10",
+    "table2_hnsc_wilcoxon_p",
+    "v24_n_samples",
+    "v24_pc1_r2_voom0",
+    "v24_pc1_var",
+    "v24_pc2to24_r2_6batch",
+    "v24_pc2to24_r2_disease",
+    "v24_sb_n_samples",
+    "v24_sb_pc2to24_r2_tss",
+    "v24_sb_pc2to24_r2_vtf",
+    "v34_n_samples"
+  ]
+}

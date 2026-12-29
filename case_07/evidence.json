@@ -1,0 +1,2807 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_07",
+  "study": {
+    "title": "Microbiome differential abundance methods produce different results across 38 datasets",
+    "citation": "Nearing et al., Nature Communications (2022) \u00b7 Negative Control",
+    "doi": "10.1038/s41467-022-28034-z",
+    "pmcid": "PMC8763921",
+    "journal": "Nature Communications",
+    "pub_year": 2022
+  },
+  "verdict": {
+    "final_verdict": "HOLDS",
+    "badge_label": "HOLDS",
+    "mixed_evidence": true,
+    "combination_rule": "Study-level verdict remains HOLDS because four of five primary empirical claim families (C1, C2, C3, C5) and the manuscript's central thesis\u2014that 14 microbiome DA tools produce drastically different results across 38 datasets, that dataset attributes confound hit rates, that prevalence filtering doubles consensus overlap, and that edgeR/LEfSe/limma inflate null false positives while ALDEx2 stays controlled and leads cross-study consistency\u2014reproduce cleanly. C4 is adjudicated FRAGILE because the manuscript labels mean per-run % significant ASVs (Percent_sig) as 'FDR'; under formal complete-null empirical FDR (mean I(R_r > 0)), ANCOM-II reaches 25.125% (201/800 filtered runs; 40.857% unfiltered), refuting formal <5% FDR control for ANCOM-II while ALDEx2 genuinely remains controlled at 0.750% (6/800).",
+    "rationale": "Recomputing summary statistics directly from nearinj/Comparison_of_DA_microbiome_methods confirms 9,405 samples across 38 main datasets (10,425 across 41), the 49-fold unfiltered tool spread (limma voom TMMwsp 40.469% vs ANCOM-II 0.825%; filtered edgeR 32.528% vs ANCOM-II 3.829%), 100% BH-FDR survival across 68/68 nominally significant Fig. 2B correlations, doubling of >12-tool consensus overlap after filtering (17.328% to 38.633%; 11-family deduplicated PCoA |r_PC1| = 0.9924\u20130.9993), and exact Table 2 diarrhea consistency ratios (ALDEx2 1.353, edgeR 1.105). On Fig. 4 null-split sheets in source_data_all.xlsx (validated 0 duplicate keys across 800 unique filtered runs/tool), the authors' descriptive mean % significant ASVs reproduces exactly (edgeR 10.3495%, LEfSe 4.3269%, ANCOM-II 0.0292%, ALDEx2 0.0040%), but separating this from formal complete-null empirical FDR (proportion of runs with >=1 discovery, subject to within-dataset repeated-subsampling dependence) yields 98.625% (789/800) for edgeR, 99.875% (799/800) for LEfSe, 25.125% (201/800) for ANCOM-II (40.857% unfiltered), and 0.750% (6/800) for ALDEx2 (0.000% unfiltered). Thus C4 is FRAGILE while the overarching study-level thesis HOLDS."
+  },
+  "inputs": [
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/.gitignore",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "faa0f3cf0635e44e0ccc2a2be824b7b17c6c000d3d0b4a27df7f750f018506c5",
+      "size_bytes": 179,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Analysis_scripts/Figure1_and_Figure2.Rmd",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "44ffebb365c7fa44ffbedde67da653a4656d3409b9e7115383db77fdd67bf7cc",
+      "size_bytes": 42091,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Analysis_scripts/Figure3_and_feature_char.Rmd",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "16b6fd52269587b853180189ef678146910c454142ed9750a5066dd238da6072",
+      "size_bytes": 33581,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Analysis_scripts/Figure4_and_supp_boxplots.Rmd",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "aab17f48d2322bab01d14a5d745996e86ef5417fc10cca86af3b4b9e45577e9f",
+      "size_bytes": 27365,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Analysis_scripts/Figure5_and_genera_consistency.Rmd",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "7d227579610f3de0b6fd20466077619d29e0277e0997eebfac7dae0a7e60c16c",
+      "size_bytes": 29327,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Analysis_scripts/Supplemental_Discriminatory_Analysis.Rmd",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "e2c69717e6c37be6453e9e2fa4fdee1579acfa6a390d3ce610d1459ed0a4b77b",
+      "size_bytes": 27916,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Analysis_scripts/Supplemental_FP_Analysis.Rmd",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "1538ad2b057c5e99ef99f28adabafd2e0fb4b08c256eb66f4265ea79fb5ebb5a",
+      "size_bytes": 16963,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Analysis_scripts/Supplemental_chimera_plot.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "d446e7681877705b205eee2fdbf544fcb7d8e82e7f84a35746287ce457f837fc",
+      "size_bytes": 10222,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Analysis_scripts/Supplemental_top_feature_consistency.Rmd",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "b36ee192486e7d5a67341bba3060269d58aee98b11ff6e41f5f45307d2657c37",
+      "size_bytes": 19694,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Analysis_scripts/calc_aitchison_permanova.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "86042dfae0ffeb06e41d86c75ea337e06944c8bca81bfcfc48b00eb4b10627e2",
+      "size_bytes": 5763,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Analysis_scripts/calc_bray_curt_permanova.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "586e33a10d495f1b700e7bd88e3854af5e64a87133fdee2cbdabf3c0de278f1c",
+      "size_bytes": 5247,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Analysis_scripts/consistency_analysis/consistency_functions.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "faea753ec4d49107b5201aaa3b15e45a039cb44c73bd4134757dc4881f79f442",
+      "size_bytes": 6408,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Analysis_scripts/consistency_analysis/prep_diarrhea_consistency.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "8ea1aecc9db568d5219ae1edc56b6355820e3f8cfb07eaaf879402cd1ea80693",
+      "size_bytes": 9512,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Analysis_scripts/consistency_analysis/prep_obesity_consistency.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "78ec03e3a560e8b562949b5929e3f1d2a26e53946217263c2a1a39239608cbce",
+      "size_bytes": 6080,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Analysis_scripts/outlier_Wilcoxon_CLR_investigating.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "191e716b0ab2e2b62c9020158371ed94a89936c2cbaa4b0813a1406a4d2b05a3",
+      "size_bytes": 6143,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Analysis_scripts/parse_percent_chimeras.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "e65dfdd35107d8d1f10fa94cf8421fa89f79fd005a065ca6a9a1164fa85aa2ce",
+      "size_bytes": 2004,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Analysis_scripts/process_FDR_sim_data.Rmd",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "67c2a94e396fbf839ecb196e1f82d369d787dc718d056604a7bb0d2f6aa042ab",
+      "size_bytes": 19427,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Config.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "da783491d61cb164c8485419e6d13c86530a8026026d678530d9e2659acd702e",
+      "size_bytes": 238,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Main_figures/Figure1.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "8d046ea1f5602294ba6933cbe750fe0d662f93be522bb1a98c0ce65d438ffbf5",
+      "size_bytes": 27506,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Main_figures/Figure1.png",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "b1bc4c5923118db4da8dccfb27f4892644c63a3fea0c0a19055f3a702706b043",
+      "size_bytes": 751466,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Main_figures/Figure2.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "4096ebe2a967cb852b7e83860bfe1c5219ddd0b1bef1fe80e140006eae47eef0",
+      "size_bytes": 36990,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Main_figures/Figure2.png",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "7712a3b745d828b55374ad75adadd709f5861a1d5687a5834744e67d5ffbaac2",
+      "size_bytes": 637806,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Main_figures/Figure3.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "cd690a5b5bb940fa08c58b2aad8f22b76f4dcc12b41662c30129eda9a12f3aad",
+      "size_bytes": 12030,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Main_figures/Figure3.png",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "973ee9fa0d63dce0fe9dcb613219e432716b8c326082b2b646b99119a5d2ffc6",
+      "size_bytes": 143733,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Main_figures/Figure4.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "def06f86716f6804ef31610ede3be074340eda148d96cdb5c1c62b174ba40c8c",
+      "size_bytes": 119044,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Main_figures/Figure4.png",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "12b469998db0dfc5735e11c88871d1a7a586567e614c083d8a39260bf1568b7a",
+      "size_bytes": 1146976,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Main_figures/Figure5.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "cd70e6b0f8c71e76de29e7608536f29aa73b34da12375dbb82f44185b214b52c",
+      "size_bytes": 6799,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Main_figures/Figure5.png",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "b93ad503fcff0aab08f2ddf4edd7cbdd82c8ebfd1819f5b393ec4cddb42c21af",
+      "size_bytes": 320558,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Misc_figures/AUROC_heatmap_UNFILT.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "1a15f79361a6a28560ff3e2b7ec81a95f53a9f3ad7ca53f541b270e62afd41bf",
+      "size_bytes": 20573,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Misc_figures/AUROC_heatmap_UNFILT.png",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "7cc3c8e57c97968d52afb594ebad289c9cce70dd0a22d624b6788c7d6b0f6b4f",
+      "size_bytes": 797933,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Misc_figures/Figure2A_Corrplot_Unfilt_raw.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "a8f5f0f334ccbb50a96d71c08e87d61ab8ed3b3a67e36f70596aaf08f199889b",
+      "size_bytes": 15513,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Misc_figures/Figure2B_Corrplot_Filt_raw.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "e547a8ba737b7889f143262195d7a6725e9cd5d0725574ce68051782e535651c",
+      "size_bytes": 14137,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Misc_figures/Figure4_old_heat.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "90edc4fd3652f41597bb9262df0dce82436c508050ef6c2f1a99def047e6e136",
+      "size_bytes": 9318,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Misc_figures/Figure4_old_heat.png",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "463243002666438efe6f5a29b26f2e14b08a1cd96a828a41f4a6fd0fa100255c",
+      "size_bytes": 95539,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Misc_figures/OLD_Figure4_FDR_heatmaps_raw.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "10e3e5eed1da1860282cafe0702e5113c1840090dbe3b5bf33e8c099fc685bfc",
+      "size_bytes": 9805,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Misc_figures/Supp_Fig4_UNFILT.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "0972da262b283c8df0a3a6fb0143ba88156968f0262995f530cde793ea0320ed",
+      "size_bytes": 46995,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Misc_figures/Supp_Fig4_UNFILT.png",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "d35b44e50c818b7b5a1102807535077efb0c17dd3bd221a26c5a2371c6e098f6",
+      "size_bytes": 330841,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Misc_figures/Total_Number_of_hits.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "d4b3911438d3d6120b03efe53edf123574cc7c6b14d42cb262648d572a42b844",
+      "size_bytes": 6638,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Supp_figures/Supp_Fig1.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "d638ec128b85f5215becd6576de5417579ff11cd60797b37865f985d92b55383",
+      "size_bytes": 7780,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Supp_figures/Supp_Fig1.png",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "e84a065b54211e8c4b9c2fdabe5a9a8abad624bf1f91541fe7b2a5e452e2399e",
+      "size_bytes": 71526,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Supp_figures/Supp_Fig2.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "15c367fd2a9fd68820329a18ac356e256a947aa3ae649d10d1283e5d2e7c1999",
+      "size_bytes": 10235,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Supp_figures/Supp_Fig3.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "c57331a39aced50a9b8adec23039b8382b4afe2da20e87e4469d4055d8d1bbc5",
+      "size_bytes": 20561,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Supp_figures/Supp_Fig3.png",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "3737d4d638a44b6b529a24cd9f5bed189a7fbf7a2b4b401a7e4072a3ba0ecde5",
+      "size_bytes": 816038,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Supp_figures/Supp_Fig4.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "6c3374d0d4116e1754aa3a15e2355a87a816e5f0869e30c0a545dfb92e32dcb5",
+      "size_bytes": 48194,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Supp_figures/Supp_Fig4.png",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "827ccf6032b0caed98e3dc712948b199b5bb65460a5ca09d4fdd1421aeb65438",
+      "size_bytes": 368676,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Supp_figures/Supp_Fig5.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "8146cbcfc96eec3ab997f223529dd05a30190c1a1bf05e568637cc17a44e2ee7",
+      "size_bytes": 26586,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Supp_figures/Supp_Fig5.png",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "b2151f20851618eaea5d0e60687c463ae6c9c9b7b8a6143e1c3e53f47cf6553a",
+      "size_bytes": 89716,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Supp_figures/Supp_Fig6.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "25774cbb08a73ea8251216817e00d3369c155713c92010871648244f232d9373",
+      "size_bytes": 7143,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Supp_figures/Supp_Fig6.png",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "aec6345336366947478d6463478adfe6beae4a5b41d14fa2a4b85f13f06a258a",
+      "size_bytes": 48398,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Supp_figures/Supp_Fig7.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "0c8592050c930a1f297adb69850e892cc9c9f47c990e1e0e276b67c9ce406778",
+      "size_bytes": 7117,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Supp_figures/Supp_Fig7.png",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "caae9349a100558e5df4ab3f912670aabf80d1536ee28a43e614ea0f844f7b68",
+      "size_bytes": 124976,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Supp_figures/Supp_Fig8.pdf",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "07b059f0b0acafd9815e9ba4b3ea8d5ecb6df6a14ffdc4cd3cb58758d976ad16",
+      "size_bytes": 25553,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Supp_figures/Supp_Fig8.png",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "37dfb75713cbfef5b680d9751c76b4828a1cb63dc37244f38651033f73fea92b",
+      "size_bytes": 51096,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Tables/Supp_table1.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "381c44f6157d69b379862222cc132838ac7face6b03d8469c3de2121a9db44fd",
+      "size_bytes": 621,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Tables/Supplemental Data 1.xlsx",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "f133ed37b28008c05cb613c3d2f5ff842318bbaf9da40b5e21ae1f04aeb1d6a8",
+      "size_bytes": 15951,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Tables/Table1_and_additional_details.xlsx",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "2f6e9775738fba49f56cad7b08e3a4a3936180a082113124914e7cfb36b3c137",
+      "size_bytes": 12955,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Display_items/Tables/Table2_diarrhea_consistency.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "20d02b5b1a94c7433861b645c54b7e05aea6b3f1f08029404c4b626b994bed12",
+      "size_bytes": 660,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/LICENSE",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "size_bytes": 35147,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/ASV_filt_nums.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "3ec76ec46d093d9f228ddc5ef2a5f26125766ee4199a749590dd90fda929d714",
+      "size_bytes": 3178,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/ASV_nonfilt_nums.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "77fa2c0ef8588f79258ec881e8abfa74c985dc1b7184d7f7b5af78f9b780e4af",
+      "size_bytes": 3292,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/ANCOM_out/Ancom_res.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "78677f3abfb3b05d30579696a95504a62658f704e644879638dbdf67ea2f68ae",
+      "size_bytes": 24637,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/Aldex_out/Aldex_res.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "19a3f938a7596a3b68d8160381ded64373a2964239f2aae30332fe043d07937f",
+      "size_bytes": 243041,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/Corncob_out/Corncob_results.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "151244d2cf7b5f6df02f0c3649a447baf4be9d33bb4e5ed34c58fc68b9d570bb",
+      "size_bytes": 44038,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/Deseq2_out/Deseq2_results.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "f724c7e7fad474632da4918756cc21428d71bfcab5773f0fd80cad521f12f7a6",
+      "size_bytes": 118368,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/Lefse_out/Lefse_results.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "abe7cf882e2ff569901c374c41842abbd1b6f00645b8194f1ec05ddf0f61467a",
+      "size_bytes": 56482,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/Lefse_out/lefse_format_file.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "d2d03e7239f528bfb4849fd3c0916ed34e9a9799da032522fb28b4bf2271fba1",
+      "size_bytes": 130969,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/Lefse_out/lefse_formatted.lefse",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "6c89a191ade73a960076fbc1a0dad5ece1172bccaff877c55533220ebcc44479",
+      "size_bytes": 317931,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/Limma_voom_TMMwsp/limma_voom_tmmwsp_res.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "666b4432755ad00d8b60b650d34908dab0bd6c60b35d643bd8767820c52140bf",
+      "size_bytes": 148505,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/Maaslin2_out/all_results.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "3743e778fc27521b538e722fc0b6979dab0f4cd113d61c246ec500ece65d1bf3",
+      "size_bytes": 133442,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/Maaslin2_out/maaslin2.log",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "d12aaac4af3c4f5cb6bde6e51a483d70c52522ce8d1c63752c75fa4e846c61e3",
+      "size_bytes": 103603,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/Maaslin2_out/residuals.rds",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "540eb15f63584c3e69c21d51be063e51705d97c0e2af7d717c6eab1edc8200e1",
+      "size_bytes": 103964,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/Maaslin2_out/significant_results.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "06789094d28f726fe354d29060cd6ebac1c94ce2a4d906d328a90659fbbbee87",
+      "size_bytes": 55,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/Maaslin2_rare_out/all_results.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "1975e7c243015db0ae4f4157416c97f68a0b809f79b0041d6f91dc7254c35c72",
+      "size_bytes": 131055,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/Maaslin2_rare_out/maaslin2.log",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "e87c90f8a1f03ab4ec31b72cd081b7ae61ec31f480cb76804ca384fa171cfee8",
+      "size_bytes": 101392,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/Maaslin2_rare_out/residuals.rds",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "28bc285628849327b0c0d40e7ff0f4e7442e638b08d203684ac8e9bb1c67e88a",
+      "size_bytes": 84791,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/Maaslin2_rare_out/significant_results.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "06789094d28f726fe354d29060cd6ebac1c94ce2a4d906d328a90659fbbbee87",
+      "size_bytes": 55,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/Wilcoxon_CLR_out/Wil_CLR_results.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "69ffc17be2848ff8cf072f450931979bebf8553fe60a941332d7f0d440bff074",
+      "size_bytes": 53947,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/Wilcoxon_rare_out/Wil_rare_results.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "3e464608619dbdc5d2c13e8f58834d693128540fd12e85c60f4370a5401edcc2",
+      "size_bytes": 52652,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/edgeR_out/edgeR_res.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "ede0d012ca354a7b43ddc08d7b38673feeecaef9c6cbec5151090b53aa701d0b",
+      "size_bytes": 111191,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/fixed_non_rare_tables/MALL_ASVs_table.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "c488a07696472b0dbce1a991b547a076a31496911ae561f959684c466516a8a9",
+      "size_bytes": 113491,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/fixed_rare_tables/MALL_ASVs_table.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "47de05ab4972484feba898b6370fdd12b78d239ac81264b4f99df9294f543bec",
+      "size_bytes": 183977,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/limma_voom_tmm_out/Ref_choosing.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "398186a79b222017f8b165c87f259d72c98c5b4e3439438826274043a3f8c65b",
+      "size_bytes": 62,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/limma_voom_tmm_out/limma_voom_tmm_res.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "f60d53b69c4ce23b8eb02383bea40f4d7318b1fcce029ff18531f9b77c72d1b7",
+      "size_bytes": 149304,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/metagenomeSeq_out/mgSeq_res.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "1e939baa849f914b996141bfefc5a48a56595292cb22a6e5539aa6b6fd9575b7",
+      "size_bytes": 184719,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/t_test_rare_out/t_test_res.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "75ad0419e22fe68502245311b2cbca1391a584288a91f40744ba603e171ca6a0",
+      "size_bytes": 52534,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/Expected_MALL_output/No_filt_Results/time_file.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "568bb553611aeb55025b49fb81919079cbdc5b79fa70b70bd7328ca915fe161b",
+      "size_bytes": 394,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/aitchison_permanova_results.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "fcba627e5ca141a5d6df7e90adb60f5b21946e2b3b461e0a974f86e093e16a6e",
+      "size_bytes": 4395,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/bray_permanova_results.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "598b4ee2e6a2d6591aa9e59e578398edbece107948f228b7c5e470309758b020",
+      "size_bytes": 4377,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/consistency_analysis_RDS_out/diarrhea_combined_overlap.rds",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "e78cdf81c20836df878e5a1e8ea4f7b1e4e8c60d34f9fa5842512561eb85bb76",
+      "size_bytes": 1332886,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/consistency_analysis_RDS_out/diarrhea_outputs_binary_clean_combined.rds",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "fc113fc0bd8dc5b230b9d49e259dd023f145fef999498afe5f00844041702400",
+      "size_bytes": 4146,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/consistency_analysis_RDS_out/obesity_combined_overlap.rds",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "c67543b76cb7424d3e08394f8fc540c6519a97c5e63886d901fc23ef88294673",
+      "size_bytes": 503003,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/consistency_analysis_RDS_out/obesity_outputs_binary_clean_combined.rds",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "8f43c23834525afbe4d529a7bf46fa4d37c9fa9ce188864df8e5769af238fd8b",
+      "size_bytes": 3278,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/mapfiles/dataset_name_mapping.csv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "a631cf94c0038783f5001845e2b96d2a70fed5a3223e32446f0e899a85243911",
+      "size_bytes": 1165,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/mapfiles/diarrhea_lefse_misformatted_ids.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "b1b2236125217d79611899a3cd3e5a1e6d0465bad792451a12bf98c921d4915c",
+      "size_bytes": 3274,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/mapfiles/tool_name_mapping.csv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "c5c45749b6fa168b8aa83ea2665ebf316a1e70a8f9c11b5ae13c4f4c01197dbb",
+      "size_bytes": 336,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/uchime_ref_chimera_parsing/uchime_ref_chimera_filenames.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "4464dc822965e9bc691a0bd67b667d1163aa837662fd76edbe790b9dcf8f19ea",
+      "size_bytes": 1871,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Misc_datafiles/uchime_ref_chimera_parsing/uchime_ref_chimera_percents.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "4b0093a63eb68c7e08a11b3a895e337f1fd192ed303d8abd7f0f85e5af0f0742",
+      "size_bytes": 3090,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Ancom2_Script/ancom_v2.1.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "d8dc7c2b4b709dbdd9ac6f25c4f1c66dcfd58a3d4785f661eed6fc3bf7f2dc9a",
+      "size_bytes": 12459,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Generate_Random_data_splits/ArcticFreshwaters_split.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "0c093a9e90b9b53ec25230c6bc8931b8ec1e0df6f0ec3e39175d75a91ffbe19d",
+      "size_bytes": 470,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Generate_Random_data_splits/Blueberry_splits.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "efc1ff5d81e555892a799e740ff73b7f7cd13bf686df183eb12bd402a730f0c3",
+      "size_bytes": 413,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Generate_Random_data_splits/Generate_ALL_splits.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "5fedf236a754fe865129493e58c9ffdeb49486068547f38b272a0e49ec968272",
+      "size_bytes": 218,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Generate_Random_data_splits/Generate_Random_Splits.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "7a42af9dd9c3970c1ab72c543ff49acfdc7cb61118b91a3820db531057817a22",
+      "size_bytes": 898,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Generate_Random_data_splits/Generate_splits.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "9d11c6fd9d1635a2ca27f7b36c42cded455e6a7aadaf86a003349b2c42b3dbc2",
+      "size_bytes": 3594,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Generate_Random_data_splits/Ji_WTP_DS_split.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "7d89b92bbf279011b4e213ee133f48961e5c1de1e1863d2c8c11c1d588396e8e",
+      "size_bytes": 395,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Generate_Random_data_splits/Ob_goodrich_generate_rand_splits.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "154490c2badc44140741c7dabe163151961150d96b220b653d43f9beae6371f3",
+      "size_bytes": 409,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Generate_Random_data_splits/Office_splits.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "d45ac664d1fce563a7ad6df4ea6e361222fe81160258b9c9d4b892a94e87728c",
+      "size_bytes": 387,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Generate_Random_data_splits/cdi_schubert_splits.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "95bbacc2a551d4372d3b5dcfc7e15944074da346065e91d1fe77ed623872de44",
+      "size_bytes": 417,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Generate_Random_data_splits/hiv_noguerajulian_splits.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "5c58a98e16071b86d1394a760e1e806d7e3b9820e2f0d684cc0a0ad94ccb328d",
+      "size_bytes": 420,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Generate_Random_data_splits/sw_sed_splits.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "f08ad76da3f8086d1dc03ad3aa23f4e24fb540aa6f7558391102f988ed3fea93",
+      "size_bytes": 442,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Run_scripts/run_JI_WTP_DS_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "c6106cece502a478849ec814751c6a44f9b7f6242b338636e5672c54d520c66a",
+      "size_bytes": 480,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Run_scripts/run_JI_WTP_DS_unfilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "d1c7bcb64ccf8057f750467377b135fa3aead4e20187af00ab641b5dd947f010",
+      "size_bytes": 532,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Run_scripts/run_all_FP_datasets_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "e68c13c4b14584deb37e3390b7f21be4bce647bbcd7749cd40b9df011788482e",
+      "size_bytes": 641,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Run_scripts/run_all_FP_datasets_unfilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "2b7a545bfe93cad0e09ead176bee0e6d4c7c5c3ac25914538368a71a1b4fed22",
+      "size_bytes": 671,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Run_scripts/run_arcticfresh_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "221b23e51cfaea4bc272d062de66822ec8e8f693f193075de1342156e48c1ef2",
+      "size_bytes": 528,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Run_scripts/run_arcticfresh_unfilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "e89e9a167ced1b2b4446f83e7aa2362872fbf21de5e46384f3fdc0ec663a8197",
+      "size_bytes": 597,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Run_scripts/run_blueberry_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "d22df05152b2f7b0e2541885cfd12a1ab547a40d335f90a07c797a5a0e08d294",
+      "size_bytes": 478,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Run_scripts/run_blueberry_unfilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "40153bc381009b1b80e506a0e911b82bd8c8454b5d4639b6570cc3c5041226b2",
+      "size_bytes": 533,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Run_scripts/run_goodrich_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "31a195efda44d90f7f6da7c26dc23b168c42320c9f8875bbe949138a0712e83d",
+      "size_bytes": 490,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Run_scripts/run_goodrich_unfilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "accd61cc65f15e15fff0b85fa5793d8657e25d01262c0693a451d51db82c13a3",
+      "size_bytes": 547,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Run_scripts/run_hiv_noguera_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "b2ca23eafb4868d518bb21c3fe37dd981d4ba48c46903b3fb7da8643cbb0860e",
+      "size_bytes": 526,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Run_scripts/run_hiv_noguera_unfilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "adec7a9bd7184ea4333002e569e59862594caa1a43e189ae47e8fb74e4d6a234",
+      "size_bytes": 598,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Run_scripts/run_office_FD_test_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "3b5f12221a86c9e0d39d816f40eac585f1aed184578666ac31f13e947709acaf",
+      "size_bytes": 459,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Run_scripts/run_office_FD_test_unfilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "af2e788d73be9f00552e59d17ed3fe9c888ab58089d7c46dabf8271e30267939",
+      "size_bytes": 508,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Run_scripts/run_schubert_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "9955863e400a103149102d9747941272bb247050a3b7de738029ec6baf8ceaca",
+      "size_bytes": 496,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Run_scripts/run_schubert_unfilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "d6b4f32ea991f4f463e11e7aeb643f67ef1c36faa953895c60afe424ac9aa7d3",
+      "size_bytes": 556,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Run_scripts/run_sw_sed_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "f5326dfe96c4cbdcea84a03e5ebafc755879000251d4625b881d548530657af0",
+      "size_bytes": 514,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/False_Discovery_Analysis/Run_scripts/run_sw_sed_unfilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "19aef7160f0015b7567b6af54410bdc2a8ab0a6adfe4473cfe7425bd9b8cae93",
+      "size_bytes": 581,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_JI_WTP_DS_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "f2ed7076730c7ac23ff7216f8e5fbd1e19e171591fa84b06c3980652c5b5f624",
+      "size_bytes": 690,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_JI_WTP_DS_unfilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "5e411f8b28bf76ae5dd5c5dd276d62dc6229a466c68305437eb3ed8f13c374ab",
+      "size_bytes": 525,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_JI_WTP_DS_unfilt_EXT.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "3e61d7296705f6b7f6b03380963a631be8964e915e1de517f4a0f66b5c36654f",
+      "size_bytes": 588,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_arcticfresh_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "0256324b218d0d9e5f1a82d9191e4cf1e73b011b0772fc42cc7929ae1449d8b6",
+      "size_bytes": 763,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_arcticfresh_unfilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "9c9654036737b0821176ed74462daeb61038290afc7c7d5f19993da65c58dc75",
+      "size_bytes": 590,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_arcticfresh_unfilt_EXT.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "e0e7cebcf9c6aeb85a66e23215fe6298401432343c1849c5774a650bf936c404",
+      "size_bytes": 653,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_blueberry_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "459a658d47785cda4291a111b7dadb045f45e9cb84f7bfa72a38be4d13a6c671",
+      "size_bytes": 688,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_blueberry_unfilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "8a86461b109a0eb259d8a8b4c00febe6d248315f38f9d21799e6e5fec663a89c",
+      "size_bytes": 526,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_blueberry_unfilt_EXT.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "8f969a00810c2008220f7ddae8477a95bd9409402b724120b06aaeb95d85f459",
+      "size_bytes": 588,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_goodrich_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "bbdb90ccc3ee9f3bc0ea971af938e6916e8221e983e80698d988a8a4f20d95f2",
+      "size_bytes": 485,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_goodrich_unfilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "ec819c0c45f02b05d04695e58c31cea4ec6d6e087f141ae4310396ca86797d4d",
+      "size_bytes": 540,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_goodrich_unfilt_EXT.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "44def3506368ea120b4e5860ba05eefca676a7348910896ca865ce3a734c7a23",
+      "size_bytes": 603,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_hiv_noguera_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "f4317ce667afabcc6c5266b67833aa44df9fd43fa57154e38a5ffa81cdb063ad",
+      "size_bytes": 736,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_hiv_noguera_unfilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "b07fe875adfc5198e7c27c33c3e8e6a1987624f8a4bb72c8b0b9e2608adf7e8f",
+      "size_bytes": 591,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_hiv_noguera_unfilt_EXT.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "1fd527547af7132e1213f08941cc650a723e334175f0769eed53d7fa35ac31b1",
+      "size_bytes": 653,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_office_FD_test_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "a2ae00e52370d7de9040e94a7b0d2f117759f84010556beea9da346850374f02",
+      "size_bytes": 669,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_office_FD_test_unfilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "c35d7684ae7c10f6acb71b25468298d349aed39cd72583dcdd3d7e358d2d0007",
+      "size_bytes": 500,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_office_FD_test_unfilt_EXT.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "f65d472d8af1310bbdcffbc2bea1e53beeb1ce074bcb8126b326c656a40b16c9",
+      "size_bytes": 563,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_schubert_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "8953dda9c0512e11f60c12033d90b31ec43a9d41d6095384313f86b58414be7a",
+      "size_bytes": 706,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_schubert_unfilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "f6c9f68273a877e17b6d154c469bf6acdf8d8f64b887e7a9c4d3e1b7b1b8aa5e",
+      "size_bytes": 549,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_schubert_unfilt_EXT.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "d444fa69512f6ead6516cfecefcd24b2244775bc326cc17340c41eeda1a4d703",
+      "size_bytes": 611,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_sw_sed_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "c49f68170e5edea4b5a7aef2436180a86c79e33c348d315f33b1718625ec2242",
+      "size_bytes": 724,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_sw_sed_unfilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "15108069c596d732a6d9df627079b73a6b0809249caf5d8b4bcdcafd5fb4b178",
+      "size_bytes": 574,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/FP_runs/run_sw_sed_unfilt_EXT.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "2b479379ca75255d47d97f76587022c67dc35c17b9e5b90d481a4d5ce4b77544",
+      "size_bytes": 637,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Diarrhea/filt_input/Genus_input.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "dcd375e800b82018ed01a67c489d9d00b4c37b510975a665f80c6bf48f91d5df",
+      "size_bytes": 498,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Diarrhea/filt_input/combined_input.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "a30685eb33c607e741a87833182d0ad2463e739932c95b9018147a47e8862491",
+      "size_bytes": 1423,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Diarrhea/filt_input/metadata_input.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "38f24c92695ead35581e4decb9acbd44739835353a2c891ccf8da4e36600af8d",
+      "size_bytes": 495,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Diarrhea/filt_input/output_files.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "6217c99ecbe9b2d2ae1d4691eab054c38d6b3d326098b1ee10f00bf2f066794d",
+      "size_bytes": 430,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Diarrhea/filt_input/sort_combined.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "5a3f3614d2fa9af2187dfaac708f128c7309f214eaff0098ad010c7dc28354ad",
+      "size_bytes": 999,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Diarrhea/nonfilt_input/combined_input.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "efc6e731763cca0d61ec0bd0f6318a7f5cad28e7ae3a08cfe4504d166af47eb4",
+      "size_bytes": 1961,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Diarrhea/nonfilt_input/genus_table.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "dcd375e800b82018ed01a67c489d9d00b4c37b510975a665f80c6bf48f91d5df",
+      "size_bytes": 498,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Diarrhea/nonfilt_input/metadata_input.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "38f24c92695ead35581e4decb9acbd44739835353a2c891ccf8da4e36600af8d",
+      "size_bytes": 495,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Diarrhea/nonfilt_input/output.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "5f2112563feda6ea20ea2a0aab3f0705fbd58de9f1e201cbdea433455bc88d8f",
+      "size_bytes": 445,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Diarrhea/nonfilt_input/rare_tables.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "02a19e2d7433ad6c81811349377060211afd6fb6f0a9af8f7c524c90da0e8a89",
+      "size_bytes": 523,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Diarrhea/nonfilt_input/sort_combined_input.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "bf9a987b8a13021b2678e466dea6cbc9aa84999214ff214c7a18eeb46f44a2f0",
+      "size_bytes": 1361,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Obesity/filt_input/ASV_table_input.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "bd72762359dfe7084c59e3ceebe78313b9da653bba88eae48519fdb0740ee1a3",
+      "size_bytes": 900,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Obesity/filt_input/combined_input.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "d67577d0c4fa7fe0556b0a6463268719d386d4e376b5c7a7197205089bb30ece",
+      "size_bytes": 2458,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Obesity/filt_input/metadata_input.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "457e485b29dc46e2f70fb4e8492d3eef572ec0d82776c799ea43519004909f64",
+      "size_bytes": 829,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Obesity/filt_input/output.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "fc60002d67313f96081ef023fe9a61d8542f167e9dea1a1f70bf39fb172301c6",
+      "size_bytes": 729,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Obesity/filt_input/sort_combined_input.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "0f2e875545a639b16b46cc5b8dcf9420045f8fa453ce479548e7048ea570ebef",
+      "size_bytes": 1694,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Obesity/nonfilt_input/ASV_rare_table.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "696d65e66d63b3c1c4361712fe76bfa6319c926f7b3b9f40fffaec721c71bca2",
+      "size_bytes": 945,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Obesity/nonfilt_input/ASV_table_input.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "bd72762359dfe7084c59e3ceebe78313b9da653bba88eae48519fdb0740ee1a3",
+      "size_bytes": 900,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Obesity/nonfilt_input/combined_input.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "59b988af8e5b942858e9cd2198c488de96e3827b869b85d41ce3f65c0f2696e8",
+      "size_bytes": 3403,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Obesity/nonfilt_input/metadata_input.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "457e485b29dc46e2f70fb4e8492d3eef572ec0d82776c799ea43519004909f64",
+      "size_bytes": 829,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Obesity/nonfilt_input/output.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "fc60002d67313f96081ef023fe9a61d8542f167e9dea1a1f70bf39fb172301c6",
+      "size_bytes": 729,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/Obesity/nonfilt_input/sort_combined_input.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "b5daba8f34648f6c7fee3c65caa6636ee6d5dadf224fd1be62294f3b772a05ff",
+      "size_bytes": 2350,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/sorted_combined_input.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "b69bf8ee64e96b495bc89edd763031db4b6b783eb1b7049c4fafdeb0017bbafc",
+      "size_bytes": 5497,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/sorted_input.tsv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "ee8c44d2293afdc4b85d609c707ecae093b0ccbe1e56d42351dbb4e76e255699",
+      "size_bytes": 7444,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/subset_run_filt.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "4df02510e6a71a3e950000801f5cd736ff72df1788ad5fca68a64adff5eb6590",
+      "size_bytes": 579,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/input_parameters/subset_run_no_filt.txt",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "a4be594d61827fcf6c4f12cc8a34ef9a264653233b9463c43e4d64765eadfb91",
+      "size_bytes": 788,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/run_0.1_filt_datasets.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "b4cd99a093870b186ab5eafd02e13ade93019ca79babdb4a559f44eb3aea900b",
+      "size_bytes": 355,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/run_0.1_filt_datasets_corncob.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "daf77070ada4974a3d550b78873fff944272b682b1360aec4488ad9588ec821e",
+      "size_bytes": 592,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/run_FP_unfilt_EXT.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "33575c8c544277e37359441a8f11946b36aacf11a507e35865b1aacf1f28b821",
+      "size_bytes": 780,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/run_FP_unfilt_EXT_sl.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "db13d81c1c1952dbb50533c2f747875d79fd8fbf743f07382dc74b4abef07d53",
+      "size_bytes": 828,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/run_all_FP_datasets_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "37d127b1b1181f20734aa759bac0b23aaf5c59b9719e805623d5036acf730056",
+      "size_bytes": 686,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/run_all_FP_datasets_unfilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "1171870f3bee793008753a99eec5fb093ae5ab62ec5ed9fe7d7c42bc5df65089",
+      "size_bytes": 716,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/run_all_tools.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "209e64172f19396ab75b226773febb62b3393f1a33c838388340a58fe1d33a7c",
+      "size_bytes": 11037,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/run_diarrhea_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "c77300ac787c5479847d431f2d04a4b59ac84c7c0f66bd45fcb70d42cf318336",
+      "size_bytes": 353,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/run_diarrhea_nonfilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "3d4fcbd70361bea4fdcd835152d17709d0ac773b8cf83b9ad6a0bc4118ad22fa",
+      "size_bytes": 368,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/run_no_filt_datasets.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "a6bddcad70450352ba654464b4ddcaf0e44730d097bc9c480b70aedf0bf89313",
+      "size_bytes": 349,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/run_no_filt_datasets_corncob.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "5c76808eaacba62d9186bb65b55deb8c8fb2fee8e2327e8419f4a67e2380d970",
+      "size_bytes": 586,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/run_obesity_filt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "76026e08cd665acba5ed5c7c241b90175370d8dbe7aab3762108ff32a8d9c41c",
+      "size_bytes": 359,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Run_scripts/run_obesity_nofilt.sh",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "13ee2307646aa721aed48467d25c7ebf8a7b544403c978f162c888a71942d1dd",
+      "size_bytes": 366,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Tool_scripts/Filter_samples_and_features.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "7f223973c6e910264e02633b8451f0d958844f3ba0c83f9eb1330b5ff0937a64",
+      "size_bytes": 3722,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Tool_scripts/Filter_samples_of_non_rare_table.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "d7a135fcf9d38635b4b1522d2a18db67f8c89fc6c3af5a74d8980905c1208c38",
+      "size_bytes": 3855,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Tool_scripts/Format_lefse.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "acdfd637abea3d55b301c742e3b0327146cec93b2b1176111ea818f7276dd7c6",
+      "size_bytes": 2457,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Tool_scripts/Run_ANCOM.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "b29b2f749f961675771cbc17af18ae36dad8bdb2741e46da2f93fc324649a9f1",
+      "size_bytes": 2832,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Tool_scripts/Run_Aldex2.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "f0462c0dc26e9fdeb24c9196a58e4b1a59fee75bfbca5acc62cb2f8ef7b6ced1",
+      "size_bytes": 2496,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Tool_scripts/Run_Corncob.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "71843a4f925d18e578235948a6a959efef21a0e9249d6517328edd2c81857e8b",
+      "size_bytes": 3228,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Tool_scripts/Run_DESeq2.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "d49a085d8ba03442ccc4412f906672b53a15e845b2cf9303c0a30a8277bf92e2",
+      "size_bytes": 2641,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Tool_scripts/Run_Limma_Voom_TMM.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "4d55076f8d54cb69146dbf3481c5f4266e1d29a0666dcafafd2481db9cdeca84",
+      "size_bytes": 3342,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Tool_scripts/Run_Limma_Voom_TMMwsp.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "c356e9f1170b4d4cc43d89edc4b06e0450459bb17a2803bbad19262feb331e85",
+      "size_bytes": 3345,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Tool_scripts/Run_Maaslin2.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "90be6f239da68d315404e5c4858740d5e2eded150c46f003dce4f0eb7f462d10",
+      "size_bytes": 2144,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Tool_scripts/Run_Wilcox_CLR.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "830219b3ef38f6e60fd0cc8897bb01ddb1d14c9547235841448268dc6017c96c",
+      "size_bytes": 2102,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Tool_scripts/Run_Wilcox_rare.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "6b777b22804aecac45697172a19ce49b7de62a022c31c42a6620e7596a632109",
+      "size_bytes": 1980,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Tool_scripts/Run_edgeR.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "af4033f6616f2f386d9d000fab70abdc7fb0d7c133873044ad2e59a9afce042a",
+      "size_bytes": 3876,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Tool_scripts/Run_metagenomeSeq.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "da823decfe3cbe61921a783f26bfca4d73957283b2d09e6c27ca6692758641dd",
+      "size_bytes": 3032,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Tool_scripts/Run_t_test_rare.R",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "917bb4bbd03449a5d277a2eed65b96b75db2937fbaa0e0c65749716cee74c4da",
+      "size_bytes": 2000,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure1A_dataset_characteristics.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "bdffac41a995dcb26a091c702f1c8192d29c993d4f88d9d6fe3e65c81fba3ff1",
+      "size_bytes": 11901,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure1A_feat_count.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "d6bf5d6f1146c95181094ef8fd95e0517d27865699798797aeca645b4e70fee5",
+      "size_bytes": 1254,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure1B_dataset_characteristics.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "fed42ba34a69c3f2f3bb184ed9d94d17b7ed4208242b60d48225b716b1e1a3d9",
+      "size_bytes": 11482,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure1B_feat_count.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "3ac58d4a366ae449a7f88bcfff6ce6db4f5f45615eb320abbb158f49a160c1d3",
+      "size_bytes": 1214,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure2A_pval.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "6dbc6cd287688a7ab3f8889d67077f1eebcf77ac5e9dcdd3364a90d4b1656e90",
+      "size_bytes": 1412,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure2A_rho.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "0089c1e7857b428b93db140837d6522fbd04a1afaa50702410b2b220b7f72024",
+      "size_bytes": 1378,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure2B_pval.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "88be3960816f10272a6ff4ec811c78076a243389c1bef2b7bb67b7f6c06ebd2f",
+      "size_bytes": 1245,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure2B_rho.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "71b291e60c2d1fe5a59e77e79cc6452424a9562b23c0aaa411fdee26243d9133",
+      "size_bytes": 1223,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure3A.csv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "dc3ef7b3cc0bdd1b285ca6c26b09d4f4ad41422119236c97c83c409fd7a92d48",
+      "size_bytes": 9958,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure3A.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "366d6ee3259a4ba78b214909688773d2082c60dce5db69e18633c6e82d1d9379",
+      "size_bytes": 3380,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure3B.csv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "8ea4bfbdc273eec7088008cfce7cac72f50a11f6ee285007742f348a7fa18f9d",
+      "size_bytes": 9923,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure3B.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "7cbf7659b03d1c3e2f6ea674bec3fe4c900b9440f2d8f90076eaab6aaae37f1d",
+      "size_bytes": 3331,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure3C_bin_dist.csv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "fe686f7d8114e8b716b0f16f78c4d5b6f797cb2744b1071db30fe910a990ca14",
+      "size_bytes": 3567,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure3C_bin_dist.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "62ec51edb3866920a535285392e7d95ce8517d02e6269e30d2d6f231dc03b528",
+      "size_bytes": 1250,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure3D_bin_dist.csv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "cc05c0bf549c3a345e5fe07443277ba3301941b02fa38294c70160912b4ae98f",
+      "size_bytes": 3571,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure3D_bin_dist.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "0cbb2048b293f48658d5dce759f0ec54f576a35b2141461b4117be160995019a",
+      "size_bytes": 1253,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure4A_boxplots.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "b3171be1639160d114cec1554b45ec2d437dbf210aef2567e4897628a32e5596",
+      "size_bytes": 46726,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure4B_boxplots.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "4e5e2591dbcfdccef5d58522daaed56b29d6b75264bf488100c403c391f77d1a",
+      "size_bytes": 46724,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure5_and_Table2_genera_diarrhea_expected_consistency.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "4274560835490d689ebeb1535611a541474b43c1fc66c70406dbb56c6694f6b9",
+      "size_bytes": 1475179,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure5_and_Table2_genera_diarrhea_observed_consistency.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "eed44ac9f75cdfc70529ea407813306c49c36ec634d0098095d8de5e7996c29a",
+      "size_bytes": 2385,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/FDR_Read_depth.csv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "9793c2fb9bc1fbbdff59558e4e3ebe8026bf5e148f11d926edb77f8de7c4f8f3",
+      "size_bytes": 384429,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/SuppTable1_genera_obesity_expected_consistency.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "55693a2f336dc9bf2228fc2a2c811757f5a26e04a76d497a841aaed54f3adbba",
+      "size_bytes": 659714,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/SuppTable1_genera_obesity_observed_consistency.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "615d6098a8d8b682b496b83d317336f981f6d70badf8feacdc0575b849b74481",
+      "size_bytes": 2072,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig1AB_mean_RA_sig_hits.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "707a425c78a11394c03fe34b64ae8467967009643452aea36ae4551a808b3c39",
+      "size_bytes": 16669842,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig1C_unfilt_total_hits.csv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "3911917efcbedef448754ab1ee23a46da04269a4bae61bb5dd74ae02a4255e2c",
+      "size_bytes": 720,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig1C_unfilt_total_hits.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "8e7a92c90894b81e044573b3be4bfef7f31eceddac296590aa377f6d42195b3e",
+      "size_bytes": 357,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig1D_filt_total_hits.csv",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "6ec7d72ae51b18044a8d11452c933cfe48541e32ae1276abbf41e0790b2b079a",
+      "size_bytes": 690,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig1D_filt_total_hits.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "6c934b95e581e59baaa6e1748df43912aa9861dad4a9f6af50e87a202b71cdbc",
+      "size_bytes": 348,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig2A_chimera_percents.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "61c4b117e83e911e6c5b0b02245a57f66ab0372316aeaff873e27eb337e0ce06",
+      "size_bytes": 1127,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig2B_chimera_spearman.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "a45511e237a7e4f661f6e57c36a6fbd3a18a272a926253e8859dd7248ea390df",
+      "size_bytes": 323,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig3A.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "832f0c9bcae463f0e4ea1a833643b9898db028dc6cb76bce02cdfae1c7716abd",
+      "size_bytes": 1045,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig3B.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "406baaf3086160d13e2132aefbe23fdf3dbd8569da948baf55b7e51a9ee2b1a8",
+      "size_bytes": 1054,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig4_CLR_07.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "fae49e6785f1df90097401bdb6e2ac579c1ff6796ada4f0664823a5361ff66a7",
+      "size_bytes": 14578,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig4_CLR_09.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "4a4b9f426e23a787ad3ba42dec25b69fa310241752f64a5f93e9fca246c5d2b1",
+      "size_bytes": 9176,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig4_RA_07.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "360f74c208d2c9d36954bffbba777e149b7cb0736b2b7956e5e4afc98da82db1",
+      "size_bytes": 13817,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig4_RA_09.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "781f8302c68cc1e11e9c1a75bff36a39d6f34d36819c154a8ce471b8b5d167ca",
+      "size_bytes": 7715,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig5A_filt.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "2f3d4c3d7559a0a852bbdfb3453f3a383679770e40dfe69e6d5c2eac8c94cdc7",
+      "size_bytes": 35202,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig5B_unfilt.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "a0d3895965b2d1fc4975d9860a0f5cad950e7a17c6ee1648ab7d2629b1474981",
+      "size_bytes": 35162,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig8_data.csv.gz",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "ab5f4a588c45a95a5055ab2620db0b8c95caf225f1b28274d028cff1424fae30",
+      "size_bytes": 37278,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/Plotting_data/source_data_all.xlsx",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "3e7d420ca826bbee733c051384c516cfeb4947f614739cde500e085da1da42c8",
+      "size_bytes": 20286830,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "Comparison_of_DA_microbiome_methods/README.md",
+      "source_url": "https://github.com/nearinj/Comparison_of_DA_microbiome_methods.git",
+      "fetch_mode": "git",
+      "sha256": "60e9bf1d30dd9fce540c730e9b64395be203155fe8a009871198e55461570973",
+      "size_bytes": 6652,
+      "git_commit": "f67e54a308ab002d310490f8aa6d89410aa7181e",
+      "release": "GitHub Comparison_of_DA_microbiome_methods (HEAD)"
+    },
+    {
+      "relative_path": "supplements/2_41467_2022_28034_MOESM2_ESM.pdf.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8763921/list",
+      "fetch_mode": "bioc",
+      "sha256": "202d0f0dc40c860dc529418999497422ae8014dba458b59d9e5c5beb3b7db13b",
+      "size_bytes": 66520,
+      "release": "PMC8763921 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/3_41467_2022_28034_MOESM3_ESM.pdf.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8763921/list",
+      "fetch_mode": "bioc",
+      "sha256": "5c5352469d5fa6121e350f071aec7fbfd63dde883d2869bf988f9a326da24e49",
+      "size_bytes": 593,
+      "release": "PMC8763921 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/4_41467_2022_28034_MOESM4_ESM.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8763921/list",
+      "fetch_mode": "bioc",
+      "sha256": "efac48d4c04f55fc0e75e05b463bd8be24bb97ab62e76df579581abda6fb701d",
+      "size_bytes": 10640,
+      "release": "PMC8763921 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/5_41467_2022_28034_MOESM5_ESM.pdf.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8763921/list",
+      "fetch_mode": "bioc",
+      "sha256": "26bb9570c78b3b40b0e510e1c1d1622bd42c2336969f46e9bcd3942261983418",
+      "size_bytes": 359,
+      "release": "PMC8763921 NCBI BioC supplementary material"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [
+    {
+      "item": "End-to-end R/Bioconductor re-execution of all 14 DA tools from raw 16S FASTQ/ASV count matrices across 38 datasets and 100 null permutations",
+      "status": "out_of_scope_downstream_summary_audit",
+      "impact_on_audit": "This HOLDS verdict (with C4 qualified as FRAGILE) certifies downstream statistical/summary reproduction from the authors' staged 38-dataset Plotting_data and source_data_all.xlsx outputs plus static R pipeline script verification.",
+      "manual_review_or_reopening_path": "Provision an R/Bioconductor environment with all 14 DA packages and execute Pipeline_scripts/Tool_scripts/ directly on the raw 38-dataset ASV count matrices."
+    }
+  ],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0001,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "Deterministic match within 1e-6 on locked Python environment; 1e-4 across platforms; 1e-3 for prose display rounding."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_TOOL_DETECTION_SPREAD",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Across 38 denominator-matched 16S datasets (9,405 samples), unfiltered mean % significant ASVs spans from 0.825% (ANCOM-II) to 40.469% (limma voom TMMwsp), and filtered spans from 3.829% (ANCOM-II) to 32.528% (edgeR).",
+      "paper_claim": "Across 38 16S rRNA datasets (9,405 samples), 14 differential abundance tools identify widely varying percentages of significant ASVs (unfiltered 0.8\u201340.5%, filtered 3.8\u201332.5%), with ALDEx2 and ANCOM-II most conservative.",
+      "paper_or_code_location": "Results / Fig. 1A\u20131B & Supplemental Data 1.xlsx",
+      "input_version": {
+        "source_label": "nearinj/Comparison_of_DA_microbiome_methods",
+        "version_or_commit": "GitHub Comparison_of_DA_microbiome_methods (HEAD)",
+        "manifest_paths": [
+          "Comparison_of_DA_microbiome_methods/Display_items/Tables/Supplemental Data 1.xlsx",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure1A_dataset_characteristics.csv.gz",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure1A_feat_count.csv.gz",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure1B_dataset_characteristics.csv.gz",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure1B_feat_count.csv.gz",
+          "Comparison_of_DA_microbiome_methods/Misc_datafiles/ASV_nonfilt_nums.txt",
+          "Comparison_of_DA_microbiome_methods/Misc_datafiles/ASV_filt_nums.txt"
+        ],
+        "file_checksums": {
+          "Comparison_of_DA_microbiome_methods/Display_items/Tables/Supplemental Data 1.xlsx": "f133ed37b28008c05cb613c3d2f5ff842318bbaf9da40b5e21ae1f04aeb1d6a8",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure1A_dataset_characteristics.csv.gz": "bdffac41a995dcb26a091c702f1c8192d29c993d4f88d9d6fe3e65c81fba3ff1",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure1A_feat_count.csv.gz": "d6bf5d6f1146c95181094ef8fd95e0517d27865699798797aeca645b4e70fee5",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure1B_dataset_characteristics.csv.gz": "fed42ba34a69c3f2f3bb184ed9d94d17b7ed4208242b60d48225b716b1e1a3d9",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure1B_feat_count.csv.gz": "3ac58d4a366ae449a7f88bcfff6ce6db4f5f45615eb320abbb158f49a160c1d3",
+          "Comparison_of_DA_microbiome_methods/Misc_datafiles/ASV_nonfilt_nums.txt": "77fa2c0ef8588f79258ec881e8abfa74c985dc1b7184d7f7b5af78f9b780e4af",
+          "Comparison_of_DA_microbiome_methods/Misc_datafiles/ASV_filt_nums.txt": "3ec76ec46d093d9f228ddc5ef2a5f26125766ee4199a749590dd90fda929d714"
+        }
+      },
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_fig1_detection_rates",
+      "metric": {
+        "name": "unfiltered_mean_pct_sig_asvs",
+        "metric_key": "fig1a_limma_tmmwsp_mean_pct",
+        "value": 40.469,
+        "direction": "count_or_proportion",
+        "unit_or_scale": "Mean percentage (%) of ASVs significant across 38 datasets",
+        "paper_reported_value": 40.5,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "fig1a_ancom_mean_pct",
+          "rationale": "limma voom (TMMwsp) unfiltered mean (40.469%) vastly exceeds conservative ANCOM-II (0.825%)."
+        }
+      },
+      "denominator": {
+        "cohort": "38 main 16S rRNA datasets totaling 9,405 samples (38/38 ASV denominators matched)",
+        "cohort_accounting_key": "main_38_16s_datasets",
+        "eligible_n": 38,
+        "evaluated_n": 38,
+        "events": null,
+        "exclusions_or_missing": "None (all 38 main datasets matched in Fig. 1A and 1B; 3 additional cross-study datasets bring total to 10,425 samples across 41 datasets)."
+      },
+      "uncertainty": {
+        "estimand": "Unfiltered 38-dataset mean % significant ASVs for limma voom (TMMwsp) vs ANCOM-II",
+        "estimate_type": "multi_dataset_descriptive_mean",
+        "interval_type": "none_point_estimate",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Descriptive summary across 38 independent datasets; no single scalar p-value applies.",
+        "paired_split_summary": "Unfiltered: limma TMMwsp 40.469% vs ANCOM-II 0.825%; Filtered: edgeR 32.528% vs ANCOM-II 3.829%; ALDEx2 uniquely increases total hits after filtering (7,429 -> 10,323).",
+        "notes": "Exact match to manuscript Fig. 1A/1B percentages (40.5% unfiltered limma TMMwsp, 0.8% ANCOM-II)."
+      },
+      "limitations": "Certifies downstream summary recalculation from staged Plotting_data tables rather than re-running all 14 R DA tools from raw FASTQ/ASV tables.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "38/38 dataset denominators and 9,405 sample totals match exactly, reproducing the 49-fold unfiltered tool spread.",
+      "brief_anchors": [
+        "9,405",
+        "40.5%",
+        "0.83%",
+        "32.5%",
+        "3.83%"
+      ]
+    },
+    {
+      "claim_id": "C2_CONFOUNDER_BH_FDR",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "In 10% prevalence-filtered Fig. 2B Spearman correlations, 68/68 (100%) of nominally significant associations survive Benjamini-Hochberg FDR < 0.05 (50/68 unfiltered).",
+      "paper_claim": "The percentage of significant ASVs correlates positively with Aitchison effect size across datasets and, in 10% prevalence-filtered data, with sample size and read depth across all 14 tools (Fig. 2 displays uncorrected p < 0.05 correlations).",
+      "paper_or_code_location": "Results / Fig. 2A\u20132B",
+      "input_version": {
+        "source_label": "nearinj/Comparison_of_DA_microbiome_methods",
+        "version_or_commit": "GitHub Comparison_of_DA_microbiome_methods (HEAD)",
+        "manifest_paths": [
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure2A_rho.csv.gz",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure2A_pval.csv.gz",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure2B_rho.csv.gz",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure2B_pval.csv.gz"
+        ],
+        "file_checksums": {
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure2A_rho.csv.gz": "0089c1e7857b428b93db140837d6522fbd04a1afaa50702410b2b220b7f72024",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure2A_pval.csv.gz": "6dbc6cd287688a7ab3f8889d67077f1eebcf77ac5e9dcdd3364a90d4b1656e90",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure2B_rho.csv.gz": "71b291e60c2d1fe5a59e77e79cc6452424a9562b23c0aaa411fdee26243d9133",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure2B_pval.csv.gz": "88be3960816f10272a6ff4ec811c78076a243389c1bef2b7bb67b7f6c06ebd2f"
+        }
+      },
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_fig2_dataset_confounders",
+      "metric": {
+        "name": "bh_fdr_survival_proportion",
+        "metric_key": "fig2b_bh_survival_prop",
+        "value": 1.0,
+        "direction": "count_or_proportion",
+        "unit_or_scale": "Proportion [0, 1] of nominally significant Fig. 2B correlations (68) surviving BH-FDR < 0.05",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">=",
+          "threshold": 0.9,
+          "rationale": "All 68/68 nominally significant filtered correlations survive BH-FDR < 0.05."
+        }
+      },
+      "denominator": {
+        "cohort": "68 nominally significant (p < 0.05) filtered Spearman correlation tests out of 112 total Fig. 2B tests",
+        "cohort_accounting_key": "fig2_filtered_spearman_tests",
+        "eligible_n": 112,
+        "evaluated_n": 68,
+        "events": 68,
+        "exclusions_or_missing": "44 of 112 Fig. 2B tests were non-significant at nominal p < 0.05; all 112 p-values entered the BH-FDR adjustment and all 68/68 nominal hits survived BH-FDR < 0.05."
+      },
+      "uncertainty": {
+        "estimand": "Proportion of nominally significant Fig. 2B Spearman correlations surviving BH-FDR < 0.05",
+        "estimate_type": "multiple_testing_survival_proportion",
+        "interval_type": "none_point_estimate",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Benjamini-Hochberg FDR applied across all 112 Fig. 2B and 126 Fig. 2A Spearman tests.",
+        "paired_split_summary": "Fig. 2A unfiltered: 50/68 nominal survive BH-FDR (73.5%); Fig. 2B filtered: 68/68 (100%) survive BH-FDR, including 13/14 tools for Aitchison effect size.",
+        "notes": "paper_reported_value is null because Fig. 2 explicitly displayed uncorrected p < 0.05 correlations without BH-FDR adjustment."
+      },
+      "limitations": "Operates on staged per-tool Spearman correlation and p-value matrices rather than recomputing PERMANOVA from raw ASV tables.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "100% (68/68) of nominally significant Fig. 2B associations survive BH-FDR < 0.05.",
+      "brief_anchors": [
+        "68/68",
+        "50 of 68",
+        "100%",
+        "BH-FDR"
+      ]
+    },
+    {
+      "claim_id": "C3_CONSENSUS_OVERLAP",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Prevalence filtering more than doubles mean >12-tool consensus overlap (17.328% unfiltered to 38.633% filtered), and 11-family deduplicated PCoA preserves PC1 (|r_PC1| = 0.9993 unfiltered, 0.9924 filtered).",
+      "paper_claim": "Inter-tool overlap of significant ASVs increases substantially after 10% prevalence filtering (mean >12-tool consensus rises from 17.3% to 38.6%).",
+      "paper_or_code_location": "Results / Fig. 3A\u20133D",
+      "input_version": {
+        "source_label": "nearinj/Comparison_of_DA_microbiome_methods",
+        "version_or_commit": "GitHub Comparison_of_DA_microbiome_methods (HEAD)",
+        "manifest_paths": [
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure3A.csv",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure3B.csv",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure3C_bin_dist.csv",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure3D_bin_dist.csv"
+        ],
+        "file_checksums": {
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure3A.csv": "dc3ef7b3cc0bdd1b285ca6c26b09d4f4ad41422119236c97c83c409fd7a92d48",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure3B.csv": "8ea4bfbdc273eec7088008cfce7cac72f50a11f6ee285007742f348a7fa18f9d",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure3C_bin_dist.csv": "fe686f7d8114e8b716b0f16f78c4d5b6f797cb2744b1071db30fe910a990ca14",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure3D_bin_dist.csv": "cc05c0bf549c3a345e5fe07443277ba3301941b02fa38294c70160912b4ae98f"
+        }
+      },
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_fig3_overlap_and_pcoa",
+      "metric": {
+        "name": "filtered_gt12_tool_consensus_pct",
+        "metric_key": "fig3b_gt12_mean_pct",
+        "value": 38.633,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Mean percentage (%) of significant ASVs called by >12 tools",
+        "paper_reported_value": 38.6,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "fig3a_gt12_mean_pct",
+          "rationale": "Filtered >12-tool consensus (38.633%) more than doubles unfiltered consensus (17.328%)."
+        }
+      },
+      "denominator": {
+        "cohort": "14 differential abundance tools across 38 datasets (deduplicated to 11 families for PCoA)",
+        "cohort_accounting_key": "fig3_14_da_tools",
+        "eligible_n": 14,
+        "evaluated_n": 14,
+        "events": null,
+        "exclusions_or_missing": "None for overlap; 3 redundant workflow variants dropped per deduplication set in 11-family PCoA sensitivity."
+      },
+      "uncertainty": {
+        "estimand": "Mean >12-tool consensus overlap after 10% prevalence filtering (38.633%)",
+        "estimate_type": "tool_averaged_overlap_and_pcoa_stability",
+        "interval_type": "none_point_estimate",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Descriptive mean across 14 tools plus 11-family deduplicated PCoA Pearson |r| on PC1.",
+        "paired_split_summary": ">12-tool consensus: 17.328% unfiltered -> 38.633% filtered; 11-family deduplicated PCoA |r_PC1| = 0.9993 (unfiltered), 0.9924 (filtered dedupA), 0.9981 (filtered dedupB).",
+        "notes": "Reproduces both overlap doubling (paper: 17.3% to 38.6%) and PCoA primary-axis stability."
+      },
+      "limitations": "PC2 on unfiltered data is more sensitive to removing duplicate sparse-data outlier workflows than PC1.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Mean >12-tool consensus increases 2.23-fold (17.328% to 38.633%) and 11-family PCoA PC1 correlation stays >= 0.9924.",
+      "brief_anchors": [
+        "17.3%",
+        "38.6%",
+        "0.9993",
+        "0.9924"
+      ]
+    },
+    {
+      "claim_id": "C4_NULL_PERMUTATION_FDR",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "In source_data_all.xlsx filtered null splits (800 unique runs/tool), the authors' descriptive mean % significant ASVs reproduces (edgeR 10.35%, ANCOM-II 0.0292%, ALDEx2 0.0040%), but formal complete-null empirical FDR (runs with >=1 discovery) is 98.625% (789/800) for edgeR, 25.125% (201/800) for ANCOM-II, and 0.750% (6/800) for ALDEx2.",
+      "paper_claim": "Under randomized null sub-samplings of 8 datasets, limma voom exhibits elevated false discoveries on unfiltered data and edgeR (dataset means 0.69\u201327.9%) and LEfSe (3.4\u20135.1%) exhibit elevated false discoveries on filtered data, whereas ALDEx2 and ANCOM-II are characterized as conservative and controlling FDR.",
+      "paper_or_code_location": "Results / Fig. 4A\u20134B, Discussion & Plotting_data/source_data_all.xlsx",
+      "input_version": {
+        "source_label": "nearinj/Comparison_of_DA_microbiome_methods",
+        "version_or_commit": "GitHub Comparison_of_DA_microbiome_methods (HEAD)",
+        "manifest_paths": [
+          "Comparison_of_DA_microbiome_methods/Plotting_data/source_data_all.xlsx",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure4A_boxplots.csv.gz",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure4B_boxplots.csv.gz"
+        ],
+        "file_checksums": {
+          "Comparison_of_DA_microbiome_methods/Plotting_data/source_data_all.xlsx": "3e7d420ca826bbee733c051384c516cfeb4947f614739cde500e085da1da42c8",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure4A_boxplots.csv.gz": "b3171be1639160d114cec1554b45ec2d437dbf210aef2567e4897628a32e5596",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Main_Figures/Figure4B_boxplots.csv.gz": "4e5e2591dbcfdccef5d58522daaed56b29d6b75264bf488100c403c391f77d1a"
+        }
+      },
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_fig4_null_fdr",
+      "metric": {
+        "name": "filtered_ancom2_complete_null_empirical_fdr_pct",
+        "metric_key": "fig4b_filt_ancom2_empirical_fdr_pct",
+        "value": 25.125,
+        "direction": "lower_is_better",
+        "unit_or_scale": "Complete-null empirical FDR (% of 800 unique filtered runs with >=1 discovery)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 5.0,
+          "rationale": "Filtered ANCOM-II complete-null empirical FDR (25.125%, 201/800 runs) substantially exceeds the nominal 5% FDR threshold, refuting formal FDR control despite its 0.0292% mean % significant ASVs."
+        }
+      },
+      "denominator": {
+        "cohort": "800 unique (Dataset, Replicate, Tool) filtered null-split runs per tool across 8 datasets x 100 replicates (11,200 valid data rows across 14 tools, 0 duplicate keys)",
+        "cohort_accounting_key": "fig4_null_permutation_runs",
+        "eligible_n": 800,
+        "evaluated_n": 800,
+        "events": 201,
+        "exclusions_or_missing": "Alternating Excel 'ASVs: N' annotation rows excluded (11,200 valid data rows of 22,400 total rows in Figure4B_boxplots (filt)); GitHub Figure4B_boxplots.csv.gz duplicates Figure4A_boxplots.csv.gz (19,880 rows)."
+      },
+      "uncertainty": {
+        "estimand": "Formal complete-null empirical FDR (mean I(R_r > 0) = V_runs / total_runs x 100%) for filtered ANCOM-II across 800 unique runs",
+        "estimate_type": "empirical_complete_null_fdr_proportion",
+        "interval_type": "none_point_estimate",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Exact run-level complete-null empirical FDR across 800 staged repeated sub-samplings (dependent within each of 8 datasets); no independent-sample parametric CI applies.",
+        "paired_split_summary": "Filtered (800 runs/tool): edgeR mean % sig 10.3495% (0.6926%\u201327.8649%) vs empirical FDR 98.625% (789/800); LEfSe 4.3269% vs 99.875% (799/800); ANCOM-II 0.0292% vs 25.125% (201/800); ALDEx2 0.0040% vs 0.750% (6/800). Unfiltered: limma TMM 8.1849% vs 46.625% (373/800); ANCOM-II 0.0054% vs 40.8571% (143/350); ALDEx2 0.0000% vs 0.000% (0/440).",
+        "notes": "paper_reported_value is null because the manuscript reported per-dataset mean Percent_sig ranges (0.69\u201327.9% edgeR, 3.4\u20135.1% LEfSe) rather than a single grand mean or formal complete-null empirical FDR."
+      },
+      "limitations": "Recomputes summaries from staged Excel outputs rather than re-running R permutations; the 100 splits per dataset repeatedly subsample the same single-group pool so runs within each dataset are dependent.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "The authors' descriptive Percent_sig metric reproduces exactly (confirming edgeR/LEfSe/limma inflation and ALDEx2 control), but under formal complete-null empirical FDR, ANCOM-II reaches 25.125% (201/800 filtered; 40.857% unfiltered), refuting formal <5% FDR control for ANCOM-II.",
+      "brief_anchors": [
+        "10.35%",
+        "25.125%",
+        "201/800",
+        "0.750%",
+        "98.625%"
+      ]
+    },
+    {
+      "claim_id": "C5_DIARRHEA_CONSISTENCY",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Across 5 diarrhea case-control studies (218 shared genera), ALDEx2 leads cross-study consistency at 1.353-fold vs 1.105-fold for edgeR, and ANCOM-II achieves top filtered discriminatory AUROC (0.7929 RA, 0.8077 CLR).",
+      "paper_claim": "Across five diarrhea case-control datasets (218 shared genera), all 14 tools exceed random cross-study consistency (p < 0.05), led by ALDEx2 (1.353-fold, p < 0.001) and lowest for edgeR (1.105-fold, p = 0.002).",
+      "paper_or_code_location": "Results / Table 2 & Supp. Fig. 3A\u20133B",
+      "input_version": {
+        "source_label": "nearinj/Comparison_of_DA_microbiome_methods",
+        "version_or_commit": "GitHub Comparison_of_DA_microbiome_methods (HEAD)",
+        "manifest_paths": [
+          "Comparison_of_DA_microbiome_methods/Display_items/Tables/Table2_diarrhea_consistency.tsv",
+          "Comparison_of_DA_microbiome_methods/Display_items/Tables/Supp_table1.tsv",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig3A.csv.gz",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig3B.csv.gz",
+          "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Tool_scripts/Run_ANCOM.R"
+        ],
+        "file_checksums": {
+          "Comparison_of_DA_microbiome_methods/Display_items/Tables/Table2_diarrhea_consistency.tsv": "20d02b5b1a94c7433861b645c54b7e05aea6b3f1f08029404c4b626b994bed12",
+          "Comparison_of_DA_microbiome_methods/Display_items/Tables/Supp_table1.tsv": "381c44f6157d69b379862222cc132838ac7face6b03d8469c3de2121a9db44fd",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig3A.csv.gz": "832f0c9bcae463f0e4ea1a833643b9898db028dc6cb76bce02cdfae1c7716abd",
+          "Comparison_of_DA_microbiome_methods/Plotting_data/Supp_figures/Supp_Fig3B.csv.gz": "406baaf3086160d13e2132aefbe23fdf3dbd8569da948baf55b7e51a9ee2b1a8",
+          "Comparison_of_DA_microbiome_methods/Pipeline_scripts/Tool_scripts/Run_ANCOM.R": "b29b2f749f961675771cbc17af18ae36dad8bdb2741e46da2f93fc324649a9f1"
+        }
+      },
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_consistency_auroc_and_scripts",
+      "metric": {
+        "name": "diarrhea_consistency_fold_ratio",
+        "metric_key": "table2_aldex2_fold",
+        "value": 1.353,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Observed / expected cross-study genus consistency ratio",
+        "paper_reported_value": 1.353,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "table2_edger_fold",
+          "rationale": "ALDEx2 cross-study consistency ratio (1.353) exceeds edgeR (1.105) and random expectation (1.0)."
+        }
+      },
+      "denominator": {
+        "cohort": "218 shared genera across 5 diarrhea case-control studies (Table 2; ALDEx2 calls 57 significant genera)",
+        "cohort_accounting_key": "table2_diarrhea_genera",
+        "eligible_n": 218,
+        "evaluated_n": 218,
+        "events": null,
+        "exclusions_or_missing": "None (all 14 tools present in Table 2 and Supp. Fig. 3A/3B)."
+      },
+      "uncertainty": {
+        "estimand": "Observed-over-expected cross-study genus consistency fold ratio for ALDEx2",
+        "estimate_type": "cross_study_consistency_ratio",
+        "interval_type": "none_point_estimate",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Published Table 2 permutation test (ALDEx2 p < 0.001, edgeR p = 0.002; stored as threshold string in TSV).",
+        "paired_split_summary": "Table 2 diarrhea fold: ALDEx2 1.353 vs edgeR 1.105; Supp. Fig. 3 top mean AUROC: ANCOM-II 0.7929 (RA) and 0.8077 (CLR).",
+        "notes": "Exact match to published Table 2 (1.353) and Supp. Fig. 3."
+      },
+      "limitations": "Consistency ratios are verified from staged Table 2 and Supp. Fig. 3 outputs; Run_ANCOM.R sets group_var=NULL (making ANCOM-II more conservative rather than inflating false positives).",
+      "verdict": "HOLDS",
+      "verdict_rationale": "All Table 2 diarrhea consistency ratios and Supp. Fig. 3 discriminatory AUROCs match published values.",
+      "brief_anchors": [
+        "1.353",
+        "1.105",
+        "0.7929",
+        "0.808"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_FIG2B_BH_FDR_CORRECTION",
+      "title": "Benjamini-Hochberg FDR Multiplicity Stress Test on Fig. 2B Correlations",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether dataset-attribute correlations across 112 filtered tool-by-attribute pairs remain significant after formal Benjamini-Hochberg FDR control.",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_fig2_dataset_confounders",
+      "metric_key": "fig2b_bh_survival_prop",
+      "observed_value": 1.0,
+      "expected_benchmark": "High survival proportion if dataset-attribute confounding is not a multiple-testing artifact",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Supports the authors: 68/68 (100%) of nominally significant Fig. 2B correlations survive BH-FDR < 0.05.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_07'); import reproduce_audit as ra; print(ra.audit_fig2_dataset_confounders()['fig2b_bh_survival_prop'])\""
+    },
+    {
+      "challenge_id": "CH2_FIG3_11FAMILY_DEDUP_PCOA",
+      "title": "11-Family Deduplicated Jaccard PCoA Stability Check (Fig. 3D)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether including closely related workflow variants (limma TMM/TMMwsp, MaAsLin2, Wilcoxon) distorts the primary PCoA ordering of tools.",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_fig3_overlap_and_pcoa",
+      "metric_key": "fig3d_dedupA_r_pc1",
+      "observed_value": 0.9924,
+      "expected_benchmark": "|r_PC1| > 0.95 if inter-tool clustering is robust to deduplicating method families",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Supports the authors: PC1 correlation remains |r| = 0.9924 (filtered) and 0.9993 (unfiltered) after 11-family deduplication.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_07'); import reproduce_audit as ra; print(ra.audit_fig3_overlap_and_pcoa()['fig3d_dedupA_r_pc1'])\""
+    },
+    {
+      "challenge_id": "CH3_FIG4B_CSV_DUPLICATION_PROVENANCE",
+      "title": "GitHub Figure4B CSV Duplication vs Official Excel Source Data Check",
+      "kind": "provenance_check",
+      "selection_rationale": "Checks whether the staged GitHub Figure4B_boxplots.csv.gz file matches the official source_data_all.xlsx filtered null-split sheet.",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_fig4_null_fdr",
+      "metric_key": "fig4b_csv_dup_rows",
+      "observed_value": 19880,
+      "expected_benchmark": "0 duplicated rows if CSV packaging matched Excel source_data_all.xlsx",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Minor repository packaging caveat only: Figure4B_boxplots.csv.gz duplicates Figure4A (19,880 rows), whereas source_data_all.xlsx contains the distinct 11,200 valid filtered rows (22,400 total Excel rows).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_07'); import reproduce_audit as ra; print(ra.audit_fig4_null_fdr()['fig4b_csv_dup_rows'])\""
+    },
+    {
+      "challenge_id": "CH4_FIG4B_COMPLETE_NULL_EMPIRICAL_FDR",
+      "title": "Formal Complete-Null Empirical FDR vs Mean % Significant ASVs (Fig. 4B ANCOM-II)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether characterizing ANCOM-II as controlling FDR holds when replacing the authors' descriptive mean Percent_sig (0.0292%) with formal complete-null empirical FDR (mean I(R_r > 0) across 800 unique filtered runs).",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_fig4_null_fdr",
+      "metric_key": "fig4b_filt_ancom2_empirical_fdr_pct",
+      "observed_value": 25.125,
+      "expected_benchmark": "<= 5.0% if ANCOM-II controlled formal complete-null empirical FDR at nominal alpha = 0.05",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Qualifies C4 as FRAGILE: ANCOM-II produces >=1 false discovery in 201/800 filtered runs (25.125% empirical FDR; 143/350 = 40.857% unfiltered), whereas ALDEx2 genuinely stays below 5% at 0.750% (6/800 filtered; 0/440 unfiltered).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_07'); import reproduce_audit as ra; print(ra.audit_fig4_null_fdr()['fig4b_filt_ancom2_empirical_fdr_pct'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_FIG4B_CSV_DUPLICATES_FIG4A",
+      "summary": "In the GitHub repository, Figure4B_boxplots.csv.gz (19,880 rows) is an exact duplicate of Figure4A_boxplots.csv.gz, while source_data_all.xlsx contains the genuine 11,200 valid filtered null-split rows (22,400 total rows).",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_fig4_null_fdr",
+      "metric_key": "fig4b_csv_dup_rows",
+      "observed_value": 19880,
+      "how_it_supports_authors_or_temp_criticism": "Documents a minor auxiliary CSV packaging error while confirming that the official Excel source workbook reproduces the published Fig. 4B descriptive distribution."
+    },
+    {
+      "counterevidence_id": "CE2_SUPP_TABLE1_METAGENOMESEQ_ANOMALY",
+      "summary": "In Supplemental Table 1 (obesity cross-study consistency), metagenomeSeq lists p=0.028 despite fold difference 0.991 < 1, and Run_ANCOM.R sets group_var=NULL (zero_cut=0.90).",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_consistency_auroc_and_scripts",
+      "metric_key": "supp_table1_metagenomeseq_fold",
+      "observed_value": 0.991,
+      "how_it_supports_authors_or_temp_criticism": "Transparently retains minor auxiliary table and script caveats that do not affect the manuscript's central conclusions."
+    },
+    {
+      "counterevidence_id": "CE3_FIG4_ESTIMAND_CONFLATION_ANCOM2",
+      "summary": "Fig. 4 reports mean per-run % significant ASVs (Percent_sig) as 'FDR'; under formal complete-null empirical FDR (mean I(R_r > 0)), filtered ANCOM-II is 25.125% (201/800 runs; 40.857% unfiltered) rather than near zero, whereas ALDEx2 is 0.750% (6/800).",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_fig4_null_fdr",
+      "metric_key": "fig4b_filt_ancom2_empirical_fdr_pct",
+      "observed_value": 25.125,
+      "how_it_supports_authors_or_temp_criticism": "Drives the C4 FRAGILE adjudication by separating exact reproduction of the authors' descriptive metric from formal complete-null FDR control."
+    }
+  ],
+  "allowed_metric_keys": [
+    "fig1a_ancom_mean_pct",
+    "fig1a_denom_matched",
+    "fig1a_limma_tmmwsp_mean_pct",
+    "fig1b_ancom_mean_pct",
+    "fig1b_denom_matched",
+    "fig1b_edger_mean_pct",
+    "fig2a_bh_sig",
+    "fig2a_bh_survival_prop",
+    "fig2a_n_tests",
+    "fig2a_nom_sig",
+    "fig2b_aitchison_bh_tools",
+    "fig2b_bh_sig",
+    "fig2b_bh_survival_prop",
+    "fig2b_n_tests",
+    "fig2b_nom_sig",
+    "fig3a_gt12_mean_pct",
+    "fig3b_gt12_mean_pct",
+    "fig3c_dedupA_r_pc1",
+    "fig3d_dedupA_r_pc1",
+    "fig3d_dedupB_r_pc1",
+    "fig4a_unfilt_aldex2_empirical_fdr_pct",
+    "fig4a_unfilt_aldex2_mean_pct_sig",
+    "fig4a_unfilt_aldex2_total_runs",
+    "fig4a_unfilt_aldex2_v_runs",
+    "fig4a_unfilt_ancom2_ds_grand_mean_pct_sig",
+    "fig4a_unfilt_ancom2_empirical_fdr_pct",
+    "fig4a_unfilt_ancom2_mean_pct_sig",
+    "fig4a_unfilt_ancom2_total_runs",
+    "fig4a_unfilt_ancom2_v_runs",
+    "fig4a_unfilt_duplicate_keys",
+    "fig4a_unfilt_edger_empirical_fdr_pct",
+    "fig4a_unfilt_edger_mean_pct_sig",
+    "fig4a_unfilt_edger_total_runs",
+    "fig4a_unfilt_edger_v_runs",
+    "fig4a_unfilt_limma_tmm_empirical_fdr_pct",
+    "fig4a_unfilt_limma_tmm_mean_pct_sig",
+    "fig4a_unfilt_limma_tmm_total_runs",
+    "fig4a_unfilt_limma_tmm_v_runs",
+    "fig4a_unfilt_valid_rows",
+    "fig4b_csv_dup_rows",
+    "fig4b_csv_duplicates_fig4a",
+    "fig4b_filt_aldex2_empirical_fdr_pct",
+    "fig4b_filt_aldex2_mean_pct_sig",
+    "fig4b_filt_aldex2_total_runs",
+    "fig4b_filt_aldex2_v_runs",
+    "fig4b_filt_ancom2_empirical_fdr_pct",
+    "fig4b_filt_ancom2_mean_pct_sig",
+    "fig4b_filt_ancom2_total_runs",
+    "fig4b_filt_ancom2_v_runs",
+    "fig4b_filt_duplicate_keys",
+    "fig4b_filt_edger_empirical_fdr_pct",
+    "fig4b_filt_edger_max_ds_mean_pct_sig",
+    "fig4b_filt_edger_mean_pct_sig",
+    "fig4b_filt_edger_min_ds_mean_pct_sig",
+    "fig4b_filt_edger_total_runs",
+    "fig4b_filt_edger_v_runs",
+    "fig4b_filt_lefse_empirical_fdr_pct",
+    "fig4b_filt_lefse_max_ds_mean_pct_sig",
+    "fig4b_filt_lefse_mean_pct_sig",
+    "fig4b_filt_lefse_min_ds_mean_pct_sig",
+    "fig4b_filt_lefse_total_runs",
+    "fig4b_filt_lefse_v_runs",
+    "fig4b_filt_limma_tmm_empirical_fdr_pct",
+    "fig4b_filt_limma_tmm_mean_pct_sig",
+    "fig4b_filt_limma_tmm_total_runs",
+    "fig4b_filt_limma_tmm_v_runs",
+    "fig4b_filt_valid_rows",
+    "n_samples_all41",
+    "n_samples_main38",
+    "run_ancom_group_var_null",
+    "run_ancom_zero_cut",
+    "supp_fig1c_aldex2_hits",
+    "supp_fig1d_aldex2_hits",
+    "supp_fig3a_top_auroc",
+    "supp_fig3b_top_auroc",
+    "supp_table1_maaslin2_rare_fold",
+    "supp_table1_metagenomeseq_fold",
+    "supp_table1_metagenomeseq_p",
+    "table2_aldex2_fold",
+    "table2_edger_fold"
+  ]
+}

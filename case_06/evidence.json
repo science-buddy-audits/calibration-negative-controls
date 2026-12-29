@@ -1,0 +1,568 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_06",
+  "study": {
+    "title": "Host variables confound gut microbiota studies of human disease",
+    "citation": "Vujkovic-Cvijin et al., Nature (2020) \u00b7 Negative Control",
+    "doi": "10.1038/s41586-020-2881-9",
+    "pmcid": "PMC7677204",
+    "journal": "Nature",
+    "pub_year": 2020
+  },
+  "verdict": {
+    "final_verdict": "HOLDS",
+    "badge_label": "HOLDS",
+    "mixed_evidence": false,
+    "combination_rule": "Study-level verdict is HOLDS because all three primary claims (C1: 18-disease confounder matching attenuation across Q-weighted, uniform, and Mahalanobis schemes; C2: T2D attenuation vs persistent IBD signal; C3: independent alcohol/BMQ associations controlling for batch) reproduce on the original N=4,324 AGP dataset. Subordinate caveats (C4\u2013C5) qualify draw-level LMM counts, ASD-BMQ LOO, and downsampling power effects in Depression without overturning the headline conclusion.",
+    "rationale": "On ivanvujkc/AGP_confounders (N=4,324 complete-case subjects, 18 testable diseases), confounder matching reduces vegan Canberra PERMANOVA F in 15/18 diseases (83.3%) across Q-weighted, uniform, and Mahalanobis matching (paper benchmark: 13/19), with strong concordance to Supplementary Table 4B (r_Fu=0.8949, r_Fm=0.8944). Type 2 Diabetes attenuates from Fu=1.7922 to Fm=1.3737 (p=0.006, N=120) while IBD retains a strong matched signal (Fm=1.7732, p=0.002, N=326). Alcohol frequency independently associates with Shannon diversity (beta=+0.03236, p=1.52e-05, N=4,324) and USA beta-diversity (F=1.8353, p=0.002, N=400) even alongside sequencing-accession batch effects (F=3.4778, p=0.0033). Secondary qualifications: Supplementary Table 5 BH-FDR counts reproduce exactly ([5, 2, 0]) but vary on an independent draw ([0, 0, 0]); ASD-BMQ LOO=0.000; and full-core Aitchison marginal PERMANOVA shows strong attenuation for Thyroid (0.4607) but minimal attenuation for Depression (0.9182)."
+  },
+  "inputs": [
+    {
+      "relative_path": "AGP_confounders/1_unmatched_cohorts_nperms.R",
+      "source_url": "https://github.com/ivanvujkc/AGP_confounders.git",
+      "fetch_mode": "git",
+      "sha256": "d041aef6bba2ec6400a66bfc627b90d0aa8ae42e237f6363949d7468efd9cad0",
+      "size_bytes": 8200,
+      "git_commit": "097cd9906e7a36bf7a50b380ed390433dc98563f",
+      "release": "GitHub AGP_confounders (HEAD)"
+    },
+    {
+      "relative_path": "AGP_confounders/2_fishmann_unmatched_cohorts.R",
+      "source_url": "https://github.com/ivanvujkc/AGP_confounders.git",
+      "fetch_mode": "git",
+      "sha256": "0cf50004cd4ac0f1c6cadf459e92c6090fb83ddad49a3d14e5f246bae857a19a",
+      "size_bytes": 6251,
+      "git_commit": "097cd9906e7a36bf7a50b380ed390433dc98563f",
+      "release": "GitHub AGP_confounders (HEAD)"
+    },
+    {
+      "relative_path": "AGP_confounders/3_unmatch_match_nperms_adonis.R",
+      "source_url": "https://github.com/ivanvujkc/AGP_confounders.git",
+      "fetch_mode": "git",
+      "sha256": "c8530ea64d0910cd0ad26fe666639798bbd6cde2b3da053c3e5d1d6679ee8a2b",
+      "size_bytes": 7856,
+      "git_commit": "097cd9906e7a36bf7a50b380ed390433dc98563f",
+      "release": "GitHub AGP_confounders (HEAD)"
+    },
+    {
+      "relative_path": "AGP_confounders/README.md",
+      "source_url": "https://github.com/ivanvujkc/AGP_confounders.git",
+      "fetch_mode": "git",
+      "sha256": "a288b4eb99a896fa0720db55db93fc7702ae06d15a2ec24c71c1f5814e39b305",
+      "size_bytes": 1130,
+      "git_commit": "097cd9906e7a36bf7a50b380ed390433dc98563f",
+      "release": "GitHub AGP_confounders (HEAD)"
+    },
+    {
+      "relative_path": "AGP_confounders/merged2_s50_otus_mc01p.csv",
+      "source_url": "https://github.com/ivanvujkc/AGP_confounders.git",
+      "fetch_mode": "git",
+      "sha256": "512ec8f667148a2caf9546bfec3339d58234d6d6ed897aa1580ceae017ce6f48",
+      "size_bytes": 14242640,
+      "git_commit": "097cd9906e7a36bf7a50b380ed390433dc98563f",
+      "release": "GitHub AGP_confounders (HEAD)"
+    },
+    {
+      "relative_path": "AGP_confounders/metadat.csv",
+      "source_url": "https://github.com/ivanvujkc/AGP_confounders.git",
+      "fetch_mode": "git",
+      "sha256": "2587cca9a8863d3647dc0f082f3acdd4f9e7bb89c18c3c6b1b6cd8bbc2317293",
+      "size_bytes": 2876368,
+      "git_commit": "097cd9906e7a36bf7a50b380ed390433dc98563f",
+      "release": "GitHub AGP_confounders (HEAD)"
+    },
+    {
+      "relative_path": "supplements/1_NIHMS1633027-supplement-1.doc.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC7677204/list",
+      "fetch_mode": "bioc",
+      "sha256": "639417aa26a28446657ff7cdfa4094f7ef39157f862c23fc99156410000e8f2c",
+      "size_bytes": 2065,
+      "release": "PMC7677204 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/2_NIHMS1633027-supplement-1633027_SuppTable1.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC7677204/list",
+      "fetch_mode": "bioc",
+      "sha256": "19c017b0b07eb3c251bb899f6a216ea6bf30cbf546150b962216b8a51be52064",
+      "size_bytes": 52575,
+      "release": "PMC7677204 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/3_NIHMS1633027-supplement-1633027_SuppTable2.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC7677204/list",
+      "fetch_mode": "bioc",
+      "sha256": "13d67ad65bfbe375c1af2de84dee91f5d447c8a000827fd667404e3dbe285dbc",
+      "size_bytes": 495106,
+      "release": "PMC7677204 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/5_NIHMS1633027-supplement-1633027_SuppTable4.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC7677204/list",
+      "fetch_mode": "bioc",
+      "sha256": "3d5acb2dcf43d7011be8f3326f1837cc904e3bca7ded87ca2505eaa9be74a6f6",
+      "size_bytes": 31280,
+      "release": "PMC7677204 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/6_NIHMS1633027-supplement-1633027_SuppTable5.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC7677204/list",
+      "fetch_mode": "bioc",
+      "sha256": "151edeacc13d98d0e5443405f8d41023e4fbc8e0244e4bdb4d4fcaa830f4b8e2",
+      "size_bytes": 298369,
+      "release": "PMC7677204 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/7_NIHMS1633027-supplement-1633027_SuppTable6.xlsx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC7677204/list",
+      "fetch_mode": "bioc",
+      "sha256": "5537a0f0f76a610400a9a41d2c7b70c996c43f8110f7f14d9fc84d4c5dc8292f",
+      "size_bytes": 21552,
+      "release": "PMC7677204 NCBI BioC supplementary material"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [
+    {
+      "item": "Celiac Disease indicator column (19th disease in Figure 2B) and N=1,554 additional non-complete-case subjects",
+      "status": "omitted_from_public_metadata",
+      "impact_on_audit": "Public AGP_confounders/metadat.csv contains 18 of 19 diseases (omitting Celiac Disease) and yields N=4,324 complete-case subjects across all 11 matching variables + longitude/latitude (vs N=5,878 reported).",
+      "manual_review_or_reopening_path": "Obtain the full 19-disease metadata table from the authors to include Celiac Disease alongside the 18 replicated diseases."
+    }
+  ],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0001,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "Deterministic seeded NumPy Generator(123) matches within 1e-6 on locked Python 3.11 environment; 1e-4 across CPU/BLAS platforms; 1e-3 for 3-decimal prose and KPI display."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_CONFOUNDER_MATCHING_18DISEASES",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Across 18 testable AGP diseases (N=4,324 complete-case subjects), confounder matching reduces vegan Canberra PERMANOVA F in 15/18 diseases (83.3%) across Q-weighted, uniform, and Mahalanobis matching, correlating at r=0.895 (unmatched) and r=0.894 (matched) with Supplementary Table 4B.",
+      "paper_claim": "Confounder matching reduces apparent gut microbiota beta-diversity differences across most human diseases compared to location-only matching (Fig. 2b: 13/19).",
+      "paper_or_code_location": "Results / Fig. 2b, Supplementary Table 4B, and AGP_confounders/3_unmatch_match_nperms_adonis.R",
+      "input_version": {
+        "source_label": "ivanvujkc/AGP_confounders + PMC7677204 SuppTable 4",
+        "version_or_commit": "GitHub AGP_confounders (HEAD)",
+        "manifest_paths": [
+          "AGP_confounders/metadat.csv",
+          "AGP_confounders/merged2_s50_otus_mc01p.csv",
+          "supplements/5_NIHMS1633027-supplement-1633027_SuppTable4.xlsx.bioc.json"
+        ],
+        "file_checksums": {
+          "AGP_confounders/metadat.csv": "2587cca9a8863d3647dc0f082f3acdd4f9e7bb89c18c3c6b1b6cd8bbc2317293",
+          "AGP_confounders/merged2_s50_otus_mc01p.csv": "512ec8f667148a2caf9546bfec3339d58234d6d6ed897aa1580ceae017ce6f48",
+          "supplements/5_NIHMS1633027-supplement-1633027_SuppTable4.xlsx.bioc.json": "3d5acb2dcf43d7011be8f3326f1837cc904e3bca7ded87ca2505eaa9be74a6f6"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_18disease_matching",
+      "metric": {
+        "name": "proportion_diseases_reduced",
+        "metric_key": "frac_red_q",
+        "value": 0.833333,
+        "direction": "count_or_proportion",
+        "unit_or_scale": "Fraction of testable diseases with Fm < Fu [0, 1]",
+        "paper_reported_value": 0.684211,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.5,
+          "rationale": "83.3% (15/18) of testable diseases show reduced PERMANOVA F after confounder matching, exceeding the paper's 13/19 (68.4%)."
+        }
+      },
+      "denominator": {
+        "cohort": "18 testable diseases in AGP complete-case core (N=4,324 subjects)",
+        "cohort_accounting_key": "agp_18_diseases",
+        "eligible_n": 18,
+        "evaluated_n": 18,
+        "events": 15,
+        "exclusions_or_missing": "Celiac Disease absent from public metadat.csv; all 18 available diseases evaluated across 25 matching draws each."
+      },
+      "uncertainty": {
+        "estimand": "Fraction of 18 testable diseases with reduced median vegan Canberra PERMANOVA F after Q-weighted confounder matching",
+        "estimate_type": "empirical_proportion_across_diseases",
+        "interval_type": "matching_scheme_sensitivity_summary",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "25-draw median PERMANOVA F comparison per disease; Table S4B correlation r_Fu=0.8949, r_Fm=0.8944.",
+        "paired_split_summary": "Q-weighted: 15/18 (0.8333); Uniform: 15/18 (0.8333); Mahalanobis: 15/18 (0.8333).",
+        "notes": "All three matching schemes yield the exact same 15/18 attenuation rate."
+      },
+      "limitations": "Public metadat.csv omits Celiac Disease (18/19 diseases testable) and yields N=4,324 complete cases.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Core confounder-matching attenuation reproduces across 83.3% of diseases under Q-weighted, uniform, and Mahalanobis matching with high Table S4B concordance.",
+      "brief_anchors": [
+        "15 / 18",
+        "83.3%",
+        "0.895",
+        "0.894"
+      ]
+    },
+    {
+      "claim_id": "C2_T2D_ATTENUATION_VS_IBD",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Confounder matching attenuates Type 2 Diabetes vegan Canberra PERMANOVA F from 1.7922 to 1.3737 (p=0.006, N=120), whereas IBD retains a strong matched signal (F=1.7732, p=0.002, N=326).",
+      "paper_claim": "Type 2 diabetes shows a major reduction in microbiota difference after confounder matching while IBD retains a strong microbiota difference.",
+      "paper_or_code_location": "Results / Fig. 2b & Supplementary Table 4B (T2D and IBD rows)",
+      "input_version": {
+        "source_label": "ivanvujkc/AGP_confounders + PMC7677204 SuppTable 4",
+        "version_or_commit": "GitHub AGP_confounders (HEAD)",
+        "manifest_paths": [
+          "AGP_confounders/metadat.csv",
+          "AGP_confounders/merged2_s50_otus_mc01p.csv",
+          "supplements/5_NIHMS1633027-supplement-1633027_SuppTable4.xlsx.bioc.json"
+        ],
+        "file_checksums": {
+          "AGP_confounders/metadat.csv": "2587cca9a8863d3647dc0f082f3acdd4f9e7bb89c18c3c6b1b6cd8bbc2317293",
+          "AGP_confounders/merged2_s50_otus_mc01p.csv": "512ec8f667148a2caf9546bfec3339d58234d6d6ed897aa1580ceae017ce6f48",
+          "supplements/5_NIHMS1633027-supplement-1633027_SuppTable4.xlsx.bioc.json": "3d5acb2dcf43d7011be8f3326f1837cc904e3bca7ded87ca2505eaa9be74a6f6"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_18disease_matching",
+      "metric": {
+        "name": "permanova_f_statistic",
+        "metric_key": "t2d_fm",
+        "value": 1.373707,
+        "direction": "lower_is_better",
+        "unit_or_scale": "Median vegan Canberra PERMANOVA pseudo-F statistic",
+        "paper_reported_value": 1.27256,
+        "direction_check": {
+          "operator": "<",
+          "comparator_metric_key": "t2d_fu",
+          "rationale": "T2D matched PERMANOVA F (1.3737) drops substantially below unmatched T2D F (1.7922) while IBD persists at F=1.7732."
+        }
+      },
+      "denominator": {
+        "cohort": "1:1 matched Type 2 Diabetes cases and controls (N=120 per draw; IBD N=326)",
+        "cohort_accounting_key": "t2d_matched_cohort",
+        "eligible_n": 120,
+        "evaluated_n": 120,
+        "events": 60,
+        "exclusions_or_missing": "60 T2D cases matched 1:1 to 60 non-diabetic controls across 25 random matching draws."
+      },
+      "uncertainty": {
+        "estimand": "Median confounder-matched vegan Canberra PERMANOVA F and permutation p-value for T2D",
+        "estimate_type": "permanova_permutation_test",
+        "interval_type": "permutation_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.006,
+        "p_value_metric_key": "t2d_pm",
+        "p_test": "Median 499-permutation one-way PERMANOVA p-value across 25 matched draws.",
+        "paired_split_summary": "T2D Fu=1.7922 -> Fm=1.3737 (p=0.006, N=120); IBD Fm=1.7732 (p=0.002, N=326).",
+        "notes": "Closely tracks Supplementary Table 4B (T2D Fu=1.984 -> Fm=1.273; IBD Fm=1.714)."
+      },
+      "limitations": "Stochastic nearest-neighbor tie-breaking causes minor run-to-run variation around Table S4B.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "T2D attenuates markedly after confounder matching (1.792 -> 1.374) while IBD retains a strong matched microbiota difference (F=1.773, p=0.002).",
+      "brief_anchors": [
+        "1.79",
+        "1.37",
+        "0.006",
+        "1.77",
+        "0.002"
+      ]
+    },
+    {
+      "claim_id": "C3_ALCOHOL_AND_BMQ_CONFOUNDING",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Alcohol consumption frequency independently associates with Shannon diversity (beta=+0.03236, p=1.52e-05, N=4,324) and USA beta-diversity (daily vs never F=1.8353, p=0.002, N=400) even alongside sequencing-accession batch effects (F=3.4778, p=0.0033).",
+      "paper_claim": "Alcohol consumption frequency and bowel movement quality independently associate with gut microbiota composition and confound disease comparisons.",
+      "paper_or_code_location": "Results / Fig. 1, Fig. 3, Fig. 4 and AGP_confounders/metadat.csv",
+      "input_version": {
+        "source_label": "ivanvujkc/AGP_confounders",
+        "version_or_commit": "GitHub AGP_confounders (HEAD)",
+        "manifest_paths": [
+          "AGP_confounders/metadat.csv",
+          "AGP_confounders/merged2_s50_otus_mc01p.csv"
+        ],
+        "file_checksums": {
+          "AGP_confounders/metadat.csv": "2587cca9a8863d3647dc0f082f3acdd4f9e7bb89c18c3c6b1b6cd8bbc2317293",
+          "AGP_confounders/merged2_s50_otus_mc01p.csv": "512ec8f667148a2caf9546bfec3339d58234d6d6ed897aa1580ceae017ce6f48"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_alcohol_and_batch",
+      "metric": {
+        "name": "ols_shannon_slope",
+        "metric_key": "alc_shannon_beta",
+        "value": 0.03236,
+        "direction": "higher_is_better",
+        "unit_or_scale": "OLS slope of alcohol_frequency on Shannon diversity index",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.0,
+          "rationale": "Alcohol frequency maintains a statistically significant positive association with Shannon diversity (beta=+0.03236, p=1.52e-05) after adjusting for host covariates, country, and err_num."
+        }
+      },
+      "denominator": {
+        "cohort": "AGP complete-case core cohort (N=4,324 for OLS; N=400 USA-only for PERMANOVA)",
+        "cohort_accounting_key": "agp_complete_case_core",
+        "eligible_n": 4324,
+        "evaluated_n": 4324,
+        "events": null,
+        "exclusions_or_missing": "Complete cases across all 11 host matching variables, longitude/latitude, and err_num."
+      },
+      "uncertainty": {
+        "estimand": "Multivariable OLS slope of alcohol_frequency on Shannon diversity adjusting for host covariates, country, and err_num",
+        "estimate_type": "ols_t_test",
+        "interval_type": "p_value_significance",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 1.5202808492011518e-05,
+        "p_value_metric_key": "alc_shannon_p",
+        "p_test": "Two-sided OLS t-test on N=4,324 complete cases.",
+        "paired_split_summary": "USA daily vs never alcohol F=1.8353 (p=0.002, N=400); USA err_num batch proxy F=3.4778 (p=0.0033, N=1,000); T2D-Alcohol SV=0.8903; Migraine-BMQ LOO=0.0952.",
+        "notes": "Confirms alcohol effect is not an artifact of country or sequencing accession batch."
+      },
+      "limitations": "Sequencing accession proxy (err_num) has a substantial beta-diversity effect (F=3.478) requiring explicit control.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Alcohol frequency associates strongly with alpha and beta diversity after adjusting for covariates, country, and sequencing accession.",
+      "brief_anchors": [
+        "0.0324",
+        "1.835",
+        "3.478"
+      ]
+    },
+    {
+      "claim_id": "C4_T2D_LMM_SUPP_TABLE5",
+      "claim_role": "subordinate_audit_check",
+      "parent_claim_id": "C2_T2D_ATTENUATION_VS_IBD",
+      "headline_statement": "Exact BH-FDR recomputation of Supplementary Table 5 (709 ASVs) reproduces [5, 2, 0] Q<0.05 ASVs (unmatched unadjusted, covariate-adjusted, matched), whereas an independent 1:1 T2D cohort draw yields [0, 0, 0].",
+      "paper_claim": "Statistical adjustment in T2D linear mixed models leaves 2 spurious Q<0.05 ASVs whereas confounder matching leaves 0 (Supplementary Table 5).",
+      "paper_or_code_location": "Results / Supplementary Table 5 (6_NIHMS1633027-supplement-1633027_SuppTable5.xlsx.bioc.json)",
+      "input_version": {
+        "source_label": "PMC7677204 SuppTable 5 + ivanvujkc/AGP_confounders",
+        "version_or_commit": "PMC7677204 NCBI BioC supplementary material",
+        "manifest_paths": [
+          "supplements/6_NIHMS1633027-supplement-1633027_SuppTable5.xlsx.bioc.json",
+          "AGP_confounders/metadat.csv",
+          "AGP_confounders/merged2_s50_otus_mc01p.csv"
+        ],
+        "file_checksums": {
+          "supplements/6_NIHMS1633027-supplement-1633027_SuppTable5.xlsx.bioc.json": "151edeacc13d98d0e5443405f8d41023e4fbc8e0244e4bdb4d4fcaa830f4b8e2",
+          "AGP_confounders/metadat.csv": "2587cca9a8863d3647dc0f082f3acdd4f9e7bb89c18c3c6b1b6cd8bbc2317293",
+          "AGP_confounders/merged2_s50_otus_mc01p.csv": "512ec8f667148a2caf9546bfec3339d58234d6d6ed897aa1580ceae017ce6f48"
+        }
+      },
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_loo_and_t2d_lmm",
+      "metric": {
+        "name": "bh_fdr_significant_asv_count",
+        "metric_key": "st5_q05_adj",
+        "value": 2,
+        "direction": "count_or_proportion",
+        "unit_or_scale": "Count of ASVs with BH-FDR Q < 0.05 (out of 709 ASVs)",
+        "paper_reported_value": 2,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "st5_q05_matched",
+          "rationale": "Recomputed SuppTable 5 adjusted LMM leaves 2 Q<0.05 ASVs vs 0 after confounder matching."
+        }
+      },
+      "denominator": {
+        "cohort": "709 ASVs in Supplementary Table 5 (and N=120 independent T2D draw)",
+        "cohort_accounting_key": "supp_table5_asvs",
+        "eligible_n": 709,
+        "evaluated_n": 709,
+        "events": 2,
+        "exclusions_or_missing": "All 709 non-missing ASV p-values in Supplementary Table 5 evaluated under BH-FDR."
+      },
+      "uncertainty": {
+        "estimand": "Count of BH-FDR Q<0.05 ASVs in covariate-adjusted T2D LMM from Supplementary Table 5",
+        "estimate_type": "exact_bh_fdr_recalculation",
+        "interval_type": "draw_sensitivity_comparison",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Exact BH-FDR across 709 ASVs; compared against an independent N=120 1:1 cohort draw.",
+        "paired_split_summary": "SuppTable 5 BH Q<0.05 counts: [5, 2, 0]; independent closest-pair draw: [0, 0, 0].",
+        "notes": "Both SuppTable 5 and independent draw yield 0 Q<0.05 hits after confounder matching."
+      },
+      "limitations": "Unmatched and covariate-adjusted LMM hit counts vary across stochastic 1:1 draws.",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "Supplementary Table 5 BH-FDR counts reproduce exactly ([5, 2, 0]), with draw-to-draw sensitivity noted on independent sampling ([0, 0, 0]).",
+      "brief_anchors": [
+        "[5, 2, 0]",
+        "[0, 0, 0]"
+      ]
+    },
+    {
+      "claim_id": "C5_ASD_BMQ_AND_FULLCORE_MARGINAL",
+      "claim_role": "subordinate_audit_check",
+      "parent_claim_id": "C1_CONFOUNDER_MATCHING_18DISEASES",
+      "headline_statement": "Full-core Aitchison CLR marginal PERMANOVA without 1:1 downsampling confirms strong confounding attenuation for Thyroid Disorder (F-ratio=0.4607, p=0.005) but minimal attenuation for Depression (F-ratio=0.9182, p=0.010, N=2,943), while ASD-BMQ LOO=0.000.",
+      "paper_claim": "BMQ is a top non-redundant confounder in ASD and confounder matching eliminates significance for depression, lung, thyroid, migraine, and SIBO.",
+      "paper_or_code_location": "Results / Fig. 2b, Fig. 4d-e and full-core Aitchison CLR sensitivity check",
+      "input_version": {
+        "source_label": "ivanvujkc/AGP_confounders",
+        "version_or_commit": "GitHub AGP_confounders (HEAD)",
+        "manifest_paths": [
+          "AGP_confounders/metadat.csv",
+          "AGP_confounders/merged2_s50_otus_mc01p.csv"
+        ],
+        "file_checksums": {
+          "AGP_confounders/metadat.csv": "2587cca9a8863d3647dc0f082f3acdd4f9e7bb89c18c3c6b1b6cd8bbc2317293",
+          "AGP_confounders/merged2_s50_otus_mc01p.csv": "512ec8f667148a2caf9546bfec3339d58234d6d6ed897aa1580ceae017ce6f48"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_aitchison_marginal_permanova",
+      "metric": {
+        "name": "marginal_permanova_f_ratio",
+        "metric_key": "dep_marg_ratio",
+        "value": 0.918203,
+        "direction": "two_sided_difference",
+        "unit_or_scale": "Ratio of covariate-adjusted to unadjusted Aitchison CLR PERMANOVA F (Fa / Fu)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "thy_marg_ratio",
+          "rationale": "Depression retains 91.8% of its unadjusted F-statistic without downsampling (0.9182, p=0.010), far higher than Thyroid Disorder (0.4607, p=0.005)."
+        }
+      },
+      "denominator": {
+        "cohort": "Full-core AGP Aitchison CLR Depression cohort without 1:1 downsampling (N=2,943)",
+        "cohort_accounting_key": "depression_fullcore_marginal",
+        "eligible_n": 2943,
+        "evaluated_n": 2943,
+        "events": null,
+        "exclusions_or_missing": "All core subjects with non-missing Depression status (0/1) evaluated."
+      },
+      "uncertainty": {
+        "estimand": "Ratio of covariate-adjusted to unadjusted Aitchison CLR marginal PERMANOVA F for Depression (N=2,943)",
+        "estimate_type": "marginal_permanova_f_ratio",
+        "interval_type": "point_summary_comparison",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "No formal hypothesis test attached to the Fa/Fu ratio; auxiliary 199-permutation marginal Aitchison CLR PERMANOVA for covariate-adjusted Depression F gives p=0.010 (Thyroid p=0.005).",
+        "paired_split_summary": "Depression Fa/Fu=0.9182 (adjusted marginal PERMANOVA p=0.010, N=2,943); Thyroid Fa/Fu=0.4607 (p=0.005); ASD-BMQ LOO=0.000.",
+        "notes": "Separates genuine confounding attenuation (Thyroid) from finite-sample power loss in 1:1 downsampled cohorts (Depression)."
+      },
+      "limitations": "Alternative full-core Aitchison specification without 1:1 downsampling; qualifies secondary disease-specific claims.",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "Thyroid Disorder exhibits strong genuine confounding attenuation (0.461), while Depression attenuation in matched pairs partly reflects downsampling power loss (full-core ratio 0.918) and ASD-BMQ LOO=0.000.",
+      "brief_anchors": [
+        "0.918",
+        "0.461",
+        "0.000"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_UNIFORM_AND_MAHALANOBIS_MATCHING",
+      "title": "Alternative Matching Schemes (Uniform-Weight & Mahalanobis Distance) Across 18 Diseases",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether the 18-disease attenuation rate depends on the paper's adaptive Q-value weighting heuristic.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_18disease_matching",
+      "metric_key": "frac_red_u",
+      "observed_value": 0.833333,
+      "expected_benchmark": "Similar attenuation rate (> 50% of diseases) under uniform and Mahalanobis matching",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Both uniform (15/18, 83.3%) and Mahalanobis (15/18, 83.3%) matching exactly replicate the Q-weighted attenuation rate.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_06'); import reproduce_audit as ra; print(ra.audit_18disease_matching()['frac_red_u'])\""
+    },
+    {
+      "challenge_id": "CH2_SEQUENCING_BATCH_PROXY_CONTROL",
+      "title": "Sequencing Accession Batch Proxy (err_num) & Covariate-Adjusted Alcohol Check",
+      "kind": "negative_control",
+      "selection_rationale": "Tests whether sequencing accession (err_num) acts as a technical batch confounder and whether alcohol's Shannon association survives explicit err_num control.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_alcohol_and_batch",
+      "metric_key": "usa_err_f",
+      "observed_value": 3.477821,
+      "expected_benchmark": "Significant err_num batch effect confirms batch must be controlled; alcohol beta should remain positive and significant after adjustment",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Despite a strong USA sequencing-batch effect (F=3.4778, p=0.0033), alcohol retains a highly significant Shannon association (beta=+0.03236, p=1.52e-05).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_06'); import reproduce_audit as ra; print(ra.audit_alcohol_and_batch()['usa_err_f'])\""
+    },
+    {
+      "challenge_id": "CH3_FULLCORE_AITCHISON_NO_DOWNSAMPLING",
+      "title": "Full-Core Aitchison CLR Marginal PERMANOVA Without 1:1 Downsampling",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Separates genuine confounding attenuation from finite-sample power loss introduced by 1:1 downsampling to N<=600.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_aitchison_marginal_permanova",
+      "metric_key": "thy_marg_ratio",
+      "observed_value": 0.460726,
+      "expected_benchmark": "Adjusted-to-unadjusted F-ratio << 1.0 indicates genuine confounding attenuation independent of downsampling",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Confirms strong confounding attenuation for Thyroid Disorder (ratio=0.4607, p=0.005) while revealing that Depression's attenuation in 1:1 matched pairs partly reflects reduced sample size (full-core ratio=0.9182, p=0.010).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_06'); import reproduce_audit as ra; print(ra.audit_aitchison_marginal_permanova()['thy_marg_ratio'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_DEPRESSION_FULLCORE_MINIMAL_ATTENUATION",
+      "summary": "In full-core Aitchison CLR marginal PERMANOVA without 1:1 downsampling (N=2,943), Depression retains 91.8% of its unadjusted F-statistic (ratio=0.9182, p=0.010), indicating that loss of significance in downsampled matched cohorts partly reflects reduced sample size.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_aitchison_marginal_permanova",
+      "metric_key": "dep_marg_ratio",
+      "observed_value": 0.918203,
+      "how_it_supports_authors_or_temp_criticism": "Documents a transparent secondary qualification on downsampling power loss for Depression without undermining the core 18-disease confounding conclusion."
+    },
+    {
+      "counterevidence_id": "CE2_ASD_BMQ_LOO_ZERO",
+      "summary": "Leave-one-out confounding importance for bowel movement quality (BMQ) in ASD evaluates to 0.000 because ASD case-control imbalance in AGP is dominated by age and sex.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_loo_and_t2d_lmm",
+      "metric_key": "asd_bmq_loo",
+      "observed_value": 0.0,
+      "how_it_supports_authors_or_temp_criticism": "Retains a secondary non-replication of Fig. 4d-e's ASD-BMQ non-redundant confounding claim while confirming T2D-alcohol (SV=0.8903) and Migraine-BMQ (LOO=0.0952)."
+    }
+  ],
+  "allowed_metric_keys": [
+    "alc_shannon_beta",
+    "alc_shannon_p",
+    "asd_bmq_loo",
+    "dep_marg_p",
+    "dep_marg_ratio",
+    "frac_red_m",
+    "frac_red_q",
+    "frac_red_u",
+    "ibd_fm",
+    "ibd_pm",
+    "ind_lmm_q05_adj",
+    "ind_lmm_q05_matched",
+    "ind_lmm_q05_unadj",
+    "mig_bmq_loo",
+    "n_core",
+    "n_red_m",
+    "n_red_q",
+    "n_red_u",
+    "r_fm",
+    "r_fu",
+    "st5_q05_adj",
+    "st5_q05_matched",
+    "st5_q05_unadj",
+    "t2d_alc_sv",
+    "t2d_fm",
+    "t2d_fu",
+    "t2d_pm",
+    "thy_marg_p",
+    "thy_marg_ratio",
+    "usa_alc4_f",
+    "usa_alc4_p",
+    "usa_err_f",
+    "usa_err_p"
+  ]
+}

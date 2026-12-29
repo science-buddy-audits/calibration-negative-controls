@@ -1,214 +1,100 @@
 {
-  "blca_db1353_rate10": 0.9884331611065043,
-  "classifiers": {
-    "M1_V24_AllZero_Pat3CV": {
-      "K": 32,
-      "N": 13508,
-      "med_ap": 0.12703388822089684,
-      "med_auc": 0.821124424846733,
-      "med_sens": 0.8032759514363749,
-      "med_spec": 0.766566300830462,
-      "p": 2.3283064365386963e-10
-    },
-    "M2_V34_AllZero_Pat3CV": {
-      "K": 32,
-      "N": 12862,
-      "med_ap": 0.14278626624410318,
-      "med_auc": 0.8619367326485372,
-      "med_sens": 0.8613508725641702,
-      "med_spec": 0.738608615248874,
-      "p": 2.3283064365386963e-10
-    },
-    "M3_V24_PC2to24_Pat3CV": {
-      "K": 32,
-      "N": 13508,
-      "med_ap": 0.21280620423761415,
-      "med_auc": 0.8817882848881391,
-      "med_sens": 0.9381160236553083,
-      "med_spec": 0.7588063556989172,
-      "p": 2.3283064365386963e-10
-    },
-    "M4_Voom0_1D_Pat3CV": {
-      "K": 32,
-      "N": 13508,
-      "med_ap": 0.03585950045487312,
-      "med_auc": 0.5945786210020564,
-      "med_sens": 0.7478282887304741,
-      "med_spec": 0.5126343563204615,
-      "p": 1.1641532182693481e-09
-    },
-    "M5_SB_V24_Pat3CV": {
-      "K": 28,
-      "N": 8347,
-      "med_ap": 0.14073738544391337,
-      "med_auc": 0.7666260912780813,
-      "med_sens": 0.764852513502285,
-      "med_spec": 0.7060215940754218,
-      "p": 3.725290298461914e-09
-    },
-    "M6_SB_PC2to24_Pat3CV": {
-      "K": 28,
-      "N": 8347,
-      "med_ap": 0.20553749620997547,
-      "med_auc": 0.8591104982695209,
-      "med_sens": 0.8802022494409771,
-      "med_spec": 0.720546025941275,
-      "p": 3.725290298461914e-09
-    },
-    "M7_SB_PC1only_Pat3CV": {
-      "K": 28,
-      "N": 8347,
-      "med_ap": 0.031021349654004313,
-      "med_auc": 0.5585391947172853,
-      "med_sens": 0.7229615801517524,
-      "med_spec": 0.4259408200463398,
-      "p": 2.0489096641540527e-07
-    },
-    "M8_LCO_V24_CtrCV": {
-      "K": 24,
-      "N": 13508,
-      "med_ap": 0.07741527815621957,
-      "med_auc": 0.5912009419246059,
-      "med_sens": 0.7132909252292996,
-      "med_spec": 0.6762323565347066,
-      "p": 0.003960251808166504
-    },
-    "M9_LCO_PC2to24_CtrCV": {
-      "K": 24,
-      "N": 13508,
-      "med_ap": 0.11030902039900904,
-      "med_auc": 0.7115422614597189,
-      "med_sens": 0.8520693732755222,
-      "med_spec": 0.6243678370112493,
-      "p": 8.7738037109375e-05
-    },
-    "PooreRaw_HNSC_PT_vs_STN": {
-      "N": 194,
-      "auc": 0.8757352941176471,
-      "p": 1.3250726019686657e-09
-    },
-    "Rean_HNSC_PT_vs_STN": {
-      "N": 194,
-      "auc": 0.6322303921568628,
-      "p": 0.018161039542960604
-    }
-  },
-  "harvard_hg19_3cancer": {
-    "aucs": {
-      "BLCA": 0.9879336349924585,
-      "BRCA": 1.0,
-      "HNSC": 0.9902521008403361
-    },
-    "med_total_reads": {
-      "BLCA": 577.0,
-      "BRCA": 4637.0,
-      "HNSC": 11997.0
-    }
-  },
-  "kich_wgs_thiorhodospira_zero": {
-    "n": 84,
-    "p": 4.158155560919429e-15,
-    "voom0_auc": 1.0,
-    "voom_thio_auc": 0.9948512585812357
-  },
-  "nitrospira_lusc": {
-    "cpm_auc": 0.8174459041301282,
-    "raw_auc": 0.8033509185230664,
-    "raw_p": 1.5530768063762994e-127,
-    "voom_auc": 0.7600298703523266
-  },
-  "s2707": {
-    "strep_gihawi": 1,
-    "strep_poore": 327985,
-    "waddlia_gihawi": 0,
-    "waddlia_poore": 20673
-  },
-  "table2": {
-    "BLCA": {
-      "by_kingdom": {
-        "Archaea": {
-          "ge10x": 1.0,
-          "n_pairs": 1036
-        },
-        "Bacteria": {
-          "ge10x": 0.9845865089295871,
-          "n_pairs": 35164
-        },
-        "Viruses": {
-          "ge10x": 0.998109640831758,
-          "n_pairs": 1058
-        }
-      },
-      "ge10_10": 36714,
-      "ge10_100": 16869,
-      "n10": 37258,
-      "n100": 16969,
-      "n_inter": 760,
-      "n_samples": 156,
-      "rate10": 0.985399108916206,
-      "rate100": 0.9941069008191408,
-      "w50_10": 90,
-      "wilcoxon_p": 1.1887836441292889e-27
-    },
-    "BRCA": {
-      "by_kingdom": {
-        "Archaea": {
-          "ge10x": 0.9994845360824742,
-          "n_pairs": 1940
-        },
-        "Bacteria": {
-          "ge10x": 0.9784323713210172,
-          "n_pairs": 80491
-        },
-        "Viruses": {
-          "ge10x": 0.9971291866028709,
-          "n_pairs": 1045
-        }
-      },
-      "ge10_10": 81736,
-      "ge10_100": 45686,
-      "n10": 83476,
-      "n100": 46025,
-      "n_inter": 848,
-      "n_samples": 238,
-      "rate10": 0.9791556854664814,
-      "rate100": 0.9926344378055405,
-      "w50_10": 172,
-      "wilcoxon_p": 4.2677530930849587e-41
-    },
-    "HNSC": {
-      "by_kingdom": {
-        "Archaea": {
-          "ge10x": 0.9986381322957198,
-          "n_pairs": 5140
-        },
-        "Bacteria": {
-          "ge10x": 0.9246216094710026,
-          "n_pairs": 106768
-        },
-        "Viruses": {
-          "ge10x": 0.9849926793557833,
-          "n_pairs": 2732
-        }
-      },
-      "ge10_10": 106544,
-      "ge10_100": 52689,
-      "n10": 114640,
-      "n100": 55259,
-      "n_inter": 1070,
-      "n_samples": 334,
-      "rate10": 0.9293789253314725,
-      "rate100": 0.9534917389022602,
-      "w50_10": 1190,
-      "wilcoxon_p": 8.370960679286944e-57
-    }
-  },
-  "v24_svd_r2": {
-    "pc1_r2_voom0": 0.09108804829659434,
-    "pc1_var": 0.9995646723771093,
-    "pc2to24_r2_6batch": 0.9997287069230204,
-    "pc2to24_r2_disease": 0.13713527345742682,
-    "sb_pc2to24_r2_tss": 0.9040220491805403,
-    "sb_pc2to24_r2_vtf": 0.9996996033154402
-  }
+  "blca_db1353_n10": 47031,
+  "blca_db1353_rate10": 0.988433,
+  "blca_db1353_wilcoxon_p": 1.1887836441292889e-27,
+  "clf_m1_v24_med_auc": 0.821124,
+  "clf_m1_v24_p": 2.3283064365386963e-10,
+  "clf_m2_v34_med_auc": 0.861937,
+  "clf_m2_v34_p": 2.3283064365386963e-10,
+  "clf_m3_v24_pc2to24_med_auc": 0.881788,
+  "clf_m3_v24_pc2to24_p": 2.3283064365386963e-10,
+  "clf_m4_voom0_1d_med_auc": 0.594579,
+  "clf_m4_voom0_1d_p": 1.1641532182693481e-09,
+  "clf_m5_sb_v24_med_auc": 0.766626,
+  "clf_m5_sb_v24_p": 3.725290298461914e-09,
+  "clf_m6_sb_pc2to24_med_auc": 0.85911,
+  "clf_m6_sb_pc2to24_p": 3.725290298461914e-09,
+  "clf_m7_sb_pc1only_med_auc": 0.558539,
+  "clf_m7_sb_pc1only_p": 2.0489096641540527e-07,
+  "clf_m8_lco_v24_med_auc": 0.591201,
+  "clf_m8_lco_v24_p": 0.003960251808166504,
+  "clf_m9_lco_pc2to24_med_auc": 0.711542,
+  "clf_m9_lco_pc2to24_p": 8.7738037109375e-05,
+  "clf_poore_raw_hnsc_pt_vs_stn_auc": 0.875735,
+  "clf_poore_raw_hnsc_pt_vs_stn_p": 1.3250726019686657e-09,
+  "clf_rean_hnsc_pt_vs_stn_auc": 0.63223,
+  "clf_rean_hnsc_pt_vs_stn_p": 0.018161039542960604,
+  "db_overlap_genera": 1353,
+  "harvard_hg19_blca_auc": 0.987934,
+  "harvard_hg19_blca_med_reads": 577.0,
+  "harvard_hg19_brca_auc": 1.0,
+  "harvard_hg19_brca_med_reads": 4637.0,
+  "harvard_hg19_hnsc_auc": 0.990252,
+  "harvard_hg19_hnsc_med_reads": 11997.0,
+  "hepandensovirus_zero_samples": 17624,
+  "kich_wgs_thiorhodospira_voom0_auc": 1.0,
+  "kich_wgs_thiorhodospira_voom0_p": 4.158155560919429e-15,
+  "kich_wgs_thiorhodospira_voom_auc": 0.994851,
+  "kich_wgs_thiorhodospira_zero_n": 84,
+  "mulikevirus_hnsc_nonzero_samples": 0,
+  "nitrospira_lusc_cpm_auc": 0.817446,
+  "nitrospira_lusc_raw_auc": 0.803351,
+  "nitrospira_lusc_raw_p": 1.5530768063762994e-127,
+  "nitrospira_lusc_voom_auc": 0.76003,
+  "nitrospira_lusc_voom_p": 1.0355165686903732e-93,
+  "raw_n_genera": 1993,
+  "raw_n_samples": 17625,
+  "raw_zero_prop": 0.599951,
+  "s2707_strep_gihawi": 1,
+  "s2707_strep_poore": 327985,
+  "s2707_waddlia_gihawi": 0,
+  "s2707_waddlia_poore": 20673,
+  "table2_blca_archaea_ge10x": 1.0,
+  "table2_blca_bacteria_ge10x": 0.984587,
+  "table2_blca_ge10_10": 36714,
+  "table2_blca_ge10_100": 16869,
+  "table2_blca_n10": 37258,
+  "table2_blca_n100": 16969,
+  "table2_blca_n_inter": 760,
+  "table2_blca_n_samples": 156,
+  "table2_blca_rate10": 0.985399,
+  "table2_blca_rate100": 0.994107,
+  "table2_blca_viruses_ge10x": 0.99811,
+  "table2_blca_w50_10": 90,
+  "table2_blca_wilcoxon_p": 1.1887836441292889e-27,
+  "table2_brca_archaea_ge10x": 0.999485,
+  "table2_brca_bacteria_ge10x": 0.978432,
+  "table2_brca_ge10_10": 81736,
+  "table2_brca_ge10_100": 45686,
+  "table2_brca_n10": 83476,
+  "table2_brca_n100": 46025,
+  "table2_brca_n_inter": 848,
+  "table2_brca_n_samples": 238,
+  "table2_brca_rate10": 0.979156,
+  "table2_brca_rate100": 0.992634,
+  "table2_brca_viruses_ge10x": 0.997129,
+  "table2_brca_w50_10": 172,
+  "table2_brca_wilcoxon_p": 4.2677530930849587e-41,
+  "table2_hnsc_archaea_ge10x": 0.998638,
+  "table2_hnsc_bacteria_ge10x": 0.924622,
+  "table2_hnsc_ge10_10": 106544,
+  "table2_hnsc_ge10_100": 52689,
+  "table2_hnsc_n10": 114640,
+  "table2_hnsc_n100": 55259,
+  "table2_hnsc_n_inter": 1070,
+  "table2_hnsc_n_samples": 334,
+  "table2_hnsc_rate10": 0.929379,
+  "table2_hnsc_rate100": 0.953492,
+  "table2_hnsc_viruses_ge10x": 0.984993,
+  "table2_hnsc_w50_10": 1190,
+  "table2_hnsc_wilcoxon_p": 8.370960679286944e-57,
+  "v24_n_samples": 13508,
+  "v24_pc1_r2_voom0": 0.091088,
+  "v24_pc1_var": 0.999565,
+  "v24_pc2to24_r2_6batch": 0.999729,
+  "v24_pc2to24_r2_disease": 0.137135,
+  "v24_sb_n_samples": 8347,
+  "v24_sb_pc2to24_r2_tss": 0.904022,
+  "v24_sb_pc2to24_r2_vtf": 0.9997,
+  "v34_n_samples": 12862
 }

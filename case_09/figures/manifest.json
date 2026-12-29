@@ -2,15 +2,21 @@
   {
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
-    "title": "Figure 1 \u00b7 Plain-English Summary: Wilcoxon Fails Under Unequal Tumor-Normal Variance",
-    "caption": "While Wilcoxon controls permutation FDR under balanced shuffles, 58%\u201376% of TCGA non-DEGs have >2\u00d7 tumor-normal variance ratios\u2014where Wilcoxon rejects equal-mean heteroskedastic Negative Binomial nulls at 73.1% (n=50) to 100.0% (n=200), vs. 1.5% for Welch t-test.",
-    "func": "plot_layer1_plain_english"
+    "title": "Figure 1 \u00b7 Plain-English Summary: Exchangeable-Null FDR Control vs. Unequal-Dispersion Estimand Sensitivity",
+    "caption": "Under a matched-distribution exchangeable NB null (20 independent families \u00d7 1,000 genes, rank probability 0.500), Wilcoxon controls family empirical FDR at 0.0%. Under an equal-mean unequal-dispersion NB estimand-sensitivity stress test (disp 0.2 vs 2.0, exact tie-adjusted rank probability 0.658), Wilcoxon rejects 73.1% (n=50) to 100.0% (n=200) of genes at BH<0.05 vs. 1.5% for Welch's raw t-test\u2014reflecting stochastic-equality vs. mean-equality estimands rather than exchangeable-null Type I error.",
+    "func": "plot_layer1_plain_english",
+    "sha256": "29dea67f7330171fb90b222e7d7a9493eae704b5c6cc05704935b64f7c9e050c",
+    "width": 2736,
+    "height": 1054
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_perm_and_pairing.png",
-    "title": "Figure 2 \u00b7 TCGA Permutation Leakage, 100% Unmodeled Donor Pairing & Heteroskedastic Nulls",
-    "caption": "Left: Wilcoxon gives 0.0 mean FP on balanced IQR/random shuffles, but leaks 9.6 mean FP (max 144) under extreme-overlap TCGA-LUAD permutations. Right: All 6 staged TCGA cohorts (N=802) are 100% matched donor pairs analyzed unpaired alongside 4 verified script bugs.",
-    "func": "plot_layer2_perm_and_pairing"
+    "title": "Figure 2 \u00b7 TCGA Permutation Leakage & Evidence-Based Author-Script Taxonomy",
+    "caption": "Left: Wilcoxon yields 0.00 mean FP on balanced TCGA IQR/random shuffles, but leaks 9.60 mean FP on top-15 extreme-overlap TCGA-LUAD permutations; within-patient paired sign-flips give 2.10 mean FP for a Python MOM NB-Log proxy (distinct from R DESeq2/edgeR). Right: Evidence-based classification of 4 audited script checks distinguishes 1 confirmed TCGA real-data NOISeq -s=l discrepancy (L286 vs. -s=n at L308) from 1 documented methodological choice, 1 sensitivity concern, and 1 unresolved plot-filename provenance inconsistency.",
+    "func": "plot_layer2_perm_and_pairing",
+    "sha256": "607edcd640a816669d780de14c279bbd3187ec68d6bc2bb5226f35ae6a458662",
+    "width": 2914,
+    "height": 1174
   }
 ]

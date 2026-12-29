@@ -1,0 +1,2796 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_05",
+  "study": {
+    "title": "Analysis of compositions of microbiomes with bias correction",
+    "citation": "Lin & Peddada, Nature Communications (2020) \u00b7 Negative Control",
+    "doi": "10.1038/s41467-020-17041-7",
+    "pmcid": "PMC7360769",
+    "journal": "Nature Communications",
+    "pub_year": 2020
+  },
+  "verdict": {
+    "final_verdict": "HOLDS",
+    "badge_label": "HOLDS",
+    "mixed_evidence": true,
+    "combination_rule": "Study-level verdict is HOLDS because all four primary methodological, simulation, stress-test, and ordination claims (C1\u2013C4) reproduce from the authors' archive and survive independent Python reimplementation and label-permutation testing. Subordinate caveats (C5\u2013C6) are confined to the illustrative unadjusted Global Gut infant application and do not undermine ANCOM-BC's statistical properties.",
+    "rationale": "Across FrederickHuangLin/ANCOM-BC-Code-Archive and an independent Python ANCOM-BC reimplementation, sampling-fraction residual variance drops to 0.000128 vs 0.178208 for TSS (Fig. 3, N=60), Poisson-Gamma FDR stays at 0.0053 (Bonferroni, power 80.5%) and 0.0496 (matched BH, power 85.3%) vs edgeR 0.2263 and ZIG 0.4602 (N=600), Global Patterns soil FDR is 0.0051 (power 85.1%) vs DESeq2 0.2750, 1,000-taxa CPU runtime is 0.509 min vs 210.74 min for ANCOM (414.1x speedup), independent Python stress tests maintain FDR <= 0.05 under rho=0.5 correlation (0.0022) and 40% unidirectional DA (0.0265), and Fig. 5 NMDS shows no supervised label leakage (real 0.1149 vs permuted null 0.0039). Secondary caveats are limited to illustrative Global Gut infant confounding (B/F ratio attenuates after age/sex/library/run adjustment) and archived infant Euryarchaeota (q=1.00)."
+  },
+  "inputs": [
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/.Rhistory",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "513fbeaf72052d0cb6df7d68e876c54fbfb9d350ac692f05392c69157b1a4f0d",
+      "size_bytes": 23372,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/.Rproj.user/E94C3793/console06/INDEX001",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "size_bytes": 2,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/.Rproj.user/E94C3793/pcs/files-pane.pper",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "ba5d1bd1c95aeda07aa6ec28863b6d09ddfb6322c50759d6db776a6318523c2c",
+      "size_bytes": 202,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/.Rproj.user/E94C3793/pcs/source-pane.pper",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "d3a99880b45660498bf535569917d35e828a53122b48d4bb9d197a21c2cad4c9",
+      "size_bytes": 23,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/.Rproj.user/E94C3793/pcs/windowlayoutstate.pper",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "3239c7dfc0efcad2bc152ea04e2e8599ae368778c80c3c44e8b28d86bb2a4345",
+      "size_bytes": 283,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/.Rproj.user/E94C3793/pcs/workbench-pane.pper",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "e893ce2faff376d2931a3156d40cc72e0cfaece19e9bbfd0db2d54959f97b047",
+      "size_bytes": 57,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/.Rproj.user/E94C3793/rmd-outputs",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "e58b2fb53f644f824eca45b8845046f0f78911019cbfc6529a3f0a77f909d32c",
+      "size_bytes": 552,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/.Rproj.user/E94C3793/saved_source_markers",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "943cf5311c54c71f50cdf4d28d072c70ec8785a4b2b73bcc2000e6f1cf1dfc31",
+      "size_bytes": 27,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/.Rproj.user/shared/notebooks/patch-chunk-names",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/.gitignore",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "2aff592f85e5b8f9162eda24f12962c2fd27dce939cbc75625c82b8c79335d20",
+      "size_bytes": 40,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/LICENSE.txt",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "0db1d226733c902e7975a61aa40c023d45a082222d00b2bba44f36a99a8b88e5",
+      "size_bytes": 1069,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/README.md",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "a4b412baa2fd36934b06266d0ac84f9698fd0a6113a7bde00e0aef5a16e1c11d",
+      "size_bytes": 7070,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/Tables and Figures.Rproj",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "3a81ccc25a62f1a31c7d3404389935ced50831abea5e848408745ad1a1bf6126",
+      "size_bytes": 205,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/global_gut/NIHMS365354-supplement-3.xls",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "e51742e64e132ff654ca83822b353e7b05528c9233c213e6fd9c6e54709dc4db",
+      "size_bytes": 194048,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/global_gut/bss.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "e608ea0b4fc6c132edb9b6f1641f9a399530959df3613f4edfe42c2b237c7c41",
+      "size_bytes": 250,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/global_gut/global_gut_metadata.txt",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "84e0f8232747c256c3fccd152247f4122b35f2fd234764d606ee66a794475b00",
+      "size_bytes": 999334,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/global_gut/global_gut_otu.txt",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "4b3aceb479d763f1a9640a4e4c04e844347c03126bf3171ec4adf22c79a9ae2a",
+      "size_bytes": 27104564,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/global_gut/global_gut_taxonomy.txt",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "bdaf17e8c5656acb00ed5ea4e3aeb8ee34b244132bf46d19738ef5def4350f6d",
+      "size_bytes": 1267844,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/global_gut/ma_us_dr_genus.tsv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "85545aa6c7d56799f051ace565da2c444b5f22b52f82928b3bff7bab2b33cbe5",
+      "size_bytes": 21687,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/global_gut/ma_us_phylum_age18_40.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "5f88c5777f08e140971db78183aa3168c96476bab0ef998b9b644af8b8b8a68b",
+      "size_bytes": 1839,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/global_gut/ma_us_phylum_age2.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "2673dda6fb0f5d1fe173704f48284f8a47ad4aab54c8aa44085fe6e89cff0c83",
+      "size_bytes": 1763,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/global_gut/ma_ven_dr_genus.tsv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "2e6f0c3229fbc20a7124f7c80dde6a8e83e387ff928664cacdbcb31d76928be9",
+      "size_bytes": 28251,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/global_gut/ma_ven_phylum_age18_40.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "8ff7b17b3a0b99b0b4a03a367b5a55dd71cfff35f69af28f24c1fa1d9fb8cd55",
+      "size_bytes": 1871,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/global_gut/ma_ven_phylum_age2.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "77f8291ed66a14e840996c749ecfc8dbe74aced20c6c965c7da7d8d0093ba342",
+      "size_bytes": 2065,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/global_gut/nmds.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "637d02848f5ad398bf63cb02730ce67c6389eb5863b2cddd9e8b8fdaed433107",
+      "size_bytes": 150149,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/global_gut/ven_us_dr_genus.tsv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "42576bb27daebdedbdec70ee049b245f7ad70506b1529bc74083e6318cfd7290",
+      "size_bytes": 28886,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/global_gut/ven_us_phylum_age18_40.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "05abe4f2a35817b0641f02bd97c212541e02eae81ee41963dc9442e2067f41bc",
+      "size_bytes": 1971,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/global_gut/ven_us_phylum_age2.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "6506a4312b4d26dd3b704b3f6b0f48aa1970869627d52722d3a271aaae38445a",
+      "size_bytes": 1746,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_additional/bias_var_em_wls.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "dd566b318eec6f256b619ad94e8279a32557a6483b1bf8d14d6cc46aebe2c1bf",
+      "size_bytes": 21443,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_additional/em_vs_wls.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "7ec4f275ef7ec44b437d9a76c0693bbc0e90fe3ba27cc241772d1f387dc61ae2",
+      "size_bytes": 21531,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_additional/fdr_power_multi_group_ancom_bc.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "3b61b2b1d1ff29623196c7aaebcccd5459d859aca9018b3585fd91db5a6d16a2",
+      "size_bytes": 27616,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_additional/fdr_power_order_ancom_bc.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "06561bfe3477f59534377a526aeac0786b6497e446973528635d069eaadc97fb",
+      "size_bytes": 5559,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_additional/fdr_power_phylum_ancom_bc.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "524f0df5b42b3bb02dc18fd90bce6f79283b9d380042a23b15363c4f780c72d5",
+      "size_bytes": 3095,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_additional/norm_slight.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "30223b3c2b8ccc081b555a5a928172ae78bf303af81d7e100f8014e59662373b",
+      "size_bytes": 27637,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_additional/run_time_sum.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "d8cdc9348153e2c6db068f89077866d3d79111dc4cde6aa05dc686e3e2c4ee9a",
+      "size_bytes": 90,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_high_var/fdr_power_high_var_ancom.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "1abd6555d98ffc327c173f8af89df0a6db7b864dd80471ecb02a4d9df9d0e23a",
+      "size_bytes": 15444,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_high_var/fdr_power_high_var_ancom_bc.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "2e9a04904fc1936f7176ee52eb20ffc7cfa0da7e62ae0edbff4683f28eade9b9",
+      "size_bytes": 13681,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_high_var/fdr_power_high_var_deseq2.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "ee4610bc1f7432777887bbd224814290ef7be0476acc80cc8245fa348ea02adb",
+      "size_bytes": 16156,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_high_var/fdr_power_high_var_edger.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "c99a4503ae937b10306a35e3c4bf0ce3ad3e94ce27877ecff2fba66f33210efb",
+      "size_bytes": 16500,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_high_var/fdr_power_high_var_wilcox_tss.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "8669feb0a52c29aa1cbbdaa0338c012259ed49bf27c07363550682f1aa7e219b",
+      "size_bytes": 16173,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_high_var/fdr_power_high_var_wilcox_un.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "6129191589e106764efe76957107157747f0bd12d038fb0c377ccd8bd2d8273d",
+      "size_bytes": 15408,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_high_var/fdr_power_high_var_zig.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "edfcbac825388c022b6d13b2648d3e21ee0bd372ec146790d3634317e0576455",
+      "size_bytes": 16394,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_high_var/fdr_power_high_var_zilg.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "f3119ff2f508b2eb67f42d96d33a682e990937ffc13895308640c41817671b71",
+      "size_bytes": 10058,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_norm/norm_large.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "05d192ac368f075ad5d68ea30d8271a11255c711c5af31044ace77930f5b6ac1",
+      "size_bytes": 27971,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_norm/norm_moderate.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "d310b36de07836418c4aadb27d6c92315f4f420873029308ed2735d0c297d1b8",
+      "size_bytes": 28316,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_norm/norm_small.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "13b5b6458dd4d21ea1d51c6dfe5b545eaf44caf8c7394d89e6b30eb1458ef139",
+      "size_bytes": 28683,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/large/fdr_power_ancom_bc_bh.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "620409b367dda6a1ca3592412c8c473f6eef5f6ac0572febb98130769bce9d05",
+      "size_bytes": 23776,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/large/fdr_power_ancom_bc_large.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "b9107885e7853598f1ecf0a4f69c75e2659be32dd3af798050d41d38ea49eccb",
+      "size_bytes": 16208,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/large/fdr_power_ancom_large.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "b700d2265a91c722b1582915cb752c1dfc0b9e64c4f85a9b40f8dc7613e3e642",
+      "size_bytes": 16618,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/large/fdr_power_deseq2_large.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "8429f9c8fc39fbb05ac5852d79618bf6dd13cf67bc96258b47150f712e576da9",
+      "size_bytes": 21507,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/large/fdr_power_edger_large.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "786f90381c850ff661179bd1e2a45cb9fb18226b561de809eec53b49bdb52e6c",
+      "size_bytes": 22736,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/large/fdr_power_wilcox_tss_large.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "d7a4f7eae7852a288ff404676c6fa0d59ddeb7e2933316f645da265637c3946c",
+      "size_bytes": 22497,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/large/fdr_power_wilcox_un_large.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "ba6d16e7fa315516c77c8573f59c6a49fb7e3498dc52dd666ac16bf4c2509775",
+      "size_bytes": 19044,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/large/fdr_power_zig_large.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "184175de32ebbbb4b39c27e02e27a9492360ed34b86d625c72411703fa45192c",
+      "size_bytes": 22866,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/large/fdr_power_zilg_large.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "ba721985f4626ef669a07226fa55204cc2ae3632db3cc69755b5c8990f4e0a6c",
+      "size_bytes": 13352,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/mode/fdr_power_ancom_bc_mode.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "1eef344db5dfff952434c9ba43865f5ce097a22b4c112541fa5b4ebd968e2a33",
+      "size_bytes": 15851,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/mode/fdr_power_ancom_mode.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "dd02ab196b935fa81e9c4b59f9c5b1c27d12a5223e9dfce605d9ce414cb4c990",
+      "size_bytes": 17235,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/mode/fdr_power_deseq2_mode.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "4adf00d212da594a28d7a780d4232e1b2ef81213379ba5c5b5293f86a6296dd3",
+      "size_bytes": 22070,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/mode/fdr_power_edger_mode.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "590b9a73c523f3531b94c1657b00ee624e917d94f833ae61699c44d1efb8cc36",
+      "size_bytes": 24097,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/mode/fdr_power_wilcox_tss_mode.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "7c74908c634e34d7d4101252acbe8b8abc8a081e296f3510a81db0646831919b",
+      "size_bytes": 23590,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/mode/fdr_power_wilcox_un_mode.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "1ff4a39f92d9839073f29e0c40eed53b5c7b57a9b4a706e16200e3208273b354",
+      "size_bytes": 19751,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/mode/fdr_power_zig_mode.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "17fcad5f569440e77a6ebf56443c5eff5f62f357f9d82622ddf55140ae82802f",
+      "size_bytes": 23971,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/mode/fdr_power_zilg_mode.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "eac3a6ce674074974ef473fdb7a740783cfa1b933256deafe6784b7530e83ae6",
+      "size_bytes": 14644,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/small/fdr_power_ancom_bc_small.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "e3e61a7d19426121318853ac1635efdeb1c201cc18bdf3d68d9c2f5a42a7331a",
+      "size_bytes": 16338,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/small/fdr_power_ancom_small.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "7bf6904a05c8c156e8ce0c9e41b95248095626a885b370ad00647e521bbec75a",
+      "size_bytes": 18792,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/small/fdr_power_deseq2_small.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "a15b04b10f107e7ee8537422f68de3628df56301ba7951a699c2bc3a2772ee0e",
+      "size_bytes": 20542,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/small/fdr_power_edger_small.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "ff4a1e60b9758f2e652e2380db508717a3ccbb8e260d159deb8a658f7d0edc06",
+      "size_bytes": 24953,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/small/fdr_power_wilcox_tss_small.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "c6a401e303f0c0fc8bcb04fb0d0090614e83ebbcffd61526ac349fbca312d41e",
+      "size_bytes": 24414,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/small/fdr_power_wilcox_un_small.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "adf541fed5c6a39b9e2604af47eb7212fb2493275b12b789c5d8e13c4d61c80b",
+      "size_bytes": 21471,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/small/fdr_power_zig_small.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "911c7388a59ec01b709ea1dae6e8d33c9f063514899d07df2f240ca25153304f",
+      "size_bytes": 25119,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_poi_gam/small/fdr_power_zilg_small.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "db75c11d22a9b271afd54aebee4fe700b4076c70fd2c4bb23f1213e7852882ec",
+      "size_bytes": 15465,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_small_samp/fdr_power_small_samp_ancom.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "e26828bdab57a6a1bd200f4355d1d9ef810592c0c49824fb6e90eb20b20549e4",
+      "size_bytes": 25319,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_small_samp/fdr_power_small_samp_ancom_bc.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "7b5e7180813a05395684bac7a1597183800420972754ca6885eae66b89231a7a",
+      "size_bytes": 26383,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_small_samp/fdr_power_small_samp_deseq2.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "5a0abb466674119e2778769915357d599f488061948653b5d147b97e2b532529",
+      "size_bytes": 20078,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_small_samp/fdr_power_small_samp_edger.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "9260c1e9b26841fd89159c1aee9c0d206f633654ed5a3c317d60222dcfdf19ca",
+      "size_bytes": 25740,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_small_samp/fdr_power_small_samp_wilcox_tss.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "fb9e78f901e4d0a41a7f413689ae538534618a578b8c9a4109a1e3dd7818a5b1",
+      "size_bytes": 17810,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_small_samp/fdr_power_small_samp_wilcox_un.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "e446a18bce95c8a49e52c351ac89a51c4a6685d037b8e1445a87ea8e377573ef",
+      "size_bytes": 14378,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_small_samp/fdr_power_small_samp_zig.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "858c99663ed99115ca591a14ae612e07caa4baa02d179acfd5da067bdf1b5e02",
+      "size_bytes": 24713,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_small_samp/fdr_power_small_samp_zilg.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "7aaed480bd347f04ca4dbd9cb1f1b8713c0a488e410b90705a604fe9169dcb09",
+      "size_bytes": 17873,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_soil/fdr_power_ancom_bc_soil.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "df9b1c6969e6a98b4b68a2c9026eaa161a981df97a2743db568b0c385d2048d4",
+      "size_bytes": 16492,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_soil/fdr_power_ancom_soil.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "a2f0395730d3e244e886fe08f26710aec26eee6f5ba7fa7aa8a0c997edbf0623",
+      "size_bytes": 18254,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_soil/fdr_power_deseq2_soil.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "dc69cf9c82a9da2485decaa34d22c95d9685baf33ba4ea0d1813c8caf1898d17",
+      "size_bytes": 23647,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_soil/fdr_power_edger_soil.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "6d8fb2cb74def5660ab07ea74e71b20ea35b902c72d44e92383427488b8a205b",
+      "size_bytes": 24010,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_soil/fdr_power_wilcox_tss_soil.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "777aa4fed3da994db29a45399994b5a9539fc7a03a4ddb733d10c7c2b0955733",
+      "size_bytes": 23602,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_soil/fdr_power_wilcox_un_soil.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "7d951c9ab14895390a6482b70f648c4ce0947399cc43a57fad05859b7262f384",
+      "size_bytes": 17963,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_soil/fdr_power_zig_soil.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "eb8134f5f5bf55156365ce6bfe9b1d8f6fff2e344649879e26002dd8462f6548",
+      "size_bytes": 23430,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/data/sim_soil/fdr_power_zilg_soil.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "b45ac830e992997a17ceca706f10855ffd9ae72d68afa15e5d66add474e874d4",
+      "size_bytes": 13486,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/demos/ancom_bc_v1.0.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "61b7a5f904f3d65900f05d501567ae731e3b98c1a9d5f59a1d5343e0e83b4acb",
+      "size_bytes": 16336,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/demos/demo.Rmd",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "395d371f5004a1015015b2edfb40514b02bca34e5cc74d313afa0096baa7a9e8",
+      "size_bytes": 2491,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/demos/demo.html",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "5682121e7ad43ac5553db7451e6ce87cc438368a59852594cfca5a690c172aa4",
+      "size_bytes": 641257,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/demos/demo_multi_group.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "f6ff2bdb139bc6bad7dfdfeb61742f9d5a4fdafc4c9fb53eeff869f191620429",
+      "size_bytes": 19472,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/demos/demo_two_group.csv",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "7c4702d909448e45f1e7ef8d23cc275900f00787f838a6bf2ba1d8d88008fc2b",
+      "size_bytes": 13345,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/demos/flowchart.jpg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "04b57f354a54681f79f242e186d2405a3ed3a181e7f1b8b3cf6d0208dd559d4d",
+      "size_bytes": 123482,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 1.jpg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "782274a499fd598d7b0ab20b8e1355ac3651abeb3a1100d3108ee4a5d2c746aa",
+      "size_bytes": 330026,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 1.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "d055cedad9dd373acca05cf33381f5e0519e382fab12004a0c731c4db2382c1a",
+      "size_bytes": 146720,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 1.pptx",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "afd4b5284131cb7f3c9d5b3aa8240f734e414b259b21f95fe05c04261e4dd4c1",
+      "size_bytes": 69261,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 2.docx",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "5234f09b03d1b4f6830c42de6440ae7f5a34da9e2547c05c1a1b0f3f942b716e",
+      "size_bytes": 69037,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 2.jpg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "14e1df696a0bca4ff70649558d1fdad5cbc0b07c75ae9c604aa073edd43c43bd",
+      "size_bytes": 1534835,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 2.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "8fda6e76cd336d3917d6ba1e1ed2c0fc96243a08c007e5564b9b7fce4faeb9ef",
+      "size_bytes": 98926,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 3.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "56c3a261a99c422abc29bf486fc0dc04ac60b86bd8832ec7a67da8fd850c7a53",
+      "size_bytes": 287660,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 3.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "0206e32e680a92f3f0165248966459cfaa76cb49d290df17a6601723d8296b8f",
+      "size_bytes": 12128,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 4.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "4181973deead825a434a2a5e8ac08279e05fc6d6d05cf1f1425f822904d2f386",
+      "size_bytes": 385124,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 4.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "86f4b0847facf7258c5f6a6e5db83deb5de4b29b8853ce98c642aa51076cb40d",
+      "size_bytes": 6407,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 4a.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "7a6b146267e4b69950d08f3f0b4bc9479f8fa87800f55eca57e9410858f552cd",
+      "size_bytes": 197439,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 4a.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "24ecbef8b5abc9eb33d9df12a7b62801dac79f63a08488f8052beff2cbf15eb5",
+      "size_bytes": 5561,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 4b.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "20a9842ead2a4c2be8766b2d1e834227bb0a3b82600cb68d7fccc5233626f157",
+      "size_bytes": 233298,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 4b.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "1959745e84e57ab0dcf32794de4a6238c9828028bb3a63f31bd68139e32989b2",
+      "size_bytes": 5554,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 5.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "fb962342a2ede1760f1e914b4dd63e493b33c2bb6102bcd20c5155f87a8832d9",
+      "size_bytes": 389876,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 5.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "5eefd381b5dcc0032e259c599b56d177b4b7d7b71fc87fecc38f39649e55c9c3",
+      "size_bytes": 17271,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 6.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "c9df3716b96a7e0e52e0849f8894ab4b818cb152eb334f1a2c80d6c7a4948631",
+      "size_bytes": 397590,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 6.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "da23b05903c22c04c827b546f046468fcf3bf41a2a7d23c942b7e2bf24a44bbf",
+      "size_bytes": 9701,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 6a.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "a2980f9fc2916d6c30cdaefc776328db437024d76bcdcab58cfcddfad35711c0",
+      "size_bytes": 320684,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 6a.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "2930062c67efe03669fc273f51264fad3d0ec722a75a3ca176d2c677822ac939",
+      "size_bytes": 9150,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 6b.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "9d638fd70bf043c05fcf418beb2b49add1d94228f7214fbb935556e8d4a4fbe2",
+      "size_bytes": 124468,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure 6b.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "22daf0e94afca46ec19d3de9e99f4af3a8ac24ac0d98a3df8490c795180684ac",
+      "size_bytes": 5278,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S1.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "75fd3a66207f5d06f6cc0a74503f6845147d1be5b2443e6145805e36060fbe8e",
+      "size_bytes": 294474,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S1.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "43572956bdd40ca0d398eecfcf3cf099c3a2d208b6c7391f496c6511fdf700f7",
+      "size_bytes": 12062,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S10.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "6295f19ee2d33e73664d78a622ba1940f7bf48d48a6c47b229aba1faa6864a54",
+      "size_bytes": 372990,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S10.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "2dd6a2c0936ad27a7fd98902eec0347288637eaae0b9ae4aff9e78e2e0d3d643",
+      "size_bytes": 6390,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S10a.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "5544762b517890205f7929e0bd2c3406d9d429f02e5c47eeb01672ef84ca8531",
+      "size_bytes": 198600,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S10a.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "d8510d4ea87c41efd921cddaa5dbe556eddb801e2e40d51e1aca73e786def90a",
+      "size_bytes": 5569,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S10b.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "8c8b6e02c8a4ecccfbd626aa44b4f7fab9c54b03803045a43ce3cf72d3c7a4bb",
+      "size_bytes": 234417,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S10b.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "b52e3f4c91e106da193f2e91a30e85efdf686518eb5f7669f25acf2557b70dd0",
+      "size_bytes": 5554,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S2.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "8e9d9ec0102bb1d91ea36a048215ee8e01ef83222cc45d522a8e46258dc90e64",
+      "size_bytes": 256614,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S2.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "fb35acd032bdbe4aa70f76af853d3f4cceb76e22719afeb236bd0384f17485e3",
+      "size_bytes": 12079,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S3.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "15c94e74957584aa9c95e5480f519c6c985649c65147dad739a0fe11bf275772",
+      "size_bytes": 370358,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S3.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "7bd74c277949be8f7ce6dfe231e0f5288848f2f7dc6baf3f9973eb6b5b8d586e",
+      "size_bytes": 6399,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S3a.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "a8f5bc762095294eaab06297ceb2dd5bea490c820272e128452851fc7a6665a1",
+      "size_bytes": 197705,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S3a.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "027cad8b4e1bebfa65a0f9f2932e5372be111ef6af29a2d52d3b58940f153cef",
+      "size_bytes": 5561,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S3b.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "19d636c786b2f82d6f646b647e851972ecd1e92716c63e1607ee75b2461bc5c2",
+      "size_bytes": 232418,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S3b.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "adb25f09eb6bcf4433cb5140e4becf550d237fc2ac1a41c600c90719e78227d7",
+      "size_bytes": 5572,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S4.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "3fde7169de311ab7e9078e7fad2f4b5114f6e438f48e2c7ded1183cf73161ec8",
+      "size_bytes": 361333,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S4.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "5a68ffa2c1b325aee6f532995acd12ec79aa8fbbb13d0940ff3ed3772d83f5f8",
+      "size_bytes": 6348,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S4a.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "3d4680ef324d1dc86e16dee1276f7d61c4db08b72a46aadd665685933cae9fc0",
+      "size_bytes": 172489,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S4a.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "022d3e70a8fcb4e7f1d68ae0215f55584b4242cddf06dcece15edc40b3a3dde6",
+      "size_bytes": 5516,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S4b.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "52ad8c9b3857aad577eeca32670a5d7bd11675bfc3f882db220790f28d598223",
+      "size_bytes": 246267,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S4b.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "2466b8e5fdb28bc7dae3ac6f31fcc1533f5937748efc7addb705b6887c0a4f36",
+      "size_bytes": 5564,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S5.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "927809451e37c89a5b3d7df6c4b58dbb9217c5ff5d568b7b27613fb9659f9e47",
+      "size_bytes": 390352,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S5.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "cd0e466e375cc9952c83be4ac45ab64136d3f495bb3e2f8a098ad1be9933ea76",
+      "size_bytes": 6417,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S5a.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "0092d94479858a0cc595a9734c15c7b7f92077dd9a675fb466cd7ed1f253226d",
+      "size_bytes": 209372,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S5a.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "f00ca680551f82f7c90959983cf180743845387c19850c8abe2b2beee312e707",
+      "size_bytes": 5570,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S5b.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "73dd3127f5218dd5afeceb062112553d3a04a870371d51a090aa84f8c2422ae6",
+      "size_bytes": 240623,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S5b.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "1aa03737ebe03039979e9f6ad2297cac67f355802b940d0f9664328f2fe70243",
+      "size_bytes": 5565,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S6.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "b4644c27f5583ae65128a2d39e7e204456f25b15ebfecbc1237970c4e839405d",
+      "size_bytes": 320733,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S6.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "da524e4c93a71523381c71c04761a9f24771af61a3471a5e2136e11693dbf31b",
+      "size_bytes": 6408,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S6a.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "3c92250cf5692032ce763e4c658cbb0958fa082ba4ce674ba41a5aaebcb75fea",
+      "size_bytes": 179269,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S6a.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "330091e7e1fe3a94d9f8defbe0828f083493253d01b30a374603deeace35443f",
+      "size_bytes": 5582,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S6b.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "31137fab9728b0bcab50dedd1c93250a8e17cd20619d39b0096cf4a2e4056cb5",
+      "size_bytes": 200554,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S6b.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "435a41a14b16a97f8dc40b04e1ea39ffd8fe7718b6995cefae92190568d43307",
+      "size_bytes": 5560,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S7.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "8deb0349135b1fc11a21a204e1ca747e90774b6af63ba23d3f18e6e9ac72e916",
+      "size_bytes": 320064,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S7.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "9e43aff67fe4c0d66944510883ff0aaa55714f9339b4bcc578af4aab9f7f7232",
+      "size_bytes": 6105,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S7a.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "69f1874f9280b6f10c86b3c7bcb4b503743a412d7f19364de95b07c64a27b768",
+      "size_bytes": 174420,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S7a.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "401c9c7983ac2ff8e246a679d691615ab42bea59e29078be97f14f642c1fa3f3",
+      "size_bytes": 5430,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S7b.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "02253124cdd95051b1b995cb23d5d2395dc46440c0456b40d1498c9afedc4287",
+      "size_bytes": 200313,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S7b.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "70c5bea2323df517860030efde9010677fb7b020bc1df7c1d0ba073be5d7cac8",
+      "size_bytes": 5414,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S8.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "7b4f526a724392d83283fbb05a705d167e466fadd496d587dcf11d9092c4d1c8",
+      "size_bytes": 334019,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S8.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "7dff6165cb7ff1de46e9b6f36add462cb9665923481e5319f45860d46d1f9c7f",
+      "size_bytes": 12262,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S9.jpeg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "0ed36f5bb88527c6fced71c24fc1b261a00c1662fdece447453fde701fe5413d",
+      "size_bytes": 247931,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Figure S9.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "06f4e35df59b7aaa98bf5b3831a19d40f9b65b7e565a61593f6ad5c55c142235",
+      "size_bytes": 7379,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Flowchart_Normalization.docx",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "dde0366513f56db6bd2c71c83e77d664396db75cb65d2b95e24789d50a1da52c",
+      "size_bytes": 30800,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Flowchart_Normalization.jpg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "9676d6697fdd8f9e26e8f6c9b3c13b509a5fcd9e92a6384aa981be174a2fcc48",
+      "size_bytes": 255607,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Flowchart_Normalization.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "1ac4169a533e5c9200d0fe9c9303921ff255bd7e3d21a1852f2fa14d123cc00f",
+      "size_bytes": 103318,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Flowchart_Poi_Gam_Multi_Groups.docx",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "64365cc6c2f3e9c2a9f9ade898c3782a92e9dab5600c5839f6debc52fe154eff",
+      "size_bytes": 34110,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Flowchart_Poi_Gam_Multi_Groups.jpg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "02f04c882b5fb93e31434a835d695e90c437f634c8d6945ab6b24556748f423d",
+      "size_bytes": 313274,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Flowchart_Poi_Gam_Multi_Groups.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "608c7db19f4c257fce1e6fc64159cf06b76eb5a2d5bc055e2c8374e40b1e0554",
+      "size_bytes": 166376,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Flowchart_Poi_Gam_Two_Groups.docx",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "d0d1c7c8590b90fd74eac193929ca770f6050a3ade88c7d098caf5f8eba8a776",
+      "size_bytes": 35260,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Flowchart_Poi_Gam_Two_Groups.jpg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "b91711ffaceed7cc95ebada4bc953ce480844808056085b509d0998dccb4f945",
+      "size_bytes": 311332,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Flowchart_Poi_Gam_Two_Groups.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "6335b7d97ce7f5022d19aeeafb72a7c28e400c0a94986f89c8a19b8fac1a5651",
+      "size_bytes": 163691,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Flowchart_Soil.docx",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "cf8f743f9b30d7020b4a67fd9a47028f81514c2f4ca1c1d8b40da3fafe4a4109",
+      "size_bytes": 34176,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Flowchart_Soil.jpg",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "a662198a1d1c5a1fbc69525cb7adb762fcc5744d77e86d8448cc4aef1072cc72",
+      "size_bytes": 314523,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/figures/Flowchart_Soil.pdf",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "ad8f9447a7971b5076ecc7e4366d39f3d7d9f700429ec24f07db0fc4c00e51cd",
+      "size_bytes": 167184,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/outputs/figure_3_s1_s2_s8.html",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "7ab9945c717114850c18cb4d49b27d9a6e0dad9369fd552050a78521e08d7edf",
+      "size_bytes": 1533830,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/outputs/figure_4_s3_s4.html",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "143609de4d5da60d9b113fb9986004d70217110fe66c2005ac1cb5b9f9817c36",
+      "size_bytes": 2273409,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/outputs/figure_5.html",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "55ee51341a42e4cd7019ec15d47a6ef22803db4da0834d31a387a60e4aae6a97",
+      "size_bytes": 944956,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/outputs/figure_6_table_s1_s2_s3.html",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "14777bbf28d24a1194e1f2b45b01bddc934311ea3094281801e09ccc5c3eeba0",
+      "size_bytes": 1144565,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/outputs/figure_s5.html",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "b5041d5a736cf4bd940e9f57daffef63a92a4d585d7babe4f2fcb17f7c831c3f",
+      "size_bytes": 1213396,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/outputs/figure_s6_s7_table_s4_s5.html",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "c6ab33d6145237b96bd0abb51533f3341d183accca2655be8d53560563dd15d9",
+      "size_bytes": 1593057,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/outputs/figure_s9_table_s6.html",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "067793e5a7e7131f05f9c2ae296a5a8543a50cb0458364828f54815d607ef437",
+      "size_bytes": 827684,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/outputs/run_time_benchmark.html",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "b1c5b0351bb1a67636f5f649183f151fb3f0e68c486f06762a2e6b81bd637af6",
+      "size_bytes": 644823,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/scripts/ancom.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "93c062257fbbde4aa15792c5e67727c2138e4c17e8683654863a813f3b357a3a",
+      "size_bytes": 6813,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/scripts/ancom_bc.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "61b7a5f904f3d65900f05d501567ae731e3b98c1a9d5f59a1d5343e0e83b4acb",
+      "size_bytes": 16336,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/scripts/ancom_simple.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "ec3024679e941181070e341f19906625a4493fe5940431db3d147bd54de36a1a",
+      "size_bytes": 1989,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/scripts/figure_3_s1_s2_s8.Rmd",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "a302d2e8ce2696ab9336022f01bda89f3bf4c902e039d4a475de4c2d883626a1",
+      "size_bytes": 26044,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/scripts/figure_4_s3_s4.Rmd",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "6c80ce8c0c2ef9eb05cb017fbd8e23fcf0aea4dcd5ec6778ae4e35d3fc476b61",
+      "size_bytes": 42744,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/scripts/figure_5.Rmd",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "eb6582538f686275a2baa299d0f1d7be6d38344cad1ab29980e7ce05d92a73fa",
+      "size_bytes": 10253,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/scripts/figure_6_table_s1_s2_s3.Rmd",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "ee34663e4a13c218653432eca18629307dbc3ab4d0f882a6054beff62e6170d3",
+      "size_bytes": 30379,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/scripts/figure_s5.Rmd",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "bb4dac85227bcd4d3fbe5ac989a3d0d9dcf8dcfdaedbe8c6d7fa49aa2134ea07",
+      "size_bytes": 25374,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/scripts/figure_s6_s7_table_s4_s5.Rmd",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "9ad8bf121c84e4152b2f4c9a954bda9b5a8cd8a33c52595f8bb31b1b659b7dd3",
+      "size_bytes": 69948,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/scripts/figure_s9_table_s6.Rmd",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "8aaf892ef2873f7d1ffd87902e1693bf85213747989a18d2fcee5df5d6ada90b",
+      "size_bytes": 10623,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/scripts/run_time_benchmark.Rmd",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "c3bf7061f05e0e6db7402805d36d5760515232650c86b247f17688c207f942a2",
+      "size_bytes": 5830,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/scripts/sim_data_poi_gam_multi_grp.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "1e31485435e9ab85e855ada5460b5ec316518f3fff4d474028d1185fa1f21ccd",
+      "size_bytes": 4186,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/scripts/sim_data_poi_gam_two_grp.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "c9574f8b22d258067774b019d426fad46827243ba5873c79cd886d412293d6e0",
+      "size_bytes": 5549,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/scripts/sim_data_soil.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "24a670c66f09375796d254de5c02fe456beea3cbb59f4d3d572b27a39e857ac8",
+      "size_bytes": 2838,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_additional/bias_var_em_wls.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "ac740765a73d4c941c52cc590d88063590fea4fab81264fb5d28fe809951ae60",
+      "size_bytes": 3672,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_additional/em_vs_wls.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "73d99e55a4e8fd046e001b005b19c14f0c7da3ccc0788141ef1bf7b67f76abab",
+      "size_bytes": 3692,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_additional/multi_group_ancom_bc.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "5afaf5d5048a94240baaa60f4370d3b2813a52d573a46690b3be5a0e7ddc899c",
+      "size_bytes": 3237,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_additional/order_ancom_bc.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "8fce025f401b98a6726b6c3d05f299d24dbde691accc928b5c39e0a9f3bbf25b",
+      "size_bytes": 3901,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_additional/phylum_ancom_bc.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "47eaae7d6bcaf60360933117eda0d3f6a8a87f90c1ab4f9950656d5fc5948ecb",
+      "size_bytes": 3905,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_high_var/sim_ancom.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "c5ef17130d99c875ef00dabdb12133d80de4acc69f12ab8b5041adcf1922ada3",
+      "size_bytes": 3939,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_high_var/sim_ancom_bc.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "6bcba25968150b8d5f1b9133f66be0706644e6b06aadb6755024083758025042",
+      "size_bytes": 3887,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_high_var/sim_deseq2.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "b3f77d291a66f936eeea73d7cb6182abf8da8fc3c25849f928687a5bfd2f29bc",
+      "size_bytes": 4157,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_high_var/sim_edger.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "6ef614b28d35047e7feacf3b9416809d7f946476b92094456d7df4c36968462f",
+      "size_bytes": 3600,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_high_var/sim_wilcox1.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "cda50d406983655bced874709fa96064ff0e207da9a737d8bf2678a374a35e58",
+      "size_bytes": 3203,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_high_var/sim_wilcox2.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "3b4111d3b4045e4be34f6107946bfe08c087bfb9610b1260489e924ce57c6527",
+      "size_bytes": 3278,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_high_var/sim_zig.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "3b66e0adf8eba75f349e1c25dc249238f5cfa546cd99143e89685bb7513ef325",
+      "size_bytes": 3902,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_high_var/sim_zilg.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "201f057b2e9a592dd6fd657c3b80f097eb9015bb60877cbc6fcd36bc7cdf67cb",
+      "size_bytes": 3824,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/large/sim_ancom.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "e40eeb8f9d3ae7eebe3d1133fccf8054a054682c7bbf4005fcc25f3e9444843d",
+      "size_bytes": 3942,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/large/sim_ancom_bc.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "120e559969e0c0e26617be531ea49156c362e43423e4db873a73be15af75ff2f",
+      "size_bytes": 3890,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/large/sim_deseq2.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "656301cec54e8a1059dbef7160eb220b26d3939ec9c47ddc013838faf5798d5c",
+      "size_bytes": 4160,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/large/sim_edger.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "a17e5867f51d2611dbbb7e4dbfc2044d5783300a15b0f375b9208919c4747218",
+      "size_bytes": 3603,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/large/sim_wilcox1.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "0527ec7091eff0b35d28918cdddb21083f6fe920f4e867eeb22186433f076436",
+      "size_bytes": 3206,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/large/sim_wilcox2.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "17a821ed1442d170cd7d9196acf40e2ffc31df8035175a2dcd4050a2c7cbd952",
+      "size_bytes": 3281,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/large/sim_zig.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "051d560ed77670d548002321bb079b04ef7e409102d0792f2b0496387fc82c37",
+      "size_bytes": 3905,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/large/sim_zilg.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "190f9c39d7e2f2f25e259f65e1f6622974c5edc1a8e8657eb9ce2a89aa07eece",
+      "size_bytes": 3827,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/mode/sim_ancom.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "a140eadd03493dd270def5f7709beaf97261d77d88c3ddeb718310e13204c075",
+      "size_bytes": 3942,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/mode/sim_ancom_bc.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "1f2c16af04d5d882aecb727a89e3bf9b4dbf4504fe6993d3d14cb9bb8e7a96be",
+      "size_bytes": 3890,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/mode/sim_deseq2.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "d6edc126ff91aaf42cff9b41ff8d77dd4586c9f78d3140563eec3577e24467d9",
+      "size_bytes": 4160,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/mode/sim_edger.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "c30d3ccc9b65d8accb2ef8a4e6eb2bc567aa56a1d43d172ec88394d728fd3c20",
+      "size_bytes": 3602,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/mode/sim_wilcox1.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "83e2260a9f0adee64b7f8f73b64867fe77afbd31347b7095c64d86293b652ed4",
+      "size_bytes": 3206,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/mode/sim_wilcox2.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "7b5a21d46fa52d89aa11bf2232f36961883a3826c5fde3c6f0f23bc41b397777",
+      "size_bytes": 3281,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/mode/sim_zig.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "194c2e5c3a7d5b69f4cc5f916322967228729c939352ae03f7153699b8130615",
+      "size_bytes": 3905,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/mode/sim_zilg.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "54ee69cfe33ef7dd1dedb85f542d1898180e8272769b7abbcb9223269a3ce949",
+      "size_bytes": 3827,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/small/sim_ancom.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "ccf15beadec84719920a078735c805d8a53d9d409b477d6cd51fc4d85ae63cb7",
+      "size_bytes": 3941,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/small/sim_ancom_bc.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "da5bb8b5417137e4500e7d0e4a9cfefcf1fdbb6ecc09cb61467b0f3f9526e1a7",
+      "size_bytes": 3889,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/small/sim_deseq2.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "acc716307adff6672412b9501157025a47a6fa7e19ada5ba08a9b7d73258f6d9",
+      "size_bytes": 4159,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/small/sim_edger.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "005c54660d469c4225e7e19477a6de5f9c0ca3d8aaa5cfd65f2702229daae4a9",
+      "size_bytes": 3602,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/small/sim_wilcox1.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "9e154c2886416c7551b90784b70539a889b3548dcb2054337aa5d10e0ffbaad7",
+      "size_bytes": 3205,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/small/sim_wilcox2.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "d81238401d9195c13dd3f6adcf15407de214b04e24758d706b60c72e8543779e",
+      "size_bytes": 3280,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/small/sim_zig.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "70a6557f32730236fc31e9d383bde67fb9212c1c0a14dd60a7e5dea8eac672f0",
+      "size_bytes": 3904,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_poi_gam/small/sim_zilg.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "2a614abdff150888b13dbd550cffa4c745f35fc9458c5a3be1d6f27f2953ddc6",
+      "size_bytes": 3826,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_small_samp/sim_ancom.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "0d5c494954dc547af6fd9c49c25e1e0f04653ee34b0aab52262654e64cba6b3c",
+      "size_bytes": 3941,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_small_samp/sim_ancom_bc.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "bf60226f44dda5bd81f881e2657fe0e0b0655e44b9371fb188e587b4644d8f0a",
+      "size_bytes": 3889,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_small_samp/sim_deseq2.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "9e3d42c571e9af356ad7ddd1e063269fb46895935c3fecb7a9e0ee92982b496c",
+      "size_bytes": 4159,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_small_samp/sim_edger.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "c74918c5dfc34fee1a551cef848e91c017cd175ea014a4d46cc67c695dc28a7c",
+      "size_bytes": 3602,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_small_samp/sim_wilcox1.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "8ae51221d9e302c4beeda5a6b7a76f2dabaf17cad8d91148b5482ffa49263a23",
+      "size_bytes": 3205,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_small_samp/sim_wilcox2.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "36646c0ebefd5dc010cbf646350b53d0ef78b944341e38089e07e2a0572d4b07",
+      "size_bytes": 3280,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_small_samp/sim_zig.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "454b86f175a5c65a16a6b2ba8b5eeba24906a22c0db30e768c671e7975a742e8",
+      "size_bytes": 3904,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_small_samp/sim_zilg.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "f2e44a93e72ba78280cc45d4051d94d2f6fa4c239ec7643d3bcf897e005a9ac5",
+      "size_bytes": 3826,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_soil/sim_ancom.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "bd65286f7901b2ad1fe93f93c1788a24bc130b37844f57d820979b68fa8e7516",
+      "size_bytes": 3599,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_soil/sim_ancom_bc.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "f3f272d34cdc684a87ee22345d9e2a42139d28347f2228e564c6fb459b375c46",
+      "size_bytes": 3548,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_soil/sim_deseq2.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "c4fb4c496860242ad4e03332cbdc1672d5541ef8256386c3321ba00e36e8adf9",
+      "size_bytes": 3816,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_soil/sim_edger.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "575c4f79d3b1855bb9bbfc73c3569688b9ab771a7f817477b75f90e18aa2bcea",
+      "size_bytes": 3261,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_soil/sim_wilcox1.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "2b0717f31344771961a4af50cb14872c88bc5ebe61c50457436d9c0646ec1032",
+      "size_bytes": 2860,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_soil/sim_wilcox2.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "51ce73dbd83c46afe9f53e0b32f7259a1bf453e583df3d0cbdf9b7645d01c58c",
+      "size_bytes": 2935,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_soil/sim_zig.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "f06505ce1240b9e9d8824e5c3e08f09c6af86a70d9326bea9106a517b8aec902",
+      "size_bytes": 3561,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/simulations/sim_soil/sim_zilg.R",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "fc108ada36ae753684d7bd1415c6271bbb4ff16b2f09d90f62d008fbbb22ae54",
+      "size_bytes": 3484,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "ANCOM-BC-Code-Archive/tables/Supplementary Table 1.xlsx",
+      "source_url": "https://github.com/FrederickHuangLin/ANCOM-BC-Code-Archive.git",
+      "fetch_mode": "git",
+      "sha256": "95311f0ab04a5c87b5b7aa013ae0f1d4d9a526812d6d24c6a649bfb86e7a241c",
+      "size_bytes": 20996,
+      "git_commit": "2d98940fb0d69c1c256433d6153d18e7db32ba1b",
+      "release": "GitHub ANCOM-BC-Code-Archive (HEAD)"
+    },
+    {
+      "relative_path": "supplements/1_41467_2020_17041_MOESM1_ESM.pdf.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC7360769/list",
+      "fetch_mode": "bioc",
+      "sha256": "3bb2994f9e3e47b5b3231af4ee28b17c328505a31f4a74be6aac6b5174e3d1b2",
+      "size_bytes": 51955,
+      "release": "PMC7360769 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/2_41467_2020_17041_MOESM2_ESM.pdf.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC7360769/list",
+      "fetch_mode": "bioc",
+      "sha256": "5a982f04cb2fe1c250abc1166fd2c1cdcc94198c412033dc71252d9e033dc42d",
+      "size_bytes": 53733,
+      "release": "PMC7360769 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/3_41467_2020_17041_MOESM3_ESM.pdf.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC7360769/list",
+      "fetch_mode": "bioc",
+      "sha256": "1542fcb8292b55f7abfb0cfe1932c1cc4e71dbd0a6b4d6dbf13bb13cd16b5aa3",
+      "size_bytes": 3965,
+      "release": "PMC7360769 NCBI BioC supplementary material"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [
+    {
+      "item": "R/Bioconductor runtime environment for re-executing original R scripts (edgeR, DESeq2, metagenomeSeq, vegan::metaMDS)",
+      "status": "python_only_offline_environment",
+      "impact_on_audit": "Archived R simulation CSVs (N=600) and NMDS coordinates are verified directly, while ANCOM-BC's EM estimator is independently reimplemented from Eq. 33 in pure Python for fresh stress tests and Global Gut phylum DA.",
+      "manual_review_or_reopening_path": "Optionally re-execute Rmd scripts in FrederickHuangLin/ANCOM-BC-Code-Archive inside an R/Bioconductor container."
+    }
+  ],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0001,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "Exact match within 1e-6 on locked Python 3.11 environment; 1e-4 across CPU/BLAS platforms (minor MDS/EM floating-point differences); 1e-3 for 3-decimal prose and KPI display."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_SAMPLING_FRACTION_BIAS",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "In the Fig. 3 large-variability normalization benchmark (N=60), ANCOM-BC reduces centered sampling-fraction residual variance to 0.000128 (between-group separation 0.00348) vs 0.178208 (separation 0.8372) for TSS.",
+      "paper_claim": "ANCOM-BC eliminates sampling-fraction bias with the smallest centered residual variance across normalization methods (Fig. 3).",
+      "paper_or_code_location": "Results / Fig. 3 and ANCOM-BC-Code-Archive/data/sim_norm/norm_large.csv",
+      "input_version": {
+        "source_label": "FrederickHuangLin/ANCOM-BC-Code-Archive",
+        "version_or_commit": "GitHub ANCOM-BC-Code-Archive (HEAD)",
+        "manifest_paths": [
+          "ANCOM-BC-Code-Archive/data/sim_norm/norm_large.csv"
+        ],
+        "file_checksums": {
+          "ANCOM-BC-Code-Archive/data/sim_norm/norm_large.csv": "05d192ac368f075ad5d68ea30d8271a11255c711c5af31044ace77930f5b6ac1"
+        }
+      },
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_normalization_and_simulations",
+      "metric": {
+        "name": "residual_variance",
+        "metric_key": "norm_large_var_ancombc",
+        "value": 0.00012832012178772136,
+        "direction": "lower_is_better",
+        "unit_or_scale": "Sample variance of centered log sampling-fraction residuals",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": "<",
+          "comparator_metric_key": "norm_large_var_tss",
+          "rationale": "ANCOM-BC residual variance (0.000128) is 1,388.8x smaller than TSS residual variance (0.178208)."
+        }
+      },
+      "denominator": {
+        "cohort": "Archived Fig. 3 large-variability sampling-fraction benchmark (norm_large.csv)",
+        "cohort_accounting_key": "norm_large_benchmark",
+        "eligible_n": 60,
+        "evaluated_n": 60,
+        "events": null,
+        "exclusions_or_missing": "None; all 60 simulated samples evaluated."
+      },
+      "uncertainty": {
+        "estimand": "Sample variance (ddof=1) of centered sampling-fraction residuals for ANCOM-BC",
+        "estimate_type": "deterministic_benchmark_summary",
+        "interval_type": "point_summary_comparison",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Deterministic variance calculation on archived N=60 simulation table; no hypothesis test applies.",
+        "paired_split_summary": "ANCOM-BC var=0.000128 (sep=0.003483) vs TSS var=0.178208 (sep=0.8372).",
+        "notes": "1,388.8-fold residual variance reduction relative to TSS."
+      },
+      "limitations": "Evaluates the archived Fig. 3 large-variability simulation table directly.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "ANCOM-BC eliminates sampling-fraction bias with residual variance 0.000128 vs 0.178208 for TSS.",
+      "brief_anchors": [
+        "0.00013",
+        "0.17821",
+        "0.0035"
+      ]
+    },
+    {
+      "claim_id": "C2_SIMULATION_FDR_AND_RUNTIME",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Across 600 Poisson-Gamma runs, ANCOM-BC achieves mean FDR 0.0053 (power 80.5%) under Bonferroni and 0.0496 (power 85.3%) under matched BH vs edgeR 0.2263 and ZIG 0.4602; Global Patterns soil FDR is 0.0051 (power 85.1%) vs DESeq2 0.2750; 1,000-taxa runtime is 0.509 min vs 210.74 min for ANCOM (414.1x speedup).",
+      "paper_claim": "ANCOM-BC controls FDR at or below 5% while maintaining high power in Poisson-Gamma and Global Patterns simulations and runs substantially faster than ANCOM (Fig. 4).",
+      "paper_or_code_location": "Results / Fig. 4, Supp. Fig. 5, Supp. Fig. 10, and data/sim_additional/run_time_sum.csv",
+      "input_version": {
+        "source_label": "FrederickHuangLin/ANCOM-BC-Code-Archive",
+        "version_or_commit": "GitHub ANCOM-BC-Code-Archive (HEAD)",
+        "manifest_paths": [
+          "ANCOM-BC-Code-Archive/data/sim_poi_gam/large/fdr_power_ancom_bc_large.csv",
+          "ANCOM-BC-Code-Archive/data/sim_poi_gam/large/fdr_power_ancom_bc_bh.csv",
+          "ANCOM-BC-Code-Archive/data/sim_poi_gam/large/fdr_power_edger_large.csv",
+          "ANCOM-BC-Code-Archive/data/sim_poi_gam/large/fdr_power_zig_large.csv",
+          "ANCOM-BC-Code-Archive/data/sim_soil/fdr_power_ancom_bc_soil.csv",
+          "ANCOM-BC-Code-Archive/data/sim_soil/fdr_power_deseq2_soil.csv",
+          "ANCOM-BC-Code-Archive/data/sim_additional/run_time_sum.csv"
+        ],
+        "file_checksums": {
+          "ANCOM-BC-Code-Archive/data/sim_poi_gam/large/fdr_power_ancom_bc_large.csv": "b9107885e7853598f1ecf0a4f69c75e2659be32dd3af798050d41d38ea49eccb",
+          "ANCOM-BC-Code-Archive/data/sim_poi_gam/large/fdr_power_ancom_bc_bh.csv": "620409b367dda6a1ca3592412c8c473f6eef5f6ac0572febb98130769bce9d05",
+          "ANCOM-BC-Code-Archive/data/sim_poi_gam/large/fdr_power_edger_large.csv": "786f90381c850ff661179bd1e2a45cb9fb18226b561de809eec53b49bdb52e6c",
+          "ANCOM-BC-Code-Archive/data/sim_poi_gam/large/fdr_power_zig_large.csv": "184175de32ebbbb4b39c27e02e27a9492360ed34b86d625c72411703fa45192c",
+          "ANCOM-BC-Code-Archive/data/sim_soil/fdr_power_ancom_bc_soil.csv": "df9b1c6969e6a98b4b68a2c9026eaa161a981df97a2743db568b0c385d2048d4",
+          "ANCOM-BC-Code-Archive/data/sim_soil/fdr_power_deseq2_soil.csv": "dc69cf9c82a9da2485decaa34d22c95d9685baf33ba4ea0d1813c8caf1898d17",
+          "ANCOM-BC-Code-Archive/data/sim_additional/run_time_sum.csv": "d8cdc9348153e2c6db068f89077866d3d79111dc4cde6aa05dc686e3e2c4ee9a"
+        }
+      },
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_normalization_and_simulations",
+      "metric": {
+        "name": "empirical_fdr",
+        "metric_key": "sim_large_bonf_fdr",
+        "value": 0.005324083844357031,
+        "direction": "lower_is_better",
+        "unit_or_scale": "Mean empirical False Discovery Rate [0, 1]",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": "<=",
+          "threshold": 0.05,
+          "rationale": "Mean empirical FDR (0.0053 Bonferroni; 0.0496 BH) stays at or below the 0.05 nominal target."
+        }
+      },
+      "denominator": {
+        "cohort": "Archived Poisson-Gamma large-variability simulation benchmark (N=600 runs)",
+        "cohort_accounting_key": "sim_poi_gam_large",
+        "eligible_n": 600,
+        "evaluated_n": 600,
+        "events": null,
+        "exclusions_or_missing": "None; all 600 archived Poisson-Gamma runs and 600 Global Patterns soil runs evaluated."
+      },
+      "uncertainty": {
+        "estimand": "Mean empirical FDR across 600 archived Poisson-Gamma simulation replicates",
+        "estimate_type": "simulation_replicate_mean",
+        "interval_type": "multi_benchmark_comparison",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Mean empirical FDR across 600 archived simulation runs; compared against nominal 0.05 threshold.",
+        "paired_split_summary": "Bonf FDR=0.0053 (pwr=0.8052), BH FDR=0.0496 (pwr=0.8532) vs edgeR 0.2263, ZIG 0.4602; Soil FDR=0.0051 (pwr=0.8507) vs DESeq2 0.2750; Runtime 0.509 min vs 210.74 min.",
+        "notes": "Both Bonferroni and matched BH variants remain <= 0.05."
+      },
+      "limitations": "Archived simulation summaries reflect the authors' R benchmark configurations.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "All archived Poisson-Gamma, Global Patterns soil, and CPU runtime benchmarks reproduce accurately.",
+      "brief_anchors": [
+        "0.0053",
+        "0.0496",
+        "0.226",
+        "0.460",
+        "0.51"
+      ]
+    },
+    {
+      "claim_id": "C3_SYNTHETIC_STRESS_TESTS",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "An independent Python reimplementation of ANCOM-BC (m=300 taxa, n=30/group) preserves Bonferroni FDR control under nominal 15% DA (0.0043), equicorrelated taxa rho=0.5 (0.0022), and 40% unidirectional DA (0.0265), breaking down only at an extreme 60% unidirectional shift (0.6240).",
+      "paper_claim": "ANCOM-BC preserves FDR control and bias estimation under synthetic inter-taxon correlation and moderate asymmetric differential abundance.",
+      "paper_or_code_location": "Methods / Eq. 33 (EM bias-correction estimator)",
+      "input_version": {
+        "source_label": "Independent Python synthetic simulation (algorithm matched to ANCOM-BC Eq. 33)",
+        "version_or_commit": "GitHub ANCOM-BC-Code-Archive (HEAD)",
+        "manifest_paths": [
+          "ANCOM-BC-Code-Archive/data/sim_norm/norm_large.csv"
+        ],
+        "file_checksums": {
+          "ANCOM-BC-Code-Archive/data/sim_norm/norm_large.csv": "05d192ac368f075ad5d68ea30d8271a11255c711c5af31044ace77930f5b6ac1"
+        }
+      },
+      "analysis_type": "simulation",
+      "execution_mode": "simulation",
+      "analysis_function": "run_synthetic_stress_tests",
+      "metric": {
+        "name": "empirical_fdr",
+        "metric_key": "stress_rho05_fdr",
+        "value": 0.002173913043478261,
+        "direction": "lower_is_better",
+        "unit_or_scale": "Mean empirical Bonferroni FDR [0, 1] across 10 replicates",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": "<=",
+          "threshold": 0.05,
+          "rationale": "Empirical FDR under equicorrelated taxa rho=0.5 (0.0022) remains well below the 0.05 nominal target."
+        }
+      },
+      "denominator": {
+        "cohort": "Independent Python synthetic stress-test cohort (m=300 taxa, n1=30, n2=30, 10 replicates/scenario)",
+        "cohort_accounting_key": "synthetic_stress_tests",
+        "eligible_n": 60,
+        "evaluated_n": 60,
+        "events": null,
+        "exclusions_or_missing": "None; deterministic NumPy Generator seeds 101-104."
+      },
+      "uncertainty": {
+        "estimand": "Mean empirical Bonferroni FDR under equicorrelated taxa (rho=0.5) across 10 synthetic replicates",
+        "estimate_type": "monte_carlo_simulation_mean",
+        "interval_type": "scenario_stress_summary",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Empirical FDR across 10 synthetic replicates compared against 0.05 nominal target.",
+        "paired_split_summary": "Base FDR=0.004348; rho=0.5 FDR=0.002174; 40% unidirectional DA FDR=0.026496; 60% unidirectional boundary FDR=0.624021.",
+        "notes": "Breakdown at 60% unidirectional DA is theoretically expected once >50% of taxa shift in the same direction."
+      },
+      "limitations": "Extreme 60% unidirectional DA violates the majority-null identifiability assumption as expected.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Fresh Python reimplementation confirms low FDR across nominal, correlated (rho=0.5), and 40% asymmetric settings.",
+      "brief_anchors": [
+        "0.0043",
+        "0.0022",
+        "0.0265",
+        "0.624"
+      ]
+    },
+    {
+      "claim_id": "C4_NMDS_ORDINATION_NO_LEAKAGE",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Recomputing Fig. 5 scaled NMDS BSS/TSS on Malawi vs Venezuela (n=213) reproduces ANCOM-BC=0.2972 vs TSS=0.2019, and a 5-permutation label-shuffling test collapses log-shifted Bray-Curtis BSS/TSS from 0.1149 to 0.0039, ruling out supervised label leakage.",
+      "paper_claim": "ANCOM-BC yields highest scaled between-group separation in Malawi vs Venezuela genus NMDS without supervised label leakage (Fig. 5).",
+      "paper_or_code_location": "Results / Fig. 5 and ANCOM-BC-Code-Archive/data/global_gut/nmds.csv",
+      "input_version": {
+        "source_label": "FrederickHuangLin/ANCOM-BC-Code-Archive (Global Gut)",
+        "version_or_commit": "GitHub ANCOM-BC-Code-Archive (HEAD)",
+        "manifest_paths": [
+          "ANCOM-BC-Code-Archive/data/global_gut/nmds.csv",
+          "ANCOM-BC-Code-Archive/data/global_gut/global_gut_metadata.txt",
+          "ANCOM-BC-Code-Archive/data/global_gut/global_gut_otu.txt",
+          "ANCOM-BC-Code-Archive/data/global_gut/global_gut_taxonomy.txt"
+        ],
+        "file_checksums": {
+          "ANCOM-BC-Code-Archive/data/global_gut/nmds.csv": "637d02848f5ad398bf63cb02730ce67c6389eb5863b2cddd9e8b8fdaed433107",
+          "ANCOM-BC-Code-Archive/data/global_gut/global_gut_metadata.txt": "84e0f8232747c256c3fccd152247f4122b35f2fd234764d606ee66a794475b00",
+          "ANCOM-BC-Code-Archive/data/global_gut/global_gut_otu.txt": "4b3aceb479d763f1a9640a4e4c04e844347c03126bf3171ec4adf22c79a9ae2a",
+          "ANCOM-BC-Code-Archive/data/global_gut/global_gut_taxonomy.txt": "bdaf17e8c5656acb00ed5ea4e3aeb8ee34b244132bf46d19738ef5def4350f6d"
+        }
+      },
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_global_gut_nmds_and_infants",
+      "metric": {
+        "name": "bss_tss_ratio",
+        "metric_key": "nmds_arch_scaled_bss_ancombc",
+        "value": 0.2971733098446779,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Between-group to total sum of squares ratio [0, 1]",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "nmds_arch_scaled_bss_tss",
+          "rationale": "ANCOM-BC scaled BSS/TSS (0.2972) exceeds TSS (0.2019), while null label permutation collapses to 0.0039."
+        }
+      },
+      "denominator": {
+        "cohort": "Global Gut Malawi vs Venezuela genus-level cohort (n=213)",
+        "cohort_accounting_key": "global_gut_nmds_ma_ven",
+        "eligible_n": 213,
+        "evaluated_n": 213,
+        "events": null,
+        "exclusions_or_missing": "Genera with >=90% zeros removed before log-shifted Bray-Curtis NMDS."
+      },
+      "uncertainty": {
+        "estimand": "Scaled NMDS BSS/TSS for ANCOM-BC vs TSS and 5-permutation null label check",
+        "estimate_type": "ordination_separation_and_permutation_null",
+        "interval_type": "null_permutation_benchmark",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "5-permutation null label check on log-shifted Bray-Curtis NMDS (real=0.1149 vs null=0.0039).",
+        "paired_split_summary": "Archived scaled BSS/TSS: ANCOM-BC=0.2972 vs TSS=0.2019; log-shifted Bray-Curtis real=0.1149 vs permuted null=0.0039.",
+        "notes": "Rules out supervised label leakage from ANCOM-BC's group-level bias estimation."
+      },
+      "limitations": "Permutation check uses 5 random label permutations with scikit-learn non-metric MDS as a fast proxy for vegan::metaMDS.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Archived NMDS separation reproduces exactly and null permutation collapses to near zero (0.0039).",
+      "brief_anchors": [
+        "0.2972",
+        "0.2019",
+        "0.1149",
+        "0.0039"
+      ]
+    },
+    {
+      "claim_id": "C5_GLOBAL_GUT_PHYLUM_DA",
+      "claim_role": "subordinate_audit_check",
+      "parent_claim_id": "C2_SIMULATION_FDR_AND_RUNTIME",
+      "headline_statement": "In Global Gut infants (MA vs US, n=97), reimplemented ANCOM-BC phylum LFCs correlate at r=0.9820 with archived CSVs and Verrucomicrobia remains strongly depleted in Malawi after age+sex adjustment (beta=-3.615, p=9.15e-08), while archived infant Euryarchaeota is null (lfc=-0.117, q=1.00).",
+      "paper_claim": "Global Gut phylum DA identifies enriched rural phyla in Malawi and elevated Verrucomicrobia in US (Fig. 6a).",
+      "paper_or_code_location": "Results / Fig. 6a and ANCOM-BC-Code-Archive/data/global_gut/ma_us_phylum_age2.csv",
+      "input_version": {
+        "source_label": "FrederickHuangLin/ANCOM-BC-Code-Archive (Global Gut)",
+        "version_or_commit": "GitHub ANCOM-BC-Code-Archive (HEAD)",
+        "manifest_paths": [
+          "ANCOM-BC-Code-Archive/data/global_gut/ma_us_phylum_age2.csv",
+          "ANCOM-BC-Code-Archive/data/global_gut/global_gut_metadata.txt",
+          "ANCOM-BC-Code-Archive/data/global_gut/global_gut_otu.txt",
+          "ANCOM-BC-Code-Archive/data/global_gut/global_gut_taxonomy.txt"
+        ],
+        "file_checksums": {
+          "ANCOM-BC-Code-Archive/data/global_gut/ma_us_phylum_age2.csv": "2673dda6fb0f5d1fe173704f48284f8a47ad4aab54c8aa44085fe6e89cff0c83",
+          "ANCOM-BC-Code-Archive/data/global_gut/global_gut_metadata.txt": "84e0f8232747c256c3fccd152247f4122b35f2fd234764d606ee66a794475b00",
+          "ANCOM-BC-Code-Archive/data/global_gut/global_gut_otu.txt": "4b3aceb479d763f1a9640a4e4c04e844347c03126bf3171ec4adf22c79a9ae2a",
+          "ANCOM-BC-Code-Archive/data/global_gut/global_gut_taxonomy.txt": "bdaf17e8c5656acb00ed5ea4e3aeb8ee34b244132bf46d19738ef5def4350f6d"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_global_gut_nmds_and_infants",
+      "metric": {
+        "name": "ols_beta_log_abundance",
+        "metric_key": "gg_infants_verruco_adj_b",
+        "value": -3.6148733312179373,
+        "direction": "two_sided_difference",
+        "unit_or_scale": "Age+sex-adjusted log relative abundance difference (MA - US)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": "<",
+          "threshold": 0.0,
+          "rationale": "Verrucomicrobia remains strongly depleted in Malawi vs US infants (beta=-3.615, p=9.15e-08) after age+sex adjustment."
+        }
+      },
+      "denominator": {
+        "cohort": "Global Gut infant stratum (age <= 2, Malawi vs US, n=97)",
+        "cohort_accounting_key": "global_gut_infants_ma_us",
+        "eligible_n": 97,
+        "evaluated_n": 97,
+        "events": null,
+        "exclusions_or_missing": "Restricted to Malawi and US infants with age <= 2 and non-missing metadata."
+      },
+      "uncertainty": {
+        "estimand": "Age+sex-adjusted OLS HC3 coefficient for Verrucomicrobia in MA vs US infants",
+        "estimate_type": "ols_hc3_wald_test",
+        "interval_type": "p_value_significance",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 9.150674624035928e-08,
+        "p_value_metric_key": "gg_infants_verruco_adj_p",
+        "p_test": "HC3 robust OLS Wald test adjusting for log(age) and sex (n=97).",
+        "paired_split_summary": "Phylum LFC correlation r=0.9820; archived infant Euryarchaeota lfc=-0.117 (q=1.00).",
+        "notes": "Minor prose caveat: infant Euryarchaeota is null in the archived infant CSV (significant only in adults). Archived unadjusted ANCOM-BC LFC for Verrucomicrobia in ma_us_phylum_age2.csv is -4.035 (different model/estimand from age+sex-adjusted log-relative-abundance OLS)."
+      },
+      "limitations": "Illustrative real-data application; prose mentions infant Euryarchaeota enrichment whereas archived infant table is null.",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "Headline phylum LFCs correlate at r=0.9820 and Verrucomicrobia survives age+sex adjustment (p=9.15e-08), with a minor caveat for infant Euryarchaeota.",
+      "brief_anchors": [
+        "0.9820",
+        "Verrucomicrobia",
+        "3.615"
+      ]
+    },
+    {
+      "claim_id": "C6_GLOBAL_GUT_INFANT_BF_RATIO",
+      "claim_role": "subordinate_audit_check",
+      "parent_claim_id": "C2_SIMULATION_FDR_AND_RUNTIME",
+      "headline_statement": "In Global Gut infants (n=124, 84 twins), infant age differs across countries (KW p=4.48e-05) and unadjusted log(B/F) differences attenuate to non-significance after adjusting for log(age), sex, library size, and run date (VEN-US +1.583 -> -0.329, p=0.574; MA-US +1.168 -> +0.694, p=0.243).",
+      "paper_claim": "Global Gut Bacteroidetes-to-Firmicutes log-ratio is significantly larger in Malawi and Venezuela infants than US infants (Fig. 6b).",
+      "paper_or_code_location": "Results / Fig. 6b and ANCOM-BC-Code-Archive/data/global_gut/global_gut_metadata.txt",
+      "input_version": {
+        "source_label": "FrederickHuangLin/ANCOM-BC-Code-Archive (Global Gut)",
+        "version_or_commit": "GitHub ANCOM-BC-Code-Archive (HEAD)",
+        "manifest_paths": [
+          "ANCOM-BC-Code-Archive/data/global_gut/global_gut_metadata.txt",
+          "ANCOM-BC-Code-Archive/data/global_gut/global_gut_otu.txt",
+          "ANCOM-BC-Code-Archive/data/global_gut/global_gut_taxonomy.txt"
+        ],
+        "file_checksums": {
+          "ANCOM-BC-Code-Archive/data/global_gut/global_gut_metadata.txt": "84e0f8232747c256c3fccd152247f4122b35f2fd234764d606ee66a794475b00",
+          "ANCOM-BC-Code-Archive/data/global_gut/global_gut_otu.txt": "4b3aceb479d763f1a9640a4e4c04e844347c03126bf3171ec4adf22c79a9ae2a",
+          "ANCOM-BC-Code-Archive/data/global_gut/global_gut_taxonomy.txt": "bdaf17e8c5656acb00ed5ea4e3aeb8ee34b244132bf46d19738ef5def4350f6d"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_global_gut_nmds_and_infants",
+      "metric": {
+        "name": "ols_beta_log_bf_ratio",
+        "metric_key": "gg_infants_bf_ven_us_adj",
+        "value": -0.329114956722027,
+        "direction": "two_sided_difference",
+        "unit_or_scale": "Covariate-adjusted log(B/F) difference (VEN - US)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": "<",
+          "comparator_metric_key": "gg_infants_bf_ven_us_unadj",
+          "rationale": "Adjusting for age, sex, library size, and run date attenuates VEN-US log(B/F) from +1.583 to -0.329 (p=0.574)."
+        }
+      },
+      "denominator": {
+        "cohort": "Global Gut infant stratum (age <= 2, VEN vs US subset n=77 within n=124 across US/MA/VEN; 84 twins overall)",
+        "cohort_accounting_key": "global_gut_infants_ven_us",
+        "eligible_n": 77,
+        "evaluated_n": 77,
+        "events": null,
+        "exclusions_or_missing": "Pairwise VEN-US infant subset (n=77) evaluated within the n=124 infant stratum; MA-US pairwise subset evaluates n=97."
+      },
+      "uncertainty": {
+        "estimand": "Covariate-adjusted HC3 OLS difference in log(B/F) for VEN vs US infants",
+        "estimate_type": "ols_hc3_wald_test",
+        "interval_type": "p_value_significance",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.5738849006261559,
+        "p_value_metric_key": "gg_infants_bf_ven_us_adj_p",
+        "p_test": "HC3 robust OLS Wald test adjusting for log(age), sex, log(library size), and run date.",
+        "paired_split_summary": "VEN-US: unadj +1.583 -> adj -0.329 (p=0.574); MA-US: unadj +1.168 -> adj +0.694 (p=0.243); KW age p=4.48e-05, US rho(age,BF)=0.656.",
+        "notes": "Qualifies the illustrative unadjusted Fig. 6b application without undermining ANCOM-BC's methodological validity."
+      },
+      "limitations": "Illustrative real-data application confounded by within-stratum infant age imbalance and twin clustering.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Covariate adjustment for infant age, sex, library size, and run date attenuates both VEN-US and MA-US infant B/F log-ratio differences to non-significance.",
+      "brief_anchors": [
+        "Bacteroidetes",
+        "Firmicutes",
+        "twin"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_STRESS_CORRELATED_RHO05",
+      "title": "Independent Python ANCOM-BC Stress Test Under Equicorrelated Taxa (rho=0.5)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether ANCOM-BC maintains FDR control when taxa violate the independence assumption via equicorrelation rho=0.5.",
+      "analysis_type": "simulation",
+      "execution_mode": "simulation",
+      "analysis_function": "run_synthetic_stress_tests",
+      "metric_key": "stress_rho05_fdr",
+      "observed_value": 0.002173913043478261,
+      "expected_benchmark": "Empirical FDR <= 0.05",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Confirms ANCOM-BC remains well calibrated (FDR=0.0022) even under substantial inter-taxon correlation.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_05'); import reproduce_audit as ra; print(ra.run_synthetic_stress_tests()['stress_rho05_fdr'])\""
+    },
+    {
+      "challenge_id": "CH2_STRESS_ASYM_BOUNDARY",
+      "title": "Unidirectional Asymmetric DA Boundary Challenge (40% vs 60% All-Up)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests ANCOM-BC's bias-identifiability boundary under 40% (majority null) vs 60% (majority DA) unidirectional shifts.",
+      "analysis_type": "simulation",
+      "execution_mode": "simulation",
+      "analysis_function": "run_synthetic_stress_tests",
+      "metric_key": "stress_asym40_fdr",
+      "observed_value": 0.026496471174838658,
+      "expected_benchmark": "Empirical FDR <= 0.05 at 40% DA; expected breakdown above 50% unidirectional DA",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Holds at 40% unidirectional DA (FDR=0.0265) and breaks down only at 60% unidirectional DA (FDR=0.6240) as theoretically expected.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_05'); import reproduce_audit as ra; print(ra.run_synthetic_stress_tests()['stress_asym40_fdr'])\""
+    },
+    {
+      "challenge_id": "CH3_NMDS_LABEL_PERMUTATION_NULL",
+      "title": "Fig. 5 Global Gut NMDS Null Label-Permutation Leakage Control",
+      "kind": "negative_control",
+      "selection_rationale": "Because ANCOM-BC estimates group-level bias before normalization, permuting country labels tests whether supervised label leakage inflates NMDS BSS/TSS.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_global_gut_nmds_and_infants",
+      "metric_key": "nmds_logshift_null_perm_ancombc",
+      "observed_value": 0.0039429568430802125,
+      "expected_benchmark": "Null permuted BSS/TSS near 0.0 (< 0.02), far below real-label separation (0.1149)",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Permuted null BSS/TSS collapses to 0.0039, ruling out supervised label leakage in Fig. 5.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_05'); import reproduce_audit as ra; print(ra.audit_global_gut_nmds_and_infants()['nmds_logshift_null_perm_ancombc'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_GG_INFANT_BF_AGE_CONFOUNDING",
+      "summary": "In the illustrative Global Gut infant cohort (Fig. 6b, n=124, 84 twins), infant age differs sharply across countries (KW p=4.48e-05) and covariate-adjusted VEN-US log(B/F) attenuates from +1.583 to -0.329 (p=0.574; MA-US +1.168 -> +0.694, p=0.243).",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_global_gut_nmds_and_infants",
+      "metric_key": "gg_infants_bf_ven_us_adj",
+      "observed_value": -0.329114956722027,
+      "how_it_supports_authors_or_temp_criticism": "Documents a transparent real-data confounding caveat in the unadjusted Fig. 6b illustration without invalidating ANCOM-BC's core methodological claims."
+    },
+    {
+      "counterevidence_id": "CE2_GG_INFANT_EURYARCHAEOTA_NULL",
+      "summary": "Archived Global Gut infant MA-US phylum results (ma_us_phylum_age2.csv) show Euryarchaeota lfc=-0.117, q=1.00 (null in infants, significant only in adults), whereas prose groups infants and adults together.",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_global_gut_nmds_and_infants",
+      "metric_key": "gg_infants_eury_arch_q",
+      "observed_value": 1.0,
+      "how_it_supports_authors_or_temp_criticism": "Retains a minor prose-vs-table discrepancy in the illustrative Fig. 6a example while confirming strong overall phylum LFC concordance (r=0.9820) and Verrucomicrobia robustness (p=9.15e-08)."
+    }
+  ],
+  "allowed_metric_keys": [
+    "gg_infants_bf_ma_us_adj",
+    "gg_infants_bf_ma_us_adj_p",
+    "gg_infants_bf_ma_us_unadj",
+    "gg_infants_bf_ma_us_unadj_p",
+    "gg_infants_bf_ven_us_adj",
+    "gg_infants_bf_ven_us_adj_p",
+    "gg_infants_bf_ven_us_unadj",
+    "gg_infants_bf_ven_us_unadj_p",
+    "gg_infants_eury_arch_lfc",
+    "gg_infants_eury_arch_q",
+    "gg_infants_kw_age_p",
+    "gg_infants_n",
+    "gg_infants_phylum_lfc_corr",
+    "gg_infants_twins",
+    "gg_infants_us_spearman_age_bf",
+    "gg_infants_verruco_adj_b",
+    "gg_infants_verruco_adj_p",
+    "nmds_arch_scaled_bss_ancombc",
+    "nmds_arch_scaled_bss_tss",
+    "nmds_logshift_null_perm_ancombc",
+    "nmds_logshift_real_ancombc",
+    "norm_large_sep_ancombc",
+    "norm_large_sep_tss",
+    "norm_large_var_ancombc",
+    "norm_large_var_tss",
+    "runtime_1000_ancom_min",
+    "runtime_1000_ancombc_min",
+    "runtime_1000_speedup_ratio",
+    "sim_large_bh_fdr",
+    "sim_large_bh_pwr",
+    "sim_large_bonf_fdr",
+    "sim_large_bonf_pwr",
+    "sim_large_edger_fdr",
+    "sim_large_zig_fdr",
+    "sim_soil_ancombc_fdr",
+    "sim_soil_ancombc_pwr",
+    "sim_soil_deseq2_fdr",
+    "stress_asym40_fdr",
+    "stress_asym60_fdr",
+    "stress_base_fdr",
+    "stress_rho05_fdr"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "case_id": "case_10",
+  "schema_version": "2.0",
+  "claims": [
+    {
+      "claim_id": "C1_TABLE2_READ_INFLATION",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "paper_location": "Results / Table 2 & Supplementary Tables S8\u2013S10",
+      "exact_claim": "Poore et al. raw Kraken microbial read counts are inflated by >=10-fold for >92% of non-zero sample/genus pairs (>=10 reads) across BLCA, HNSC, and BRCA WGS samples relative to two-pass CHM13-filtered complete-genome KrakenUniq re-analysis.",
+      "analysis_type": "published_summary_recalculation",
+      "dataset": "Poore raw Kraken matrix (17,625 x 1,993) vs Gihawi TableS8/S9/S10 & KrakenUniq DB",
+      "eligible_n": 37258,
+      "events": 36714,
+      "endpoint": "Proportion of BLCA WGS sample-genus pairs (>=10 Poore reads) inflated >=10x over KrakenUniq",
+      "estimator": "Exact pair-level >=10x inflation proportion and paired one-sided Wilcoxon signed-rank test",
+      "reference_group": "Gihawi et al. two-pass CHM13-filtered KrakenUniq re-analyzed read counts",
+      "executed_metric_key": "table2_blca_rate10",
+      "uncertainty": "BLCA 36,714/37,258 = 98.54% (p=1.19e-27), HNSC 92.94% (p=8.37e-57), BRCA 97.92% (p=4.27e-41); DB-verified 1,353 genera BLCA 98.84%",
+      "limitation": "Re-analyzed KrakenUniq counts are audited from Gihawi et al.'s published Tables S8\u2013S10 rather than re-running KrakenUniq on raw TCGA BAM/FASTQ files.",
+      "verdict": "HOLDS",
+      "rationale": "Every Table 2 integer count and percentage reproduces exactly across BLCA, HNSC, and BRCA and persists across all kingdoms and DB-verified genera."
+    },
+    {
+      "claim_id": "C2_ALL_ZERO_VOOM_SNM_CLASSIFICATION",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "paper_location": "Results / Fig. 6 (Voom-SNM normalization leakage on all-zero raw matrix)",
+      "exact_claim": "Voom-SNM normalization injects strong pan-cancer discriminating signals into a strictly all-zero raw count submatrix, yielding high cross-validated cancer classification accuracy even under patient-grouped and single-batch splits.",
+      "analysis_type": "approximate_reimplementation",
+      "dataset": "Poore TCGA Voom-SNM Full matrix strictly all-zero V24 submatrix (N=13,508 PT, 32 cancers)",
+      "eligible_n": 13508,
+      "events": null,
+      "endpoint": "Median one-vs-rest AUROC across 32 cancers under patient-grouped 3-fold CV on all-zero V24",
+      "estimator": "L2-regularized LogisticRegression(class_weight='balanced') with StratifiedGroupKFold(n_splits=3)",
+      "reference_group": "Chance (AUROC 0.50) and 1D pre-SNM voom0 library-size baseline (0.5946)",
+      "executed_metric_key": "clf_m1_v24_med_auc",
+      "uncertainty": "V24 med AUROC 0.8211 (Wilcoxon vs 0.5 p=2.33e-10); V34 0.8619; PC2..PC24 0.8818; single-batch UNC V24 0.7666 (PC2..PC24 0.8591)",
+      "limitation": "Uses staged Voom-SNM Full matrix (V24/V34 proxy submatrices) because the 66-genus MSD Voom-SNM matrix is not staged locally.",
+      "verdict": "HOLDS",
+      "rationale": "Strictly all-zero Voom-SNM submatrices classify 32 cancers at median AUROC 0.8211\u20130.8818, driven by batch/TSS propagation into PC2..PC24 (R^2=0.9997)."
+    },
+    {
+      "claim_id": "C3_THIORHODOSPIRA_AND_NITROSPIRA",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "paper_location": "Results / Fig. 3 & Fig. 4 (Single-genus Voom-SNM examples: Thiorhodospira KICH & Nitrospira LUSC)",
+      "exact_claim": "Single-genus examples show artificial separation of all-zero Thiorhodospira in KICH WGS under Voom-SNM and no raw right-shift for Nitrospira in LUSC.",
+      "analysis_type": "published_summary_recalculation",
+      "dataset": "Poore TCGA raw & Voom-SNM Full matrices (KICH WGS N=84; LUSC PT vs other PT N=13,883)",
+      "eligible_n": 84,
+      "events": 46,
+      "endpoint": "Directional AUROC of all-zero Thiorhodospira in KICH WGS (PT vs STN) on Voom-SNM",
+      "estimator": "Univariate ROC AUROC and two-sided Mann-Whitney U test",
+      "reference_group": "Pre-SNM library-size offset voom0 (AUROC 1.0000) and Nitrospira LUSC raw AUROC (0.8034 vs Voom-SNM 0.7600)",
+      "executed_metric_key": "kich_wgs_thiorhodospira_voom_auc",
+      "uncertainty": "KICH Thiorhodospira Voom-SNM AUROC=0.9949 (pre-SNM voom0=1.0000, p=4.16e-15); Nitrospira LUSC raw AUROC=0.8034 > Voom-SNM 0.7600",
+      "limitation": "Hepandensovirus and Mulikevirus are absent from Voom-SNM Full (MSD matrix unstaged); Nitrospira prose claim of no raw right-shift is contradicted.",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "rationale": "All-zero KICH Thiorhodospira separation replicates (AUROC 0.9949) via pre-SNM library-size offset (1.0000), while Nitrospira already shows a raw right-shift in LUSC (0.8034)."
+    }
+  ]
+}

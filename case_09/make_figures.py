@@ -43,47 +43,59 @@ def load_metrics(path: Path | None = None) -> dict[str, Any]:
 
 
 def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
-    """Layer 1 (Plain-English): Wilcoxon holds under balanced null, yet rejects 73%–100% under unequal variance."""
+    """Layer 1 (Plain-English): Exchangeable-null FDR control vs. unequal-dispersion estimand sensitivity."""
     _apply_style()
-    fig, ax = plt.subplots(figsize=(8.0, 3.2), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(8.2, 3.4), constrained_layout=True)
 
+    rank_p = metrics["het_nb_tie_adj_rank_prob"]
     labels = [
-        "Wilcoxon Rank-Sum (n=200/group)\nEqual-mean heteroskedastic NB null",
-        "Wilcoxon Rank-Sum (n=50/group)\nEqual-mean heteroskedastic NB null",
-        "Welch t-test on Raw Counts (n=50/group)\nSame equal-mean heteroskedastic null",
-        "TCGA-LIHC Non-DEG Variance Ratio > 2×\nPervasive tumor-normal heteroskedasticity",
-        "TCGA-LUAD Non-DEG Variance Ratio > 2×\nPervasive tumor-normal heteroskedasticity",
+        f"Wilcoxon (n=200/grp) · Estimand Stress Test\nEqual-mean NB, disp 0.2 vs 2.0 (rank prob {rank_p:.3f})",
+        f"Wilcoxon (n=50/grp) · Estimand Stress Test\nEqual-mean NB, disp 0.2 vs 2.0 (rank prob {rank_p:.3f})",
+        "Welch Raw t-test (n=50/grp) · Same Stress Test\nTests mean equality under unequal dispersion",
+        "Wilcoxon (n=50/grp) · Exchangeable Null Control\nFamily FDR across 20 fam × 1,000 genes (rank prob 0.500)",
+        "Welch Raw t-test (n=50/grp) · Exchangeable Null\nFamily FDR across 20 fam × 1,000 genes (rank prob 0.500)",
     ]
     vals = [
         metrics["het_nb_n200_wilc_bh05"] * 100,
         metrics["het_nb_n50_wilc_bh05"] * 100,
         metrics["het_nb_n50_welch_raw_bh05"] * 100,
-        metrics["lihc_nondeg_var_ratio_gt2"] * 100,
-        metrics["luad_nondeg_var_ratio_gt2"] * 100,
+        metrics["exch_nb_n50_wilc_family_fdr"] * 100,
+        metrics["exch_nb_n50_welch_raw_family_fdr"] * 100,
     ]
     y = np.arange(len(labels))[::-1]
-    ax.barh(y, vals, color=["#b91c1c", "#dc2626", "#0f766e", "#d97706", "#f59e0b"], height=0.56)
-    ax.axvline(5.0, color="#334155", linestyle="--", linewidth=1.0, label="5% Nominal FDR")
+    ax.barh(y, vals, color=["#b91c1c", "#dc2626", "#0f766e", "#0d9488", "#0284c7"], height=0.56)
+    ax.axvline(5.0, color="#334155", linestyle="--", linewidth=1.0, label="5% Nominal BH-FDR Threshold")
     for yi, v in zip(y, vals):
         ax.text(
-            v + 1.8, yi, f"{v:.1f}%", va="center", fontweight="bold", fontsize=8.8, color="#0f172a",
+            v + 1.8,
+            yi,
+            f"{v:.1f}%",
+            va="center",
+            fontweight="bold",
+            fontsize=8.8,
+            color="#0f172a",
             bbox=dict(facecolor="white", edgecolor="none", pad=1.2),
         )
     ax.set_yticks(y)
-    ax.set_yticklabels(labels, fontsize=8.3)
-    ax.set_xlim(0, 114)
-    ax.set_xlabel("False-Positive Rejection Rate / Fraction of Genes With >2× Variance Ratio (%)")
-    ax.legend(frameon=False, loc="lower right", fontsize=8.4)
+    ax.set_yticklabels(labels, fontsize=8.1)
+    ax.set_xlim(0, 115)
+    ax.set_xlabel("BH < 0.05 Rejection Proportion (Stress Test) or Family Empirical FDR (Exchangeable Null) (%)")
+    ax.legend(frameon=False, loc="lower right", fontsize=8.3)
     return fig
 
 
 def plot_layer2_perm_and_pairing(metrics: dict[str, Any]) -> plt.Figure:
-    """Layer 2 (Methodological): Permutation FDR vs. extreme-overlap leakage & unmodeled donor pairing."""
+    """Layer 2 (Methodological): TCGA permutation regimes & evidence-based author-script taxonomy."""
     _apply_style()
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.8), constrained_layout=True)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.6, 3.8), constrained_layout=True)
 
     # Panel A: Mean FP across TCGA permutation regimes
-    p_labels = ["TCGA IQR/Rand\n(Wilcoxon)", "Example 100g\n(200 Perms)", "LUAD Paired\n(NB-Log Proxy)", "LUAD Extreme\nOverlap (Wilc.)"]
+    p_labels = [
+        "TCGA IQR/Rand\n(Wilcoxon)",
+        "Example 100g\n(200 Perms)",
+        "LUAD Paired\n(Python NB-Log)",
+        "LUAD Extreme\nOverlap (Wilc.)",
+    ]
     p_vals = [
         metrics["tcga_iqr_rand_wilc_mean_fp"],
         metrics["example_wilc_200perm_mean_fp"],
@@ -93,30 +105,52 @@ def plot_layer2_perm_and_pairing(metrics: dict[str, Any]) -> plt.Figure:
     x1 = np.arange(len(p_labels))
     bars = ax1.bar(x1, p_vals, color=["#0f766e", "#0d9488", "#d97706", "#b91c1c"], width=0.52)
     for r, v in zip(bars, p_vals):
-        ax1.text(r.get_x() + r.get_width() / 2, v + 0.25, f"{v:.2f}", ha="center", va="bottom", fontsize=8.3, fontweight="bold")
+        ax1.text(
+            r.get_x() + r.get_width() / 2,
+            v + 0.25,
+            f"{v:.2f}",
+            ha="center",
+            va="bottom",
+            fontsize=8.3,
+            fontweight="bold",
+        )
     ax1.set_xticks(x1)
-    ax1.set_xticklabels(p_labels, fontsize=8.0)
+    ax1.set_xticklabels(p_labels, fontsize=7.9)
     ax1.set_ylim(0, 11.4)
     ax1.set_ylabel("Mean False Positives per Permutation")
     ax1.set_title("A. Permutation FP & Overlap Leakage", fontweight="bold", pad=8)
 
-    # Panel B: Heteroskedastic NB null rejection (Wilcoxon vs Welch Raw)
-    h_labels = ["Wilcoxon\n(n=50/grp)", "Wilcoxon\n(n=200/grp)", "Welch Raw\n(n=50/grp)", "TCGA Paired\nDonors (%)"]
-    h_vals = [
-        metrics["het_nb_n50_wilc_bh05"] * 100,
-        metrics["het_nb_n200_wilc_bh05"] * 100,
-        metrics["het_nb_n50_welch_raw_bh05"] * 100,
-        metrics["tcga_6cohort_prop_paired"] * 100,
+    # Panel B: Evidence-based taxonomy of the 4 audited author-script checks
+    t_labels = [
+        "Confirmed Discrepancy\n(NOISeq -s=l at L286)",
+        "Methodological Choice\n(DESeq2 no filterByExpr)",
+        "Sensitivity Concern\n(edgeR no robust=TRUE)",
+        "Unresolved Provenance\n(1st-3rd vs 1000Perm)",
     ]
-    y2 = np.arange(len(h_labels))[::-1]
-    ax2.barh(y2, h_vals, color=["#dc2626", "#b91c1c", "#0f766e", "#d97706"], height=0.56)
-    for y, v in zip(y2, h_vals):
-        ax2.text(v + 2.0, y, f"{v:.1f}%", va="center", fontsize=8.3, fontweight="bold", bbox=dict(facecolor="white", edgecolor="none", pad=1.0))
+    t_vals = [
+        metrics["confirmed_implementation_discrepancy_count"],
+        metrics["methodological_choice_count"],
+        metrics["sensitivity_concern_count"],
+        metrics["unresolved_provenance_inconsistency_count"],
+    ]
+    y2 = np.arange(len(t_labels))[::-1]
+    ax2.barh(y2, t_vals, color=["#b91c1c", "#0284c7", "#d97706", "#64748b"], height=0.54)
+    for yi, v in zip(y2, t_vals):
+        ax2.text(
+            v + 0.06,
+            yi,
+            f"{int(v)}",
+            va="center",
+            fontsize=8.6,
+            fontweight="bold",
+            bbox=dict(facecolor="white", edgecolor="none", pad=1.0),
+        )
     ax2.set_yticks(y2)
-    ax2.set_yticklabels(h_labels, fontsize=8.2)
-    ax2.set_xlim(0, 118)
-    ax2.set_xlabel("Percentage (%)")
-    ax2.set_title("B. Heteroskedastic Null & 100% Pairing", fontweight="bold", pad=8)
+    ax2.set_yticklabels(t_labels, fontsize=8.0)
+    ax2.set_xlim(0, 1.45)
+    ax2.set_xticks([0, 1])
+    ax2.set_xlabel("Count Among 4 Audited Script Checks")
+    ax2.set_title("B. Author-Script Taxonomy (Not 4 Bugs)", fontweight="bold", pad=8)
     return fig
 
 
@@ -124,15 +158,15 @@ FIGURES: list[dict[str, Any]] = [
     {
         "layer": 1,
         "filename": "fig1_layer1_plain_english.png",
-        "title": "Figure 1 · Plain-English Summary: Wilcoxon Fails Under Unequal Tumor-Normal Variance",
-        "caption": "While Wilcoxon controls permutation FDR under balanced shuffles, 58%–76% of TCGA non-DEGs have >2× tumor-normal variance ratios—where Wilcoxon rejects equal-mean heteroskedastic Negative Binomial nulls at 73.1% (n=50) to 100.0% (n=200), vs. 1.5% for Welch t-test.",
+        "title": "Figure 1 · Plain-English Summary: Exchangeable-Null FDR Control vs. Unequal-Dispersion Estimand Sensitivity",
+        "caption": "Under a matched-distribution exchangeable NB null (20 independent families × 1,000 genes, rank probability 0.500), Wilcoxon controls family empirical FDR at 0.0%. Under an equal-mean unequal-dispersion NB estimand-sensitivity stress test (disp 0.2 vs 2.0, exact tie-adjusted rank probability 0.658), Wilcoxon rejects 73.1% (n=50) to 100.0% (n=200) of genes at BH<0.05 vs. 1.5% for Welch's raw t-test—reflecting stochastic-equality vs. mean-equality estimands rather than exchangeable-null Type I error.",
         "func": "plot_layer1_plain_english",
     },
     {
         "layer": 2,
         "filename": "fig2_layer2_perm_and_pairing.png",
-        "title": "Figure 2 · TCGA Permutation Leakage, 100% Unmodeled Donor Pairing & Heteroskedastic Nulls",
-        "caption": "Left: Wilcoxon gives 0.0 mean FP on balanced IQR/random shuffles, but leaks 9.6 mean FP (max 144) under extreme-overlap TCGA-LUAD permutations. Right: All 6 staged TCGA cohorts (N=802) are 100% matched donor pairs analyzed unpaired alongside 4 verified script bugs.",
+        "title": "Figure 2 · TCGA Permutation Leakage & Evidence-Based Author-Script Taxonomy",
+        "caption": "Left: Wilcoxon yields 0.00 mean FP on balanced TCGA IQR/random shuffles, but leaks 9.60 mean FP on top-15 extreme-overlap TCGA-LUAD permutations; within-patient paired sign-flips give 2.10 mean FP for a Python MOM NB-Log proxy (distinct from R DESeq2/edgeR). Right: Evidence-based classification of 4 audited script checks distinguishes 1 confirmed TCGA real-data NOISeq -s=l discrepancy (L286 vs. -s=n at L308) from 1 documented methodological choice, 1 sensitivity concern, and 1 unresolved plot-filename provenance inconsistency.",
         "func": "plot_layer2_perm_and_pairing",
     },
 ]

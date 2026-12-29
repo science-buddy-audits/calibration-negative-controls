@@ -4,13 +4,19 @@
     "filename": "fig1_layer1_plain_english.png",
     "title": "Figure 1 \u00b7 Plain-English Summary: 14 DA Tools Diverge by Up to 49\u00d7 Across 38 Datasets",
     "caption": "Across 38 16S datasets (9,405 samples), limma voom (TMMwsp) flags 40.5% of ASVs on average unfiltered (edgeR 32.5% filtered), whereas conservative ANCOM-II flags just 0.83% unfiltered and 3.83% filtered.",
-    "func": "plot_layer1_plain_english"
+    "func": "plot_layer1_plain_english",
+    "sha256": "62aa0b195ec306e7b5faa1962e86a074c5c59e08dd0f8c069fd68f5e192493af",
+    "width": 2434,
+    "height": 994
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_overlap_and_null_fdr.png",
-    "title": "Figure 2 \u00b7 Consensus Overlap, BH-FDR Survival & Null-Permutation FDR",
-    "caption": "Left: Prevalence filtering more than doubles >12-tool overlap (17.3% \u2192 38.6%), and 100% of filtered Fig 2B correlations survive BH-FDR. Right: Null-permutation FDR exceeds 5% for edgeR (10.35%) and limma TMM (8.19%), while ANCOM-II stays at 0.006%.",
-    "func": "plot_layer2_overlap_and_null_fdr"
+    "title": "Figure 2 \u00b7 Consensus Overlap, BH-FDR Survival & Fig. 4B Mean % Sig. vs Complete-Null Empirical FDR",
+    "caption": "Left: Prevalence filtering more than doubles >12-tool overlap (17.3% \u2192 38.6%), and 100% of filtered Fig 2B nominal correlations survive BH-FDR. Right: On 800 filtered null runs/tool (8 datasets \u00d7 100 replicates), ANCOM-II averages 0.029% ASVs significant but has 25.1% complete-null empirical FDR (201/800 runs with \u22651 hit), whereas ALDEx2 stays controlled at 0.75% (6/800) and edgeR/LEfSe reach 98.6%/99.9%.",
+    "func": "plot_layer2_overlap_and_null_fdr",
+    "sha256": "2360076bfb30bf0b4adca19076610c639c8fca03d500db3cc5bc965bb00bfa30",
+    "width": 2974,
+    "height": 1234
   }
 ]

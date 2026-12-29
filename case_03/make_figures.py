@@ -45,7 +45,6 @@ def load_metrics(path: Path | None = None) -> dict[str, Any]:
 def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
     """Layer 1 (Plain-English): Longitudinal FDR beats ZIB/CPLM, yet still exceeds 0.05 nominal target."""
     _apply_style()
-    sim = metrics["sim_stats"]
     fig, ax = plt.subplots(figsize=(8.0, 3.2), constrained_layout=True)
 
     labels = [
@@ -56,11 +55,11 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
         "Comparator: CPLM\nMultivariable longitudinal (s010)",
     ]
     vals = [
-        sim["s010_multiv"]["lmt_fdr_mean"],
-        sim["s008_univ1"]["lmt_fdr_mean"],
-        sim["s009_univ2"]["lmt_fdr_mean"],
-        sim["s010_multiv"]["zib_fdr_mean"],
-        sim["s010_multiv"]["cplm_fdr_mean"],
+        metrics["sim_s010_multiv_lmt_fdr_mean"],
+        metrics["sim_s008_univ1_lmt_fdr_mean"],
+        metrics["sim_s009_univ2_lmt_fdr_mean"],
+        metrics["sim_s010_multiv_zib_fdr_mean"],
+        metrics["sim_s010_multiv_cplm_fdr_mean"],
     ]
     y = np.arange(len(labels))[::-1]
     ax.barh(y, vals, color=["#d97706", "#d97706", "#d97706", "#b91c1c", "#991b1b"], height=0.56)
@@ -81,7 +80,6 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
 def plot_layer2_bovatus_and_multiverse(metrics: dict[str, Any]) -> plt.Figure:
     """Layer 2 (Methodological): B. ovatus sign reversal & HMP2 modeling sensitivity."""
     _apply_style()
-    mv = metrics["multiverse"]
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.8), constrained_layout=True)
 
     # Panel A: B. ovatus negative coefficients across all models (paper claimed increase)
@@ -92,7 +90,13 @@ def plot_layer2_bovatus_and_multiverse(metrics: dict[str, Any]) -> plt.Figure:
         "M11 CLR Norm\nUC Dysbiosis",
         "Author R expected_run1\nCD / UC (TSS+AST)",
     ]
-    b_vals = [-2.8847, -1.8112, -1.2004, -0.7566, metrics["bov_r1_cd"]]
+    b_vals = [
+        metrics["hmp2_bovatus_m1_cd_beta"],
+        metrics["hmp2_bovatus_m1_uc_beta"],
+        metrics["hmp2_bovatus_clr_cd_beta"],
+        metrics["hmp2_bovatus_clr_uc_beta"],
+        metrics["bov_r1_cd"],
+    ]
     y1 = np.arange(len(b_labels))[::-1]
     ax1.barh(y1, b_vals, color=["#b91c1c", "#dc2626", "#d97706", "#f59e0b", "#64748b"], height=0.56)
     ax1.axvline(0, color="#334155", linewidth=0.9)
@@ -105,21 +109,21 @@ def plot_layer2_bovatus_and_multiverse(metrics: dict[str, Any]) -> plt.Figure:
     ax1.set_title("A. B. ovatus Sign Reversal Across Models", fontweight="bold", pad=8)
 
     # Panel B: HMP2 Diagnosis Hits (Pooled vs Unpooled BH) across model specs
-    m_keys = ["M1_def_nested_siteSubj", "M6_siteFE_coll", "M8_globalPC", "M11_CLR"]
-    m_lbls = ["M1 Default\n(Nested)", "M6 Site FE\n+ Coll.", "M8 Global\nPC", "M11 CLR\nNorm."]
-    pooled = [mv[k]["diag_pool_q25"] for k in m_keys]
-    unpooled = [mv[k]["diag_unp_q25"] for k in m_keys]
-    x2 = np.arange(len(m_keys))
+    m_slugs = ["m1", "m6", "m8", "m11"]
+    m_lbls = ["M1 Default\n(Site+Subj)", "M6 Site FE\n+ Coll.", "M8 Global\nPC", "M11 CLR\nNorm."]
+    pooled = [metrics[f"mv_{k}_diag_pool_q25"] for k in m_slugs]
+    unpooled = [metrics[f"mv_{k}_diag_unp_q25"] for k in m_slugs]
+    x2 = np.arange(len(m_slugs))
     w = 0.35
     b1 = ax2.bar(x2 - w / 2, pooled, width=w, color="#64748b", label="Pooled BH (fit.R L334)")
     b2 = ax2.bar(x2 + w / 2, unpooled, width=w, color="#0f766e", label="Unpooled BH")
     for r, v in zip(b1, pooled):
-        ax2.text(r.get_x() + r.get_width() / 2, v + 0.9, f"{v}", ha="center", va="bottom", fontsize=8.2, fontweight="bold")
+        ax2.text(r.get_x() + r.get_width() / 2, v + 0.8, f"{v}", ha="center", va="bottom", fontsize=8.2, fontweight="bold")
     for r, v in zip(b2, unpooled):
-        ax2.text(r.get_x() + r.get_width() / 2, v + 0.9, f"{v}", ha="center", va="bottom", fontsize=8.2, fontweight="bold", color="#115e59")
+        ax2.text(r.get_x() + r.get_width() / 2, v + 0.8, f"{v}", ha="center", va="bottom", fontsize=8.2, fontweight="bold", color="#115e59")
     ax2.set_xticks(x2)
     ax2.set_xticklabels(m_lbls, fontsize=8.2)
-    ax2.set_ylim(0, 66)
+    ax2.set_ylim(0, 52)
     ax2.set_ylabel("Significant Diagnosis Hits (q ≤ 0.25)")
     ax2.set_title("B. HMP2 Sensitivity to BH & Spec", fontweight="bold", pad=8)
     ax2.legend(frameon=False, loc="upper center", ncol=2, fontsize=7.6)
@@ -138,7 +142,7 @@ FIGURES: list[dict[str, Any]] = [
         "layer": 2,
         "filename": "fig2_layer2_bovatus_and_multiverse.png",
         "title": "Figure 2 · B. ovatus Sign Reversal & HMP2 Diagnosis Discovery Sensitivity",
-        "caption": "Left: B. ovatus (described in text as increased in UC/CD dysbiosis) is negative across every model including the authors' own R expected_results_run1. Right: HMP2 diagnosis hits drop sharply from pooled to unpooled BH (51 → 28) and under site fixed effects (22 → 6).",
+        "caption": "Left: B. ovatus (described in text as increased in UC/CD dysbiosis) is negative across every model including the authors' own R expected_results_run1. Right: Under the nested site+subject LMM, HMP2 diagnosis hits drop sharply from pooled to unpooled BH (40 → 9) and under site fixed effects (22 → 6).",
         "func": "plot_layer2_bovatus_and_multiverse",
     },
 ]

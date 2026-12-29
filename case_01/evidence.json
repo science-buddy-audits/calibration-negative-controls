@@ -1,0 +1,1438 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_01",
+  "study": {
+    "title": "Meta-analysis of fecal metagenomes reveals global microbial signatures that are specific for colorectal cancer",
+    "citation": "Wirbel et al., Nature Medicine (2019) \u00b7 Negative Control",
+    "doi": "10.1038/s41591-019-0406-6",
+    "pmcid": "PMC7984229",
+    "journal": "Nature Medicine",
+    "pub_year": 2019
+  },
+  "verdict": {
+    "final_verdict": "HOLDS",
+    "badge_label": "HOLDS",
+    "mixed_evidence": false,
+    "combination_rule": "Study-level verdict is HOLDS because every primary empirical claim\u201429/29 core CRC species surviving CLR+covariate OLS and DE exclusion (C1: HOLDS), multi-study species LASSO LOSO AUROC=0.8392 and 3-cohort external validation AUROC=0.8021 (C2: HOLDS), KEGG functional LOSO AUROC=0.8336 (C4: HOLDS), and co-occurrence cluster CMH associations (C6: HOLDS)\u2014reproduces cleanly on the original 8-study cohort (N=768), with only bounded secondary caveats on absolute non-CRC disease FPR (C3: HOLDS_WITH_CAVEATS) and qPCR 16S denominator/RNA censoring (C5: HOLDS_WITH_CAVEATS).",
+    "rationale": "Independent offline replication on the official Zenodo crc_meta release (N=768 across 8 countries: 575 discovery, 193 external validation, 0 cross-study duplicate IDs) confirms 29/29 core CRC markers at FDR<1e-5 (29/29 significant and same-sign under CLR+covariate OLS at N=567 and DE exclusion at N=455), species LASSO LOSO mean AUROC=0.8392 vs 0.7428 study-to-study transfer (+0.0964) and 0.8021 across 3 unseen validation cohorts, KEGG KO LOSO mean AUROC=0.8336 across 7,955 KOs, external control FPR reduction 0.1883 -> 0.0905, DE baiF gDNA qPCR AUROC=0.7815 (p=0.001115; 16S-adjusted OLS p=0.01011), and stratified CMH cluster associations (Porphyromonas-Rectum OR=2.5142, p=0.001132; Clostridiales-Female OR=1.7492, p=0.026868)."
+  },
+  "inputs": [
+    {
+      "relative_path": "crc_meta/.gitignore",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "a6831eca04ad13e2099d9ae74dde0213146a50c8d57a395a90d3966cd40ea9e8",
+      "size_bytes": 84,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/LICENSE",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size_bytes": 35149,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "d7067561ed364038bace9064b2d5344dda72984e4a97f3a14b96da1c8149c584",
+      "size_bytes": 11155,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/data/GMM/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "e86ebe7d479a0021f2be258d654b4af88e0ad1ee2aba0efb21a9351b240084c6",
+      "size_bytes": 115,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/data/KEGG/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "6b2e8982342930afc6bc896889778239b9990b1331aaddac6890834ca1d28ce8",
+      "size_bytes": 117,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/data/eggNOG/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "2985a002e95ce765b750fa7fc44865f560dc90f3231132ead5d47c1d22ae237d",
+      "size_bytes": 119,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/data/genes/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "3a47b9b11db4a0b215d335e4797d12332ec1f07c0033d5040c980b9a0ade282a",
+      "size_bytes": 102,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/data/genus/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "327bc2a7c52000ae647eb766ef7612560133d3ff7080d23fdc929332592343e2",
+      "size_bytes": 123,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/data/label/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "75cb35d0444df240ba2dd365e5b7c926b94106481dea0d63a1f85307fcc76d2d",
+      "size_bytes": 103,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/data/meta/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "f7e17a2a72ba5cdc7b3c308a5441fdee9f076587435bd6b3e36f3b20e932d0a5",
+      "size_bytes": 101,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/data/species/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "6b922dba8633e18a00c5d0b427f332e3b503889c2779cf067de03abb02b4aa78",
+      "size_bytes": 119,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/figures/KEGG/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "181da034f4131e2bd421bcb643c6ded3835842acdd72d4a7008f4934e84e11b4",
+      "size_bytes": 100,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/figures/combined/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "181da034f4131e2bd421bcb643c6ded3835842acdd72d4a7008f4934e84e11b4",
+      "size_bytes": 100,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/figures/eggNOG/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "181da034f4131e2bd421bcb643c6ded3835842acdd72d4a7008f4934e84e11b4",
+      "size_bytes": 100,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/figures/genes/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "181da034f4131e2bd421bcb643c6ded3835842acdd72d4a7008f4934e84e11b4",
+      "size_bytes": 100,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/figures/genus/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "181da034f4131e2bd421bcb643c6ded3835842acdd72d4a7008f4934e84e11b4",
+      "size_bytes": 100,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/figures/revision/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "181da034f4131e2bd421bcb643c6ded3835842acdd72d4a7008f4934e84e11b4",
+      "size_bytes": 100,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/figures/species/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "181da034f4131e2bd421bcb643c6ded3835842acdd72d4a7008f4934e84e11b4",
+      "size_bytes": 100,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/GMM/GMM.hierarchy.v1.07.tsv",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "4e078a92c03a87d5fe94a36c02cc303a8f5328e7004ca744f38e1c296c9dbb87",
+      "size_bytes": 9149,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/GMM/GMM_info.tsv",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "4e078a92c03a87d5fe94a36c02cc303a8f5328e7004ca744f38e1c296c9dbb87",
+      "size_bytes": 9149,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/KEGG/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "bca54162cec006b6580d5b992fd24b1bdafcb908641e89df59780d462f18c765",
+      "size_bytes": 98,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/combined/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "bca54162cec006b6580d5b992fd24b1bdafcb908641e89df59780d462f18c765",
+      "size_bytes": 98,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/eggNOG/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "bca54162cec006b6580d5b992fd24b1bdafcb908641e89df59780d462f18c765",
+      "size_bytes": 98,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hits/bai_hits.tsv",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "b21fc24ac9afc666a5b9b44abb8dfbb3c6ad54cdf2f1475707c6aaabc141e9f1",
+      "size_bytes": 24715,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hits/bft_hits.tsv",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "06364a4613158bb01aa137c66374599f40424535cbeebdc18ff0309f87f49346",
+      "size_bytes": 394,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hits/clb_hits.tsv",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "35a1c96a2798d2ff1ffde60bbd113cad3dc5f3d9f8442f284cf23d52d2fa8182",
+      "size_bytes": 83998,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hits/fada_hits.tsv",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "99d2bb465534dbcd386cc8ff4b786b804e88e44c29da9994ace653b866104081",
+      "size_bytes": 917,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/ClbA.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "6e40643eedbcc03aaf64b3f9bbb1fba95736b5ea49e35212aef852bcab0bd7d3",
+      "size_bytes": 115869,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/ClbB.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "a3f7edb8dcd89186f843741ad4e824a1f9a38c58dc46cafcd75f73dcf6379b16",
+      "size_bytes": 1491806,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/ClbC.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "2766e6eb4d270d94e19d04e668ba5ef97fb32bf3e64fc525e11b1cce1bdb0037",
+      "size_bytes": 403705,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/ClbD.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "65a02d6a8d44d7ea15d1ed9a56c62023972886970b1f250edb085df38de0cb45",
+      "size_bytes": 135400,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/ClbE.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "2c49196b2f9dd3f4f9c6c354bb5d6d9aa91018cb028c2c9f76e257565d913738",
+      "size_bytes": 39144,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/ClbF.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "3bd945c96b01ab40a38629bf2b0ea33967187eea02d1fc048bb2e54590b7c75e",
+      "size_bytes": 175855,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/ClbG.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "14f26d5d4f8ea447a3b94cea77d71cb4ead6912b6ec0625695a4482ef0406a3b",
+      "size_bytes": 197244,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/ClbH.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "6d8ecc9b5fda0ca77574f7119616303198a7f5c6dc923409f6bec581e2d97925",
+      "size_bytes": 744086,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/ClbI.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "539fca8e27afca43d2295967f633a214d893c7f8e03135d1513d6adca1bbc8b6",
+      "size_bytes": 470666,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/ClbJ.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "327aac3b33fbc2397745ce133d61ebe4b188eeeca1cb29685a5b16f73435e238",
+      "size_bytes": 1008206,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/ClbK.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "ccfa983fb76d07538beaf3e63e427619d23ec182b9b0abd473e1d498572b6fe7",
+      "size_bytes": 1002626,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/ClbL.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "da9c2ec24dd71a30c864c9378db1d86a02f0aff76cee37ede74166a1f74f2b8b",
+      "size_bytes": 227469,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/ClbM.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "eae40c3794988a3a75b5527b6178f97b043b05409244baed86919399161e35dd",
+      "size_bytes": 223750,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/ClbN.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "524025d732d8655716b51c7ebbb17126c00f8ae9bdb233891bcccd24d9e643e2",
+      "size_bytes": 677591,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/ClbO.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "629183058a367bfa4c60312271f953494a18d688e4d329fb6df332b7ed7f964b",
+      "size_bytes": 381850,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/ClbP.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "4c4a495ac7635c1fa503f0c388fe0a1d4f7c7efb844e139f54c298aa8ce90005",
+      "size_bytes": 233980,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/ClbQ.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "3c649a11fb62a8873c501bf9cd29e73b1e4de84fbc9d7901e3deccc2ada3a3d2",
+      "size_bytes": 112615,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/FadA.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "ded32a20aa385edeccd7e5d5db19a1fcd1ce09f93664e198d6f3ce5281ce4edb",
+      "size_bytes": 59793,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/baiA.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "21f4bc16200063b5e4c9dcfc26befc58ac5aac181b0500a6f4f5ffd70f9b9bd6",
+      "size_bytes": 116798,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/baiB.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "f80f4e6aba619e1a8bd79a3438fe33fb3ed72ef9581bfba54f0d7dcbe28a0e54",
+      "size_bytes": 240025,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/baiCD.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "ffcd4eaf53c34cf307e331e82e3f46fbd2afbd3176fa3830c562d41ba5c04291",
+      "size_bytes": 298150,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/baiE.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "48c3b66e7e6f8a75eae1e300fa0aea184fd79d0f06efda4dfcbdafadbc0c8449",
+      "size_bytes": 81460,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/baiF.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "fa14a2aeb63f49ffbf2674626bdcce8cd3fa7e5ec5b276558fa64e06cd9cf165",
+      "size_bytes": 199103,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/baiG.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "326c313ad23beb36bfeb375e6235aa17ba0cc8d32b4bcfbffec65cc59771e888",
+      "size_bytes": 222819,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/baiH.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "48514009456d81c49bf4df63fea643f81036c166622b1007ca4548ede7f0bdc9",
+      "size_bytes": 308379,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/baiI.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "ef2ff7063687d359ab354a6076138098dc7516cd40f9b832ac1725bf7b1622d6",
+      "size_bytes": 85644,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/baiJ.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "9389fd53a07c22b51ff8b984548fd89aa1122a723de5d4ec9adde379875b2574",
+      "size_bytes": 262345,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/baiK.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "ab8fe9f5fa1752f3ca06ec93aebd514f85deafce859e6d3938cd58fb8f089986",
+      "size_bytes": 199569,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/baiL.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "a63a5b47153d3b2615afe8a5c8805a67b712596fe446cb4f37dd3aee421b3b6e",
+      "size_bytes": 122845,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/hmms/bft123.hmm",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "fb42ca2686703ae4dc1c78c9991a8d06c32412b9b4db6161eda17825937978ec",
+      "size_bytes": 185622,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genes/ml_results/auroc_values.tsv",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "518d2a992a4850475d07d37c375d4a510ac7467c1b655da3def95694f3fd30a5",
+      "size_bytes": 1293,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/genus/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "bca54162cec006b6580d5b992fd24b1bdafcb908641e89df59780d462f18c765",
+      "size_bytes": 98,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/qPCR/qPCR_values.tsv",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "0a3995008a16d21311294f0c66d5c5cbd6b1e42d4e884eb2e3d35eda202c2138",
+      "size_bytes": 18787,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/files/species/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "bca54162cec006b6580d5b992fd24b1bdafcb908641e89df59780d462f18c765",
+      "size_bytes": 98,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/models/KEGG/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "ca265d26a0beb018777a46aee0f38380d9f357c5dec17052763c300d8e742d43",
+      "size_bytes": 164,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/models/combined/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "956958cba7de4bc946ac56c8549efa8467229215f86f28fb7daee4c37a28fe88",
+      "size_bytes": 142,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/models/eggNOG/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "1d709a78a6ab74954978885a0814fc0d4185c606ed87a10c622f99fc9cc9f011",
+      "size_bytes": 164,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/models/species/README.md",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "0ba1e1216063111f4e7a6db6817726ffa165cda3a4dc92876de6efafce0c0196",
+      "size_bytes": 119,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/parameters.yaml",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "7fb83583f09bfbdfae8bc874dd0d0192d5d5bf2a194c2a3d5cff3c2bbf3da18a",
+      "size_bytes": 1859,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/requirements.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "8c195dac7aad71728a3ba5de937952096f1a09c7928dcf235304f8b7034ae63a",
+      "size_bytes": 297,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/ANCOM_updated.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "c4a12afb18036fc82018cda972b40acf2a8925594d86561ef85da956fccc62ef",
+      "size_bytes": 12776,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/cluster_species.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "52515a335430798328ff458ef6ed45b4aaed6e57ba9efbefe6f3340f6be98d70",
+      "size_bytes": 8305,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/compute_GMMs.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "de8a4438d5de749c00db608e46f3c38be362f57cf1998ad48d88eae79754f91f",
+      "size_bytes": 4450,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/confounder_analysis.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "cd2a7386dfda29402df995c9969f96f705ab62dc5787b6ada062a13febb7a47f",
+      "size_bytes": 7647,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/external_validation_associations.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "3fc70ef61ceaa30e08986f0a79f65ea0911aef53c044a1384acf410cc66a4614",
+      "size_bytes": 6931,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/external_validation_classification.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "02d4dfd67f21a00cb70fcd9284539e967b276f3939cb1a6845f7fd1a5d94a157",
+      "size_bytes": 4916,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/external_validation_cross_classification.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "55cfb5184edc9b6fcdfdbc9a4ed9c14d32d7453956b984041c29b93345a51e31",
+      "size_bytes": 6284,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/external_validation_genes.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "fdbf654f3a038c3bebe01627975f6d93447e51433e66f3b82cb6b4b24f5d4d10",
+      "size_bytes": 3591,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/figure_GMM.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "01042b89068d7d11dd237f2212fc4acf5262c71255d33b06ffb925b8c1e424f0",
+      "size_bytes": 7449,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/figure_a_b_diversity.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "4822434e1a45981863668bdf9ada773a33704ad717f1833d3acb5e13e624fcad",
+      "size_bytes": 7576,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/figure_ancom.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "691d420bad2a7168e3521e4b4189979b027ed1cc068120d5d75c9811f35e3019",
+      "size_bytes": 5257,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/figure_bai_expression.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "ec2f86109dba5c584f50aafa26032ce67fb0c39ce579563ddd03c09394e443a1",
+      "size_bytes": 8555,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/figure_bai_extended.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "6f968ceb6ffc9ce3eef1d81c1b77308b22e7983f12889f1c827cdd57ca3eb070",
+      "size_bytes": 7453,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/figure_fc_explanation.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "9f1a37205ebf87adf197fecec44177d76f5265130f7bf3f8ad98b96807537a6b",
+      "size_bytes": 5234,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/figure_gene_abundance.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "dfc70a5280c958a9bd5f5b1471b9aa9243a99d1f671af869aa486d194a0a393b",
+      "size_bytes": 3741,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/figure_marker_heatmap.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "c4d236fa1968f8e30a41fa47f6d66763e4f1a7fb38583392a110f1691b843c30",
+      "size_bytes": 7970,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/figure_performance.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "0990bb665762e349d81664a71c989153962527ed4c17e6ed5a5fdb747abd47d7",
+      "size_bytes": 6597,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/figure_performance_genes.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "27400e7d990e6a3bcc6791e7a9a917eeeea285ef1c64af6ca54f26064c711d34",
+      "size_bytes": 5170,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/figure_precision_recall.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "ea8f39cf075d6f614b78325a160c42407dc1976503bdd03c9cbf8855dc02cfe4",
+      "size_bytes": 4574,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/figure_prediction_bias.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "238bf2fcc3b15abba02862f8f8d012480e172a28d63ba4a5e6f6e7145718eba8",
+      "size_bytes": 5503,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/figure_weights.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "255dae1a4d85677a97bedc14738b3e7bbb98be1dc1358c5e0b8bfeeaa20ea5fc",
+      "size_bytes": 6462,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/link_GMM_species.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "4c75b55624bc33e0643f4d3e93b6ff69bd3b638383704f8583620ac915e8c864",
+      "size_bytes": 7674,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/marker_analysis.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "bc3d9cf6bbd85000b7adca9beb8c813706f91e1c38aa05f222f5dc21686fa159",
+      "size_bytes": 8325,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/prepare_data.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "75e7a492f7c5fffde9b143e5402eb714671d135555bc5176af7bb1fa32b3682e",
+      "size_bytes": 9136,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/train_models.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "36909621acfc22562ec89deedc9a4987afb4581dbb4b628aea8928c552450f53",
+      "size_bytes": 7163,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/train_models_combination.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "96a2cf309b1a75d0aed13fa439ea8e648b4ec5a5bf646cc5da9b9bbf1c2e4fb3",
+      "size_bytes": 7204,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta/src/utils_cluster_associations.R",
+      "source_url": "https://github.com/zellerlab/crc_meta.git",
+      "fetch_mode": "git",
+      "sha256": "54c419b54411a78037229e8e96a03311767a631a9310a04757326cd13b7c46b3",
+      "size_bytes": 2947,
+      "git_commit": "8c85c6187ffb67e492fd8b61dc84991855e3c2ef",
+      "release": "GitHub crc_meta (HEAD)"
+    },
+    {
+      "relative_path": "crc_meta_data/KEGG_profiles_crc_meta.tsv",
+      "source_url": "https://zenodo.org/api/files/fe65c9e1-6449-48a3-b001-6c394902a512/KEGG_profiles_crc_meta.tsv",
+      "fetch_mode": "http",
+      "sha256": "e5a44213a6d31fd2e3c9c9e9b078e43fd02da82fd120b890f8318be874adf13e",
+      "size_bytes": 53658754,
+      "release": "Wirbel et al. (2019) Zenodo crc_meta"
+    },
+    {
+      "relative_path": "crc_meta_data/meta_all.tsv",
+      "source_url": "https://zenodo.org/api/files/fe65c9e1-6449-48a3-b001-6c394902a512/meta_all.tsv",
+      "fetch_mode": "http",
+      "sha256": "aa6003aa449bcb2efcd81540bd2e7b26b850197032a7fe0c7fad18b837627aaf",
+      "size_bytes": 147694,
+      "release": "Wirbel et al. (2019) Zenodo crc_meta"
+    },
+    {
+      "relative_path": "crc_meta_data/species_profiles_g2_l75_motus2.0.0.tsv",
+      "source_url": "https://zenodo.org/api/files/fe65c9e1-6449-48a3-b001-6c394902a512/species_profiles_g2_l75_motus2.0.0.tsv",
+      "fetch_mode": "http",
+      "sha256": "16c1e65d262302b3f337f5b9c1387b5822b92b7d14b3e2628fa8c18199fa38e6",
+      "size_bytes": 73478613,
+      "release": "Wirbel et al. (2019) Zenodo crc_meta"
+    },
+    {
+      "relative_path": "supplements/1_EMS81948-supplement-Reporting_Summary.pdf.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC7984229/list",
+      "fetch_mode": "bioc",
+      "sha256": "93cd024c2e68a7a00a89f7665661b2f58c4694e73695e17bcd85c3537b207aa9",
+      "size_bytes": 7580,
+      "release": "PMC7984229 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/2_EMS81948-supplement-Supplementary_Information.pdf.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC7984229/list",
+      "fetch_mode": "bioc",
+      "sha256": "c1018e5ca5a5591532c248d8eb269300051c236d70c37a2b7fd1ebc972b39fa3",
+      "size_bytes": 31608,
+      "release": "PMC7984229 NCBI BioC supplementary material"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [
+    {
+      "item": "eggNOG orthologous-group abundance matrix, KO-to-GMM pathway mapping tables, and pan-cohort metagenomic HMM virulence abundance tables (fadA, pks, bai, bft)",
+      "status": "unstaged_external_matrices",
+      "impact_on_audit": "Functional classification is directly replicated on the staged 7,955-KO KEGG matrix (AUROC=0.8336), while eggNOG LOSO, four-category GMM shift, and pan-cohort HMM virulence p-values could not be independently recomputed.",
+      "manual_review_or_reopening_path": "Stage the Zenodo eggNOG matrix, GMM mapping files, and gene-level HMM abundance tables to directly recompute eggNOG LOSO, GMM enrichment, and pan-cohort virulence tests."
+    }
+  ],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0005,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "Deterministic seeded LASSO CV (random_state=42/100) and analytical tests match within 1e-6 on locked Python 3.11; 5e-4 across BLAS/liblinear platforms; 1e-3 for 3-decimal brief display."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_CORE_SPECIES_META",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Blocked-Wilcoxon meta-analysis across 5 discovery cohorts (N=575, 849 filtered species) reproduces exactly 29 core CRC species at FDR < 1e-5 (28 enriched, 1 depleted), with all 29/29 surviving CLR covariate-adjusted OLS (N=567) and DE-cohort exclusion (N=455).",
+      "paper_claim": "Meta-analysis of 5 discovery CRC cohorts identifies 29 core species at FDR < 1e-5 from 849 filtered species, robust to confounders.",
+      "paper_or_code_location": "Results / Fig. 1 (5-cohort discovery univariate meta-analysis) and crc_meta_data/species_profiles_g2_l75_motus2.0.0.tsv",
+      "input_version": {
+        "source_label": "Wirbel et al. (2019) Zenodo crc_meta",
+        "version_or_commit": "Zenodo fe65c9e1-6449-48a3-b001-6c394902a512",
+        "manifest_paths": [
+          "crc_meta_data/meta_all.tsv",
+          "crc_meta_data/species_profiles_g2_l75_motus2.0.0.tsv"
+        ],
+        "file_checksums": {
+          "crc_meta_data/meta_all.tsv": "aa6003aa449bcb2efcd81540bd2e7b26b850197032a7fe0c7fad18b837627aaf",
+          "crc_meta_data/species_profiles_g2_l75_motus2.0.0.tsv": "16c1e65d262302b3f337f5b9c1387b5822b92b7d14b3e2628fa8c18199fa38e6"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_cohort_and_core_species",
+      "metric": {
+        "name": "core_species_count",
+        "metric_key": "n_core_fdr_1e5",
+        "value": 29,
+        "direction": "count_or_proportion",
+        "unit_or_scale": "Count of species with BH-FDR < 1e-5",
+        "paper_reported_value": 29,
+        "direction_check": {
+          "operator": "==",
+          "threshold": 29,
+          "rationale": "Reproduces exact 29 core CRC species at blocked-Wilcoxon BH-FDR < 1e-5."
+        }
+      },
+      "denominator": {
+        "cohort": "5 discovery CRC cohorts (FR-CRC, AT-CRC, CN-CRC, US-CRC, DE-CRC; N=575: 285 CRC, 290 CTR)",
+        "cohort_accounting_key": "discovery_5studies",
+        "eligible_n": 575,
+        "evaluated_n": 575,
+        "events": 285,
+        "exclusions_or_missing": "0 cross-study duplicate External_IDs; CLR covariate-adjusted OLS evaluates N=567 complete cases; DE-excluded check evaluates N=455."
+      },
+      "uncertainty": {
+        "estimand": "Count of filtered species (out of 849) with study/colonoscopy-blocked Wilcoxon BH-FDR < 1e-5",
+        "estimate_type": "blocked_wilcoxon_bh_fdr_count",
+        "interval_type": "multiple_testing_threshold",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 3.02069e-07,
+        "p_value_metric_key": "core29_max_p",
+        "p_test": "Maximum raw blocked-Wilcoxon p-value among the 29 core species (BH-FDR < 1e-5); CLR+covariate OLS max BH-FDR across the 29 species is 4.08e-5.",
+        "paired_split_summary": "87/849 species at FDR < 0.005; 29/29 core species survive CLR+covariate OLS (N=567) and DE exclusion (N=455).",
+        "notes": "28 core species are CRC-enriched and 1 Clostridiales meta-mOTU is CRC-depleted."
+      },
+      "limitations": "Results prose states all 29 core markers were enriched, whereas 1 Clostridiales meta-mOTU is CRC-depleted (consistent with Methods).",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Exact 29 core CRC species reproduce on the 849 filtered species and all 29/29 survive CLR covariate OLS and DE-cohort exclusion.",
+      "brief_anchors": [
+        "29",
+        "849",
+        "567",
+        "455"
+      ]
+    },
+    {
+      "claim_id": "C2_SPECIES_LASSO_GENERALIZATION",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Species LASSO LOSO achieves mean AUROC 0.8392 across 5 discovery cohorts (FR 0.8157, AT 0.8585, CN 0.8624, US 0.7341, DE 0.9253), outperforming study-to-study transfer (0.7428) by +0.0964 and generalizing to 3 unseen validation cohorts (mean AUROC 0.8021).",
+      "paper_claim": "Multi-study species LASSO classifiers generalize across countries in LOSO (improving over single-study transfer) and 3 independent external validation cohorts.",
+      "paper_or_code_location": "Results / Fig. 3a,b & Fig. 5a (Species LASSO LOSO & 3-cohort external validation)",
+      "input_version": {
+        "source_label": "Wirbel et al. (2019) Zenodo crc_meta",
+        "version_or_commit": "Zenodo fe65c9e1-6449-48a3-b001-6c394902a512",
+        "manifest_paths": [
+          "crc_meta_data/meta_all.tsv",
+          "crc_meta_data/species_profiles_g2_l75_motus2.0.0.tsv"
+        ],
+        "file_checksums": {
+          "crc_meta_data/meta_all.tsv": "aa6003aa449bcb2efcd81540bd2e7b26b850197032a7fe0c7fad18b837627aaf",
+          "crc_meta_data/species_profiles_g2_l75_motus2.0.0.tsv": "16c1e65d262302b3f337f5b9c1387b5822b92b7d14b3e2628fa8c18199fa38e6"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_species_lasso_and_specificity",
+      "metric": {
+        "name": "auroc",
+        "metric_key": "species_loso_mean_auc",
+        "value": 0.8392,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Mean ROC AUROC [0, 1] across 5 discovery LOSO folds",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "species_transfer_mean_auc",
+          "rationale": "Multi-study LOSO mean AUROC (0.8392) exceeds single-study transfer baseline (0.7428) by +0.0964."
+        }
+      },
+      "denominator": {
+        "cohort": "5 discovery cohorts (N=575: 285 CRC, 290 CTR) plus 3 unseen validation cohorts (N=193: 101 CRC, 92 CTR)",
+        "cohort_accounting_key": "discovery_5studies",
+        "eligible_n": 575,
+        "evaluated_n": 575,
+        "events": 285,
+        "exclusions_or_missing": "All 575 discovery and 193 external validation samples evaluated with 0 cross-study duplicates."
+      },
+      "uncertainty": {
+        "estimand": "Mean leave-one-study-out AUROC across 5 discovery cohorts (0.8392) and 3 unseen external cohorts (0.8021)",
+        "estimate_type": "cross_study_loso_and_external_validation",
+        "interval_type": "per_study_point_estimates",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "No formal hypothesis test attached to mean 5-study LOSO AUROC; auxiliary stage subgroup Mann-Whitney U test (late vs early CRC, 0.8732 vs 0.8054) gives p=0.04803.",
+        "paired_split_summary": "LOSO: FR=0.8157, AT=0.8585, CN=0.8624, US=0.7341, DE=0.9253; External: IT-CRC=0.8089, IT-CRC-2=0.7768, JP-CRC=0.8206.",
+        "notes": "Deterministic 10-fold CV (random_state=42) with 3-fold inner AP tuning (random_state=100). Auxiliary stage subgroup test: early-stage (I/II) AUROC=0.8054 vs late-stage (III/IV) AUROC=0.8732 (Mann-Whitney U p=0.04803)."
+      },
+      "limitations": "Python scikit-learn liblinear LASSO reproduces SIAMCAT preprocessing and tuning protocol rather than calling the R SIAMCAT package directly.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "LOSO mean AUROC (0.8392) strongly exceeds single-study transfer (0.7428) and transfers cleanly to 3 unseen cohorts (0.8021).",
+      "brief_anchors": [
+        "0.8392",
+        "0.7428",
+        "0.8021",
+        "0.7341",
+        "0.9253"
+      ]
+    },
+    {
+      "claim_id": "C3_EXTERNAL_DISEASE_SPECIFICITY",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Multi-study LOSO pooling halves external healthy control FPR from 0.1883 to 0.0905 (n=409) and reduces non-CRC disease FPR from 0.2632 to 0.2052 (n=310), though absolute non-CRC disease FPR exceeds the reported 0.09-0.13 range with residual elevation in CD (AUROC 0.6838) and CN-T2D (0.6109).",
+      "paper_claim": "Multi-study LOSO models improve disease specificity over single-study models on external healthy controls and non-CRC disease cohorts (T2D, PD, UC, CD).",
+      "paper_or_code_location": "Results / Fig. 3c (Cross-disease specificity on external non-CRC cohorts)",
+      "input_version": {
+        "source_label": "Wirbel et al. (2019) Zenodo crc_meta",
+        "version_or_commit": "Zenodo fe65c9e1-6449-48a3-b001-6c394902a512",
+        "manifest_paths": [
+          "crc_meta_data/meta_all.tsv",
+          "crc_meta_data/species_profiles_g2_l75_motus2.0.0.tsv"
+        ],
+        "file_checksums": {
+          "crc_meta_data/meta_all.tsv": "aa6003aa449bcb2efcd81540bd2e7b26b850197032a7fe0c7fad18b837627aaf",
+          "crc_meta_data/species_profiles_g2_l75_motus2.0.0.tsv": "16c1e65d262302b3f337f5b9c1387b5822b92b7d14b3e2628fa8c18199fa38e6"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_species_lasso_and_specificity",
+      "metric": {
+        "name": "false_positive_rate",
+        "metric_key": "ext_ctr_fpr_loso",
+        "value": 0.0905,
+        "direction": "lower_is_better",
+        "unit_or_scale": "Mean external healthy control FPR [0, 1] at training OOF CTR FPR=0.10",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": "<",
+          "comparator_metric_key": "ext_ctr_fpr_single",
+          "rationale": "LOSO external control FPR (0.0905) is substantially lower than single-study FPR (0.1883)."
+        }
+      },
+      "denominator": {
+        "cohort": "External healthy controls from 5 non-CRC studies (n=409); non-CRC disease cohorts evaluate n=310 (T2D, PD, UC, CD)",
+        "cohort_accounting_key": "external_noncrc_controls",
+        "eligible_n": 409,
+        "evaluated_n": 409,
+        "events": 0,
+        "exclusions_or_missing": "Restricted to external samples present in species_profiles with non-missing values across the 849 filtered species."
+      },
+      "uncertainty": {
+        "estimand": "Mean external healthy control FPR across 5 LOSO models vs 5 single-study models",
+        "estimate_type": "cross_cohort_fpr_and_within_cohort_auroc",
+        "interval_type": "per_study_point_estimates",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "No formal hypothesis test attached to mean external healthy control FPR; auxiliary subgroup Mann-Whitney U tests give US-HMP CD vs controls AUROC=0.6838 (p=0.00902) and CN-T2D AUROC=0.6109 (p=0.00095).",
+        "paired_split_summary": "External CTR FPR: 0.1883 -> 0.0905 (n=409); External non-CRC disease FPR: 0.2632 -> 0.2052 (n=310).",
+        "notes": "Confirms directional specificity gain from multi-study pooling while documenting residual CD (AUROC=0.6838, p=0.00902) and CN-T2D (AUROC=0.6109, p=0.00095) score elevation."
+      },
+      "limitations": "While LOSO reduces FPR relative to single-study models in both controls and non-CRC diseases, absolute non-CRC disease FPR (0.2052) exceeds the paper's 0.09-0.13 range with residual score elevation in CD and CN-T2D.",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "Multi-study pooling halves external control FPR (18.8% -> 9.1%) and reduces non-CRC disease FPR (26.3% -> 20.5%), though absolute non-CRC disease FPR remains above 0.13.",
+      "brief_anchors": [
+        "0.1883",
+        "0.0905",
+        "0.2632",
+        "0.2052"
+      ]
+    },
+    {
+      "claim_id": "C4_KEGG_FUNCTIONAL_LOSO",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Functional KEGG KO LASSO LOSO across 7,955 filtered KOs achieves mean AUROC 0.8336 across the 5 discovery cohorts (N=575), matching taxonomic species LOSO (0.8392).",
+      "paper_claim": "Functional metagenomic profiles (KEGG orthologous groups) achieve high cross-study CRC classification accuracy in LOSO matching taxonomic models.",
+      "paper_or_code_location": "Results / Extended Data Fig. 8 (Functional metagenomic KEGG KO classification) and crc_meta_data/KEGG_profiles_crc_meta.tsv",
+      "input_version": {
+        "source_label": "Wirbel et al. (2019) Zenodo crc_meta",
+        "version_or_commit": "Zenodo fe65c9e1-6449-48a3-b001-6c394902a512",
+        "manifest_paths": [
+          "crc_meta_data/meta_all.tsv",
+          "crc_meta_data/KEGG_profiles_crc_meta.tsv"
+        ],
+        "file_checksums": {
+          "crc_meta_data/meta_all.tsv": "aa6003aa449bcb2efcd81540bd2e7b26b850197032a7fe0c7fad18b837627aaf",
+          "crc_meta_data/KEGG_profiles_crc_meta.tsv": "e5a44213a6d31fd2e3c9c9e9b078e43fd02da82fd120b890f8318be874adf13e"
+        }
+      },
+      "analysis_type": "approximate_reimplementation",
+      "execution_mode": "approximation",
+      "analysis_function": "audit_kegg_functional_loso",
+      "metric": {
+        "name": "auroc",
+        "metric_key": "kegg_loso_mean_auc",
+        "value": 0.8336,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Mean ROC AUROC [0, 1] across 5 discovery LOSO folds",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">=",
+          "threshold": 0.8,
+          "rationale": "KEGG KO LOSO mean AUROC (0.8336) exceeds 0.80 and matches species-level LOSO (0.8392)."
+        }
+      },
+      "denominator": {
+        "cohort": "5 discovery cohorts (N=575: 285 CRC, 290 CTR) across 7,955 filtered KEGG KOs",
+        "cohort_accounting_key": "discovery_5studies",
+        "eligible_n": 575,
+        "evaluated_n": 575,
+        "events": 285,
+        "exclusions_or_missing": "KEGG KOs filtered to max > 1e-6 in >= 3 discovery studies (7,955 KOs); nested top-1,600 AUC selection inside CV."
+      },
+      "uncertainty": {
+        "estimand": "Mean KEGG KO LOSO AUROC across 5 discovery studies (0.8336)",
+        "estimate_type": "cross_study_loso",
+        "interval_type": "per_study_point_estimates",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Deterministic 5-fold LOSO CV with nested top-1,600 feature selection and fixed C=0.2; no formal p-value computed.",
+        "paired_split_summary": "Mean KEGG LOSO AUROC = 0.8336 across 5 discovery cohorts (N=575), closely matching species LOSO (0.8392).",
+        "notes": "eggNOG and KO-to-GMM mapping tables were not staged in DATA_DIR."
+      },
+      "limitations": "eggNOG abundance matrices, KO-to-GMM mappings, and pan-cohort HMM virulence abundance matrices were not staged in DATA_DIR.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "KEGG KO LOSO reproduces high cross-study CRC accuracy (AUROC=0.8336), matching species-level LOSO (0.8392).",
+      "brief_anchors": [
+        "0.8336",
+        "7,955"
+      ]
+    },
+    {
+      "claim_id": "C5_BAIF_QPCR_VALIDATION",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "DE cohort baiF gDNA qPCR delta-Ct replicates CRC discrimination (N=47, AUROC=0.7815, two-sided p=0.001115; 16S-adjusted OLS p=0.01011), while raw 16S shifts (p=8.019e-6) and fecal RNA is borderline with 17/47 right-censored samples (two-sided p=0.09976).",
+      "paper_claim": "DE cohort baiF qPCR validates elevated genomic abundance (AUROC=0.77, P=0.001) and elevated RNA expression in CRC.",
+      "paper_or_code_location": "Results / Fig. 4e,f & Extended Data Fig. 9 and crc_meta/files/qPCR/qPCR_values.tsv",
+      "input_version": {
+        "source_label": "zellerlab/crc_meta GitHub repository",
+        "version_or_commit": "GitHub crc_meta (HEAD)",
+        "manifest_paths": [
+          "crc_meta/files/qPCR/qPCR_values.tsv",
+          "crc_meta_data/meta_all.tsv"
+        ],
+        "file_checksums": {
+          "crc_meta/files/qPCR/qPCR_values.tsv": "0a3995008a16d21311294f0c66d5c5cbd6b1e42d4e884eb2e3d35eda202c2138",
+          "crc_meta_data/meta_all.tsv": "aa6003aa449bcb2efcd81540bd2e7b26b850197032a7fe0c7fad18b837627aaf"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_baif_qpcr",
+      "metric": {
+        "name": "auroc",
+        "metric_key": "qpcr_dna_auc",
+        "value": 0.7815,
+        "direction": "higher_is_better",
+        "unit_or_scale": "ROC AUROC [0, 1] of -delta-Ct (CRC vs CTR)",
+        "paper_reported_value": 0.77,
+        "direction_check": {
+          "operator": ">=",
+          "threshold": 0.75,
+          "rationale": "Replicates published DE baiF gDNA qPCR AUROC (0.7815 vs 0.77)."
+        }
+      },
+      "denominator": {
+        "cohort": "DE-CRC cohort paired gDNA and RNA baiF qPCR samples (N=47)",
+        "cohort_accounting_key": "de_baif_qpcr",
+        "eligible_n": 47,
+        "evaluated_n": 47,
+        "events": null,
+        "exclusions_or_missing": "Inner-joined on GeneCoreID == External_ID across DE-CRC metadata (N=47 paired DNA and RNA samples)."
+      },
+      "uncertainty": {
+        "estimand": "DE cohort baiF gDNA -delta-Ct ROC AUROC separating CRC from CTR (0.7815)",
+        "estimate_type": "mann_whitney_u_and_ols",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.001115,
+        "p_value_metric_key": "qpcr_dna_p2",
+        "p_test": "Two-sided Mann-Whitney U test on gDNA delta-Ct (p=0.001115); 16S+covariate OLS p=0.01011; Spearman correlation with bai-carrying Clostridiales r=0.3747 (p=0.00945).",
+        "paired_split_summary": "gDNA raw baiF p=0.3719 vs raw 16S p=8.019e-6; RNA delta-Ct AUROC=0.6426 (one-sided p=0.04988, two-sided p=0.09976, covariate OLS p=0.5525, 17/47 censored >= 39.9).",
+        "notes": "Direct 16S-adjusted OLS confirms significant gDNA CRC association despite the raw 16S reference shift."
+      },
+      "limitations": "Raw gDNA 16S reference CT shifts between CRC and controls (p=8.02e-6), and fecal RNA delta-Ct has 17/47 right-censored values (two-sided p=0.0998, OLS p=0.5525).",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "gDNA baiF delta-Ct replicates published AUROC (0.7815 vs 0.77, p=0.001115) and remains significant in 16S-adjusted OLS (p=0.01011), while RNA validation is borderline and heavily censored.",
+      "brief_anchors": [
+        "0.7815",
+        "0.001115",
+        "0.01011"
+      ]
+    },
+    {
+      "claim_id": "C6_COOCCURRENCE_CLUSTERS_CMH",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Stratified CMH tests replicate both core CRC co-occurrence cluster associations: Porphyromonas cluster with rectal tumors (OR=2.5142, p=0.001132, N=268) and Clostridiales cluster with female sex (OR=1.7492, p=0.026868, N=285).",
+      "paper_claim": "Core CRC species form co-occurrence clusters associated with rectal tumor localization (Porphyromonas) and female sex (Clostridiales).",
+      "paper_or_code_location": "Results / Fig. 2a,b & Extended Data Fig. 5 (Core species co-occurrence clusters)",
+      "input_version": {
+        "source_label": "Wirbel et al. (2019) Zenodo crc_meta",
+        "version_or_commit": "Zenodo fe65c9e1-6449-48a3-b001-6c394902a512",
+        "manifest_paths": [
+          "crc_meta_data/meta_all.tsv",
+          "crc_meta_data/species_profiles_g2_l75_motus2.0.0.tsv"
+        ],
+        "file_checksums": {
+          "crc_meta_data/meta_all.tsv": "aa6003aa449bcb2efcd81540bd2e7b26b850197032a7fe0c7fad18b837627aaf",
+          "crc_meta_data/species_profiles_g2_l75_motus2.0.0.tsv": "16c1e65d262302b3f337f5b9c1387b5822b92b7d14b3e2628fa8c18199fa38e6"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_cooccurrence_clusters_cmh",
+      "metric": {
+        "name": "odds_ratio",
+        "metric_key": "cmh_porph_rectum_or",
+        "value": 2.5142,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Stratified Mantel-Haenszel Odds Ratio (Rectum vs LC/RC)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 1.0,
+          "rationale": "Porphyromonas cluster is significantly enriched in rectal tumors (OR=2.5142, p=0.001132)."
+        }
+      },
+      "denominator": {
+        "cohort": "Discovery CRC cases with non-missing tumor localization (N=268 of 285 CRC); Clostridiales-female check evaluates N=285",
+        "cohort_accounting_key": "cmh_porphyromonas_rectum",
+        "eligible_n": 285,
+        "evaluated_n": 268,
+        "events": null,
+        "exclusions_or_missing": "17 of 285 discovery CRC cases lack Rectum/LC/RC localization label."
+      },
+      "uncertainty": {
+        "estimand": "Study/colonoscopy-stratified CMH odds ratio for Porphyromonas cluster presence in rectal vs colon CRC",
+        "estimate_type": "stratified_cmh_test",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.001132,
+        "p_value_metric_key": "cmh_porph_rectum_p",
+        "p_test": "Two-sided stratified Cochran-Mantel-Haenszel z-test (OR=2.5142, p=0.001132); Clostridiales-Female OR=1.7492 (p=0.026868, N=285).",
+        "paired_split_summary": "Both anatomical (Rectum) and sex (Female) cluster associations replicate under study/colonoscopy stratification.",
+        "notes": "Ward-Jaccard 4-cluster partition on 95th-percentile healthy-control binarized abundance."
+      },
+      "limitations": "Cluster definitions depend on 95th-percentile healthy-control binarization and 4-cluster Ward-Jaccard cut.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Both stratified CMH cluster-phenotype associations replicate in direction and significance.",
+      "brief_anchors": [
+        "2.514",
+        "0.001132",
+        "1.749"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_CLR_COVARIATE_OLS_ROBUSTNESS",
+      "title": "Compositional CLR + Covariate-Adjusted OLS Stress Test on Core 29 CRC Species (N=567)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether the 29 blocked-Wilcoxon core CRC markers survive centered log-ratio (CLR) compositional transformation and OLS adjustment for study/colonoscopy block, age, sex, BMI, and log library size.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_cohort_and_core_species",
+      "metric_key": "n_core_clr_cov_sig",
+      "observed_value": 29,
+      "expected_benchmark": "29/29 core markers significant (BH-FDR < 0.05) with identical sign if markers are robust to compositionality and demographics",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "All 29/29 core CRC species remain significant (max BH-FDR=4.08e-5) with identical direction, confirming robustness against compositional and demographic confounding.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_01'); import reproduce_audit as ra; print(ra.audit_cohort_and_core_species()['n_core_clr_cov_sig'])\""
+    },
+    {
+      "challenge_id": "CH2_NONCRC_DISEASE_FPR_AND_CD_OVERLAP",
+      "title": "External Non-CRC Disease FPR & Crohn's Disease Threshold-Free Score Overlap (n=310)",
+      "kind": "negative_control",
+      "selection_rationale": "Tests whether multi-study LOSO models maintain the paper's reported 0.09-0.13 FPR on external non-CRC disease cohorts (T2D, PD, UC, CD) and whether CRC scores separate Crohn's disease from matched controls.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_species_lasso_and_specificity",
+      "metric_key": "ext_dis_fpr_loso",
+      "observed_value": 0.2052,
+      "expected_benchmark": "FPR 0.09-0.13 on non-CRC diseases and AUROC near 0.50 for CD vs matched controls",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "While LOSO improves over single-study models (0.2632 -> 0.2052), absolute non-CRC disease FPR exceeds 0.13 with residual score elevation in US-HMP CD (AUROC=0.6838, p=0.00902) and CN-T2D (AUROC=0.6109, p=0.00095).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_01'); import reproduce_audit as ra; print(ra.audit_species_lasso_and_specificity()['ext_dis_fpr_loso'])\""
+    },
+    {
+      "challenge_id": "CH3_QPCR_16S_DENOMINATOR_AND_RNA_CENSORING",
+      "title": "DE baiF qPCR Raw 16S Denominator Shift & Fecal RNA Censoring Check (N=47)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Decomposes gDNA delta-Ct into raw baiF CT vs raw 16S reference CT and evaluates fecal RNA transcript delta-Ct with two-sided testing and covariate adjustment.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_baif_qpcr",
+      "metric_key": "qpcr_dna_16s_p2",
+      "observed_value": 8.019e-06,
+      "expected_benchmark": "Unshifted 16S reference (p > 0.05) and consistent RNA significance",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Shows raw 16S CT is strongly shifted (p=8.019e-6) while raw baiF CT alone is null (p=0.3719) and RNA delta-Ct is heavily censored (17/47, two-sided p=0.09976), though direct 16S-adjusted gDNA OLS remains significant (p=0.01011).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_01'); import reproduce_audit as ra; print(ra.audit_baif_qpcr()['qpcr_dna_16s_p2'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_EXTERNAL_3COHORT_VALIDATION",
+      "summary": "Pooled 5-study species LASSO achieves mean AUROC 0.8021 across 3 completely unseen external cohorts (IT-CRC 0.8089, IT-CRC-2 0.7768, JP-CRC 0.8206; N=193) with 0 cross-study duplicate sample IDs.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_species_lasso_and_specificity",
+      "metric_key": "species_ext_val_mean_auc",
+      "observed_value": 0.8021,
+      "how_it_supports_authors_or_temp_criticism": "Directly confirms genuine cross-country generalization on completely held-out cohorts, anchoring the study-level HOLDS verdict."
+    },
+    {
+      "counterevidence_id": "CE2_QPCR_16S_ADJUSTED_OLS",
+      "summary": "Despite the raw 16S reference CT shift (p=8.019e-6), directly adjusting baiF gDNA CT for 16S CT, age, sex, and BMI in multivariable OLS retains statistical significance (p=0.01011), and -delta-Ct correlates positively with metagenomic bai-carrying Clostridiales (r=0.3747, p=0.00945).",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_baif_qpcr",
+      "metric_key": "qpcr_dna_ols_16s_p",
+      "observed_value": 0.01011,
+      "how_it_supports_authors_or_temp_criticism": "Shows the gDNA baiF CRC association is not purely a 16S normalization artifact, tempering criticism of the qPCR validation."
+    }
+  ],
+  "allowed_metric_keys": [
+    "cmh_clost_female_or",
+    "cmh_clost_female_p",
+    "cmh_clost_n",
+    "cmh_porph_n",
+    "cmh_porph_rectum_or",
+    "cmh_porph_rectum_p",
+    "cnt2d_auc",
+    "cnt2d_p",
+    "core29_clr_cov_max_fdr",
+    "core29_max_p",
+    "ext_ctr_fpr_loso",
+    "ext_ctr_fpr_single",
+    "ext_dis_fpr_loso",
+    "ext_dis_fpr_single",
+    "kegg_loso_mean_auc",
+    "n_clr_cov_complete",
+    "n_core_clr_cov_sig",
+    "n_core_depleted",
+    "n_core_enriched",
+    "n_core_fdr_1e5",
+    "n_core_no_de_sig",
+    "n_cross_study_dup_ids",
+    "n_discovery",
+    "n_ext_ctr",
+    "n_ext_dis",
+    "n_fdr_005",
+    "n_filtered_species",
+    "n_kegg_filtered",
+    "n_no_de",
+    "n_total_8studies",
+    "n_validation",
+    "qpcr_dna_16s_p2",
+    "qpcr_dna_auc",
+    "qpcr_dna_baif_sp_p",
+    "qpcr_dna_baif_sp_r",
+    "qpcr_dna_ols_16s_p",
+    "qpcr_dna_p2",
+    "qpcr_dna_raw_baif_p2",
+    "qpcr_n",
+    "qpcr_rna_auc",
+    "qpcr_rna_censored_n",
+    "qpcr_rna_ols_p",
+    "qpcr_rna_p1",
+    "qpcr_rna_p2",
+    "species_ext_val_auc_it_crc",
+    "species_ext_val_auc_it_crc_2",
+    "species_ext_val_auc_jp_crc",
+    "species_ext_val_mean_auc",
+    "species_loso_auc_at_crc",
+    "species_loso_auc_cn_crc",
+    "species_loso_auc_de_crc",
+    "species_loso_auc_fr_crc",
+    "species_loso_auc_us_crc",
+    "species_loso_mean_auc",
+    "species_transfer_mean_auc",
+    "stage_early_auc",
+    "stage_late_auc",
+    "stage_p",
+    "ushmp_cd_auc",
+    "ushmp_cd_p"
+  ]
+}

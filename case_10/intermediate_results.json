@@ -1,0 +1,111 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_10",
+  "regeneration_command": "uv run --frozen python case_10/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "table2_blca_wgs": {
+      "eligible_n": 37258,
+      "evaluated_n": 37258,
+      "events": 36714,
+      "non_events": 544,
+      "note": "37,258 BLCA WGS sample-genus pairs (>=10 Poore reads) across 156 samples and 760 shared genera; 36,714 >=10x inflated."
+    },
+    "table2_hnsc_wgs": {
+      "eligible_n": 114640,
+      "evaluated_n": 114640,
+      "events": 106544,
+      "non_events": 8096,
+      "note": "114,640 HNSC WGS sample-genus pairs (>=10 Poore reads) across 334 samples and 1,070 shared genera; 106,544 >=10x inflated."
+    },
+    "table2_brca_wgs": {
+      "eligible_n": 83476,
+      "evaluated_n": 83476,
+      "events": 81736,
+      "non_events": 1740,
+      "note": "83,476 BRCA WGS sample-genus pairs (>=10 Poore reads) across 238 samples and 848 shared genera; 81,736 >=10x inflated."
+    },
+    "v24_all_zero_primary_tumors": {
+      "eligible_n": 13508,
+      "evaluated_n": 13508,
+      "note": "13,508 TCGA primary tumors across 32 cancer types with strictly zero raw reads across 24 genera in Voom-SNM Full."
+    },
+    "kich_wgs_thiorhodospira_zero": {
+      "eligible_n": 84,
+      "evaluated_n": 84,
+      "events": 46,
+      "non_events": 38,
+      "note": "84 all-zero KICH WGS samples (46 Primary Tumor, 38 Solid Tissue Normal) for Thiorhodospira."
+    }
+  },
+  "model_settings_and_seeds": {
+    "seed": 42,
+    "n_splits": 3,
+    "alpha": 0.05,
+    "estimator": "LogisticRegression(C=1.0, class_weight='balanced') with StratifiedGroupKFold(n_splits=3) and RandomForestClassifier(n_estimators=100, max_depth=6, random_state=42)",
+    "notes": "Patient-grouped 3-fold CV prevents patient leakage; Leave-Center-Out uses GroupKFold(n_splits<=5) on data_submitting_center_label."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_BLCA_SHARED_INTER_VS_DB1353",
+      "label": "BLCA >=10x inflation: 760 shared genera vs all 1,353 KrakenUniq-DB verified genera",
+      "assumption_changed": "Expand genus denominator from Table S8 intersection (760) to all 1,353 Poore genera present in KrakenUniq DB",
+      "baseline_value": 0.985399,
+      "perturbed_value": 0.988433,
+      "delta": 0.003034,
+      "baseline_metric_key": "table2_blca_rate10",
+      "perturbed_metric_key": "blca_db1353_rate10",
+      "p_value_metric_key": "blca_db1353_wilcoxon_p",
+      "n_evaluated": 156,
+      "p_value": 1.1887836441292889e-27,
+      "direction_preserved": true,
+      "note": ">=10x inflation persists at 98.84% (47,031 pairs) when restricted strictly to DB-verified genera."
+    },
+    {
+      "check_id": "S2_V24_FULL_VS_SINGLE_BATCH_UNC",
+      "label": "All-zero V24 32-cancer median AUROC: full TCGA vs single-batch UNC RNA-Seq HiSeq",
+      "assumption_changed": "Restrict all-zero V24 classification to a single homogeneous technical batch (UNC RNA-Seq HiSeq, N=8,347)",
+      "baseline_value": 0.821124,
+      "perturbed_value": 0.766626,
+      "delta": -0.054498,
+      "baseline_metric_key": "clf_m1_v24_med_auc",
+      "perturbed_metric_key": "clf_m5_sb_v24_med_auc",
+      "p_value_metric_key": "clf_m5_sb_v24_p",
+      "n_evaluated": 8347,
+      "p_value": 3.725290298461914e-09,
+      "direction_preserved": true,
+      "note": "All-zero Voom-SNM retains strong discrimination (median AUROC 0.7666; PC2..PC24 0.8591) inside a single batch."
+    },
+    {
+      "check_id": "S3_NITROSPIRA_LUSC_RAW_VS_VOOM",
+      "label": "Nitrospira LUSC Primary Tumor AUROC: raw counts vs Voom-SNM",
+      "assumption_changed": "Compare raw Poore counts against Voom-SNM normalized values for Nitrospira in LUSC",
+      "baseline_value": 0.803351,
+      "perturbed_value": 0.76003,
+      "delta": -0.043321,
+      "baseline_metric_key": "nitrospira_lusc_raw_auc",
+      "perturbed_metric_key": "nitrospira_lusc_voom_auc",
+      "p_value_metric_key": "nitrospira_lusc_raw_p",
+      "n_evaluated": 13883,
+      "p_value": 1.5530768063762994e-127,
+      "direction_preserved": true,
+      "note": "Raw Poore counts already separate LUSC (AUROC 0.8034 > Voom-SNM 0.7600), contradicting the prose claim of no raw right-shift."
+    },
+    {
+      "check_id": "S4_HNSC_PT_VS_STN_POORE_VS_REANALYZED",
+      "label": "HNSC WGS PT vs STN RF AUROC: Poore raw vs Gihawi re-analyzed counts",
+      "assumption_changed": "Replace Poore raw counts with Gihawi two-pass CHM13-filtered KrakenUniq counts",
+      "baseline_value": 0.875735,
+      "perturbed_value": 0.63223,
+      "delta": -0.243505,
+      "baseline_metric_key": "clf_poore_raw_hnsc_pt_vs_stn_auc",
+      "perturbed_metric_key": "clf_rean_hnsc_pt_vs_stn_auc",
+      "p_value_metric_key": "clf_rean_hnsc_pt_vs_stn_p",
+      "n_evaluated": 194,
+      "p_value": 0.018161039542960604,
+      "direction_preserved": true,
+      "note": "Tumor-vs-normal discrimination drops substantially after strict human filtering and complete-genome classification."
+    }
+  ],
+  "paired_trials": {}
+}

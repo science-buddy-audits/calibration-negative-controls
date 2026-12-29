@@ -1,0 +1,128 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_03",
+  "regeneration_command": "uv run --frozen python case_03/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "sparsedossa_s010_multiv": {
+      "eligible_n": 48,
+      "evaluated_n": 48,
+      "note": "Author-supplied multivariable longitudinal SparseDOSSA grid (s010, nMetadata=5): 48 LM.TSS.LOG cells and 25 ZIB cells."
+    },
+    "sparsedossa_s008_univ1": {
+      "eligible_n": 60,
+      "evaluated_n": 60,
+      "note": "Author-supplied univariate longitudinal SparseDOSSA grid (s008, nMetadata=1): 60 LM.TSS.LOG cells."
+    },
+    "hmp2_ibdmdb_complete": {
+      "eligible_n": 1576,
+      "evaluated_n": 1576,
+      "note": "HMP2 IBDMDB longitudinal taxonomy samples with non-missing age, site, subject, diagnosis, dysbiosis, and antibiotics across 124 subjects strictly nested in 5 sites (max 1 site/subject) and 87 filtered species."
+    },
+    "hmp2_subject_means": {
+      "eligible_n": 124,
+      "evaluated_n": 124,
+      "note": "Subject-level aggregated HMP2 means across N=124 unique subjects (mean 12.71 visits/subject, median ICC=0.6513, DEFF=8.63)."
+    },
+    "hmp2_permutation_tests": {
+      "eligible_n": 600,
+      "evaluated_n": 600,
+      "note": "600 diagnosis hypothesis tests per permutation scheme (20 permutations x 15 prevalence-stratified species x 2 diagnosis contrasts CD/UC)."
+    }
+  },
+  "model_settings_and_seeds": {
+    "seed": 123,
+    "n_permutations": 20,
+    "alpha": 0.05,
+    "estimator": "statsmodels MixedLM (REML; site random intercept re_formula='1' + nested subject variance component vc_formula={'subject':'0 + C(subject)'}, k_re=1, k_vc=1; deterministic optimizer fallback lbfgs -> powell -> nm), exact-REML vectorized RI-LMM, BH-FDR (pooled and unpooled)",
+    "notes": "Subjects are strictly nested within recruitment site (max 1 site/subject across 5 sites). BH-FDR excludes missing/nonfinite p-values from the family denominator (matching R p.adjust) and leaves those rows as qval=NaN; all fit diagnostics (converged, nonconverged, boundary/singular, missing-p, fallback counts, BH denominators) are recorded in audit_metrics.json. Permutation negative controls use numpy.random.default_rng(123) over 15 prevalence-stratified species."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_S010_LMTSS_VS_ZIB_FDR",
+      "label": "SparseDOSSA s010 multivariable longitudinal FDR: LM.TSS.LOG vs ZIB comparator",
+      "assumption_changed": "Compare MaAsLin 2 default LM.TSS.LOG against ZIB comparator in the same s010 simulation grid",
+      "baseline_value": 0.080039,
+      "perturbed_value": 0.55641,
+      "delta": 0.476371,
+      "baseline_metric_key": "sim_s010_multiv_lmt_fdr_mean",
+      "perturbed_metric_key": "sim_s010_multiv_zib_fdr_mean",
+      "p_value": 1.03915e-08,
+      "p_value_metric_key": "sim_s010_multiv_p_zib_vs_lmt",
+      "n_evaluated": 48,
+      "direction_preserved": true,
+      "note": "LM.TSS.LOG beats ZIB (0.0800 vs 0.5564, Welch p=1.04e-08), but still exceeds the nominal 0.05 FDR target in 70.8% of s010 cells."
+    },
+    {
+      "check_id": "S2_BOVATUS_M1_VS_CLR_CD",
+      "label": "B. ovatus CD dysbiosis coefficient: TSS+LOG M1 vs CLR M11",
+      "assumption_changed": "Replace TSS+LOG normalization with CLR compositional transformation (both under site+subject nested LMM)",
+      "baseline_value": -2.884685,
+      "perturbed_value": -1.203257,
+      "delta": 1.681428,
+      "baseline_metric_key": "hmp2_bovatus_m1_cd_beta",
+      "perturbed_metric_key": "hmp2_bovatus_clr_cd_beta",
+      "p_value": null,
+      "n_evaluated": 1576,
+      "direction_preserved": true,
+      "note": "B. ovatus remains strongly negative in CD dysbiosis under both TSS+LOG (-2.8847) and CLR (-1.2033), contradicting the manuscript's reported increase."
+    },
+    {
+      "check_id": "S3_HMP2_POOLED_VS_UNPOOLED_BH",
+      "label": "HMP2 M1 diagnosis hits (q<=0.25): Pooled BH (fit.R L334) vs unpooled diagnosis-only BH",
+      "assumption_changed": "Apply Benjamini-Hochberg FDR separately to diagnosis p-values instead of pooling across all covariates",
+      "baseline_value": 40.0,
+      "perturbed_value": 9.0,
+      "delta": -31.0,
+      "baseline_metric_key": "mv_m1_diag_pool_q25",
+      "perturbed_metric_key": "mv_m1_diag_unp_q25",
+      "p_value": null,
+      "n_evaluated": 1576,
+      "direction_preserved": true,
+      "note": "Under the corrected site+subject nested M1, unpooling BH cuts diagnosis hits from 40 to 9 (pooled denom=605, diagnosis denom=174)."
+    },
+    {
+      "check_id": "S4_HMP2_SITE_FE_AND_COLLECTION",
+      "label": "HMP2 diagnosis hits (q<=0.25): M1 default (site+subject RE) vs M6 (site FE + collection index)",
+      "assumption_changed": "Model recruitment site as a fixed effect and adjust for longitudinal collection index",
+      "baseline_value": 40.0,
+      "perturbed_value": 22.0,
+      "delta": -18.0,
+      "baseline_metric_key": "mv_m1_diag_pool_q25",
+      "perturbed_metric_key": "mv_m6_diag_pool_q25",
+      "p_value": null,
+      "n_evaluated": 1576,
+      "direction_preserved": true,
+      "note": "Pooled diagnosis hits drop from 40 to 22 (unpooled 9 to 6); IBD+dysbiosis Jaccard vs M1 = 0.8418."
+    },
+    {
+      "check_id": "S5_PERM_SUBJECT_BLOCK_LMM_VS_OLS",
+      "label": "HMP2 subject-block permutation Type I error (p<0.05): RI-LMM vs Naive OLS",
+      "assumption_changed": "Drop subject random intercept under subject-block permutation of time-invariant diagnosis",
+      "baseline_value": 0.036667,
+      "perturbed_value": 0.521667,
+      "delta": 0.485,
+      "baseline_metric_key": "perm_subject_block_lmm_diag_fpr",
+      "perturbed_metric_key": "perm_subject_block_ols_diag_fpr",
+      "p_value": null,
+      "n_evaluated": 600,
+      "direction_preserved": false,
+      "note": "RI-LMM maintains nominal Type I error (0.0367) while naive OLS inflates to 0.5217 (unlike S13 unrestricted row permutation where naive OLS passes at 0.0450)."
+    },
+    {
+      "check_id": "S6_M1_SITE_SUBJECT_VS_SUBJECT_ONLY",
+      "label": "HMP2 M1 diagnosis hits (q<=0.25): Corrected site+subject RE vs subject-only RE sensitivity",
+      "assumption_changed": "Omit recruitment site random intercept (preserving the prior subject-only random-intercept specification as a sensitivity check)",
+      "baseline_value": 40.0,
+      "perturbed_value": 51.0,
+      "delta": 11.0,
+      "baseline_metric_key": "mv_m1_diag_pool_q25",
+      "perturbed_metric_key": "mv_m1_subjonly_diag_pool_q25",
+      "p_value": null,
+      "n_evaluated": 1576,
+      "direction_preserved": true,
+      "note": "Omitting the site random intercept increases pooled diagnosis hits from 40 to 51 (unpooled 9 to 28; all hits 234 to 255; IBD+dysbiosis Jaccard=0.9062), while B. ovatus CD beta is virtually identical (-2.8847 vs -2.8847)."
+    }
+  ],
+  "paired_trials": {}
+}

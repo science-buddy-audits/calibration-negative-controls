@@ -1,0 +1,132 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_06",
+  "regeneration_command": "uv run --frozen python case_06/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "agp_complete_case_core": {
+      "eligible_n": 4324,
+      "evaluated_n": 4324,
+      "note": "Complete-case AGP core cohort (age 20-80, BMI 12.5-40, no recent antibiotics, no IBD/diabetes, USA/UK/Canada, N=4,324)."
+    },
+    "agp_18_diseases": {
+      "eligible_n": 18,
+      "evaluated_n": 18,
+      "events": 15,
+      "non_events": 3,
+      "note": "18 of 19 paper diseases present in public metadat.csv (Celiac Disease omitted); 15/18 show reduced F after matching."
+    },
+    "t2d_matched_cohort": {
+      "eligible_n": 120,
+      "evaluated_n": 120,
+      "events": 60,
+      "non_events": 60,
+      "note": "1:1 matched Type 2 Diabetes cases and controls (N=120: 60 cases, 60 controls per permutation draw)."
+    },
+    "ibd_matched_cohort": {
+      "eligible_n": 326,
+      "evaluated_n": 326,
+      "note": "1:1 matched IBD cases and controls (N=326 per permutation draw)."
+    },
+    "usa_alcohol_permanova": {
+      "eligible_n": 400,
+      "evaluated_n": 400,
+      "note": "USA-only daily (n=200) vs never (n=200) alcohol consumers for vegan Canberra PERMANOVA."
+    },
+    "supp_table5_asvs": {
+      "eligible_n": 709,
+      "evaluated_n": 709,
+      "events": 2,
+      "non_events": 707,
+      "note": "709 ASVs in Supplementary Table 5 recomputed under BH-FDR (2 significant in covariate-adjusted LMM; 5 unadjusted, 0 after confounder matching)."
+    },
+    "depression_fullcore_marginal": {
+      "eligible_n": 2943,
+      "evaluated_n": 2943,
+      "note": "Full-core Aitchison CLR marginal PERMANOVA cohort for Depression (N=2,943) without 1:1 downsampling."
+    }
+  },
+  "model_settings_and_seeds": {
+    "seed": 123,
+    "n_permutations": 499,
+    "n_trials": 25,
+    "alpha": 0.05,
+    "estimator": "vegan Canberra & Aitchison CLR PERMANOVA (Q-weighted, uniform, Mahalanobis 1:1 matching), OLS, BH-FDR",
+    "notes": "Single deterministic NumPy Generator(123) stream: 25 matching draws per disease, 499 PERMANOVA permutations (199 for marginal Aitchison, 299 for USA batch)."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_MATCHING_QWEIGHTED_TO_UNIFORM",
+      "label": "18-disease attenuation fraction: Q-weighted vs uniform-weight Euclidean matching",
+      "assumption_changed": "Replace adaptive Q-value covariate weighting with equal-weight Euclidean matching across all 11 host variables + geography",
+      "baseline_value": 0.833333,
+      "perturbed_value": 0.833333,
+      "delta": 0.0,
+      "baseline_metric_key": "frac_red_q",
+      "perturbed_metric_key": "frac_red_u",
+      "p_value": null,
+      "n_evaluated": 18,
+      "direction_preserved": true,
+      "note": "Exact same 15/18 (83.3%) attenuation rate under uniform matching."
+    },
+    {
+      "check_id": "S2_MATCHING_QWEIGHTED_TO_MAHALANOBIS",
+      "label": "18-disease attenuation fraction: Q-weighted vs Mahalanobis-distance matching",
+      "assumption_changed": "Replace Q-weighted Euclidean distance with covariance-adjusted Mahalanobis distance",
+      "baseline_value": 0.833333,
+      "perturbed_value": 0.833333,
+      "delta": 0.0,
+      "baseline_metric_key": "frac_red_q",
+      "perturbed_metric_key": "frac_red_m",
+      "p_value": null,
+      "n_evaluated": 18,
+      "direction_preserved": true,
+      "note": "Exact same 15/18 (83.3%) attenuation rate under Mahalanobis matching."
+    },
+    {
+      "check_id": "S3_T2D_UNMATCHED_TO_MATCHED_F",
+      "label": "Type 2 Diabetes vegan Canberra PERMANOVA F: location-only vs confounder-matched",
+      "assumption_changed": "Add host confounder matching (age, BMI, alcohol, diet, BMQ) on top of geographic matching",
+      "baseline_value": 1.792211,
+      "perturbed_value": 1.373707,
+      "delta": -0.418504,
+      "baseline_metric_key": "t2d_fu",
+      "perturbed_metric_key": "t2d_fm",
+      "p_value": 0.006,
+      "p_value_metric_key": "t2d_pm",
+      "n_evaluated": 120,
+      "direction_preserved": true,
+      "note": "T2D Canberra F drops substantially from 1.7922 to 1.3737 (p=0.006), whereas IBD persists at F=1.7732 (p=0.002)."
+    },
+    {
+      "check_id": "S4_SUPPTABLE5_ADJ_TO_MATCHED_Q05",
+      "label": "T2D Supplementary Table 5 BH-FDR Q<0.05 ASV count: covariate-adjusted LMM vs confounder-matched",
+      "assumption_changed": "Compare covariate-adjusted unmatched LMM (2 Q<0.05 ASVs) against confounder-matched cohort (0 Q<0.05 ASVs)",
+      "baseline_value": 2,
+      "perturbed_value": 0,
+      "delta": -2.0,
+      "baseline_metric_key": "st5_q05_adj",
+      "perturbed_metric_key": "st5_q05_matched",
+      "p_value": null,
+      "n_evaluated": 709,
+      "direction_preserved": true,
+      "note": "Exact recomputation reproduces [5, 2, 0] Q<0.05 ASVs in SuppTable 5; independent draw yields [0, 0, 0]."
+    },
+    {
+      "check_id": "S5_FULLCORE_AITCHISON_THYROID_VS_DEPRESSION",
+      "label": "Full-core Aitchison CLR marginal PERMANOVA F-ratio: Depression vs Thyroid Disorder",
+      "assumption_changed": "Evaluate full-core multivariable adjustment on Aitchison CLR without 1:1 downsampling",
+      "baseline_value": 0.918203,
+      "perturbed_value": 0.460726,
+      "delta": -0.457477,
+      "baseline_metric_key": "dep_marg_ratio",
+      "perturbed_metric_key": "thy_marg_ratio",
+      "p_value": 0.005,
+      "p_value_metric_key": "thy_marg_p",
+      "n_evaluated": 2943,
+      "direction_preserved": true,
+      "note": "Thyroid Disorder attenuates strongly (ratio=0.461, p=0.005) while Depression shows minimal attenuation without downsampling (ratio=0.918, p=0.010)."
+    }
+  ],
+  "paired_trials": {}
+}

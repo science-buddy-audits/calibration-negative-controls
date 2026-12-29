@@ -1,0 +1,116 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_07",
+  "regeneration_command": "uv run --frozen python case_07/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "main_38_16s_datasets": {
+      "eligible_n": 38,
+      "evaluated_n": 38,
+      "note": "38 main 16S rRNA datasets totaling 9,405 samples (38/38 ASV denominators matched in Fig. 1A and 1B); 41 total datasets = 10,425 samples."
+    },
+    "fig2_filtered_spearman_tests": {
+      "eligible_n": 112,
+      "evaluated_n": 68,
+      "events": 68,
+      "non_events": 0,
+      "note": "Out of 112 filtered tool-by-attribute Spearman correlation tests in Fig. 2B, 68 are nominally significant (p<0.05) and evaluated for BH-FDR survival; all 68/68 (100%) survive BH-FDR<0.05."
+    },
+    "fig3_14_da_tools": {
+      "eligible_n": 14,
+      "evaluated_n": 14,
+      "note": "14 differential abundance tools evaluated across 38 datasets; deduplicated to 11 unique method families for PCoA sensitivity."
+    },
+    "fig4_null_permutation_runs": {
+      "eligible_n": 800,
+      "evaluated_n": 800,
+      "events": 201,
+      "non_events": 599,
+      "note": "8 datasets x 100 unique (Dataset, Replicate, Tool) filtered null-split runs = 800 runs per tool (11,200 valid data rows across 14 tools in Figure4B_boxplots (filt), 0 duplicate keys). Filtered runs with >=1 discovery (complete-null empirical FDR): edgeR 789/800 (98.625%), LEfSe 799/800 (99.875%), ANCOM-II 201/800 (25.125%), ALDEx2 6/800 (0.750%). Note: 100 splits per dataset repeatedly subsample the same single-group pool, so runs within each dataset are dependent."
+    },
+    "table2_diarrhea_genera": {
+      "eligible_n": 218,
+      "evaluated_n": 218,
+      "note": "218 shared genera across 5 diarrhea case-control studies in Table 2 (ALDEx2 calls 57 significant genera with 1.353-fold consistency)."
+    }
+  },
+  "model_settings_and_seeds": {
+    "seed": 42,
+    "alpha": 0.05,
+    "estimator": "Downstream summary recalculation, Benjamini-Hochberg FDR, classical PCoA, complete-null empirical FDR (mean I(R_r > 0)), and R pipeline code audit",
+    "notes": "All summary statistics recomputed deterministically from nearinj/Comparison_of_DA_microbiome_methods staged tables and source_data_all.xlsx."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_FIG2B_NOMINAL_VS_BH_FDR",
+      "label": "Fig. 2B filtered Spearman correlations: nominal p<0.05 vs BH-FDR<0.05",
+      "assumption_changed": "Apply Benjamini-Hochberg FDR multiple-testing correction across all 112 Fig. 2B tests",
+      "baseline_value": 68.0,
+      "perturbed_value": 68.0,
+      "delta": 0.0,
+      "baseline_metric_key": "fig2b_nom_sig",
+      "perturbed_metric_key": "fig2b_bh_sig",
+      "n_evaluated": 112,
+      "p_value": null,
+      "direction_preserved": true,
+      "note": "100% (68/68) of nominally significant Fig. 2B associations survive BH-FDR<0.05."
+    },
+    {
+      "check_id": "S2_FIG3_PREVALENCE_FILTER_CONSENSUS",
+      "label": "Fig. 3A unfiltered vs Fig. 3B 10% prevalence-filtered >12-tool consensus overlap",
+      "assumption_changed": "Apply 10% prevalence filtering before computing >12-tool consensus overlap",
+      "baseline_value": 17.328,
+      "perturbed_value": 38.633,
+      "delta": 21.305,
+      "baseline_metric_key": "fig3a_gt12_mean_pct",
+      "perturbed_metric_key": "fig3b_gt12_mean_pct",
+      "n_evaluated": 14,
+      "p_value": null,
+      "direction_preserved": true,
+      "note": "Prevalence filtering more than doubles mean >12-tool consensus overlap (17.328% -> 38.633%)."
+    },
+    {
+      "check_id": "S3_FIG3_11FAMILY_DEDUP_PCOA",
+      "label": "14-tool vs 11-family deduplicated Jaccard PCoA PC1 correlation (unfiltered vs filtered)",
+      "assumption_changed": "Remove 3 redundant workflow variants to test 11 unique method families on PC1",
+      "baseline_value": 0.9993,
+      "perturbed_value": 0.9924,
+      "delta": -0.0069,
+      "baseline_metric_key": "fig3c_dedupA_r_pc1",
+      "perturbed_metric_key": "fig3d_dedupA_r_pc1",
+      "n_evaluated": 11,
+      "p_value": null,
+      "direction_preserved": true,
+      "note": "PC1 tool ordering remains nearly identical (|r|=0.9993 unfiltered, |r|=0.9924 filtered)."
+    },
+    {
+      "check_id": "S4_FIG4B_ANCOM2_PCT_SIG_VS_EMPIRICAL_FDR",
+      "label": "Fig. 4B filtered ANCOM-II: descriptive mean % significant ASVs vs formal complete-null empirical FDR",
+      "assumption_changed": "Replace mean per-run Percent_sig with formal complete-null empirical FDR (mean I(R_r > 0) across 800 unique runs)",
+      "baseline_value": 0.0292,
+      "perturbed_value": 25.125,
+      "delta": 25.0958,
+      "baseline_metric_key": "fig4b_filt_ancom2_mean_pct_sig",
+      "perturbed_metric_key": "fig4b_filt_ancom2_empirical_fdr_pct",
+      "n_evaluated": 800,
+      "p_value": null,
+      "direction_preserved": false,
+      "note": "ANCOM-II flags only 0.0292% of ASVs per run on average, but produces >=1 false discovery in 201/800 filtered runs (25.125% complete-null empirical FDR; 143/350 = 40.857% unfiltered), contradicting formal <5% FDR control (subject to within-dataset repeated-subsampling dependence)."
+    },
+    {
+      "check_id": "S5_FIG4B_ALDEX2_PCT_SIG_VS_EMPIRICAL_FDR",
+      "label": "Fig. 4B filtered ALDEx2: descriptive mean % significant ASVs vs formal complete-null empirical FDR",
+      "assumption_changed": "Replace mean per-run Percent_sig with formal complete-null empirical FDR (mean I(R_r > 0) across 800 unique runs)",
+      "baseline_value": 0.004,
+      "perturbed_value": 0.75,
+      "delta": 0.746,
+      "baseline_metric_key": "fig4b_filt_aldex2_mean_pct_sig",
+      "perturbed_metric_key": "fig4b_filt_aldex2_empirical_fdr_pct",
+      "n_evaluated": 800,
+      "p_value": null,
+      "direction_preserved": true,
+      "note": "ALDEx2 remains tightly controlled under both estimands: 0.0040% mean % significant ASVs and 6/800 = 0.750% complete-null empirical FDR filtered (0/440 = 0.000% unfiltered)."
+    }
+  ],
+  "paired_trials": {}
+}

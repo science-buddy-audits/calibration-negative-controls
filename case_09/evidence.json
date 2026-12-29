@@ -1,0 +1,578 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_09",
+  "study": {
+    "title": "Exaggerated false positives by popular differential expression methods when analyzing human population samples",
+    "citation": "Li et al., Genome Biology (2022) \u00b7 Negative Control",
+    "doi": "10.1186/s13059-022-02648-4",
+    "pmcid": "PMC8922736",
+    "journal": "Genome Biology",
+    "pub_year": 2022
+  },
+  "verdict": {
+    "final_verdict": "FRAGILE",
+    "badge_label": "FRAGILE",
+    "mixed_evidence": true,
+    "combination_rule": "Study-level verdict is FRAGILE (not INVALIDATED) because Wilcoxon exchangeable-null FDR control genuinely reproduces on balanced TCGA permutations (0.0 mean FP) and matched-distribution NB null controls (0.0% family empirical FDR across 20 independent families), whereas the broad comparative recommendation is qualified across all three claims (C1: FRAGILE, C2: FRAGILE, C3: FRAGILE) by equal-mean unequal-dispersion estimand sensitivity (rank prob 0.657953), 100% unmodeled TCGA donor pairing across 401 pairs (802 samples), 1 confirmed TCGA real-data NOISeq -s=l dispatch discrepancy plus 1 sensitivity concern and 1 unresolved plot-filename provenance inconsistency, and unstaged GSE91061/GTEx cohorts with Python NB-Log proxy checks rather than R DESeq2/edgeR.",
+    "rationale": "On staged TCGA-LIHC (N=100) and TCGA-LUAD (N=114), Wilcoxon rank-sum yields 0.0 mean FP under balanced IQR and random permutations at BH < 0.01 (and 0.060 on the 100-gene example matrix across 200 permutations at BH < 0.05), and on a matched-distribution exchangeable NB(mu=100, size=1.0) null control across 20 independent families x 1,000 genes (n=50/group) it yields 0.0% per-gene rejection and 0.0% family-level empirical FDR (0/20 families). However, static inspection of xihuimeijing/DEGs_Analysis_FDR identifies 1 confirmed implementation discrepancy (dataProcessing.sh L286 passes -s=l instead of -s=n for TCGA real-data NOISeq, whereas L308 uses -s=n for permutations), alongside 1 documented methodological choice (DESeq2 without filterByExpr, matching Methods), 1 sensitivity concern (edgeR without robust=TRUE), and 1 unresolved provenance inconsistency (1st-3rd vs 1000Perm plot filenames). In addition, all 6 staged TCGA cohorts (802 samples = 401 tumor + 401 matched normal from 401 exact donor pairs, explicitly noted as paired normal tissues in Methods) are analyzed unpaired, extreme-overlap LUAD permutations leak 9.6 mean FP into Wilcoxon, and under an equal-mean unequal-dispersion NB estimand-sensitivity stress test (mu=100, size=5.0 vs 0.5, exact tie-adjusted rank prob 0.657953) Wilcoxon rejects 73.1% (n=50) and 100.0% (n=200) vs 1.5% and 0.0% for Welch raw t-test (with GSE91061/GTEx unstaged locally and R DESeq2/edgeR not re-executed)."
+  },
+  "inputs": [
+    {
+      "relative_path": "DEGs_Analysis_FDR/README.md",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "ca6414289a5b153eaa3a27600fd35e34b3311e61edee60b4f41819296846e462",
+      "size_bytes": 600,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/RMarkdown_Wilcoxon/WilcoxonTestForDEGs.Rmd",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "7b4f98f6fb0ee458fc37a14c2e9e544a31d6eafb55957c44c7da62e4414d1ffb",
+      "size_bytes": 2433,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/RMarkdown_Wilcoxon/WilcoxonTestForDEGs.html",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "c16df76dd6f43134d77e17dc6278ad1548f7ea10eb8dad697a91afafe101223a",
+      "size_bytes": 632713,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/RMarkdown_Wilcoxon/examples/examples.WilcoxonTest.rst.tsv",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "aff3d4e930c346a2e4b36e876bb53d2f2a3fd70c114ff795b3755b1ccdd23529",
+      "size_bytes": 4733,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/RMarkdown_Wilcoxon/examples/examples.conditions.tsv",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "5059523cc2cabf3bdfedfcbd68360fe4c3cd2d2197e86000980ce2ce1d5d9397",
+      "size_bytes": 1254,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/RMarkdown_Wilcoxon/examples/examples.countMatrix.tsv",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "221fd6685c6103316243a29f279f2d936642b926e1f1909c98eff67324ba5bc5",
+      "size_bytes": 50387,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/dataProcessing.sh",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "dbe6e62843cebfdbc87b76834c76000996098ff5dd1d36f427fa268e460440f9",
+      "size_bytes": 26165,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/figure1Plots.R",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "076892c0ee228cc1133c817e3d858f3a5d30371efc7cefa08bed325a73c68f86",
+      "size_bytes": 27559,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/figure2Plots.R",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "006b60a8e6805c4266c47f90c63a89e60f868b25d579609e088eeb5d6acdb090",
+      "size_bytes": 25159,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/scripts/DEGs.R",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "61cd4aa6bc45060559abaf2eca463aa75f9fa00202d4fcfeebe60673c3e0bbd4",
+      "size_bytes": 7183,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/scripts/columnSelect.R",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "9ea32ee9cb51a6e8ca30d7793cafda615b8f51a3056406ac3f37a5395b0064f4",
+      "size_bytes": 2108,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/scripts/geneEnrichAnalysis.R",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "d5052e183df6b389a6a04e99b407c9032782ea3f8412ed6dd3de2d3bbb23d855",
+      "size_bytes": 6133,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/scripts/join.pl",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "8b1bb4414bb974060e528ca6e1ec7f5c25664973136a90e0a9941486cf313375",
+      "size_bytes": 3241,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/scripts/quantile_summary.R",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "330767ffd7c52478898ddc6307e733c860de3acbf28c37c2a187f48d4db34578",
+      "size_bytes": 1363,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/scripts/shuffledLabel_ratio.R",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "ace88a6354283227e39d907c1623913b2ebfa89addf4bbad1b747c4b6def42f6",
+      "size_bytes": 1783,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/scripts_plot/Fig S1.R",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "065b396088be40e044cf25cea32e0de9e15c84ad223960196fb0f32f410fed82",
+      "size_bytes": 1671,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/scripts_plot/Fig S2.R",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "3a25bc4a36ccd07fa51c4ff25e962db6b0b71a389452efeec669ab37b4320e6a",
+      "size_bytes": 704,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/scripts_plot/Fig S6-17.R",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "e57ee568800526573d921f1dc76d447460d327220d67daf2305588fa347ad9c2",
+      "size_bytes": 16243,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/scripts_plot/Figure 1.R",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "da0df5b77184664c760acf04818f35ba582f70a3b28606640e29c0d3ef1e0a1f",
+      "size_bytes": 11870,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/synthetic_subsample.R",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "f0167e0527cc327b7b71aaeab28a19195f2f3cc2bcb4a08c08806776800c5240",
+      "size_bytes": 12314,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "DEGs_Analysis_FDR/syntheticdata.R",
+      "source_url": "https://github.com/xihuimeijing/DEGs_Analysis_FDR.git",
+      "fetch_mode": "git",
+      "sha256": "a5624cd2d3725727bc23917542d3f744bec563e72d463c9e0ed9e2c2653bd045",
+      "size_bytes": 19364,
+      "git_commit": "51e3d6b413e6041f5a6aa1ec54c2c0d21577333e",
+      "release": "GitHub DEGs_Analysis_FDR (HEAD)"
+    },
+    {
+      "relative_path": "supplements/1_13059_2022_2648_MOESM1_ESM.pdf.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8922736/list",
+      "fetch_mode": "bioc",
+      "sha256": "afe19a6792b7455d008550355a438323e8993a465c2da4b15d0cb978976f34c9",
+      "size_bytes": 49665,
+      "release": "PMC8922736 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "supplements/3_13059_2022_2648_MOESM3_ESM.docx.bioc.json",
+      "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC8922736/list",
+      "fetch_mode": "bioc",
+      "sha256": "fb869c30105023c057b61c03397f70a199adc325b27363d8e3d0c1f090c070d0",
+      "size_bytes": 92391,
+      "release": "PMC8922736 NCBI BioC supplementary material"
+    },
+    {
+      "relative_path": "zenodo/Codes_data_processing.zip",
+      "source_url": "https://zenodo.org/records/6326786/files/Codes_data_processing.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "932f4cf359080c3c27ffa149e0c547b1cc9ede4e748a50f535f67f07682694eb",
+      "size_bytes": 11492,
+      "release": "Zenodo record 6326786"
+    },
+    {
+      "relative_path": "zenodo/permuted_datasets_TCGA.zip",
+      "source_url": "https://zenodo.org/records/6326786/files/permuted%20datasets_TCGA.zip?download=1",
+      "fetch_mode": "http",
+      "sha256": "039de623545cf8c8ee24a67ab8af37b38c3997b531237e0a79cc8d4dbccc5bac",
+      "size_bytes": 41437176,
+      "release": "Zenodo record 6326786"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [
+    {
+      "item": "GSE91061 immunotherapy RNA-seq matrix and 6 GTEx tissue-pair matrices",
+      "status": "not_staged_locally",
+      "impact_on_audit": "Prevents direct re-execution of the headline GSE91061 (144 DESeq2 / 319 edgeR DEGs) and GTEx permutation benchmarks; audit verdict rests on staged TCGA cohorts, example matrix, synthetic null/estimand-sensitivity benchmarks, and author scripts.",
+      "manual_review_or_reopening_path": "Stage GSE91061 and GTEx raw count matrices and run R Bioconductor DESeq2 (with matched filterByExpr) and edgeR (with robust=TRUE) on 1,000 permutations."
+    },
+    {
+      "item": "Direct R Bioconductor DESeq2 and edgeR execution",
+      "status": "python_mom_proxy_used",
+      "impact_on_audit": "Parametric Negative Binomial checks on TCGA-LIHC and TCGA-LUAD use a Python method-of-moments NB log-Wald proxy rather than R's DESeq2/edgeR empirical-Bayes shrinkage or quasi-likelihood F-tests.",
+      "manual_review_or_reopening_path": "Execute DESeq2 and edgeR in R on staged TCGA cohorts with donor pairing modeled (~ donor + condition) and robust=TRUE."
+    }
+  ],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0001,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "Deterministic match within 1e-6 on locked Python environment; 1e-4 across platforms; 1e-3 for prose display rounding."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_WILCOXON_PERM_AND_HETEROSKEDASTICITY",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Wilcoxon achieves 0.0 mean FP on balanced TCGA permutations and 0.0% family empirical FDR under an exchangeable NB null (20 families x 1,000 genes), yet in an equal-mean unequal-dispersion NB estimand-sensitivity stress test (tie-adjusted rank prob 0.657953) it rejects 73.1% (n=50) and 100.0% (n=200) of genes vs 1.5% / 0.0% for Welch raw t-test.",
+      "paper_claim": "Wilcoxon rank-sum test reliably controls FDR on large population-level RNA-seq datasets and is recommended over parametric DEG methods.",
+      "paper_or_code_location": "Results / Fig. 1 & Discussion (Wilcoxon rank-sum recommendation)",
+      "input_version": {
+        "source_label": "Zenodo 6326786 & xihuimeijing/DEGs_Analysis_FDR",
+        "version_or_commit": "Zenodo record 6326786",
+        "manifest_paths": [
+          "zenodo/permuted_datasets_TCGA.zip",
+          "DEGs_Analysis_FDR/RMarkdown_Wilcoxon/examples/examples.countMatrix.tsv",
+          "DEGs_Analysis_FDR/RMarkdown_Wilcoxon/examples/examples.conditions.tsv"
+        ],
+        "file_checksums": {
+          "zenodo/permuted_datasets_TCGA.zip": "039de623545cf8c8ee24a67ab8af37b38c3997b531237e0a79cc8d4dbccc5bac",
+          "DEGs_Analysis_FDR/RMarkdown_Wilcoxon/examples/examples.countMatrix.tsv": "221fd6685c6103316243a29f279f2d936642b926e1f1909c98eff67324ba5bc5",
+          "DEGs_Analysis_FDR/RMarkdown_Wilcoxon/examples/examples.conditions.tsv": "5059523cc2cabf3bdfedfcbd68360fe4c3cd2d2197e86000980ce2ce1d5d9397"
+        }
+      },
+      "analysis_type": "simulation",
+      "execution_mode": "simulation",
+      "analysis_function": "simulate_heteroskedastic_nb_null",
+      "metric": {
+        "name": "heteroskedastic_nb_wilcoxon_estimand_rejection_rate",
+        "metric_key": "het_nb_n50_wilc_bh05",
+        "value": 0.731,
+        "direction": "lower_is_better",
+        "unit_or_scale": "Proportion [0, 1] of equal-mean unequal-dispersion NB genes rejected at BH < 0.05 (1 simulated family of 1,000 genes; estimand-sensitivity stress test, not exchangeable-null Type I error)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "het_nb_n50_welch_raw_bh05",
+          "rationale": "Under equal-mean unequal-dispersion NB(mu=100, size=5.0 vs 0.5) where P(X>Y)+0.5*P(X==Y)=0.657953, Wilcoxon BH<0.05 rejection (0.731) exceeds Welch raw t-test (0.015), illustrating stochastic-equality vs mean-equality estimand sensitivity."
+        }
+      },
+      "denominator": {
+        "cohort": "1 simulated family x 1,000 equal-mean unequal-dispersion NB genes (mu=100, size=5.0 vs 0.5, rank prob 0.657953), paired with 20 independent families x 1,000 genes exchangeable NB(mu=100, size=1.0) null control",
+        "cohort_accounting_key": "heteroskedastic_nb_simulation",
+        "eligible_n": 1000,
+        "evaluated_n": 1000,
+        "events": null,
+        "exclusions_or_missing": "Estimand-sensitivity stress test evaluated at n=50/group and n=200/group (1 family x 1,000 genes each); matched-distribution exchangeable null control evaluated across 20 independent families x 1,000 genes at n=50/group."
+      },
+      "uncertainty": {
+        "estimand": "Wilcoxon BH<0.05 rejection proportion under equal-mean unequal-dispersion NB estimand-sensitivity stress test (n=50/group; exact tie-adjusted rank prob 0.657953)",
+        "estimate_type": "monte_carlo_estimand_sensitivity_rate",
+        "interval_type": "none_point_estimate",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "BH-FDR < 0.05 across 1 simulated family of 1,000 genes (seed=42); exchangeable null control uses 20 independent families x 1,000 genes (seed=109).",
+        "paired_split_summary": "Exchangeable null (20 fam x 1,000 genes, n=50): Wilcoxon 0.0 per-gene rej / 0.0 family empirical FDR (Welch raw 0.0 / 0.0). Equal-mean unequal-dispersion stress test (rank prob 0.657953): n=50 Wilcoxon 0.731 vs Welch raw 0.015; n=200 Wilcoxon 1.000 vs Welch raw 0.000. Exploratory TCGA Welch-nonsig log2-CPM >2x var ratios: LIHC 0.755485, LUAD 0.580528.",
+        "notes": "Explicitly separates exchangeable-null Type I error/FDR control (which holds at 0.0%) from equal-mean unequal-dispersion estimand sensitivity (where Wilcoxon's stochastic-equality null is false because P(X>Y)+0.5*P(X==Y)=0.657953)."
+      },
+      "limitations": "GSE91061 and GTEx matrices are unstaged locally; parametric checks use a Python MOM NB-Log proxy rather than R DESeq2/edgeR; exploratory TCGA log2-CPM variance ratios do not identify true non-DEGs or prove the synthetic raw-count NB model.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Exchangeable-null FDR control reproduces cleanly (0.0 balanced TCGA FP; 0.0% family empirical FDR across 20 exchangeable NB families), but Wilcoxon tests stochastic equality rather than mean equality and rejects 73.1%\u2013100.0% of equal-mean heteroskedastic genes when dispersion differs, qualifying its broad comparative recommendation.",
+      "brief_anchors": [
+        "73.1%",
+        "100.0%",
+        "0.657953",
+        "0.0%",
+        "1.5%"
+      ]
+    },
+    {
+      "claim_id": "C2_TCGA_PAIRING_AND_PERMUTATIONS",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "All 6 staged TCGA cohorts (802 samples: 401 tumor + 401 matched normal from 401/401 exact donor pairs, 100%) are analyzed unpaired despite Methods noting paired normal tissues, and extreme-overlap LUAD permutations leak 9.6 mean FP into Wilcoxon.",
+      "paper_claim": "Parametric methods exhibit exaggerated false positives under 1,000-permutation negative-control analyses across human population datasets including six TCGA normal-tumor cohorts.",
+      "paper_or_code_location": "Results / Fig. 1\u20132 & Methods",
+      "input_version": {
+        "source_label": "Zenodo 6326786",
+        "version_or_commit": "Zenodo record 6326786",
+        "manifest_paths": [
+          "zenodo/permuted_datasets_TCGA.zip"
+        ],
+        "file_checksums": {
+          "zenodo/permuted_datasets_TCGA.zip": "039de623545cf8c8ee24a67ab8af37b38c3997b531237e0a79cc8d4dbccc5bac"
+        }
+      },
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_tcga_donor_pairing",
+      "metric": {
+        "name": "proportion_exact_donor_paired_samples",
+        "metric_key": "tcga_6cohort_prop_paired",
+        "value": 1.0,
+        "direction": "count_or_proportion",
+        "unit_or_scale": "Proportion [0, 1] of samples belonging to exact donor-matched tumor-normal pairs",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": "==",
+          "threshold": 1.0,
+          "rationale": "100% (802/802 samples = 401 tumor + 401 matched normal from 401 donors) across all 6 staged TCGA cohorts are exact donor-matched pairs analyzed unpaired."
+        }
+      },
+      "denominator": {
+        "cohort": "6 staged TCGA normal-tumor cohorts (BRCA, KIRC, LIHC, LUAD, PRAD, THCA; 802 samples = 401 tumor + 401 matched normal from 401 donors)",
+        "cohort_accounting_key": "tcga_6cohort_paired_audit",
+        "eligible_n": 802,
+        "evaluated_n": 802,
+        "events": 401,
+        "exclusions_or_missing": "None (all 6 staged TCGA count matrices audited; consistent sample-level unit: 401 tumor events + 401 matched normal non-events = 802 samples)."
+      },
+      "uncertainty": {
+        "estimand": "Exact proportion of patient-matched normal-tumor paired samples across 6 staged TCGA cohorts",
+        "estimate_type": "exact_cohort_enumeration",
+        "interval_type": "none_point_estimate",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Exact barcode enumeration across 802 TCGA samples; no hypothesis-test p-value applies.",
+        "paired_split_summary": "802/802 samples (401 tumor + 401 matched normal from 401 exact donor pairs); TCGA-LUAD extreme-overlap Wilcoxon mean FP = 9.6; within-patient paired sign-flip Python NB-Log proxy mean FP = 2.1 vs 0.0 balanced.",
+        "notes": "Paper Methods explicitly note paired normal tissues, yet the benchmark runs unpaired two-group tests and unrestricted permutations."
+      },
+      "limitations": "Direct R Bioconductor DESeq2/edgeR refits with donor pairing were not executed; Python MOM NB-Log proxy used for paired sign-flips.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "100% exact donor pairing across all 6 TCGA cohorts (802 samples, 401 pairs) is unmodeled in the authors' unpaired two-group and unrestricted permutation design, and extreme-overlap LUAD permutations leak true signal.",
+      "brief_anchors": [
+        "401 / 401",
+        "100%",
+        "802",
+        "9.6"
+      ]
+    },
+    {
+      "claim_id": "C3_PIPELINE_SCRIPT_FIDELITY",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Static audit of xihuimeijing/DEGs_Analysis_FDR separates 1 confirmed implementation discrepancy (dataProcessing.sh L286 TCGA real-data NOISeq -s=l vs L308 -s=n) from 1 documented methodological choice (DESeq2 without filterByExpr), 1 sensitivity concern (edgeR without robust=TRUE), and 1 unresolved provenance inconsistency (1st-3rd vs 1000Perm plot filenames).",
+      "paper_claim": "The published analysis scripts faithfully execute all six DEG methods (including NOISeq) on 1,000 unrestricted permutations under consistent filtering.",
+      "paper_or_code_location": "DEGs_Analysis_FDR/dataProcessing.sh (L286 vs L308), scripts/DEGs.R, syntheticdata.R, figure1Plots.R, scripts_plot/",
+      "input_version": {
+        "source_label": "xihuimeijing/DEGs_Analysis_FDR",
+        "version_or_commit": "GitHub DEGs_Analysis_FDR (HEAD)",
+        "manifest_paths": [
+          "DEGs_Analysis_FDR/dataProcessing.sh",
+          "DEGs_Analysis_FDR/scripts/DEGs.R",
+          "DEGs_Analysis_FDR/syntheticdata.R",
+          "DEGs_Analysis_FDR/figure1Plots.R",
+          "DEGs_Analysis_FDR/scripts_plot/Figure 1.R",
+          "DEGs_Analysis_FDR/scripts_plot/Fig S6-17.R"
+        ],
+        "file_checksums": {
+          "DEGs_Analysis_FDR/dataProcessing.sh": "dbe6e62843cebfdbc87b76834c76000996098ff5dd1d36f427fa268e460440f9",
+          "DEGs_Analysis_FDR/scripts/DEGs.R": "61cd4aa6bc45060559abaf2eca463aa75f9fa00202d4fcfeebe60673c3e0bbd4",
+          "DEGs_Analysis_FDR/syntheticdata.R": "a5624cd2d3725727bc23917542d3f744bec563e72d463c9e0ed9e2c2653bd045",
+          "DEGs_Analysis_FDR/figure1Plots.R": "076892c0ee228cc1133c817e3d858f3a5d30371efc7cefa08bed325a73c68f86",
+          "DEGs_Analysis_FDR/scripts_plot/Figure 1.R": "da0df5b77184664c760acf04818f35ba582f70a3b28606640e29c0d3ef1e0a1f",
+          "DEGs_Analysis_FDR/scripts_plot/Fig S6-17.R": "e57ee568800526573d921f1dc76d447460d327220d67daf2305588fa347ad9c2"
+        }
+      },
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_pipeline_scripts",
+      "metric": {
+        "name": "confirmed_implementation_discrepancy_count",
+        "metric_key": "confirmed_implementation_discrepancy_count",
+        "value": 1,
+        "direction": "count_or_proportion",
+        "unit_or_scale": "Count of confirmed implementation discrepancies out of 4 audited script checks",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": "==",
+          "threshold": 1,
+          "rationale": "1 confirmed implementation discrepancy (dataProcessing.sh L286 TCGA real-data NOISeq -s=l vs L308 -s=n), distinct from 1 documented methodological choice, 1 sensitivity concern, and 1 unresolved provenance inconsistency."
+        }
+      },
+      "denominator": {
+        "cohort": "4 audited script checks across xihuimeijing/DEGs_Analysis_FDR",
+        "cohort_accounting_key": "pipeline_script_checks",
+        "eligible_n": 4,
+        "evaluated_n": 4,
+        "events": 1,
+        "exclusions_or_missing": "None (all 6 relevant pipeline and plotting scripts inspected; 1 confirmed implementation discrepancy + 3 non-bug categories)."
+      },
+      "uncertainty": {
+        "estimand": "Count of confirmed implementation discrepancies out of 4 deterministic script checks",
+        "estimate_type": "deterministic_script_audit",
+        "interval_type": "none_point_estimate",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Deterministic code audit; no stochastic p-value applies.",
+        "paired_split_summary": "confirmed_implementation_discrepancy_count=1 (dataProcessing.sh L286 NOISeq -s=l vs L308 -s=n), methodological_choice_count=1 (DESeq2 no filterByExpr, matching Methods), sensitivity_concern_count=1 (edgeR no robust=TRUE), unresolved_provenance_inconsistency_count=1 (1st-3rd vs 1000Perm plot filenames).",
+        "notes": "Directly verifiable in the public GitHub scripts; replaces prior unnuanced aggregate bug count with an evidence-based 4-category taxonomy."
+      },
+      "limitations": "Quantifies static script dispatch, choices, sensitivity options, and provenance rather than re-running all 6 R/Bioconductor tools on GSE91061/GTEx.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "1 confirmed implementation discrepancy (scoped to TCGA real-data NOISeq at dataProcessing.sh L286, while permutations at L308 and GSE91061/GTEx use -s=n) plus 1 sensitivity concern and 1 unresolved plot-filename provenance inconsistency make script fidelity fragile rather than invalidated.",
+      "brief_anchors": [
+        "1 Confirmed",
+        "-s=l",
+        "-s=n",
+        "filterByExpr",
+        "robust=TRUE"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_HETEROSKEDASTIC_NB_ESTIMAND_STRESS_N50",
+      "title": "Equal-Mean Unequal-Dispersion NB Estimand-Sensitivity Stress Test (n=50/group)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests Wilcoxon rejection when group means are identical (mu=100) but dispersions differ (size=5.0 [disp 0.2] vs size=0.5 [disp 2.0]), where exact tie-adjusted rank probability P(X>Y)+0.5*P(X==Y)=0.657953 (estimand sensitivity, not exchangeable-null Type I error).",
+      "analysis_type": "simulation",
+      "execution_mode": "simulation",
+      "analysis_function": "simulate_heteroskedastic_nb_null",
+      "metric_key": "het_nb_n50_wilc_bh05",
+      "observed_value": 0.731,
+      "expected_benchmark": "Contrasted against Welch raw t-test (0.015 at n=50, 0.000 at n=200) and exchangeable-null Wilcoxon family FDR (0.000 across 20 independent families)",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Shows Wilcoxon rejects 73.1% (n=50/grp) and 100.0% (n=200/grp) of equal-mean unequal-dispersion genes at BH<0.05 because stochastic equality fails (rank prob 0.657953), qualifying Wilcoxon as a drop-in replacement for mean-difference DEG methods.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_09'); import reproduce_audit as ra; print(ra.simulate_heteroskedastic_nb_null()['het_nb_n50_wilc_bh05'])\""
+    },
+    {
+      "challenge_id": "CH2_LUAD_EXTREME_OVERLAP_LEAKAGE",
+      "title": "TCGA-LUAD Extreme-Overlap Permutation Signal Leakage Check",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether unrestricted permutations with high real-label overlap leak true tumor-normal signal into Wilcoxon rank-sum.",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_example_and_tcga_permutations",
+      "metric_key": "luad_extreme_overlap_wilc_mean_fp",
+      "observed_value": 9.6,
+      "expected_benchmark": "Near 0.0 if unrestricted permutations were immune to true-signal leakage",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Wilcoxon mean FP rises from 0.0 on balanced shuffles to 9.6 on top-15 extreme-overlap TCGA-LUAD permutations.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_09'); import reproduce_audit as ra; print(ra.audit_example_and_tcga_permutations()['luad_extreme_overlap_wilc_mean_fp'])\""
+    },
+    {
+      "challenge_id": "CH3_PIPELINE_SCRIPT_AUDIT",
+      "title": "Author Pipeline Script Evidence-Based Taxonomy Audit (xihuimeijing/DEGs_Analysis_FDR)",
+      "kind": "provenance_check",
+      "selection_rationale": "Audits dataProcessing.sh, scripts/DEGs.R, syntheticdata.R, and plotting scripts to separate confirmed implementation discrepancies from methodological choices, sensitivity concerns, and unresolved provenance.",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_pipeline_scripts",
+      "metric_key": "confirmed_implementation_discrepancy_count",
+      "observed_value": 1,
+      "expected_benchmark": "0 confirmed implementation discrepancies under faithful script execution",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Confirms 1 scoped implementation discrepancy (TCGA real-data NOISeq -s=l at dataProcessing.sh L286 vs -s=n at L308), distinct from 1 documented methodological choice, 1 sensitivity concern, and 1 unresolved plot-filename provenance inconsistency.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_09'); import reproduce_audit as ra; print(ra.audit_pipeline_scripts()['confirmed_implementation_discrepancy_count'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_WILCOXON_BALANCED_PERM_FDR_HOLDS",
+      "summary": "On staged TCGA-LIHC (N=100) and TCGA-LUAD (N=114), Wilcoxon rank-sum achieves 0.0 mean false positives across balanced IQR and random permutations at BH < 0.01.",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_example_and_tcga_permutations",
+      "metric_key": "tcga_iqr_rand_wilc_mean_fp",
+      "observed_value": 0.0,
+      "how_it_supports_authors_or_temp_criticism": "Confirms that Wilcoxon's balanced-permutation FDR control genuinely reproduces on real TCGA matrices, preventing an INVALIDATED verdict."
+    },
+    {
+      "counterevidence_id": "CE2_EXAMPLE_200PERM_FDR_CONTROL",
+      "summary": "On the staged 100-gene x 114-sample RMarkdown example matrix, Wilcoxon averages 0.060 false positives across 200 random label permutations at BH < 0.05.",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_example_and_tcga_permutations",
+      "metric_key": "example_wilc_200perm_mean_fp",
+      "observed_value": 0.06,
+      "how_it_supports_authors_or_temp_criticism": "Confirms tight permutation FDR control on the authors' tutorial dataset under balanced random shuffles."
+    },
+    {
+      "counterevidence_id": "CE3_EXCHANGEABLE_NB_NULL_CONTROL_HOLDS",
+      "summary": "Under a matched-distribution exchangeable NB(mu=100, size=1.0) null control across 20 independent families x 1,000 genes (n=50/group), Wilcoxon achieves 0.0 per-gene rejection and 0.0 family-level empirical FDR (0/20 families with any BH < 0.05 discovery).",
+      "analysis_type": "simulation",
+      "execution_mode": "simulation",
+      "analysis_function": "simulate_heteroskedastic_nb_null",
+      "metric_key": "exch_nb_n50_wilc_family_fdr",
+      "observed_value": 0.0,
+      "how_it_supports_authors_or_temp_criticism": "Confirms that Wilcoxon maintains valid Type I error and family-level empirical FDR under an exchangeable null, clarifying that the 73.1%\u2013100.0% unequal-dispersion result is estimand sensitivity rather than null calibration failure."
+    }
+  ],
+  "allowed_metric_keys": [
+    "confirmed_implementation_discrepancy_count",
+    "deseq2_no_filter_by_expr_choice",
+    "edger_no_robust_sensitivity",
+    "example_wilc_200perm_mean_fp",
+    "exch_nb_n50_welch_raw_family_fdr",
+    "exch_nb_n50_welch_raw_per_gene_rej",
+    "exch_nb_n50_wilc_family_fdr",
+    "exch_nb_n50_wilc_per_gene_rej",
+    "exch_nb_n_genes_per_family",
+    "exch_nb_n_independent_families",
+    "het_nb_n200_welch_raw_bh05",
+    "het_nb_n200_wilc_bh05",
+    "het_nb_n50_welch_raw_bh05",
+    "het_nb_n50_wilc_bh05",
+    "het_nb_n_genes_per_family",
+    "het_nb_n_independent_families",
+    "het_nb_tie_adj_rank_prob",
+    "lihc_welch_nonsig_lcpm_var_ratio_gt2",
+    "luad_extreme_overlap_wilc_mean_fp",
+    "luad_paired_flip_nblog_mean_fp",
+    "luad_welch_nonsig_lcpm_var_ratio_gt2",
+    "methodological_choice_count",
+    "noiseq_tcga_real_s_l_discrepancy",
+    "perm_1st3rd_vs_1000perm_provenance",
+    "sensitivity_concern_count",
+    "tcga_6cohort_paired_donors",
+    "tcga_6cohort_prop_paired",
+    "tcga_6cohort_total_samples",
+    "tcga_iqr_rand_nblog_mean_fp",
+    "tcga_iqr_rand_wilc_mean_fp",
+    "unresolved_provenance_inconsistency_count"
+  ]
+}

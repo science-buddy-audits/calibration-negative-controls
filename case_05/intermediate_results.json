@@ -1,0 +1,159 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_05",
+  "regeneration_command": "uv run --frozen python case_05/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "norm_large_benchmark": {
+      "eligible_n": 60,
+      "evaluated_n": 60,
+      "note": "Archived Fig. 3 large-variability sampling-fraction normalization benchmark (norm_large.csv, N=60)."
+    },
+    "sim_poi_gam_large": {
+      "eligible_n": 600,
+      "evaluated_n": 600,
+      "note": "Archived Fig. 4 & Supp. Fig. 10 Poisson-Gamma large-variability simulation replicates (N=600)."
+    },
+    "sim_soil_global_patterns": {
+      "eligible_n": 600,
+      "evaluated_n": 600,
+      "note": "Archived Supp. Fig. 5 Global Patterns soil template simulation replicates (N=600)."
+    },
+    "synthetic_stress_tests": {
+      "eligible_n": 60,
+      "evaluated_n": 60,
+      "note": "Independent Python synthetic stress tests (m=300 taxa, n1=30, n2=30, 10 replicates per scenario)."
+    },
+    "global_gut_nmds_ma_ven": {
+      "eligible_n": 213,
+      "evaluated_n": 213,
+      "note": "Global Gut Malawi vs Venezuela genus-level NMDS cohort (n=213)."
+    },
+    "global_gut_infants_ma_us": {
+      "eligible_n": 97,
+      "evaluated_n": 97,
+      "note": "Global Gut infant stratum (age <= 2) Malawi vs US subset (n=97) for Fig. 6a phylum DA and Fig. 6b B/F ratio."
+    },
+    "global_gut_infants_ven_us": {
+      "eligible_n": 77,
+      "evaluated_n": 77,
+      "note": "Global Gut infant stratum (age <= 2) Venezuela vs US subset (n=77, within the n=124 infant stratum) for Fig. 6b B/F ratio."
+    },
+    "global_gut_infants_all": {
+      "eligible_n": 124,
+      "evaluated_n": 124,
+      "note": "All Global Gut infants (age <= 2, n=124 across US/MA/VEN; includes 84 twins)."
+    }
+  },
+  "model_settings_and_seeds": {
+    "seed": 101,
+    "n_permutations": 5,
+    "n_trials": 10,
+    "alpha": 0.05,
+    "estimator": "ANCOM-BC EM bias-correction (Python reimplementation), non-metric MDS (Bray-Curtis), OLS with HC3 SE",
+    "notes": "Synthetic stress seeds 101-104 (10 replicates each); NMDS real seed 42, label-permutation RNG seed 7 (5 permutations)."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_POIGAM_BONF_TO_BH",
+      "label": "Poisson-Gamma large-variability FDR: Bonferroni vs matched Benjamini-Hochberg",
+      "assumption_changed": "Switch ANCOM-BC multiplicity adjustment from Bonferroni to matched BH across N=600 archived runs",
+      "baseline_value": 0.005324083844357031,
+      "perturbed_value": 0.049595223365847124,
+      "delta": 0.044271,
+      "baseline_metric_key": "sim_large_bonf_fdr",
+      "perturbed_metric_key": "sim_large_bh_fdr",
+      "p_value": null,
+      "n_evaluated": 600,
+      "direction_preserved": true,
+      "note": "Mean empirical FDR stays <= 0.05 under both Bonferroni (0.0053) and matched BH (0.0496), with power rising 80.5% -> 85.3%."
+    },
+    {
+      "check_id": "S2_STRESS_CORRELATED_RHO05",
+      "label": "Independent Python ANCOM-BC: independent taxa vs equicorrelated taxa (rho=0.5)",
+      "assumption_changed": "Introduce inter-taxon equicorrelation rho=0.5 (m=300, n=30/grp, 15% DA, 10 reps)",
+      "baseline_value": 0.004347826086956522,
+      "perturbed_value": 0.002173913043478261,
+      "delta": -0.002174,
+      "baseline_metric_key": "stress_base_fdr",
+      "perturbed_metric_key": "stress_rho05_fdr",
+      "p_value": null,
+      "n_evaluated": 60,
+      "direction_preserved": true,
+      "note": "Bonferroni FDR remains tightly controlled (0.0022 vs baseline 0.0043) under rho=0.5 equicorrelation."
+    },
+    {
+      "check_id": "S3_STRESS_ASYM40_ALLUP",
+      "label": "Independent Python ANCOM-BC: 15% balanced DA vs 40% unidirectional all-up DA",
+      "assumption_changed": "Increase differential abundance to 40% unidirectional all-up shift (m=300, n=30/grp)",
+      "baseline_value": 0.004347826086956522,
+      "perturbed_value": 0.026496471174838658,
+      "delta": 0.022149,
+      "baseline_metric_key": "stress_base_fdr",
+      "perturbed_metric_key": "stress_asym40_fdr",
+      "p_value": null,
+      "n_evaluated": 60,
+      "direction_preserved": true,
+      "note": "FDR remains below 0.05 (0.0265) under 40% unidirectional shift."
+    },
+    {
+      "check_id": "S4_STRESS_ASYM60_BOUNDARY",
+      "label": "Independent Python ANCOM-BC: 15% balanced DA vs extreme 60% unidirectional all-up DA",
+      "assumption_changed": "Push differential abundance past majority-null identifiability boundary to 60% all-up shift",
+      "baseline_value": 0.004347826086956522,
+      "perturbed_value": 0.6240209239300942,
+      "delta": 0.619673,
+      "baseline_metric_key": "stress_base_fdr",
+      "perturbed_metric_key": "stress_asym60_fdr",
+      "p_value": null,
+      "n_evaluated": 60,
+      "direction_preserved": false,
+      "note": "Expected reference-identifiability breakdown (FDR=0.6240) when >50% of taxa shift unidirectionally."
+    },
+    {
+      "check_id": "S5_NMDS_LABEL_PERMUTATION_NULL",
+      "label": "Global Gut Fig. 5 NMDS BSS/TSS: real labels vs 5-permutation null labels",
+      "assumption_changed": "Permute Malawi/Venezuela labels before ANCOM-BC normalization and Bray-Curtis NMDS to test supervised label leakage",
+      "baseline_value": 0.11488610696292398,
+      "perturbed_value": 0.0039429568430802125,
+      "delta": -0.110943,
+      "baseline_metric_key": "nmds_logshift_real_ancombc",
+      "perturbed_metric_key": "nmds_logshift_null_perm_ancombc",
+      "p_value": null,
+      "n_evaluated": 213,
+      "direction_preserved": false,
+      "note": "Null-permuted BSS/TSS collapses from 0.1149 to 0.0039, ruling out supervised label leakage."
+    },
+    {
+      "check_id": "S6_GG_INFANTS_BF_VEN_US_ADJ",
+      "label": "Global Gut Fig. 6b infant VEN-US log(B/F): unadjusted vs covariate-adjusted HC3 OLS",
+      "assumption_changed": "Adjust for log(age), sex, log(library size), and run date in HC3 OLS",
+      "baseline_value": 1.582533306057114,
+      "perturbed_value": -0.329114956722027,
+      "delta": -1.911648,
+      "baseline_metric_key": "gg_infants_bf_ven_us_unadj",
+      "perturbed_metric_key": "gg_infants_bf_ven_us_adj",
+      "p_value": 0.5738849006261559,
+      "p_value_metric_key": "gg_infants_bf_ven_us_adj_p",
+      "n_evaluated": 77,
+      "direction_preserved": false,
+      "note": "Secondary illustrative VEN-US infant B/F difference attenuates and reverses (+1.583 -> -0.329, p=0.574) after covariate adjustment."
+    },
+    {
+      "check_id": "S7_GG_INFANTS_BF_MA_US_ADJ",
+      "label": "Global Gut Fig. 6b infant MA-US log(B/F): unadjusted vs covariate-adjusted HC3 OLS",
+      "assumption_changed": "Adjust for log(age), sex, log(library size), and run date in HC3 OLS",
+      "baseline_value": 1.1676211148577935,
+      "perturbed_value": 0.6941314609043661,
+      "delta": -0.47349,
+      "baseline_metric_key": "gg_infants_bf_ma_us_unadj",
+      "perturbed_metric_key": "gg_infants_bf_ma_us_adj",
+      "p_value": 0.24262978219648346,
+      "p_value_metric_key": "gg_infants_bf_ma_us_adj_p",
+      "n_evaluated": 97,
+      "direction_preserved": true,
+      "note": "Secondary illustrative MA-US infant B/F difference preserves positive sign (+1.168 -> +0.694) but becomes non-significant (p=0.243)."
+    }
+  ],
+  "paired_trials": {}
+}

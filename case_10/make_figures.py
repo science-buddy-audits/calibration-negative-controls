@@ -45,7 +45,6 @@ def load_metrics(path: Path | None = None) -> dict[str, Any]:
 def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
     """Layer 1 (Plain-English): Exact reproduction of Poore >=10x raw-count inflation across 3 cancers."""
     _apply_style()
-    t2 = metrics["table2"]
     fig, ax = plt.subplots(figsize=(8.0, 3.2), constrained_layout=True)
 
     labels = [
@@ -55,9 +54,9 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
         "BLCA Shared-DB Genera Only\n1,353 genera verified in KrakenUniq DB",
     ]
     vals = [
-        t2["BLCA"]["rate10"] * 100,
-        t2["BRCA"]["rate10"] * 100,
-        t2["HNSC"]["rate10"] * 100,
+        metrics["table2_blca_rate10"] * 100,
+        metrics["table2_brca_rate10"] * 100,
+        metrics["table2_hnsc_rate10"] * 100,
         metrics["blca_db1353_rate10"] * 100,
     ]
     y = np.arange(len(labels))[::-1]
@@ -78,14 +77,13 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
 def plot_layer2_kingdoms_and_zeros(metrics: dict[str, Any]) -> plt.Figure:
     """Layer 2 (Methodological): Kingdom breakdown of >=10x inflation & all-zero Voom-SNM discrimination."""
     _apply_style()
-    t2 = metrics["table2"]
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.8), constrained_layout=True)
 
     # Panel A: Kingdom breakdown across BLCA, HNSC, BRCA
     cancers = ["BLCA", "HNSC", "BRCA"]
-    bact = [t2[c]["by_kingdom"]["Bacteria"]["ge10x"] * 100 for c in cancers]
-    vir = [t2[c]["by_kingdom"]["Viruses"]["ge10x"] * 100 for c in cancers]
-    arch = [t2[c]["by_kingdom"]["Archaea"]["ge10x"] * 100 for c in cancers]
+    bact = [metrics[f"table2_{c.lower()}_bacteria_ge10x"] * 100 for c in cancers]
+    vir = [metrics[f"table2_{c.lower()}_viruses_ge10x"] * 100 for c in cancers]
+    arch = [metrics[f"table2_{c.lower()}_archaea_ge10x"] * 100 for c in cancers]
     x1 = np.arange(3)
     w = 0.26
     x_nudges = [-0.04, 0.0, 0.06]
@@ -118,13 +116,12 @@ def plot_layer2_kingdoms_and_zeros(metrics: dict[str, Any]) -> plt.Figure:
         "V24 All-Zero Matrix\n(32 Cancers, n=13,508)",
         "Single-Batch UNC V24\n(28 Cancers, n=8,347)",
     ]
-    clf = metrics["classifiers"]
     z_vals = [
-        metrics["kich_wgs_thiorhodospira_zero"]["voom_thio_auc"],
-        clf["M3_V24_PC2to24_Pat3CV"]["med_auc"],
-        clf["M2_V34_AllZero_Pat3CV"]["med_auc"],
-        clf["M1_V24_AllZero_Pat3CV"]["med_auc"],
-        clf["M5_SB_V24_Pat3CV"]["med_auc"],
+        metrics["kich_wgs_thiorhodospira_voom_auc"],
+        metrics["clf_m3_v24_pc2to24_med_auc"],
+        metrics["clf_m2_v34_med_auc"],
+        metrics["clf_m1_v24_med_auc"],
+        metrics["clf_m5_sb_v24_med_auc"],
     ]
     y2 = np.arange(len(z_labels))[::-1]
     ax2.barh(y2, z_vals, color=["#b91c1c", "#dc2626", "#d97706", "#f59e0b", "#64748b"], height=0.56)

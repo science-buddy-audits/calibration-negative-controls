@@ -1,0 +1,63 @@
+{
+  "case_id": "case_09",
+  "schema_version": "2.0",
+  "claims": [
+    {
+      "claim_id": "C1_WILCOXON_PERM_AND_HETEROSKEDASTICITY",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "paper_location": "Results / Fig. 1 & Discussion (Wilcoxon rank-sum recommendation)",
+      "exact_claim": "Wilcoxon rank-sum test reliably controls FDR on large population-level RNA-seq datasets and is recommended over parametric DEG methods.",
+      "analysis_type": "simulation",
+      "dataset": "Exchangeable NB null control (20 independent families x 1,000 genes) + equal-mean unequal-dispersion NB estimand-sensitivity stress test (1 family x 1,000 genes/setting) + staged TCGA-LIHC/LUAD",
+      "eligible_n": 1000,
+      "events": null,
+      "endpoint": "BH-FDR < 0.05 rejection proportion of Wilcoxon rank-sum in equal-mean unequal-dispersion NB estimand-sensitivity stress test (n=50/group), contrasted against matched-distribution exchangeable null control",
+      "estimator": "Wilcoxon rank-sum vs Welch raw t-test under NB(mu=100, size=5.0 [disp=0.2] vs size=0.5 [disp=2.0], exact tie-adjusted rank prob 0.657953) and exchangeable NB(mu=100, size=1.0) control",
+      "reference_group": "Welch raw t-test on same stress test (1.5% at n=50/group, 0.0% at n=200/group) and exchangeable-null Wilcoxon family empirical FDR (0.0% across 20 families)",
+      "executed_metric_key": "het_nb_n50_wilc_bh05",
+      "uncertainty": "Exchangeable null (20 fam x 1,000 genes): Wilcoxon 0.0% per-gene rej / 0.0% family FDR; equal-mean unequal-dispersion stress test (rank prob 0.657953): Wilcoxon rejects 73.1% (n=50) and 100.0% (n=200) vs Welch raw 1.5% / 0.0%; exploratory TCGA Welch-nonsig log2-CPM >2x var ratios: LIHC 75.5%, LUAD 58.1%",
+      "limitation": "Headline GSE91061 immunotherapy and GTEx matrices are unstaged locally; parametric NB checks use a Python method-of-moments proxy rather than R Bioconductor DESeq2/edgeR; exploratory log2-CPM variance ratios do not prove the raw-count NB model.",
+      "verdict": "FRAGILE",
+      "rationale": "Wilcoxon controls FDR under balanced TCGA permutations (0.0 FP) and exchangeable NB nulls (0.0% family FDR across 20 families), but because it tests stochastic equality (rank prob 0.657953) rather than mean equality, it rejects 73.1%\u2013100.0% of equal-mean heteroskedastic NB genes, qualifying its broad recommendation as a drop-in parametric replacement."
+    },
+    {
+      "claim_id": "C2_TCGA_PAIRING_AND_PERMUTATIONS",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "paper_location": "Results / Fig. 1\u20132 & Methods (corpus/paper.md line 60 explicitly notes paired normal tissues)",
+      "exact_claim": "Parametric methods exhibit exaggerated false positives under 1,000-permutation negative-control analyses across human population datasets including six TCGA normal-tumor cohorts.",
+      "analysis_type": "published_summary_recalculation",
+      "dataset": "Zenodo 6326786 permuted_datasets_TCGA.zip (6 TCGA cohorts, N=802 samples: 401 tumor + 401 matched normal)",
+      "eligible_n": 802,
+      "events": 401,
+      "endpoint": "Proportion of samples belonging to exact donor-matched tumor-normal pairs analyzed unpaired across 6 TCGA cohorts (802 samples = 401 tumor + 401 normal)",
+      "estimator": "Donor-ID pairing audit across all 6 TCGA cohorts + permutation stratum analysis on TCGA-LIHC/LUAD",
+      "reference_group": "Paired donor design matching the 401 tumor-normal donor pairs explicitly described in Methods",
+      "executed_metric_key": "tcga_6cohort_prop_paired",
+      "uncertainty": "802/802 samples (401 tumor + 401 matched normal from 401/401 exact donor pairs, 100%) analyzed unpaired; extreme-overlap LUAD Wilcoxon leaks 9.6 mean FP; paired sign-flip Python NB-Log proxy gives 2.1 mean FP vs 0.0 balanced",
+      "limitation": "GSE91061 and GTEx matrices are unstaged locally, and R Bioconductor DESeq2/edgeR were not re-executed directly (Python MOM NB-Log proxy used).",
+      "verdict": "FRAGILE",
+      "rationale": "Although the manuscript explicitly notes paired normal tissues in Methods, all 6 staged TCGA cohorts (802 samples, 401 pairs) are analyzed unpaired with unrestricted permutations, and extreme-overlap LUAD permutations leak true signal into Wilcoxon."
+    },
+    {
+      "claim_id": "C3_PIPELINE_SCRIPT_FIDELITY",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "paper_location": "Methods & GitHub xihuimeijing/DEGs_Analysis_FDR scripts (dataProcessing.sh L286 vs L308, scripts/DEGs.R, syntheticdata.R, plot scripts)",
+      "exact_claim": "The published analysis scripts faithfully execute all six DEG methods (including NOISeq) on 1,000 unrestricted permutations under consistent filtering.",
+      "analysis_type": "published_summary_recalculation",
+      "dataset": "xihuimeijing/DEGs_Analysis_FDR (dataProcessing.sh, scripts/DEGs.R, syntheticdata.R, plot scripts)",
+      "eligible_n": 4,
+      "events": 1,
+      "endpoint": "Count of confirmed implementation discrepancies out of 4 audited script checks (separated from methodological choices, sensitivity concerns, and unresolved provenance)",
+      "estimator": "Deterministic programmatic inspection of author shell and R pipeline scripts using a 4-category evidence taxonomy",
+      "reference_group": "0 confirmed implementation discrepancies under faithful script execution",
+      "executed_metric_key": "confirmed_implementation_discrepancy_count",
+      "uncertainty": "1 confirmed implementation discrepancy (dataProcessing.sh L286 TCGA real-data NOISeq -s=l vs L308 -s=n), 1 documented methodological choice (DESeq2 without filterByExpr, matching Methods), 1 sensitivity concern (edgeR without robust=TRUE), and 1 unresolved provenance inconsistency (1st-3rd vs 1000Perm plot filenames)",
+      "limitation": "Static script audit verifies code dispatch and configuration without re-running the full R Bioconductor pipeline on GSE91061/GTEx.",
+      "verdict": "FRAGILE",
+      "rationale": "Only 1 of 4 audited items is a confirmed implementation discrepancy (affecting TCGA real-data NOISeq output at dataProcessing.sh L286, while permutations at L308 and GSE91061/GTEx use -s=n); combined with 1 sensitivity concern and 1 unresolved plot-filename provenance inconsistency, script fidelity is fragile rather than invalidated."
+    }
+  ]
+}

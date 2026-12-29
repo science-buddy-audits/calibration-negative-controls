@@ -1,0 +1,141 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_01",
+  "regeneration_command": "uv run --frozen python case_01/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "discovery_5studies": {
+      "eligible_n": 575,
+      "evaluated_n": 575,
+      "events": 285,
+      "non_events": 290,
+      "note": "5 discovery cohorts (FR-CRC, AT-CRC, CN-CRC, US-CRC, DE-CRC); 849 filtered species; 0 cross-study duplicate External_IDs."
+    },
+    "external_validation_3studies": {
+      "eligible_n": 193,
+      "evaluated_n": 193,
+      "events": 101,
+      "non_events": 92,
+      "note": "3 independent external validation cohorts (IT-CRC, IT-CRC-2, JP-CRC)."
+    },
+    "external_noncrc_controls": {
+      "eligible_n": 409,
+      "evaluated_n": 409,
+      "events": 0,
+      "non_events": 409,
+      "note": "External healthy controls from 5 non-CRC studies (CN-T2D, SE-T2D, DE-PD, DN-metaHIT, US-HMP)."
+    },
+    "external_noncrc_diseases": {
+      "eligible_n": 310,
+      "evaluated_n": 310,
+      "events": 310,
+      "non_events": 0,
+      "note": "External non-CRC disease patients (T2D, PD, UC, CD) used for specificity testing."
+    },
+    "de_baif_qpcr": {
+      "eligible_n": 47,
+      "evaluated_n": 47,
+      "note": "DE-CRC cohort paired gDNA and RNA baiF qPCR samples (17/47 RNA samples right-censored at CT >= 39.9)."
+    },
+    "cmh_porphyromonas_rectum": {
+      "eligible_n": 285,
+      "evaluated_n": 268,
+      "note": "CRC discovery patients with non-missing tumor localization (Rectum vs LC/RC) stratified by study/colonoscopy block."
+    }
+  },
+  "model_settings_and_seeds": {
+    "seed": 42,
+    "n_splits": 10,
+    "alpha": 0.05,
+    "estimator": "Blocked Wilcoxon + BH-FDR, CLR covariate OLS, SIAMCAT-style L1 LogisticRegression (C_grid logspace(-2,1,7), inner 3-fold AP), stratified CMH",
+    "notes": "Species LASSO uses 10-fold StratifiedKFold (random_state=42) with 3-fold inner CV (random_state=100); KEGG LOSO uses 5-fold CV, nested top-1600 AUC filter, fixed C=0.2."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_CORE_SPECIES_CLR_COV_OLS",
+      "label": "Core 29 CRC markers: Blocked Wilcoxon vs CLR + covariate-adjusted OLS",
+      "assumption_changed": "Replace blocked rank test on relative abundances with CLR-transformed OLS adjusting for study/colonoscopy block, age, sex, BMI, and log library size",
+      "baseline_value": 29.0,
+      "perturbed_value": 29.0,
+      "delta": 0.0,
+      "baseline_metric_key": "n_core_fdr_1e5",
+      "perturbed_metric_key": "n_core_clr_cov_sig",
+      "p_value": null,
+      "n_evaluated": 567,
+      "direction_preserved": true,
+      "note": "All 29/29 core CRC species remain significant (BH-FDR < 0.05) with identical effect direction."
+    },
+    {
+      "check_id": "S2_CORE_SPECIES_EXCLUDE_DE",
+      "label": "Core 29 CRC markers: Full 5-study discovery vs excluding DE-CRC cohort",
+      "assumption_changed": "Drop the largest cohort (DE-CRC, post-colonoscopy sampling) and re-run blocked Wilcoxon meta-analysis",
+      "baseline_value": 29.0,
+      "perturbed_value": 29.0,
+      "delta": 0.0,
+      "baseline_metric_key": "n_core_fdr_1e5",
+      "perturbed_metric_key": "n_core_no_de_sig",
+      "p_value": null,
+      "n_evaluated": 455,
+      "direction_preserved": true,
+      "note": "All 29/29 core CRC species remain significant at BH-FDR < 0.05 without DE-CRC."
+    },
+    {
+      "check_id": "S3_SPECIES_LOSO_VS_TRANSFER",
+      "label": "Species LASSO cross-study generalization: Single-study transfer vs multi-study LOSO",
+      "assumption_changed": "Pool 4 training studies in LOSO rather than training on 1 study and transferring",
+      "baseline_value": 0.7428,
+      "perturbed_value": 0.8392,
+      "delta": 0.0964,
+      "baseline_metric_key": "species_transfer_mean_auc",
+      "perturbed_metric_key": "species_loso_mean_auc",
+      "p_value": null,
+      "n_evaluated": 575,
+      "direction_preserved": true,
+      "note": "Multi-study LOSO improves mean cross-study AUROC by +0.0964 over single-study transfer."
+    },
+    {
+      "check_id": "S4_EXTERNAL_CTR_FPR_POOLING",
+      "label": "External healthy control FPR: Single-study vs multi-study LOSO",
+      "assumption_changed": "Pool 4 training studies in LOSO (threshold calibrated at OOF training-CTR FPR=0.10)",
+      "baseline_value": 0.1883,
+      "perturbed_value": 0.0905,
+      "delta": -0.0978,
+      "baseline_metric_key": "ext_ctr_fpr_single",
+      "perturbed_metric_key": "ext_ctr_fpr_loso",
+      "p_value": null,
+      "n_evaluated": 409,
+      "direction_preserved": true,
+      "note": "Multi-study pooling cuts external healthy control FPR from 0.1883 to 0.0905."
+    },
+    {
+      "check_id": "S5_EXTERNAL_DISEASE_FPR_POOLING",
+      "label": "External non-CRC disease FPR: Single-study vs multi-study LOSO",
+      "assumption_changed": "Evaluate pooled LOSO vs single-study models on 310 external non-CRC disease patients (T2D, PD, UC, CD)",
+      "baseline_value": 0.2632,
+      "perturbed_value": 0.2052,
+      "delta": -0.058,
+      "baseline_metric_key": "ext_dis_fpr_single",
+      "perturbed_metric_key": "ext_dis_fpr_loso",
+      "p_value": null,
+      "n_evaluated": 310,
+      "direction_preserved": true,
+      "note": "LOSO lowers non-CRC disease FPR (0.2632 -> 0.2052), though absolute FPR exceeds the paper's 0.09-0.13 range."
+    },
+    {
+      "check_id": "S6_QPCR_DNA_VS_RNA",
+      "label": "DE cohort baiF qPCR delta-Ct: gDNA vs fecal RNA transcript AUROC",
+      "assumption_changed": "Evaluate fecal RNA transcript delta-Ct (17/47 right-censored at CT >= 39.9) instead of genomic DNA",
+      "baseline_value": 0.7815,
+      "perturbed_value": 0.6426,
+      "delta": -0.1389,
+      "baseline_metric_key": "qpcr_dna_auc",
+      "perturbed_metric_key": "qpcr_rna_auc",
+      "p_value": 0.09976,
+      "p_value_metric_key": "qpcr_rna_p2",
+      "n_evaluated": 47,
+      "direction_preserved": true,
+      "note": "RNA delta-Ct retains positive direction (AUROC=0.6426) but is borderline two-sided (p=0.09976) and null under covariate OLS (p=0.5525)."
+    }
+  ],
+  "paired_trials": {}
+}

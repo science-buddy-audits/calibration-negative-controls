@@ -81,8 +81,18 @@ def plot_layer2_per_cohort_and_specificity(metrics: dict[str, Any]) -> plt.Figur
     _apply_style()
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.8), constrained_layout=True)
 
-    loso = metrics["species_loso_by_study"]
-    ext = metrics["species_ext_val_by_study"]
+    loso = {
+        "AT-CRC": metrics["species_loso_auc_at_crc"],
+        "CN-CRC": metrics["species_loso_auc_cn_crc"],
+        "DE-CRC": metrics["species_loso_auc_de_crc"],
+        "FR-CRC": metrics["species_loso_auc_fr_crc"],
+        "US-CRC": metrics["species_loso_auc_us_crc"],
+    }
+    ext = {
+        "IT-CRC": metrics["species_ext_val_auc_it_crc"],
+        "IT-CRC-2": metrics["species_ext_val_auc_it_crc_2"],
+        "JP-CRC": metrics["species_ext_val_auc_jp_crc"],
+    }
     studies = list(loso.keys()) + list(ext.keys())
     vals = [loso[k] for k in loso] + [ext[k] for k in ext]
     cols = ["#0f766e"] * len(loso) + ["#2563eb"] * len(ext)
