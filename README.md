@@ -1,14 +1,14 @@
 # Negative-Control Calibration Audits (Expected-Robust Studies)
 
-Preregistered calibration batch of 10 high-rigor, open-access, open-code/open-data biomedical and statistical studies evaluated under the exact same blind audit harness to measure specificity and false-positive rate.
+Calibration batch of 10 expected-robust, open-access, open-code/open-data biomedical and statistical studies evaluated under the standardized audit protocol to document calibration outcomes.
 
-## Preregistered Calibration Scorecard
+## Calibration Scorecard
 
-- **Preregistered slate:** **10** open-access studies locked before running any audit under the exact same blind harness rules.
-- **False-positive invalidation rate:** **`0 / 10` (`0%`)** — zero expected-robust studies were falsely invalidated.
-- **Outcome breakdown:** **5 `HOLDS`** · **2 `FRAGILE`** · **0 `INVALIDATED`** · **3 Abstained / Unverified** (documented transparently below).
+- **Registered slate:** **10** expected-robust open-access studies locked prior to execution under the standardized audit protocol.
+- **Adjudicated outcomes:** Of ten expected-robust studies, seven received verdicts (**5 `HOLDS`** · **2 `FRAGILE`** · **0 `INVALIDATED`**; **`0 / 7`** adjudicated, **`0 / 10`** across the slate) and **3** abstained (documented transparently below).
+- **Calibration-proxy caveat:** This describes calibration outcomes on expected-robust studies; it does not estimate sensitivity, specificity, or a population false-positive rate.
 
-## Certified Audit Dossiers
+## Completed Audit Dossiers
 
 | Case | Paper | Journal | Impact Factor | Verdict | Key Finding | Artifacts |
 | --- | --- | --- | ---: | --- | --- | --- |
@@ -16,21 +16,21 @@ Preregistered calibration batch of 10 high-rigor, open-access, open-code/open-da
 | `case_03` | [Mallick et al., PLOS Computational Biology (2021) · Negative Control](https://doi.org/10.1371/journal.pcbi.1009442) | PLOS Computational Biology | 3.8 | **FRAGILE** | Core mixed-effects advantage & canonical HMP2 hits hold, but LM.TSS.LOG exceeds 0.05 FDR in 71% of s010 cells (mean 0.080) & named B. ovatus dysbiosis finding has inverted sign | [Brief](./case_03/README.md) · [PDF](./case_03/case_03_audit_brief.pdf) · [Code](./case_03/reproduce_audit.py) · [Metrics](./case_03/audit_metrics.json) · [Notebook](./case_03/explore.ipynb) |
 | `case_05` | [Lin & Peddada, Nature Communications (2020) · Negative Control](https://doi.org/10.1038/s41467-020-17041-7) | Nature Communications | 14.7 | **HOLDS** | ANCOM-BC eliminates sampling-fraction bias (var 0.00013 vs. TSS 0.178), controls FDR (0.005–0.050 vs. edgeR 0.226 / ZIG 0.460), and runs 414× faster than ANCOM | [Brief](./case_05/README.md) · [PDF](./case_05/case_05_audit_brief.pdf) · [Code](./case_05/reproduce_audit.py) · [Metrics](./case_05/audit_metrics.json) · [Notebook](./case_05/explore.ipynb) |
 | `case_06` | [Vujkovic-Cvijin et al., Nature (2020) · Negative Control](https://doi.org/10.1038/s41586-020-2881-9) | Nature | 50.5 | **HOLDS** | Confounder matching reduces Canberra PERMANOVA F in 15/18 AGP diseases (83.3% across Q-weighted, uniform & Mahalanobis; r = 0.895 / 0.894 vs. Table S4B) on N = 4,324 subjects | [Brief](./case_06/README.md) · [PDF](./case_06/case_06_audit_brief.pdf) · [Code](./case_06/reproduce_audit.py) · [Metrics](./case_06/audit_metrics.json) · [Notebook](./case_06/explore.ipynb) |
-| `case_07` | [Nearing et al., Nature Communications (2022) · Negative Control](https://doi.org/10.1038/s41467-022-28034-z) | Nature Communications | 14.7 | **HOLDS** | All 6 empirical claim families across 38 datasets (9,405 samples) reproduce from staged source tables & R scripts (limma 40.5% vs. ANCOM-II 0.83%; edgeR null FDR 10.35%) | [Brief](./case_07/README.md) · [PDF](./case_07/case_07_audit_brief.pdf) · [Code](./case_07/reproduce_audit.py) · [Metrics](./case_07/audit_metrics.json) · [Notebook](./case_07/explore.ipynb) |
-| `case_09` | [Li et al., Genome Biology (2022) · Negative Control](https://doi.org/10.1186/s13059-022-02648-4) | Genome Biology | 10.1 | **FRAGILE** | Wilcoxon permutation FDR holds (0.0 FP), but 4 script bugs (NOISeq -s=l, no filterByExpr/robust=TRUE), 100% unmodeled donor pairing (401 pairs), & 73%–100% heteroskedastic NB null rejection make conclusions fragile | [Brief](./case_09/README.md) · [PDF](./case_09/case_09_audit_brief.pdf) · [Code](./case_09/reproduce_audit.py) · [Metrics](./case_09/audit_metrics.json) · [Notebook](./case_09/explore.ipynb) |
+| `case_07` | [Nearing et al., Nature Communications (2022) · Negative Control](https://doi.org/10.1038/s41467-022-28034-z) | Nature Communications | 14.7 | **HOLDS** | Across 38 datasets, methods differed markedly. Filtering increased agreement across more than 12 tools from 17.3% to 38.6%. For filtered edgeR, the mean percentage of significant features under permutation was 10.35%. | [Brief](./case_07/README.md) · [PDF](./case_07/case_07_audit_brief.pdf) · [Code](./case_07/reproduce_audit.py) · [Metrics](./case_07/audit_metrics.json) · [Notebook](./case_07/explore.ipynb) |
+| `case_09` | [Li et al., Genome Biology (2022) · Negative Control](https://doi.org/10.1186/s13059-022-02648-4) | Genome Biology | 10.1 | **FRAGILE** | Balanced TCGA shuffles yielded zero mean Wilcoxon false positives. The analysis identified 401 donor pairs and four code or specification flags, including a NOISeq option discrepancy. Results depended on the simulated null. | [Brief](./case_09/README.md) · [PDF](./case_09/case_09_audit_brief.pdf) · [Code](./case_09/reproduce_audit.py) · [Metrics](./case_09/audit_metrics.json) · [Notebook](./case_09/explore.ipynb) |
 | `case_10` | [Gihawi et al., mBio (2023) · Negative Control](https://doi.org/10.1128/mbio.01607-23) | mBio | 5.1 | **HOLDS** | Table 2 raw-count inflation reproduces to the exact integer (BLCA 98.54%, HNSC 92.94%, BRCA 97.92%; DB-verified 98.84%) & all-zero Voom-SNM matrices reach median AUROC 0.821–0.882 | [Brief](./case_10/README.md) · [PDF](./case_10/case_10_audit_brief.pdf) · [Code](./case_10/reproduce_audit.py) · [Metrics](./case_10/audit_metrics.json) · [Notebook](./case_10/explore.ipynb) |
 
 *Impact Factors reflect 2024 Clarivate Journal Citation Reports (JCR) 2-year JIFs.*
 
-## Preregistered Abstentions & Staging Log
+## Abstentions & Staging Log
 
-The remaining preregistered studies were not issued a substantive paper verdict (`HOLDS`/`FRAGILE`/`INVALIDATED`) by the blind harness and are documented here for full transparency (no 3-layer verdict PDFs are generated for abstained/unverified cases):
+The remaining registered studies were not issued a substantive paper verdict (`HOLDS`/`FRAGILE`/`INVALIDATED`) due to inputs unavailable to this audit or unresolved comparator bindings and are documented here for full transparency (no 3-layer verdict PDFs are generated for abstained/unverified cases):
 
-| Case | Paper | Blind Harness Verdict | Root Cause |
-| --- | --- | --- | --- |
-| `case_02` | [Wirbel et al., Genome Biology (2021)](https://doi.org/10.1186/s13059-021-02306-1) | **UNVERIFIED** | All 6 core empirical claims reproduced (24/24 assertions, exit code 0), but the deterministic comparator gate abstained due to 3 ambiguous inline manuscript AUCs (0.75, 0.84, 0.96) without unique comparator bindings. |
-| `case_04` | [Franzosa et al., Nature Microbiology (2019)](https://doi.org/10.1038/s41564-018-0306-4) | **UNDERSPECIFIED_CANNOT_DECIDE** | Primary Supplementary Datasets 1–8 (NIHMS1510763 .xlsx) were behind a PMC JS gate and not staged in v1.0; blind auditor detected missing primary matrices despite manifest tag and properly abstained. |
-| `case_08` | [Squair et al., Nature Communications (2021)](https://doi.org/10.1038/s41467-021-25960-2) | **UNDERSPECIFIED_CANNOT_DECIDE** | The 3.4 GB Zenodo sc_rnaseq.tar.gz archive was omitted from the v1.0 pack (only bulk RNA-seq and proteomics were staged); blind auditor detected missing primary scRNA-seq matrices and properly abstained. |
+| Case | Paper | Status | Reason | Reopen When |
+| --- | --- | --- | --- | --- |
+| `case_02` | [Wirbel et al., Genome Biology (2021)](https://doi.org/10.1186/s13059-021-02306-1) | **UNVERIFIED** | Six core empirical checks reproduced, but three inline manuscript AUC comparisons (0.75, 0.84, 0.96) lacked unique comparator bindings. | Map each inline AUC to a unique comparator and source, then rerun. |
+| `case_04` | [Franzosa et al., Nature Microbiology (2019)](https://doi.org/10.1038/s41564-018-0306-4) | **UNDERSPECIFIED_CANNOT_DECIDE** | Primary Supplementary Datasets 1–8 (NIHMS1510763 .xlsx) were unavailable to this audit due to a publisher access gate. | Obtain and verify Supplementary Datasets 1–8, then rerun. |
+| `case_08` | [Squair et al., Nature Communications (2021)](https://doi.org/10.1038/s41467-021-25960-2) | **UNDERSPECIFIED_CANNOT_DECIDE** | The public 3.4 GB Zenodo single-cell archive (sc_rnaseq.tar.gz) was omitted from this audit's inputs (only bulk RNA-seq and proteomics were included). | Include and verify the public Zenodo sc_rnaseq.tar.gz archive, then rerun. |
 
 ## Quickstart (Reproduce Everything with `uv`)
 
