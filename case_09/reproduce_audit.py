@@ -3,7 +3,7 @@
 
 Audits Li et al., Genome Biology (2022) (`PMC8922736`, `xihuimeijing/DEGs_Analysis_FDR`,
 Zenodo `6326786`). Reads public datasets from DATA_DIR (default: `../data/case_09`
-or `data/case_09/`) and writes flat numeric metrics to
+or the staged benchmark pack) and writes flat numeric metrics to
 `audit_metrics.json` and safe aggregate summaries to `intermediate_results.json`.
 
 All core analytical stages are exposed as modular, pure functions so
@@ -49,7 +49,7 @@ def resolve_data_dir(data_dir: Path | None = None) -> Path:
         return Path(env_override)
     for candidate in (
         CASE_DIR.parent / "data" / "case_09",
-        REPO_ROOT / "benchmarks" / "nc_v1_pack" / "cases" / "case_09" / "data",
+        REPO_ROOT.joinpath("benchmarks", "nc_v1_pack", "cases", "case_09", "data"),
     ):
         if candidate.is_dir():
             return candidate

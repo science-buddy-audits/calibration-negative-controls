@@ -1,0 +1,22 @@
+[
+  {
+    "layer": 1,
+    "filename": "fig1_layer1_plain_english.png",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Headline Fit Attenuates Under Reconstructed Nested CV & Breaks Under Alternate TMB Cutoffs",
+    "caption": "A manuscript-aligned reconstruction of the multi-endpoint selection recovers M1+RDC (non-nested rho = +0.76) and survives fixing the NSCLC LUAD+LUAD bug (+0.79), but attenuates to rho = +0.37 (nominal p = 0.22, R\u00b2 = -0.18) under genuinely nested LOOCV and reverses to -0.73 under within-cancer top-20% TMB.",
+    "func": "plot_layer1_plain_english",
+    "sha256": "da814ca9ab97c6ec1e8331cdf88788d7a70af9c02037d2e0f80c0a70919ed90f",
+    "width": 2434,
+    "height": 1084
+  },
+  {
+    "layer": 2,
+    "filename": "fig2_layer2_selection_and_sensitivity.png",
+    "title": "Figure 2 \u00b7 Non-Nested Fit & Matched Selection Null vs Nested CV R\u00b2 Drop & Specification Sensitivity (13 OS Cancers)",
+    "caption": "Left (above dotted line): Reconstructed non-nested R\u00b2 (+0.68), covariate-adjusted Cox R\u00b2 (+0.58), and IV-WLS R\u00b2 (+0.57) with the matched B=2,000 selection null testing the selected NON-NESTED model (null median R\u00b2 = -0.01, R\u00b2 p = 0.0080; non-nested rho p = 0.0655). Left (below dotted line): Separately, genuinely nested multi-endpoint LOOCV yields negative out-of-sample R\u00b2 (-0.18; OS-only sensitivity nested R\u00b2 = -0.71). Right: Signal attenuates under TCGA PanImmune means (+0.46), absolute abundance (+0.13), well-powered cancers (n=7, M1 rho = 0.00), and top-20% TMB (-0.73).",
+    "func": "plot_layer2_selection_and_sensitivity",
+    "sha256": "da7d2e854fc7f2564420d9b2741b89dfa33c03cc1096fb76f5d6407638302979",
+    "width": 2927,
+    "height": 1324
+  }
+]

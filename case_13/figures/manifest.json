@@ -1,0 +1,22 @@
+[
+  {
+    "layer": 1,
+    "filename": "fig1_layer1_plain_english.png",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Exploratory Distal FA Inference Across Statistical Methods",
+    "caption": "Assuming conditionally independent residuals across 26 contiguous tract nodes given a subject random intercept yields p = 5.68e-10, whereas a participant-level paired t-test is non-significant (p = 0.0806). However, full-cohort blind-vs-sighted DiD (p = 0.0166) and exact 65,536-pattern FA sign-flip permutations (FWER p = 0.0327, cluster-mass p = 0.0282) remain nominally significant at N = 16 before excluding large coordinate-unit shifts (N = 13, p = 0.5105).",
+    "func": "plot_layer1_plain_english",
+    "sha256": "8efffa5cac40c4c864fff8003e29918125d7cb2c2312a58d761d4d713f214b26",
+    "width": 2434,
+    "height": 1054
+  },
+  {
+    "layer": 2,
+    "filename": "fig2_layer2_pseudoreplication_and_displacement.png",
+    "title": "Figure 2 \u00b7 Empirical SE Ratios Across 5 Diffusion Metrics & Centroid Displacement Sensitivity",
+    "caption": "Left: Across all 5 diffusion metrics (FA, NDI, ODI, MD, ISOVF), high within-scan lag-1 residual autocorrelation (r = 0.93\u20130.97) coincides with empirically observed participant-level paired-test SEs that are 3.05x\u20134.10x larger than the random-intercept LMM SEs. Right: Euclidean centroid shift in supplied CSV coordinate units strongly correlates with participant distal FA change (r = +0.903), with three subjects (R013, R017, R023) exceeding 10 coordinate units.",
+    "func": "plot_layer2_pseudoreplication_and_displacement",
+    "sha256": "3ced95365b23e6595ef134ce1b5074f07b1f614224ae9a99c36c5aaf05d5327f",
+    "width": 2854,
+    "height": 1174
+  }
+]

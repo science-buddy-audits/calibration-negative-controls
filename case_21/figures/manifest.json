@@ -1,0 +1,22 @@
+[
+  {
+    "layer": 1,
+    "filename": "fig1_layer1_plain_english.png",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Both Behavioral Emails Doubled 3-Day Registrations",
+    "caption": "In the deposited OSF RCT cohort (N=9,566), 3-day vaccine appointment registration rates more than doubled from 3.18% (101/3,178) in Delayed Control to 6.47% (207/3,198) with Social Norms and 6.90% (220/3,190) with Reframing Risks.",
+    "func": "plot_layer1_plain_english",
+    "sha256": "895da4dc1cfb33375a202b2e10e0decaf243db98ff168cb050b0735ae2133def",
+    "width": 2434,
+    "height": 994
+  },
+  {
+    "layer": 2,
+    "filename": "fig2_layer2_sensitivity_and_crossover.png",
+    "title": "Figure 2 \u00b7 Cutoff & ITT Sensitivity Bounds Alongside Secondary Crossover Checks",
+    "caption": "Left: Both behavioral emails remain significantly above OR = 1.0 across the published 16:40 cutoff, job-family adjustment, exact 72-hour 16:55 cutoff, and worst-case Manski ITT bounds on all 9,723 randomized employees. Right: Phase 1 showed no framing difference (OR 1.07), whereas the Phase 2 delayed crossover favored Social Norms (OR 1.40, p=0.0097).",
+    "func": "plot_layer2_sensitivity_and_crossover",
+    "sha256": "038b0c18972d8e043559309b1a3ca603c477cb3a87fd8f3173504f25a0d0c2f5",
+    "width": 2898,
+    "height": 1174
+  }
+]

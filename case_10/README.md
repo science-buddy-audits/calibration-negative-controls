@@ -6,8 +6,18 @@
 - **Published:** mBio (2023)
 - **DOI:** [10.1128/mbio.01607-23](https://doi.org/10.1128/mbio.01607-23)
 - **Full Text:** [PMC10653788](https://pmc.ncbi.nlm.nih.gov/articles/PMC10653788/)
-- **Audit Date:** 2026-12-28
+- **Audit Date:** 2026-12-31
 - **PDF Brief:** [case_10_audit_brief.pdf](./case_10_audit_brief.pdf)
+- **Reproducibility Artifacts:** [`reproduce_audit.py`](./reproduce_audit.py) · [`audit_metrics.json`](./audit_metrics.json) · [`evidence.json`](./evidence.json) · [`intermediate_results.json`](./intermediate_results.json) · [`claims_metadata.json`](./claims_metadata.json) · [`make_figures.py`](./make_figures.py) · [`analysis.ipynb`](./analysis.ipynb) · [`explore.ipynb`](./explore.ipynb)
+
+## Quickstart
+
+```bash
+uv sync --frozen
+uv run python download_data.py --case case_10
+uv run python case_10/reproduce_audit.py
+uv run python case_10/make_figures.py
+```
 
 ## Key Audit Metrics
 

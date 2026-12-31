@@ -1,0 +1,22 @@
+[
+  {
+    "layer": 1,
+    "filename": "fig1_layer1_plain_english.png",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Mediation Sensitivity Across Numeracy & DOSPERT Operationalizations",
+    "caption": "Single-item numeracy3 mediates 13.9% of the age effect (ab = -0.0236), whereas the full 11-item numeracy score (ab = -0.0136, already disclosed by the authors in the manuscript), PCA1 (ab = -0.0090), and SEI-adjusted numeracy3 (ab = -0.0079) cross zero. Standard DOSPERT health/safety subscales mediate 24.8% (perception) and 63.4% (likelihood) of the age difference.",
+    "func": "plot_layer1_plain_english",
+    "sha256": "eeea3b9eb7c2730466aab88830cc75d1c628741a08cb038c06012b41ce209d79",
+    "width": 2434,
+    "height": 1054
+  },
+  {
+    "layer": 2,
+    "filename": "fig2_layer2_items_and_decomposition.png",
+    "title": "Figure 2 \u00b7 Item-Level Numeracy Mediation (1/11 Significant) & Direct-Effect Decomposition",
+    "caption": "Left: Across all 11 objective numeracy items (KR-20 = 0.658), only numeracy3 shows a significant 95% bootstrap indirect effect. Right: Direct effects of older age (H1a) and higher numeracy3 (H1d) remain robust under covariate adjustment, while H1b objective-risk prediction is carried by embedded age points rather than non-age points.",
+    "func": "plot_layer2_items_and_decomposition",
+    "sha256": "e3925417ea7b315dff9b315ce98f13cb3f2e860d005e17927f12409a67049518",
+    "width": 2910,
+    "height": 1174
+  }
+]

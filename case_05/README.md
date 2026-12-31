@@ -6,7 +6,7 @@
 - **Published:** Nature Communications (2020)
 - **DOI:** [10.1038/s41467-020-17041-7](https://doi.org/10.1038/s41467-020-17041-7)
 - **Full Text:** [PMC7360769](https://pmc.ncbi.nlm.nih.gov/articles/PMC7360769/)
-- **Audit Date:** 2026-12-28
+- **Audit Date:** 2026-12-31
 - **PDF Brief:** [case_05_audit_brief.pdf](./case_05_audit_brief.pdf)
 - **Reproducibility Artifacts:** [`reproduce_audit.py`](./reproduce_audit.py) · [`audit_metrics.json`](./audit_metrics.json) · [`evidence.json`](./evidence.json) · [`intermediate_results.json`](./intermediate_results.json) · [`claims_metadata.json`](./claims_metadata.json) · [`make_figures.py`](./make_figures.py) · [`analysis.ipynb`](./analysis.ipynb) · [`explore.ipynb`](./explore.ipynb)
 

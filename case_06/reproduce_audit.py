@@ -43,7 +43,7 @@ def resolve_data_dir(data_dir: Path | None = None) -> Path:
     pub_candidate = CASE_DIR.parent / "data" / "case_06"
     if pub_candidate.is_dir():
         return pub_candidate
-    return REPO_ROOT / "benchmarks" / "nc_v1_pack" / "cases" / "case_06" / "data"
+    return REPO_ROOT.joinpath("benchmarks", "nc_v1_pack", "cases", "case_06", "data")
 
 
 def _parse_bioc(sup_dir: Path, fn: str, idx: int = 1) -> list[list[str]]:

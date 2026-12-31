@@ -6146,11 +6146,2857 @@
         "size_bytes": 326559,
         "source_url": "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/supplmat.cgi/BioC_json/PMC10653788/list"
       }
+    ],
+    "case_12": [
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_n3r5g/CONSORT-SPI_2018.docx",
+        "release": "OSF n3r5g CONSORT-SPI 2018 trial reporting checklist",
+        "sha256": "1fe0eb0e506d3e28405fdcee94b0e224ae76698e9c334d8fc573f075b5432aca",
+        "size_bytes": 17564,
+        "source_url": "https://osf.io/download/acb9w/"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_n3r5g/data.zip",
+        "release": "OSF n3r5g primary Stage 2 data and R Markdown analysis archive (data.zip)",
+        "sha256": "ab18004b443aac935151d32bd1caea7a8acfd2516ae71941bfb3503f9767a0a5",
+        "size_bytes": 2671064,
+        "source_url": "https://osf.io/download/trabw/"
+      }
+    ],
+    "case_13": [
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_36eug/all_behaviour_Feb24.csv",
+        "release": "OSF 36eug de-identified participant behavioral & clinical cohort table (all_behaviour_Feb24.csv)",
+        "sha256": "8ef44238a0c2662e6e8af194312d1dc9c90ab602257f10f5ef4a358a5b289fed",
+        "size_bytes": 3996,
+        "source_url": "https://osf.io/download/8sypv/"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_36eug/change_all.csv",
+        "release": "OSF 36eug full-tract white-matter microstructure and behavioral change table (change_all.csv)",
+        "sha256": "0d8875ac123e60e8661f04dfa68974ad58814b40e6563a67bd1cacff8fa6efdf",
+        "size_bytes": 26071,
+        "source_url": "https://osf.io/download/fdvkc/"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_36eug/change_all_distal.csv",
+        "release": "OSF 36eug distal dLGN-hMT+ tract microstructure and behavioral change table (change_all_distal.csv)",
+        "sha256": "fffa0ef403a8faa1fffb4978a1bee44d7f265117cf3489a958e95e9bb2957b43",
+        "size_bytes": 7435,
+        "source_url": "https://osf.io/download/zwfp9/"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_36eug/combined_df.csv",
+        "release": "OSF 36eug combined blind/sighted hemisphere distal tractometry longitudinal table (combined_df.csv)",
+        "sha256": "c643ac42ebe48cada23a365f8c8531a6fc29d7745b57a23cbcb3e8a729038930",
+        "size_bytes": 940726,
+        "source_url": "https://osf.io/download/brjuk/"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_36eug/hMT_distal_data_alltime.csv",
+        "release": "OSF 36eug distal dLGN-hMT+ longitudinal tractometry table across all timepoints (hMT_distal_data_alltime.csv)",
+        "sha256": "fc053146851d793ecbd8ea09a4d2e6555090b6556c6931fbd1f7211fb10f1d8c",
+        "size_bytes": 618694,
+        "source_url": "https://osf.io/download/xew2b/"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_36eug/hMT_fulltract_data_trained_only.csv",
+        "release": "OSF 36eug full-tract hMT+ longitudinal tractometry table for trained cohort (hMT_fulltract_data_trained_only.csv)",
+        "sha256": "f34d53e9f21d6d91d7b62aed9c90df9eceb1c5d31e006b46602d6fac8c5eb4e8",
+        "size_bytes": 1266632,
+        "source_url": "https://osf.io/download/68tyn/"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/.gitattributes",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "1a1dbe176bc233b499d35a57db7513f2941c99ab9759f177830c9149be99005b",
+        "size_bytes": 66,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/analysis/diffusion_analysis_shared.Rmd",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "9173af3ee543179d5232fdf32406f768a84c7fd8311d6439631533b69c53c9c4",
+        "size_bytes": 34069,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/brainlife_apps/.DS_Store",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "7b94cd1bf6836de9d809ab4f15e40786893541b9f2dc4aaa7336027b5514695b",
+        "size_bytes": 6148,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/brainlife_apps/app-combine-roi-scans/README.md",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "1ab6ce95f4f1255a1f1b6721bbb4f3d18f9b6e886a35e3603d9d7359c59f02d1",
+        "size_bytes": 3532,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/brainlife_apps/app-combine-roi-scans/combine_scans_and_ROI.sh",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "ee2ccf599a20c134d02e14e420c38d61b0f55b2d85751c541b957083b5905fde",
+        "size_bytes": 664,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/brainlife_apps/app-combine-roi-scans/main",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "a7ef3150c02050a283fb774b3e2a589c6d5dc710ddfb9b03ce070cefb428583a",
+        "size_bytes": 136,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/brainlife_apps/app-combine-roi-scans2/README.md",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "1ab6ce95f4f1255a1f1b6721bbb4f3d18f9b6e886a35e3603d9d7359c59f02d1",
+        "size_bytes": 3532,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/brainlife_apps/app-combine-roi-scans2/combineROI.sh",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "781a53fc5f68745da3f708eb331307af2fc762bc182113621942bc7ee18bf407",
+        "size_bytes": 1213,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/brainlife_apps/app-combine-roi-scans2/combine_scans_and_ROI.sh",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "ee2ccf599a20c134d02e14e420c38d61b0f55b2d85751c541b957083b5905fde",
+        "size_bytes": 664,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/brainlife_apps/app-combine-roi-scans2/config.json.sample",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "c6079ae2bd68807f7511b6ca36dec871cc507ba622dfa99630cf176e20c28b3f",
+        "size_bytes": 57,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/brainlife_apps/app-combine-roi-scans2/main",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "f7742ca4708de0434db37de08a706b25c41f2b44015b264e8a76438027631572",
+        "size_bytes": 174,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/brainlife_apps/app-roi-fslmaths/LICENSE",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "3d6048d4699ce55e889fcb1dcac7c5d5c5664d7578b3b5a8079bf6db160aa328",
+        "size_bytes": 1066,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/brainlife_apps/app-roi-fslmaths/README.md",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "591ce772f83827cbf364e5b9536bf1a8a7fde7f129bcaf209f173c005eb1c4ac",
+        "size_bytes": 580,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/brainlife_apps/app-roi-fslmaths/config_template.json",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "db9d665098c9cb5065985d7909dfa7d2d034544d1f44fee2f113707b948456e8",
+        "size_bytes": 64,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/brainlife_apps/app-roi-fslmaths/fsl.sh",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "07d15ca1ae4a8e95672efe9b8530c34aeaca798587860952bcc7e8e5431b587c",
+        "size_bytes": 868,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/brainlife_apps/app-roi-fslmaths/main",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "bc3d9eb5577a6658ab73a62d8134d399e429c801f9ed6b6108951b9ad2e84e76",
+        "size_bytes": 226,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/brainlife_apps/app-roi-fslmaths/main.py",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "16a60fa84a25526dd5bd2ccc4367a8e781484eed0fd7a071c7c41c3357e7a83b",
+        "size_bytes": 1496,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/brainlife_docs/.DS_Store",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "d329f259eb0ed109212903a25b3dfc86d320d8187271663d05afcdb779d9a16f",
+        "size_bytes": 6148,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/brainlife_docs/how_to_brainlife.Rmd",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "49f47e33d8964d18279b7a41455b8efd99314beee907731354c0748db34a69f8",
+        "size_bytes": 11713,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/organise/get_DICE.sh",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "fdc7277199f0d4cf8350a1f12deb09506e23dbb5be35e00eaa741315b60e7591",
+        "size_bytes": 1580,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/organise/get_mean_fa.sh",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "677712e4943a0160085cf306a81760ecda78cd7803b7e9004b56580afa525cf0",
+        "size_bytes": 1228,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/organise/get_snr.sh",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "19d93262312f57065120682e0018c8fdd9e4c1fbba2f7564f2febc267fd1725e",
+        "size_bytes": 1091,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/organise/upload_data_brainlife.sh",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "6c1e8f453647e674f30a144c3ad0b284e48ca4f7115efca48c63a831d6f09d82",
+        "size_bytes": 7408,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "relative_path": "rehab_diffusion/organise/view_mrtrix_brainlife.sh",
+        "release": "GitHub rehab_diffusion@be2c0c5376ad",
+        "sha256": "dfe9f5db2c299075a463a803bdb3531fea954e65970c30edc1f6d3076cbfd609",
+        "size_bytes": 10646,
+        "source_url": "https://github.com/hanna-willis/rehab_diffusion.git"
+      }
+    ],
+    "case_14": [
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_u6exb/Analysis/Data/data_analysis.csv",
+        "release": "OSF u6exb cleaned merged analytic dataset (data_analysis.csv)",
+        "sha256": "53c438609b8df396c2e3a44035d36a0eb40038c8cb6fdc7aca554791cbf092fc",
+        "size_bytes": 52710,
+        "source_url": "https://osf.io/download/a5ntj/"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_u6exb/Analysis/Data/olderadults.csv",
+        "release": "OSF u6exb raw older-adults survey dataset (olderadults.csv)",
+        "sha256": "46f2a9bb4fa17bbafafcb4c2b9095e8e8145b5f7f1cc42bcd5607c12768fc8c2",
+        "size_bytes": 50813,
+        "source_url": "https://osf.io/download/bvgua/"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_u6exb/Analysis/Data/youngeradults.csv",
+        "release": "OSF u6exb raw younger-adults survey dataset (youngeradults.csv)",
+        "sha256": "6e79a4832041d90f2185bc070dcf893316f62568ef638d509369a4cfde4dfdcf",
+        "size_bytes": 52374,
+        "source_url": "https://osf.io/download/9n7vx/"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_u6exb/Analysis/Scripts/Functions.R",
+        "release": "OSF u6exb custom scoring and helper R functions (Functions.R)",
+        "sha256": "dcff47f4f8d9ce6ca9f7f5fc1d49af95ea1bc6daff72f3a07efa8fc262a52abd",
+        "size_bytes": 7168,
+        "source_url": "https://osf.io/download/zgxdv/"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_u6exb/Analysis/Scripts/Planned_Exploratory_Analysis_09_21.Rmd",
+        "release": "OSF u6exb confirmatory and exploratory statistical analysis script (Planned_Exploratory_Analysis(09_21).Rmd)",
+        "sha256": "cb2c04b8e624f82fcdef5f5023e8aa631c8f32f5484d9f773e84f53f8bef197c",
+        "size_bytes": 21402,
+        "source_url": "https://osf.io/download/256jq/"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_u6exb/Analysis/Scripts/data_cleaning.Rmd",
+        "release": "OSF u6exb raw-to-analytic data cleaning script (data_cleaning.Rmd)",
+        "sha256": "3acfc5883e103d05a1fedc1292d5dc0bca38f43c27c09ceae603c28f4982c7e8",
+        "size_bytes": 14737,
+        "source_url": "https://osf.io/download/863hz/"
+      }
+    ],
+    "case_15": [
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_dc7rs/COVID19_analysis.zip",
+        "release": "OSF dc7rs primary Stage 2 datasets, codebook descriptions, and analysis.R archive (COVID19_analysis.zip)",
+        "sha256": "b9218153128c4fff17be9d1d9cd74b149b7aa2e2cc8f5b8f7b3039630a7692c4",
+        "size_bytes": 333957,
+        "source_url": "https://osf.io/download/z3tjp/"
+      }
+    ],
+    "case_16": [
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/.Rprofile",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "3f9d62fc3f1bf5888a09816101b705f9844ef4cd44ee5ad157f4168dac4af4d4",
+        "size_bytes": 26,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/.gitignore",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "81dc9ee5f1dc88dd2219642075b2ab042bc7b29c6fbe6ca9854877d1fd6e565a",
+        "size_bytes": 467,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/LICENSE",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "aa9cbc9876808a3cf9d209bf69983d0427620f741be457c8397a129230cf2f9f",
+        "size_bytes": 1114,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/README.md",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "f5a1f498a5a19a005423cfc4181ae4212f3de835cfc9c60732223c966f33b474",
+        "size_bytes": 10583,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/TabandehEtAl_npjBiolTimingSleep_2026.Rproj",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "3a81ccc25a62f1a31c7d3404389935ced50831abea5e848408745ad1a1bf6126",
+        "size_bytes": 205,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/code/LightLogR.qmd",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "cb7e75433adc4dc9f95f9500f79aa68de81c2b211f15b0547ab0f144b23485b5",
+        "size_bytes": 4481,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/code/trajectory.ipynb",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "828e351837866763b9e23241cdb45ce84530fc6b4033f61e50e5ef848b8f12a3",
+        "size_bytes": 2647039,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck.yml",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "680025423f280c4927fb3aff71d44e28619690d7008d593d845397c379af0f72",
+        "size_bytes": 7720,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/codecheck.ipynb",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "c090cdd586dc7c9ecc3ba55aa577036d5fb7fae825f5e8cbd61ca3e8ebb18ea5",
+        "size_bytes": 7133,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/codecheck.py",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "9fa85a3204fa34d1706b22a684d4bd841515208149ea60358501b5499a5e235a",
+        "size_bytes": 13395,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/codecheck.typ",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "a2fc8af5aecaeeb6fb42748aace23e02d86e76404e2854fb7318f3714ac8ff7d",
+        "size_bytes": 2869,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/manifest.py",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "48ae6a1e2ac75ff0e9449811354a7d3d6d5d96cc2195934cd7778f46ea496218",
+        "size_bytes": 8859,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/nbconvert_template.tex.j2",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "eb65003571169e61b38b4fd74abc5b0024b998c13d6d3725b31f8ce56977bbd4",
+        "size_bytes": 406,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/notebook_to_pdf.sh",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "733df80a30d2d071fa7e4ebb1d0dcb104ed14780582d84f69a9b9f4a41a3abe7",
+        "size_bytes": 894,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/validation.py",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "7ae80cace2c856b2bddb8fe4861a737205f2dc0798e880cc90018abf9cbbbac3",
+        "size_bytes": 30140,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/validation_config.py",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "e2c389018e32dd9564b59d7190e260d79a40bcc2bc31adc4eddb168697c2532c",
+        "size_bytes": 1440,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/CLAUDE.md",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "97fecfb9f06543cbbe816875a49809214391874fa82bce70b55bc98829e95429",
+        "size_bytes": 4694,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/LICENSE",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "94a82b920218a33856d6574530aba9761d02d8b8babbf287cb8a511c2fc98b51",
+        "size_bytes": 1066,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/README.md",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "2b78d0f96c163c76ddc0dae429b0a15be3a2363e7924b0a17df58db6b0ea8364",
+        "size_bytes": 11409,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/codecheck.ipynb",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "a9477ac9f6d2923521cfa365135d0e996f0ecf0247bc49ef1a7e78a0c7a96b5d",
+        "size_bytes": 7415,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/codecheck.md",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "10f91ef4839e5e3faad1470a2b0d5cc188733fa4700fa632a45b17eb9d03a112",
+        "size_bytes": 39074,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/codecheck.py",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "00902c1236f35c3e33114cd708b84162b2f93a0bcf0ec37a0351e89f7b06cca3",
+        "size_bytes": 13775,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/codecheck.typ",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "a2fc8af5aecaeeb6fb42748aace23e02d86e76404e2854fb7318f3714ac8ff7d",
+        "size_bytes": 2869,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/codecheck.yml",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "9f78687322a51a363d4bfe18410d769bb80a996860ac38b27c957dfe8b86d540",
+        "size_bytes": 9796,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/environment.yml",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "b96aa4ffdd86cc1fb31117ce026b2fae9909e48f7577e0d3b7e88f190e892476",
+        "size_bytes": 276,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/manifest.py",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "48ae6a1e2ac75ff0e9449811354a7d3d6d5d96cc2195934cd7778f46ea496218",
+        "size_bytes": 8859,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/nbconvert_template.tex.j2",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "eb65003571169e61b38b4fd74abc5b0024b998c13d6d3725b31f8ce56977bbd4",
+        "size_bytes": 406,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/notebook_to_pdf.sh",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "733df80a30d2d071fa7e4ebb1d0dcb104ed14780582d84f69a9b9f4a41a3abe7",
+        "size_bytes": 894,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/postBuild",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "d4a7e5d51e14c68d4922221b7079e012c39af9e5c3ebb1a1106e579c1d85c8d7",
+        "size_bytes": 418,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/__init__.py",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "7510651f3b460e5734021daef0c5da9deeedc39d4af83a3153958ee65a8b896f",
+        "size_bytes": 36,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/fixtures/invalid_formats.yml",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "a19bd993c3b6a9aa76ffe2f5d20d076b199ba07c7e1200174515c2b882c93d73",
+        "size_bytes": 589,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/fixtures/invalid_syntax.yml",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "32cc0381c3fc32ccd1ba04b6691300fab59c02375120c2ab95039c7328efaf43",
+        "size_bytes": 184,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/fixtures/missing_fields.yml",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "dbf67c62e89193da3b4b213263ffdba38b5a821699956b3fcd1fe47bd4b2230c",
+        "size_bytes": 222,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/fixtures/placeholder_values.yml",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "670623299e4bd16d971ad7f831245714d21c30de9ac47e67a861566df7268a62",
+        "size_bytes": 487,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/fixtures/valid_codecheck.yml",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "1ff6561cee61597ad0f012e8dab3ad8d4d1dccae76c51a717b85ef49d1f5a002",
+        "size_bytes": 642,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/test_integration.py",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "dc2f18992f2f689ffe67e245b5af90edb2237e290052d9487b952e62b0e271f2",
+        "size_bytes": 7548,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/test_manifest.py",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "acc088df8cb935311e9ef070681b5e21939996d5438bc16cc23317a4ebb3b0b4",
+        "size_bytes": 9855,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/test_notebook_pdf.py",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "676fb182829af38d311287411f16bbdc94eca856411466dcfca84f095fa8ffe3",
+        "size_bytes": 13532,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/test_register.py",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "08ea909b274952b813915794b440c6f6ef248aadcd29b716b12a7ebfdd67e73e",
+        "size_bytes": 11282,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/test_validation.py",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "c08eae0189c5fda5d400a13f7c4c2286a93a0456b618095112f2d05586655486",
+        "size_bytes": 10048,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/validation.py",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "7ae80cace2c856b2bddb8fe4861a737205f2dc0798e880cc90018abf9cbbbac3",
+        "size_bytes": 30140,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/validation_config.py",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "e2c389018e32dd9564b59d7190e260d79a40bcc2bc31adc4eddb168697c2532c",
+        "size_bytes": 1440,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/data/20230614RoofBox1min.csv",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "d974de2cfff9fac6c8e424da58cff3c01f3bd2f87fcef18afeb8b64f3e2c5623",
+        "size_bytes": 160839,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/data/20230616RoofBox1min.csv",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "12f58ebec1164446ccf36619af88b160a07eb458d3551f59bf99688926054cfd",
+        "size_bytes": 162364,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/data/20230619RoofBox1min.csv",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "adafbda3937b37c4cfb396f94e4c409ca088320fa998061188e16ca4c7375b5f",
+        "size_bytes": 161243,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/data/metadata_jeti_scenes.csv",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "fc960c765202e3f87d3b8b01a479110879a84252980a796f04ab03077be61d57",
+        "size_bytes": 931062,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/data/real_world_dataset.csv",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "c9eea1b0140e6629961aea4d47caae20bab9320b203a9a20a4b8d8487955241b",
+        "size_bytes": 4802413,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/data/tailored_trajectory_sequences.xlsx",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "d9fd242895273b5e46af2070d67f35314dd37fa50f9e98a685df78346e07989c",
+        "size_bytes": 23003,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/environment.yml",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "17de635d38e59ce685ac2530567b0bf6e865b9a040407ad2f42b38a84bd51c56",
+        "size_bytes": 246,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/renv.lock",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "68c4e9d7c2d341f6cbf7266cc478f4fd90f3083e586d68d0aedfea9b9e6a69a9",
+        "size_bytes": 348502,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/renv/.gitignore",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "2c31e978189a98022566bd6084936f5608222b2bb9230b8d189b5a1c97a2c2da",
+        "size_bytes": 56,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/renv/activate.R",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "72b65f4dae2573cc846dda898a43b2dd6a4a71ab6b0a53dfb5632e34d58220c4",
+        "size_bytes": 36745,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/renv/settings.json",
+        "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702",
+        "sha256": "965ebd30972d4dee75c91a2ba32242c64d5d0a4c6f1d386f6c73b3979ee4dc19",
+        "size_bytes": 412,
+        "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git"
+      }
+    ],
+    "case_17": [
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/.DS_Store",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "92374a820f7ff84252feb1cd60ec324495eb6fdb880241620d1d7035512db5d3",
+        "size_bytes": 8196,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/.RData",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "2358a5b0f8156513c21ab0d503d5fb0034be204f85bf0d42d5639c7bb066b65f",
+        "size_bytes": 354806,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/.Rhistory",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "47b34b99eb47377dcf486a6409bb74df07abcc739ad8ff0be14a4d9542f6123c",
+        "size_bytes": 23355,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/README.md",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "ff5d06a3f27b639cb0d7e7b7719fe37df8f9db28adeb6c963f52067ed2c62ece",
+        "size_bytes": 4223,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/code/.DS_Store",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "23b81e59e06e5bd9822edc854ebf3a729bce61b050606e5a1c2eca6a92b3a444",
+        "size_bytes": 6148,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/code/.RData",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "38b9f9539cc4240a7f46ebdca2d6070f23f66e63693d47d267c230864307536a",
+        "size_bytes": 6734562,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/code/.Rhistory",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "98ce2af82cad8bd71188d70b992e04b01e917b7e103524e24b019c53246e515d",
+        "size_bytes": 26414,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/code/Additional_analysis.Rmd",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "9854b567f1cfc893c0e6412f0a94cc13a68f66911aab1a31570be937a54dc5c7",
+        "size_bytes": 22419,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/code/Figure2_and_sup_figure_2.Rmd",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "a6fcda601973069f5919317f877cb4ba4b2f95780f8a5aec6fce984f5cf6c105",
+        "size_bytes": 14638,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/code/Figure_1_forest_plot_ICI_response.Rmd",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "fde576a83329697dad60430fa5580c00731c2e8f993a93282c3e18ad3e3c4c5a",
+        "size_bytes": 24816,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/code/Figure_3_mulivariate_model.Rmd",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "cd36576af9c7be5f4504ccf2822f78ad9cb1dbdf987a515eadbc62dfcb094da0",
+        "size_bytes": 12045,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/code/Run.sh",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "6aef8444be0ee69847c918f9b566ad2debff0c61dc7e2751281392a782f8ff78",
+        "size_bytes": 457,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/code/s0_Build_Immune_matrix.Rmd",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "610da034950fed0f3eb5a5b9d11df7ebb39137d5eac05b6e84ad117fb7aedb07",
+        "size_bytes": 4724,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/code/s1_Load_Preprocess_MSKCC.Rmd",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "2f664a25cca0ccbb72f3a4abd21979863c36ffded00b690e40f9bdf29abfa39f",
+        "size_bytes": 12877,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/data/.DS_Store",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "8d2034289f98d02cc5314660563392d900ee016310c6d039365308ad044c51ff",
+        "size_bytes": 6148,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/data/1-s2.0-S1074761318301213-mmc2.xlsx",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "86fd9fc2b1eacbb8f24a6a382464b33f65d5be727beb4a177780eb4a3dc609c1",
+        "size_bytes": 6525970,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/data/Survival_SupplementalTable_S1_20171025_xena_sp.txt",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "a5e704158bb5c51cded8a368accd999dfb259d428e88bbb0c4386078c5df9617",
+        "size_bytes": 2419504,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/data/immune_factors_response_joo.xlsx",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "5e168ade462df40f1bda6e6c5b76a63958259700e68908c38380bf1bbd293996",
+        "size_bytes": 17728,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/data/immune_factors_response_joo_v2.csv",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "97fbe3b17d288554651994c6a253a030352c2f31c47cb1356a21295a6e763c0c",
+        "size_bytes": 4480,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "relative_path": "Immune_determinant_for_power_of_TMB/data/mskcc_combined_updated.csv",
+        "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81",
+        "sha256": "274e6c1268e451772d65bf0b091cd0cd1d7584cee935a1750bb61ab1199d3641",
+        "size_bytes": 180096,
+        "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git"
+      }
+    ],
+    "case_18": [
+      {
+        "fetch_mode": "git",
+        "git_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+        "relative_path": "MEND_qc_survey/.gitattributes",
+        "release": "GitHub MEND_qc_survey@ef9df8459d94",
+        "sha256": "1a1dbe176bc233b499d35a57db7513f2941c99ab9759f177830c9149be99005b",
+        "size_bytes": 66,
+        "source_url": "https://github.com/UCSC-Treehouse/MEND_qc_survey.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+        "relative_path": "MEND_qc_survey/.gitignore",
+        "release": "GitHub MEND_qc_survey@ef9df8459d94",
+        "sha256": "3281a1c529fb9e9bc3362914d3dcf3b8b9fe83a0a429fc7f2238296515589efd",
+        "size_bytes": 616,
+        "source_url": "https://github.com/UCSC-Treehouse/MEND_qc_survey.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+        "relative_path": "MEND_qc_survey/LICENSE",
+        "release": "GitHub MEND_qc_survey@ef9df8459d94",
+        "sha256": "99d0101bb5de8cc2566fcf309622c9e66043a79193322810c5b290ad912aa7c6",
+        "size_bytes": 1099,
+        "source_url": "https://github.com/UCSC-Treehouse/MEND_qc_survey.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+        "relative_path": "MEND_qc_survey/README.md",
+        "release": "GitHub MEND_qc_survey@ef9df8459d94",
+        "sha256": "f74e33b4b34810c3d7976f047dac4309093d4f89c1c84688e9884f0e1d43b4fc",
+        "size_bytes": 1897,
+        "source_url": "https://github.com/UCSC-Treehouse/MEND_qc_survey.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+        "relative_path": "MEND_qc_survey/inputs/repos.tsv",
+        "release": "GitHub MEND_qc_survey@ef9df8459d94",
+        "sha256": "1674a2bfefc41c02341daeb43582ffa5644f39cf91e84d38cfbf0a2091666d06",
+        "size_bytes": 481,
+        "source_url": "https://github.com/UCSC-Treehouse/MEND_qc_survey.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+        "relative_path": "MEND_qc_survey/inputs/survey_data.2020-12-24_13.49.16.txt",
+        "release": "GitHub MEND_qc_survey@ef9df8459d94",
+        "sha256": "ad363125ed53a9845827cf2e69c399f805ec83f374ddf48c8d2e852123c9be73",
+        "size_bytes": 480429,
+        "source_url": "https://github.com/UCSC-Treehouse/MEND_qc_survey.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+        "relative_path": "MEND_qc_survey/rna-seq-survey-MS-v2020_12_24.Rmd",
+        "release": "GitHub MEND_qc_survey@ef9df8459d94",
+        "sha256": "8abc9cc10a2b724bfc1bc4607e7cdee88cb915664fb7237a1a659dc441bec3d1",
+        "size_bytes": 43796,
+        "source_url": "https://github.com/UCSC-Treehouse/MEND_qc_survey.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+        "relative_path": "MEND_qc_survey/rna-seq-survey-MS-v2021_02_22.Rmd",
+        "release": "GitHub MEND_qc_survey@ef9df8459d94",
+        "sha256": "d0ad987ccb5a2ff1b42509cc066cf9031e1a41ca2f2a2747e6fd3515b3e881b7",
+        "size_bytes": 44027,
+        "source_url": "https://github.com/UCSC-Treehouse/MEND_qc_survey.git"
+      }
+    ],
+    "case_19": [
+      {
+        "fetch_mode": "git",
+        "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "relative_path": "MIRV/.gitattributes",
+        "release": "GitHub MIRV@4ca0d55d0ca0",
+        "sha256": "c2e7d21c81fc7938907f44ab97e8a2e7b1ec79f098caeaf2dce0df11fee70235",
+        "size_bytes": 169,
+        "source_url": "https://github.com/bhklab/MIRV.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "relative_path": "MIRV/.gitignore",
+        "release": "GitHub MIRV@4ca0d55d0ca0",
+        "sha256": "289eaaed2add57fad3c5f0e15580b7b288959a37db861f0bad588f732dceccfd",
+        "size_bytes": 132,
+        "source_url": "https://github.com/bhklab/MIRV.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "relative_path": "MIRV/LICENSE",
+        "release": "GitHub MIRV@4ca0d55d0ca0",
+        "sha256": "758c7137683c432cfbc9cd7a1ff1f3596478ff87aad87b788a9b3b41fd1004ce",
+        "size_bytes": 1068,
+        "source_url": "https://github.com/bhklab/MIRV.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "relative_path": "MIRV/README.md",
+        "release": "GitHub MIRV@4ca0d55d0ca0",
+        "sha256": "d957e507f7a4c5f71b3206c88ce6b361feea625a90156940ebba615c3aa36deb",
+        "size_bytes": 2665,
+        "source_url": "https://github.com/bhklab/MIRV.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "relative_path": "MIRV/pixi.lock",
+        "release": "GitHub MIRV@4ca0d55d0ca0",
+        "sha256": "f7e1b4cd3c51b674e804865bcf3658bf3b508b1ba0a9786a927fc5cfece6e8bf",
+        "size_bytes": 150844,
+        "source_url": "https://github.com/bhklab/MIRV.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "relative_path": "MIRV/pixi.toml",
+        "release": "GitHub MIRV@4ca0d55d0ca0",
+        "sha256": "ed7a52c986f3f64ec69597ce5c75649ec6b52977fca4088bf6e9607a0d0f5654",
+        "size_bytes": 542,
+        "source_url": "https://github.com/bhklab/MIRV.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "relative_path": "MIRV/procdata/SARC021/radiomics-all.csv",
+        "release": "GitHub MIRV@4ca0d55d0ca0",
+        "sha256": "eb3510d5810d629f11a98f063bf1488f3650d0a4b1581f9ea84a34cbe0e8e569",
+        "size_bytes": 19051906,
+        "source_url": "https://github.com/bhklab/MIRV.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "relative_path": "MIRV/procdata/SARC021/radiomics-liqb.csv",
+        "release": "GitHub MIRV@4ca0d55d0ca0",
+        "sha256": "6028f6e6666deee5a032855f85c565f5771f1575af60ff05d01bf818afa41efe",
+        "size_bytes": 19051879,
+        "source_url": "https://github.com/bhklab/MIRV.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "relative_path": "MIRV/procdata/SARC021/radiomics-lung.csv",
+        "release": "GitHub MIRV@4ca0d55d0ca0",
+        "sha256": "b35e6a6df101f615c0f02d8e5480b8d639ad86c1f2e6705cb1411e60ac3dc012",
+        "size_bytes": 15652510,
+        "source_url": "https://github.com/bhklab/MIRV.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "relative_path": "MIRV/rawdata/SARC021/baseline-all.csv",
+        "release": "GitHub MIRV@4ca0d55d0ca0",
+        "sha256": "256a7b0166cef4998ee478a496d92c17baab218e196a76f01421f74a7446e888",
+        "size_bytes": 35497,
+        "source_url": "https://github.com/bhklab/MIRV.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "relative_path": "MIRV/rawdata/SARC021/ctdna-lms.csv",
+        "release": "GitHub MIRV@4ca0d55d0ca0",
+        "sha256": "649aeb1be6c1cd6f61bb9c608de0eb41f7f267f808f0074532e399013b40c61a",
+        "size_bytes": 5268,
+        "source_url": "https://github.com/bhklab/MIRV.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "relative_path": "MIRV/rawdata/SARC021/recist-all.csv",
+        "release": "GitHub MIRV@4ca0d55d0ca0",
+        "sha256": "4b588236697cfd70942c28b29a313c952deb002534548d1e0bfec5f8cddabfa6",
+        "size_bytes": 33810,
+        "source_url": "https://github.com/bhklab/MIRV.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "relative_path": "MIRV/rawdata/SARC021/survival-all.csv",
+        "release": "GitHub MIRV@4ca0d55d0ca0",
+        "sha256": "5b46de47797e54a2dd8eb237b4565be71156bd3f3b20b7175ef578850cd0abec",
+        "size_bytes": 54692,
+        "source_url": "https://github.com/bhklab/MIRV.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "relative_path": "MIRV/workflow/config/pyradiomics_params.yaml",
+        "release": "GitHub MIRV@4ca0d55d0ca0",
+        "sha256": "da6572c93a11d5f08a908d69ee98b0996998075ffe549c56370b6b8111762c66",
+        "size_bytes": 1803,
+        "source_url": "https://github.com/bhklab/MIRV.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "relative_path": "MIRV/workflow/scripts/functionals.py",
+        "release": "GitHub MIRV@4ca0d55d0ca0",
+        "sha256": "0962adc82dc06dc88d998dfe5789afeeb1e7cffdf5bcb431290c572cba6429a1",
+        "size_bytes": 37936,
+        "source_url": "https://github.com/bhklab/MIRV.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "relative_path": "MIRV/workflow/scripts/mirv-corrplot.Rmd",
+        "release": "GitHub MIRV@4ca0d55d0ca0",
+        "sha256": "e170a0fa3cdd9ca7e56713c6d271d3948ac540a428935610f72f69ff94204f55",
+        "size_bytes": 7002,
+        "source_url": "https://github.com/bhklab/MIRV.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "relative_path": "MIRV/workflow/scripts/mirvpipe.py",
+        "release": "GitHub MIRV@4ca0d55d0ca0",
+        "sha256": "572248882f7f8deb0cbdb19e903b54c2f9b3614d8245e80441c69c318aeab3c7",
+        "size_bytes": 25800,
+        "source_url": "https://github.com/bhklab/MIRV.git"
+      }
+    ],
+    "case_20": [
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/.codeocean/environment.json",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "a490929dae73b8d53514f2c0f38ee24a030cbfc487e668ac1b230c3442c37c80",
+        "size_bytes": 881,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/.gitignore",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "870f7c3b139f5f12e9e16260d68e05e7fd0245f0fb7d8045ca65c4792a56b510",
+        "size_bytes": 954,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/README.md",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "67af11561069e1e48e439caa23bc4b40f65adac82076cde12be8f9691525ee97",
+        "size_bytes": 7831,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/00_Input_checksums/script/checksums.sh",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "8a0305c9483834ddbb75e335e1aafba153626dcc7e8f354c3ecbe16592e6eb74",
+        "size_bytes": 261,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/01_Clincial_cases/01_Clincial_cases.Rproj",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "84e01c4d5ae4b68d3fd44c792a15dc651b27ba552e5c284f05c0012ffa2c51ee",
+        "size_bytes": 205,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/01_Clincial_cases/script/clincial-cases.Rmd",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "34616402e00096c32b84c63d629228cbeb43b42475ee8e7fca8ae6f2f1b0811d",
+        "size_bytes": 9429,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/02_SARS-in-wastewater/02_SARS-in-wastewater.Rproj",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "84e01c4d5ae4b68d3fd44c792a15dc651b27ba552e5c284f05c0012ffa2c51ee",
+        "size_bytes": 205,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/02_SARS-in-wastewater/script/SARS_wastewater_ncat.Rmd",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "ec2078369bfa3ff7be2bb42e85899b18a9d29c8da57ea81becedd0eef955d9da",
+        "size_bytes": 39161,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/03_Dorms-and-methods/03_Dorms-and-methods.Rproj",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "84e01c4d5ae4b68d3fd44c792a15dc651b27ba552e5c284f05c0012ffa2c51ee",
+        "size_bytes": 205,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/03_Dorms-and-methods/script/Dorm-to-dorm-correlations.Rmd",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "6474444256e2ffe2ed749bb3b5646c4c59d2f12ef7ff7a11553f2945afb7b096",
+        "size_bytes": 9858,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/04_Campus-wide-cases/campus-wide-cases.Rproj",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "84e01c4d5ae4b68d3fd44c792a15dc651b27ba552e5c284f05c0012ffa2c51ee",
+        "size_bytes": 205,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/04_Campus-wide-cases/script/campus-wide-cases.Rmd",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "cde0767431c6c3a52f4c5d28a1d4054eb614bae1bb9229fd25a21be40cf716ea",
+        "size_bytes": 14535,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/05_PMMoV-in-AS-vs-Grab/PMMoV-in-AS-vs-Grab.Rproj",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "84e01c4d5ae4b68d3fd44c792a15dc651b27ba552e5c284f05c0012ffa2c51ee",
+        "size_bytes": 205,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/05_PMMoV-in-AS-vs-Grab/script/Methods-AS-Grab-PMMoV.Rmd",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "7c144703eee0b9457bf733cd4b358df03ac3ad7685d7a84807aca88ca7a5e8d7",
+        "size_bytes": 9079,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/Gather_Figures/script/gather.sh",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "e9f79e59839efe6efe0375384849f333999fc26351a6be37f068a3a7c2f86dda",
+        "size_bytes": 1234,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/LICENSE",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "575d8427aa8a4e33137b62333b19c2d73e18a5beef68034e3be2934bf1ab953a",
+        "size_bytes": 1070,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/covid_wastewater_NCAT.config",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "85173a2039991416d8375556d710dac434d7fbc078047dc33a0e14ae875c1f67",
+        "size_bytes": 1036,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_covid19.ncdhhs.gov/README.txt",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "d403137eb5266b0e3ddf73d345ceeac88b61e42f59fb425a019513edc3bb2733",
+        "size_bytes": 202,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_covid19.ncdhhs.gov/TABLE_DAILY_CASE-DEATHS_METRICS.txt",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "273c3a4327900182e7b6495e5c51370bb6a0768ca782aa32eee89f4782b9cf52",
+        "size_bytes": 33258,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/PMMoV/PMMoV_2022_by-dorm_2024-07-08.txt",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "efeb7383761753a2722b8005cae3b4697841dcd8079dc77adee1ee15dfff7e46",
+        "size_bytes": 27206,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/PMMoV/PMMoV_2023_by-dorm_2024-07-08.txt",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "57184277e9323a71d401b680141f36a456336d1f93690112e5448a6b45dbb89f",
+        "size_bytes": 12278,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/PMMoV/PMMoV_SARS_2022-2023.txt",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "52f0048e4fe8db307bd660b4a4069b774d105bc974e2dcdd370a43c860f73023",
+        "size_bytes": 4957,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/SARS-CoV-2_RNA-copies/RNA_copies_2021-2023.txt",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "0cbbed073e9edf911bf441ef76a89a6f4fc54367092d508b695f511ef31d8428",
+        "size_bytes": 14985,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/campus_clinical-cases/clinical_cases_2021-2023.txt",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "92a82e74a0c297e66b8f454b7784650b6271757804f8ddc80e52d7b98c45e63f",
+        "size_bytes": 335,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/campus_clinical-cases/reported-pos-tests_all_2021_byWeek.txt",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "f9a12cdd0fb628c398eef2773d8115c91be5ba1bd648cc8ccbf0ade937516deb",
+        "size_bytes": 1897,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_www/README.md",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "89a69d6ca2e32660010ea90113bf111d56b923168e87e69c7e9c42d235612e99",
+        "size_bytes": 215,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_www/ncat_class-sessions.txt",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "711b65c48eb4b022d1c80436034d69d56d22684513edb785c77104e8a55acae5",
+        "size_bytes": 306,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/code/run",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "b0bb820d567b7e8d038d7ee4c7482926e29f906bcb3b010950187ce3cedd620c",
+        "size_bytes": 252,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/environment/Dockerfile",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "dd3f8af70042852c2091206b57608db19cf18d3bb5b41109f8f4b5af74717003",
+        "size_bytes": 894,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/environment/postInstall",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "3706947428b98a1128f4d28080ef5bce6be4606d87ce451834a87d16951c9102",
+        "size_bytes": 578,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "relative_path": "SARS-CoV-2_wastewater_NCAT/metadata/metadata.yml",
+        "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56",
+        "sha256": "89a5e0437421ceae8e689dc79739bd17bc432360f8cdf1992910dbdb4623d2f6",
+        "size_bytes": 3607,
+        "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git"
+      }
+    ],
+    "case_21": [
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_qg5m6/COVID-19_Employee_Vaccine_Public_Syntax_20210713.R",
+        "release": "OSF qg5m6 complete author R statistical analysis script",
+        "sha256": "9c54b03c4ef393c97326ac14655d9810bcf756c626c65dc35f6cfaedabb132f9",
+        "size_bytes": 11117,
+        "source_url": "https://osf.io/download/nxjhg/"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_qg5m6/COVID_Vaccine_Employee_Data_All_DeID_20210519_OSF_Version.csv",
+        "release": "OSF qg5m6 primary de-identified participant-level RCT dataset (N=9,566 employees)",
+        "sha256": "bd53293999d6e5fd1bdfdc85b7d03c34e179ade3b72aef864bc1e078227dfa76",
+        "size_bytes": 992141,
+        "source_url": "https://osf.io/download/uwsr4/"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_qg5m6/COVID_Vaccine_Employee_Data_Dictionary_20210720.xlsx",
+        "release": "OSF qg5m6 variable codebook across all three CSV datasets",
+        "sha256": "fa7e067a0c3ee51f6659e6703ea61463210378986868a95c125205e25e78544d",
+        "size_bytes": 34695,
+        "source_url": "https://osf.io/download/gnzf3/"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_qg5m6/COVID_Vaccine_Employee_Data_by_Date_20210519_OSF_Version.csv",
+        "release": "OSF qg5m6 daily cumulative registration time-series dataset (935 rows)",
+        "sha256": "5d6d97b0206f0fb73c260624d0d93bee6791fa5be15d11e29be3e1763c61c5e8",
+        "size_bytes": 41860,
+        "source_url": "https://osf.io/download/8qs9d/"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_qg5m6/COVID_Vaccine_Employee_Survey_20210202_OSF.csv",
+        "release": "OSF qg5m6 employee vaccine-hesitancy survey dataset (N=1,229 respondents)",
+        "sha256": "13d3eb21fe3f7d86049d1c8c6749cb5ff002ea907f27477452547f6e8df4a634",
+        "size_bytes": 84699,
+        "source_url": "https://osf.io/download/g7bn4/"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_qg5m6/Note_on_Open_and_Click_Data.rtf",
+        "release": "OSF qg5m6 documentation note on email open and click tracking variables",
+        "sha256": "a0ed5c819d573f9049369ad244039fb2eca677920d09aff2790126fe374954ba",
+        "size_bytes": 721,
+        "source_url": "https://osf.io/download/dwkhf/"
+      },
+      {
+        "fetch_mode": "http",
+        "relative_path": "osf_qg5m6/README.rtf",
+        "release": "OSF qg5m6 deposit README",
+        "sha256": "15ca8cc1b042dbe277eb2b5d77be30f49f43734395c40869bfb1c9895b5c9d1a",
+        "size_bytes": 12372,
+        "source_url": "https://osf.io/download/3u7ha/"
+      }
+    ],
+    "case_24": [
+      {
+        "fetch_mode": "git",
+        "git_commit": "6fa548ece670020c81355a8750f75407f351b9f3",
+        "relative_path": "sharing-github-nature-medicine/README.md",
+        "release": "GitHub sharing-github-nature-medicine@6fa548ece670",
+        "sha256": "d36be65041d0dd7fff9998c04e1ea4d3a4852a5070923e698735d1e782427dca",
+        "size_bytes": 1531,
+        "source_url": "https://github.com/zeineb-bouzid/sharing-github-nature-medicine.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "6fa548ece670020c81355a8750f75407f351b9f3",
+        "relative_path": "sharing-github-nature-medicine/data/Derivation_dataset.csv",
+        "release": "GitHub sharing-github-nature-medicine@6fa548ece670",
+        "sha256": "f0f0ee9906af1c5c70ef2195d1ff5f68f26ff7e302aad28a3251ef66efba0e91",
+        "size_bytes": 1541800,
+        "source_url": "https://github.com/zeineb-bouzid/sharing-github-nature-medicine.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "6fa548ece670020c81355a8750f75407f351b9f3",
+        "relative_path": "sharing-github-nature-medicine/data/External_validation_dataset.csv",
+        "release": "GitHub sharing-github-nature-medicine@6fa548ece670",
+        "sha256": "dc35bc719624b16487e9a0863eaf13e162f3e2eceeae1640c2999b46b516071d",
+        "size_bytes": 1249594,
+        "source_url": "https://github.com/zeineb-bouzid/sharing-github-nature-medicine.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "6fa548ece670020c81355a8750f75407f351b9f3",
+        "relative_path": "sharing-github-nature-medicine/main.ipynb",
+        "release": "GitHub sharing-github-nature-medicine@6fa548ece670",
+        "sha256": "2cc6f72b9e930c0b6bff4ccb76c571405aefa27c3f0535bd1b15d7ab51984963",
+        "size_bytes": 735355,
+        "source_url": "https://github.com/zeineb-bouzid/sharing-github-nature-medicine.git"
+      }
+    ],
+    "case_25": [
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/.Rprofile",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "3f9d62fc3f1bf5888a09816101b705f9844ef4cd44ee5ad157f4168dac4af4d4",
+        "size_bytes": 26,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/.gitattributes",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "5a723d932296a020c4c259f7e961f5fa17b29bff05e0925761e15892f674e56b",
+        "size_bytes": 218,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/.gitignore",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "643ba72b03fdc732901cfd38c174a2d145e523ab8675b8be7800def010197362",
+        "size_bytes": 99,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/R/app.R",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "a593ce142616184132a4a9c54f4f824bfc409e1e01f347ce050996b2f2eb1977",
+        "size_bytes": 4360,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/R/definitions.R",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "731a8ccd5bc42bc780c69761ce4de437fb6a8b1d23113ba71f95d7d8928287a6",
+        "size_bytes": 6655,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/R/function_fixData13.R",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "f63470e9ca30987bcb54a0b7b20f349dcaa1c45ff45265620e4f656b6e7f046c",
+        "size_bytes": 536,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/R/function_lab25.R",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "3c9e80060a1b11884545fcda6f4246c2c3b29358ce7e61bbf8656c7d485bc9e9",
+        "size_bytes": 1926,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/R/functions_filterData.R",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "cfaff3b50cb2c6f41617db67f792ef0e57fafcbe156f7fbb343e43a528e03d61",
+        "size_bytes": 5274,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/R/functions_ggpubr-custom.R",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "e9611000b77fcb2d14971163b5886d5cb340b91ebb32bc63febcedc73c694e4c",
+        "size_bytes": 5086,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/R/functions_io.R",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "0d561826c0022b5a66543a956bb90da9795c4f75ff93c083f1c7964c33ae11a0",
+        "size_bytes": 8826,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/R/functions_methods.R",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "270eecdcc4a0b81bdc7b1121547e5a70cd8e3978b173fe51b4d3ed510040f97f",
+        "size_bytes": 1552,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/R/functions_plots.R",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "7fc6393accb6118734fcafa04bedfddf68cfc25637afe714d1a969c7d383c734",
+        "size_bytes": 35275,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/R/functions_steps.R",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "838b6211ea79d27c17ca92f5efe056ab208303c0bf279172b2e22d8a0c9dfd44",
+        "size_bytes": 10826,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/R/manuscript_functions.R",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "5c7366a3870773f670e3f74c07d561c208cb992d2ece63bd1c8ae30579ad812e",
+        "size_bytes": 21757,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/README.md",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "c2f83674cfbff3fa190d7916179db7d76c06d19239e9814d587ba65851c6745b",
+        "size_bytes": 10569,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/RE_Ceramides_ring_trial_samples.Rproj",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "250ef4695c351f6793c1c53089c01954bf8d5e464dac43a73143e70ca1ce9c3e",
+        "size_bytes": 226,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/_targets.R",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "ec17f479b748caef524879d76d2ab36c156fb050d0ac262f52c5c7c0311abca6",
+        "size_bytes": 41318,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/Archive/Report Template Preferred #13.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "4867b5e25580cb0915fcbbdcc96e3eeca08905816a42c8d5371056ef229707a4",
+        "size_bytes": 58294,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/Archive/Report Template Preferred #20.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "58add4d6ae106c9b786b72eef021ba0fe465aa5c1965de95a51cbd8428519102",
+        "size_bytes": 71900,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/Archive/Report Template Preferred #37_t.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "a7b4ecbb6751c6d74aac0fbffe0badc5bdd21d2bd322d97bcce640732203ae61",
+        "size_bytes": 89890,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/dataset-curation-summary.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "0ef15d49fe32d11e837d6e4f678fac56ec7141c397e283138c15bb9deb61b416",
+        "size_bytes": 10847,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/definitions/Ceramide_STD_ISTD_TheoreticalRatios.csv",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "274a7fca7435463b8b6a05c6febf3d300f1dba0b9ecaad4e9012050828ecbab6",
+        "size_bytes": 912,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/definitions/LabProtocolDetails_Manuscript.csv",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "a80d8ba34d5973b6364c6fa56db3d0bf7dff24d19227e36c694318ddeb690a8f",
+        "size_bytes": 1462,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/definitions/blanktypes.csv",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "d56fd3af249bf46ad2420d6991785d60ae02008ba89b1e57242e241cf8ecfe73",
+        "size_bytes": 3605,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/definitions/calibrationLineConcentrations.csv",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "60aa5fd21c1d1dfd642f1b62c8fe52e81a8631edde93a862e14acbfb27c01a32",
+        "size_bytes": 270,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/definitions/instruments.csv",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "3eb4f70b0f0ba841dd96501c852410e0b98912e0fad118833a2d19cb93e847f2",
+        "size_bytes": 1170,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/definitions/labeledISConcentrations.csv",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "bfce7dcee8a34ce592c359a28ae9d098d4e6896fa9a1e45095f119fa5b1f320c",
+        "size_bytes": 199,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/definitions/nonlabeledStandardsConcentrations.csv",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "bbcef3ce8ec22560de60571d5ead2a44363c388c8ddec8e4c50701da965a4355",
+        "size_bytes": 185,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #01.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "fbb9564557cc90d50be12c925e58b06afd5596ee20263e62f2d8e103cdec0f72",
+        "size_bytes": 33326,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #03.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "e600bfa46c965ad22a67326e44171625f32e842ea5805ef67754596e6c292d20",
+        "size_bytes": 57558,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #05.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "e9d4360d057a5753893613114177849853b65d79ffb304a52486ca9291070a78",
+        "size_bytes": 78962,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #07.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "e1a20944513f49177148e334833048f38234cb81175d947133eb34b074028843",
+        "size_bytes": 67806,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #09.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "f5b98aa6a6b86245ac1576b9f52ff5e12eb5c0b51a5a39d6de4f10593e7ece02",
+        "size_bytes": 93184,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #10b.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "c181dc8486eb5b43237bcd76c3b31e724a7501940205a88200afb5fceeadc1f9",
+        "size_bytes": 68625,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #13.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "4867b5e25580cb0915fcbbdcc96e3eeca08905816a42c8d5371056ef229707a4",
+        "size_bytes": 58294,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #17b.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "ee0af6f16b5aa54fd31269c397c104977d3f6796110ca6324f2b2ea53692e5de",
+        "size_bytes": 1466291,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #20.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "9eb5dbfcfb6fbc91de68a3b1c41061fe132fc4905e3018e8765c179dfea419b0",
+        "size_bytes": 90389,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #29b.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "74972167713ac5799e207630499f0a6771672ae24838fc22b3a0108b0544d57d",
+        "size_bytes": 310922,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #33.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "e6c861f51904cb21433dd92795bdd1e58e3b1737af221ea7186e71c80dc858f7",
+        "size_bytes": 86139,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #35.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "3022b21eb052d8021217897fc9ba14872a159ddbe6a503a94b7b8cd07421a2c9",
+        "size_bytes": 95557,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #37.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "73af4f1ebf274495de6c51a2c5d195a1fc8b95f8f9417386059412f046301d38",
+        "size_bytes": 105116,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #02a.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "780f3b7e7cd80bf5664ddf70f7ff23d730cadb31c383cdeb5b27d2788a1e7ecc",
+        "size_bytes": 57366,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #02b.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "07245dac258032f7f2263e1bcbccf3dd2733804dcb7dd9ff14a3e5ff4d82f666",
+        "size_bytes": 71853,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #04.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "0dffaaed7f73a61f5f07388b12c8d6de4bfce8dab160254f5f5bb5abb0db5acc",
+        "size_bytes": 56281,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #06.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "1238e89ed42d506a3f8656188aa70691c0cfe0daae1af2ade96c267865671ebd",
+        "size_bytes": 62809,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #08.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "380079326393af72f56d91600de007fdaf5550c3717a8ebe37054bf0d970f892",
+        "size_bytes": 57621,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #10a.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "2baf1acf73cdaf0db1c7dd46d8b6e3fa69d7d8e8bec523ace1de987e993df5c2",
+        "size_bytes": 55870,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #11.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "dccfcb4ec3c1ee78ad6c349608d9a75039189e7deddb6f8e97fc3d5a228b830b",
+        "size_bytes": 57695,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #12.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "e19c131564a14d8124ca946bf4bf5038e7367bf3b77c5d9fc597b52d73f14786",
+        "size_bytes": 86544,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #14.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "e077a814283a3e14f7b03674a29be2ed7abd4b84085bc067352aed7eee4c9653",
+        "size_bytes": 61058,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #15.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "1441cd3006ea0081259a0c314f7aa563da7c80a867858d8e4d1769a80cd80e5e",
+        "size_bytes": 384376,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #16.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "5e9ae317ff6b7c21e65714219721673112219175f0bb77a42358b1287120072e",
+        "size_bytes": 83447,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #17a.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "d943eb9b583f0ba54177a643b6637a5afc0751d2ce5859f6bb9fa36388b0e591",
+        "size_bytes": 52543,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #18a.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "7cc395a2bc860e5d355379d7ebe4f56cf09173a887312245ef4a12ffda2976ce",
+        "size_bytes": 105073,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #18b.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "ee5c5de808ddbf3a73a644d718678393edcf36f97ff760f909aaac8c5c529b24",
+        "size_bytes": 87849,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #19.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "71c4ad0b84b1cb6aa0dc7bd8ede475bd68aba15620d084ab9220790c578696dd",
+        "size_bytes": 73900,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #21.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "3e645a933d9c23062f271cfce2d4e4c0424fd67e10d0a7bd0ae1ff1674c62922",
+        "size_bytes": 47941,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #22.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "eef181859463908fb3fa5b006ce1caac8274fa7b5ab6176643038ce743296a1c",
+        "size_bytes": 118120,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #23.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "bf3f491f4217cd21c7a0498069c44d5c073c147d7c69ec98b824557e5c0d4f5d",
+        "size_bytes": 83546,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #24.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "38e0ec7723bbccbe6cdd82389a6ad353bd64b78113988a8abc7ea7437c11326d",
+        "size_bytes": 82658,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #25.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "46045a9375ecd490588fa617a41818efc95f584b31d656d79dd298eddf7cb61d",
+        "size_bytes": 50595,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #27.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "0f7632e3e827cbb6569126b2903d2ab3c9298b18cd21dd151401379d1521542a",
+        "size_bytes": 82238,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #28.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "0669e698b9c78806bb678be4b916fc15594e20c50691a5aa3f3b8635db4347b7",
+        "size_bytes": 88445,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #29a.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "2a0919a9940eb59f904595a2c51e594266e1d0107ccea04affa0ab24ce9f65ec",
+        "size_bytes": 290310,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #30.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "c230fbb20cd8853c18739114b63d83eac35bd17b080056618c5813d7211be97e",
+        "size_bytes": 63061,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #31.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "cabcc0a6c5553483bda807f12dbdba1167cb13fc94af6e441b2bee4228900d5c",
+        "size_bytes": 53290,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #32.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "fe2b7db53e465b755df95fdd767dd1374816b7453ac3478943f02f180e5e2539",
+        "size_bytes": 75160,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #34.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "3e4c22cb075c36f490104b7096343992f93a91d2b3cbecd8c5bfa8f6d8011d37",
+        "size_bytes": 67492,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #36.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "b10b5226c306a02cebc2a0bc7e4375c097afa2d38dc1d12e875ab983edbcb645",
+        "size_bytes": 63944,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #38.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "863fa732a203313be9140dbf9b347668e3c7d53765d8efacc96f9cbdfca2c402",
+        "size_bytes": 80863,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report template Preferred #26.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "0bfcc41288794feb3ec9c4267a54c0247b4e22c7517e8702939039a53faac3bc",
+        "size_bytes": 51536,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #01.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "fbb9564557cc90d50be12c925e58b06afd5596ee20263e62f2d8e103cdec0f72",
+        "size_bytes": 33326,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #03.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "9b1ce08f29e7008445ecd22135e90dff4f91c0ab6d0174413ba8a37b88c41ae8",
+        "size_bytes": 49036,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #05.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "f3f6689f0c03a236c794fba109628e6b1b08811a7dafe69eaca1d97e229e3253",
+        "size_bytes": 68176,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #07.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "e1a20944513f49177148e334833048f38234cb81175d947133eb34b074028843",
+        "size_bytes": 67806,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #09.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "1d3fe22c8872bd667555244f4c76a33a3ebed2a09ee7011aa2b8f3fd05c044b1",
+        "size_bytes": 77819,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #10b.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "91b4baf96d5aea90a8f8971848dd8eafba3a01ae1f542bf96d25b9228ca9e5db",
+        "size_bytes": 58374,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #13.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "1cb8d1987c230a208fb88e8180fe466af3262162faa5143402de95db3d39554d",
+        "size_bytes": 78170,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #16.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "c954dd33dfd9c0e918d4fd62cabf7f0fc4fb9c592c1c6e8d64b0676a3364b5dc",
+        "size_bytes": 79245,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #17a.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "d943eb9b583f0ba54177a643b6637a5afc0751d2ce5859f6bb9fa36388b0e591",
+        "size_bytes": 52543,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #17b.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "ee0af6f16b5aa54fd31269c397c104977d3f6796110ca6324f2b2ea53692e5de",
+        "size_bytes": 1466291,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #20.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "58add4d6ae106c9b786b72eef021ba0fe465aa5c1965de95a51cbd8428519102",
+        "size_bytes": 71900,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #20b.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "fb32353cab163ad715f9eaa4f63a5036bdf3d4c7e2c640cddfc3af2973ef26b2",
+        "size_bytes": 96940,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #26a.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "85ddee7cfa780d0fe52e7e8ba702f5c7899a39930c14482c7a45ad62f87e80bb",
+        "size_bytes": 68593,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #26b.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "8aa962bdcee69530a4c9ab9eb0796d36257fdcc4cd2fcff24fd02051fbd22def",
+        "size_bytes": 68801,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #29b.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "4aab6999633cafda3b9c3783032183254207bf5f16ccd28e18121e95432810f8",
+        "size_bytes": 196221,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #32.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "e316d2c6b29cdd57661639833c430827cc8d04afcf9e4b7729a17e7fba349a4d",
+        "size_bytes": 69769,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #33.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "7c6f28ff82efd0b3bbca1cddc9e2e846eb54d1248b2469bd7422a2001b6ab2a0",
+        "size_bytes": 70940,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #35.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "3022b21eb052d8021217897fc9ba14872a159ddbe6a503a94b7b8cd07421a2c9",
+        "size_bytes": 95557,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #37.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "b466a9ea8cf1cde976b97942481989aebec77f194a7dd8407e9d3fd36406d7ce",
+        "size_bytes": 97288,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #02a.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "b5abf651f5941a34fad8ddf8dfffbf190289a9f8ce5af7eff5be8bcbcc533fc4",
+        "size_bytes": 47679,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #02b.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "e30fd3c9d29b6fcc6604ac59b3c8867e96de82988995cf81887793ecdee1f771",
+        "size_bytes": 65831,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #04.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "ea434a7a6c7b155c85ba08df56d4c8ab65bcd403e29f753eae343dd111e96109",
+        "size_bytes": 56164,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #06.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "1238e89ed42d506a3f8656188aa70691c0cfe0daae1af2ade96c267865671ebd",
+        "size_bytes": 62809,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #08.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "380079326393af72f56d91600de007fdaf5550c3717a8ebe37054bf0d970f892",
+        "size_bytes": 57621,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #10a.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "aca06dfb53b8963918714d774cf57a3ef68957c42d6cf5245408def00b0873c5",
+        "size_bytes": 48305,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #11.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "dccfcb4ec3c1ee78ad6c349608d9a75039189e7deddb6f8e97fc3d5a228b830b",
+        "size_bytes": 57695,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #12.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "e19c131564a14d8124ca946bf4bf5038e7367bf3b77c5d9fc597b52d73f14786",
+        "size_bytes": 86544,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #14.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "c126e3e9d4642298e473c1326ede219f5c657e9a2aa96220fbec17b989a959e3",
+        "size_bytes": 49873,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #15.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "1441cd3006ea0081259a0c314f7aa563da7c80a867858d8e4d1769a80cd80e5e",
+        "size_bytes": 384376,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #18a.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "7cc395a2bc860e5d355379d7ebe4f56cf09173a887312245ef4a12ffda2976ce",
+        "size_bytes": 105073,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #18b.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "ee5c5de808ddbf3a73a644d718678393edcf36f97ff760f909aaac8c5c529b24",
+        "size_bytes": 87849,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #19.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "ec73b931f315b5e6956ce1b4c04d882ed13ca330602c47fbc3e4d9b89514bb19",
+        "size_bytes": 64081,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #20a.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "914cd6933ebe8c019a6ef17022774d5ae2c4aa0c07d779fc7f504876b2a45dc6",
+        "size_bytes": 97082,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #21.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "836fb195de936501fa93f68f06a3dd5f032126ad8859e1c6b3b2264a645dd71d",
+        "size_bytes": 49164,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #22.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "eef181859463908fb3fa5b006ce1caac8274fa7b5ab6176643038ce743296a1c",
+        "size_bytes": 118120,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #23.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "bf3f491f4217cd21c7a0498069c44d5c073c147d7c69ec98b824557e5c0d4f5d",
+        "size_bytes": 83546,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #24.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "38e0ec7723bbccbe6cdd82389a6ad353bd64b78113988a8abc7ea7437c11326d",
+        "size_bytes": 82658,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #25.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "63052ea618e6d385f2affed6e10ec356958a832f29fdd6c39d854967fd89ec0b",
+        "size_bytes": 57995,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #27.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "3901437f6feca14851cf26f55d23b98ba787d7db5ac021266bd8eef2edc560d9",
+        "size_bytes": 72530,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #28.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "0669e698b9c78806bb678be4b916fc15594e20c50691a5aa3f3b8635db4347b7",
+        "size_bytes": 88445,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #29a.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "37c82a67a3ff69e0fa228a9725018e1b767843df3b6919a74bafe467cb3598d8",
+        "size_bytes": 177924,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #30.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "c230fbb20cd8853c18739114b63d83eac35bd17b080056618c5813d7211be97e",
+        "size_bytes": 63061,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #31.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "cabcc0a6c5553483bda807f12dbdba1167cb13fc94af6e441b2bee4228900d5c",
+        "size_bytes": 53290,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #34.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "79b8b30dafc9d9c99bfd4c2b6b8897470fcea9963e94bab5ed64a29af6d9d082",
+        "size_bytes": 55713,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #36.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "d4bb5f05156e0fab5094bfe9ebf271227c81a380cf7959ae7d9dd63b33881982",
+        "size_bytes": 54449,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #38.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "0f7d6cef0a7ca1ffc752d816ef9a1e046bf044ed7c2530bbb3bc338460acfe49",
+        "size_bytes": 67129,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/ring-trial-comparison/Biocrates_Ringtrial_Ceramides.csv",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "84a1cc9fe44809b706392ffde56ecc098905664b05d43383651320c9139710a0",
+        "size_bytes": 834,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/ring-trial-comparison/Bowden_InterlabStudy_Ceramides_Conc.csv",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "f5e6e88ddc4fd8d37ecd6c813651ec58533837fd9e2489c757fc80c21676228e",
+        "size_bytes": 2166,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/ring-trial-comparison/Giera_MEDM_COD_V1.csv",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "7378fe985108e407851fa2f191ad9b90c3976148132b455a8c314bbfaa1c3232",
+        "size_bytes": 293,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/data/ring-trial-comparison/Quehenberger_Ceramides_Conc.csv",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "536e6ea50999dadb9fe7f118d39c37048474e95bbbf6e9ae50fed8bfb94e059f",
+        "size_bytes": 176,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/evaluation.R",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "2a629cf3c3ba6774ff03cbe3011c001df71cbe6a5cd8a8f7f8fd02ccfb95d8dc",
+        "size_bytes": 713,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/evaluation_debug.R",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "dcdd192649cb6bf79a9bf47320d8f7c91925023a1f2e4aacf92ee8e8acd85109",
+        "size_bytes": 600,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/manuscript/data/Biocrates_Ringtrial_Ceramides.csv",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "afa33e7e66c7910ef23c24f00b83067ea540a473dff1ffeb287276def04dbfee",
+        "size_bytes": 865,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/manuscript/data/Bowden_InterlabStudy_Ceramides_Conc.csv",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "1ea9c7e66a2fc73422bf407dfbb3c6a503427d11c02e186a3c64d15368287d7e",
+        "size_bytes": 2103,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/manuscript/data/Giera_MEDM_COD_V1.csv",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "9e33c006b90d42c8a3f3785c2e5dfa1f3be1421808f0ed481d917b8804476790",
+        "size_bytes": 283,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/manuscript/data/Giera_Ringtrial_Ceramides.csv",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "2f67b18d7d9493f325eaeb04abf0d10cb6bfeb91ad688578340a2f25483a1285",
+        "size_bytes": 274,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/manuscript/data/Quehenberger_Ceramides_Conc.csv",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "bdc01d1bc188bba38a4c6f9e5f2445881831ca6ebbc1c4bc99ef0f284e50e1e8",
+        "size_bytes": 166,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/manuscript/data/SourceOriginal/Biocrates_Ceramides_DataSets_04Aug2022.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "4e51b0a71b237aef28020e1093b08d4b97903c0988f1c43b0242f369780db87b",
+        "size_bytes": 1446838,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/manuscript/data/SourceOriginal/Cer-ILS_Jeremy_Averaged.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "c7d9f52b4c49e27cd2d085ec60ab4909e0ac174b9af8fef6d5e52d3e5554d401",
+        "size_bytes": 105170,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/manuscript/manuscript-figures-tables.Rmd",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "7675897f0e503017699b86f3299b4dca01da5af2b02c9af8e20d2d11bc8494d4",
+        "size_bytes": 73637,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/protocol_and_templates/Report Template Preferred Protocol Harmonization Ceramides.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "31d19b252fc4a4e95d4a233e0445ebd67fe127ccc8332b04ccc1420c3d6f2f57",
+        "size_bytes": 44006,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/protocol_and_templates/Report Template Standard Protocol Harmonization Ceramides.xlsx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "3aded6d5dbe9b23e3923a6b6b8e4d2494db2a9d260973f837f2e1f07b2422e49",
+        "size_bytes": 38927,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/protocol_and_templates/Standard Protocol Harmonization Ceramides March2020.docx",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "ed5b7ff3829671f753a1e39c7d3582d992997f81ca7aaf9887409d7be2ab86b9",
+        "size_bytes": 22478,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/renv.lock",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "aa1b9255e907128c72c67c02e25d91ac952a0421d33b3a64cafc044e73fc48f4",
+        "size_bytes": 53247,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/renv/.gitignore",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "2c31e978189a98022566bd6084936f5608222b2bb9230b8d189b5a1c97a2c2da",
+        "size_bytes": 56,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      },
+      {
+        "fetch_mode": "git",
+        "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "relative_path": "ils-ceramide-ring-trial/renv/activate.R",
+        "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591",
+        "sha256": "4892dac8acf8ecd017d6b11e3b5bbe62615ae9288a9b1ec90da73d6c54fe4d73",
+        "size_bytes": 34227,
+        "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git"
+      }
     ]
   },
   "cluster_id": "negative_controls_v1",
-  "generated_at": "2026-12-29T02:35:10Z",
+  "generated_at": "2026-12-31T22:10:20Z",
   "schema_version": "1.0",
-  "total_unique_bytes": 1001482805,
-  "total_unique_files": 668
+  "total_unique_bytes": 1102626873,
+  "total_unique_files": 948
 }

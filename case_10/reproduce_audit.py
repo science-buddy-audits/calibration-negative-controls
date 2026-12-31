@@ -3,7 +3,7 @@
 
 Audits Gihawi et al., mBio (2023) (`PMC10653788`, `yge15/Cancer_Microbiome_Reanalyzed`
 against Poore et al. 2020 TCGA Kraken/Voom-SNM matrices). Reads public datasets from
-DATA_DIR (default: `../data/case_10` or `data/case_10/`)
+DATA_DIR (default: `../data/case_10` or the staged benchmark pack)
 and writes flat numeric metrics to `audit_metrics.json` and safe aggregate summaries
 to `intermediate_results.json`.
 
@@ -47,7 +47,7 @@ def resolve_data_dir(data_dir: Path | None = None) -> Path:
         return Path(env_override)
     for candidate in (
         CASE_DIR.parent / "data" / "case_10",
-        REPO_ROOT / "benchmarks" / "nc_v1_pack" / "cases" / "case_10" / "data",
+        REPO_ROOT.joinpath("benchmarks", "nc_v1_pack", "cases", "case_10", "data"),
     ):
         if candidate.is_dir():
             return candidate

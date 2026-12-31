@@ -1,0 +1,22 @@
+[
+  {
+    "layer": 1,
+    "filename": "fig1_layer1_plain_english.png",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Spread-vs-Center Holds While Car-Pool Bug Shifts Medians",
+    "caption": "Across 100,000 resampled profiles built from 63 measurements over 3 Ottawa days, the 1.86\u00d7 spread ratio (unrestricted vs. exact-slot) holds. Fixing the Cell 34 car-commute leakage drops broad-context (\u22123,503 lx\u00b7h) and activity-block (\u22123,278 lx\u00b7h) medians back near the 44.5k observed mean and returns TAT > 1,000 lx to 5.0 h.",
+    "func": "plot_layer1_plain_english",
+    "sha256": "3f51fc7ac7064e8a0fafdd7269fd93169c7f6abbbd3c883b8f8d819ab6c42c3d",
+    "width": 2434,
+    "height": 1054
+  },
+  {
+    "layer": 2,
+    "filename": "fig2_layer2_car_bug_and_confounding.png",
+    "title": "Figure 2 \u00b7 Cell 34 Home-Pool Inflation & 3-Day Environmental Confounding",
+    "caption": "Left: Misassigning two Indoor (car) observations (7,474.6 & 6,155.2 lx) into Home inflates Morning Home mean 34.1\u00d7 (51.05 to 1,742.01 lx) and Broad Home mean 24.2\u00d7 (38.95 to 942.41 lx). Right: Across the 3 observed Ottawa days, office mean MEDI varies 56.5\u00d7 and 26/63 observations carry 'wildfire smoke' flags in staged metadata absent from manuscript discussion (a descriptive, potentially confounded \u221235.5% outdoor MEDI difference, not a causal estimate).",
+    "func": "plot_layer2_car_bug_and_confounding",
+    "sha256": "689dd2d121862a4e2b012ee5a8410eebfbd4d5b73c8703b2ac4194421a27d9af",
+    "width": 2854,
+    "height": 1174
+  }
+]

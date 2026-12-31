@@ -1,0 +1,255 @@
+{
+  "case_id": "case_24",
+  "rev1_automated_verdict": "fragile",
+  "sklearn_version": "1.7.0",
+  "post_execution_review_note": "Materiality review: multi-lead ECG ML signal is genuine (HistGB 70-feature AUROC 0.9051 vs ST80-only 0.6591), but 2,985/3,287 negative external TrelAmp values reflect a major external distribution/sign discrepancy (not proven corruption), 2-threshold (3-tier) triage gains must be separated from single-threshold comparisons, and exact RF operating metrics show scikit-learn version sensitivity.",
+  "n_derivation": 4026,
+  "omi_derivation": 210,
+  "prevalence_derivation_pct": 5.22,
+  "n_external": 3287,
+  "omi_external": 209,
+  "prevalence_external_pct": 6.36,
+  "notebook_rf_internal_test": {
+    "auroc": 0.910901,
+    "auprc": 0.561524,
+    "brier": 0.032428,
+    "n": 806,
+    "omi": 42,
+    "n_low": 602,
+    "pct_low": 74.69,
+    "n_int": 168,
+    "pct_int": 20.84,
+    "omi_int": 19,
+    "pct_omi_in_int": 45.24,
+    "n_high": 36,
+    "pct_high": 4.47,
+    "ro_sens": 0.904762,
+    "ro_npv": 0.993355,
+    "ri_spec": 0.977749,
+    "ri_ppv": 0.527778,
+    "sens_at_spec93": 0.666667,
+    "sens_at_spec80": 0.880952
+  },
+  "notebook_rf_external_val": {
+    "auroc": 0.867775,
+    "auprc": 0.465279,
+    "brier": 0.044727,
+    "n": 3287,
+    "omi": 209,
+    "n_low": 2307,
+    "pct_low": 70.19,
+    "n_int": 758,
+    "pct_int": 23.06,
+    "omi_int": 71,
+    "pct_omi_in_int": 33.97,
+    "n_high": 222,
+    "pct_high": 6.75,
+    "ro_sens": 0.818182,
+    "ro_npv": 0.983528,
+    "ri_spec": 0.960364,
+    "ri_ppv": 0.45045,
+    "sens_at_spec93": 0.588517,
+    "sens_at_spec80": 0.760766
+  },
+  "notebook_rf_external_boot": {
+    "auc_ci95": [
+      0.841828,
+      0.89538
+    ],
+    "sens_at_spec93_ci95": [
+      0.519048,
+      0.659597
+    ],
+    "sens_at_spec80_ci95": [
+      0.702969,
+      0.823796
+    ],
+    "descriptive_boot_frac_gt_clin058": 0.595,
+    "descriptive_boot_frac_gt_dxl079": 0.209
+  },
+  "split50_multiverse": {
+    "internal_mean_auroc": 0.880884,
+    "internal_sd_auroc": 0.025142,
+    "split99_internal_pctile": 84.0,
+    "external_mean_auroc": 0.868036,
+    "external_sd_auroc": 0.005994,
+    "split99_external_pctile": 46.0
+  },
+  "external_distribution_sign_discrepancy": {
+    "framing": "distribution_sign_discrepancy_not_proven_corruption",
+    "adversarial_cohort_auroc": 0.992144,
+    "trelamp_negative_count_external": 2985,
+    "trelamp_negative_pct_external": 90.81,
+    "trelamp_negative_count_derivation": 0,
+    "trelamp_univariate_auroc_derivation": 0.65737,
+    "trelamp_univariate_auroc_external": 0.356986,
+    "tamp_to_tampinfl1_median_derivation": 2.4088,
+    "tamp_to_tampinfl1_median_external": 0.8657,
+    "logreg_74_frozen_scaler_ext_auroc": 0.360356,
+    "logreg_70_unshifted_ext_auroc": 0.8559,
+    "notebook_rf_drop_trelamp_ext_auroc": 0.877216
+  },
+  "multilead_signal_comparison": {
+    "st80_only_logreg_ext_auroc": 0.659104,
+    "rf300_70_unshifted_ext": {
+      "auroc": 0.894437,
+      "auprc": 0.509591,
+      "brier": 0.045433,
+      "n": 3287,
+      "omi": 209,
+      "n_low": 2664,
+      "pct_low": 81.05,
+      "n_int": 443,
+      "pct_int": 13.48,
+      "omi_int": 70,
+      "pct_omi_in_int": 33.49,
+      "n_high": 180,
+      "pct_high": 5.48,
+      "ro_sens": 0.803828,
+      "ro_npv": 0.98461,
+      "ri_spec": 0.973359,
+      "ri_ppv": 0.544444,
+      "sens_at_spec93": 0.674641,
+      "sens_at_spec80": 0.822967
+    },
+    "rf300_70_unshifted_boot": {
+      "auc_ci95": [
+        0.871996,
+        0.916947
+      ],
+      "sens_at_spec93_ci95": [
+        0.598958,
+        0.739913
+      ],
+      "sens_at_spec80_ci95": [
+        0.772931,
+        0.875016
+      ],
+      "descriptive_boot_frac_gt_clin058": 0.993,
+      "descriptive_boot_frac_gt_dxl079": 0.901
+    },
+    "histgb_70_unshifted_ext": {
+      "auroc": 0.905102,
+      "auprc": 0.486613,
+      "brier": 0.044206,
+      "n": 3287,
+      "omi": 209,
+      "n_low": 2415,
+      "pct_low": 73.47,
+      "n_int": 625,
+      "pct_int": 19.01,
+      "omi_int": 64,
+      "pct_omi_in_int": 30.62,
+      "n_high": 247,
+      "pct_high": 7.51,
+      "ro_sens": 0.856459,
+      "ro_npv": 0.987578,
+      "ri_spec": 0.957115,
+      "ri_ppv": 0.465587,
+      "sens_at_spec93": 0.665072,
+      "sens_at_spec80": 0.832536
+    },
+    "histgb_70_unshifted_boot": {
+      "auc_ci95": [
+        0.886063,
+        0.92373
+      ],
+      "sens_at_spec93_ci95": [
+        0.600981,
+        0.728157
+      ],
+      "sens_at_spec80_ci95": [
+        0.782564,
+        0.884128
+      ],
+      "descriptive_boot_frac_gt_clin058": 0.994,
+      "descriptive_boot_frac_gt_dxl079": 0.944
+    }
+  },
+  "subgroups_external_notebook_rf": {
+    "narrow_qrs_lt120": {
+      "auroc": 0.881498,
+      "auprc": 0.494976,
+      "brier": 0.043272,
+      "n": 2815,
+      "omi": 178,
+      "n_low": 2111,
+      "pct_low": 74.99,
+      "n_int": 534,
+      "pct_int": 18.97,
+      "omi_int": 58,
+      "pct_omi_in_int": 32.58,
+      "n_high": 170,
+      "pct_high": 6.04,
+      "ro_sens": 0.808989,
+      "ro_npv": 0.983894,
+      "ri_spec": 0.968146,
+      "ri_ppv": 0.505882,
+      "sens_at_spec93": 0.623596,
+      "sens_at_spec80": 0.808989
+    },
+    "wide_qrs_ge120": {
+      "auroc": 0.776351,
+      "auprc": 0.361725,
+      "brier": 0.053399,
+      "n": 472,
+      "omi": 31,
+      "n_low": 196,
+      "pct_low": 41.53,
+      "n_int": 224,
+      "pct_int": 47.46,
+      "omi_int": 13,
+      "pct_omi_in_int": 41.94,
+      "n_high": 52,
+      "pct_high": 11.02,
+      "ro_sens": 0.870968,
+      "ro_npv": 0.979592,
+      "ri_spec": 0.913832,
+      "ri_ppv": 0.269231,
+      "sens_at_spec93": 0.419355,
+      "sens_at_spec80": 0.580645
+    },
+    "contiguous_st80_flagged": {
+      "auroc": 0.868301,
+      "auprc": 0.578201,
+      "brier": 0.091199,
+      "n": 1066,
+      "omi": 158,
+      "n_low": 468,
+      "pct_low": 43.9,
+      "n_int": 402,
+      "pct_int": 37.71,
+      "omi_int": 54,
+      "pct_omi_in_int": 34.18,
+      "n_high": 196,
+      "pct_high": 18.39,
+      "ro_sens": 0.949367,
+      "ro_npv": 0.982906,
+      "ri_spec": 0.889868,
+      "ri_ppv": 0.489796,
+      "sens_at_spec93": 0.556962,
+      "sens_at_spec80": 0.759494
+    },
+    "contiguous_st80_nonflagged": {
+      "auroc": 0.725151,
+      "auprc": 0.079012,
+      "brier": 0.022421,
+      "n": 2221,
+      "omi": 51,
+      "n_low": 1839,
+      "pct_low": 82.8,
+      "n_int": 356,
+      "pct_int": 16.03,
+      "omi_int": 17,
+      "pct_omi_in_int": 33.33,
+      "n_high": 26,
+      "pct_high": 1.17,
+      "ro_sens": 0.411765,
+      "ro_npv": 0.983687,
+      "ri_spec": 0.989862,
+      "ri_ppv": 0.153846,
+      "sens_at_spec93": 0.215686,
+      "sens_at_spec80": 0.54902
+    }
+  }
+}

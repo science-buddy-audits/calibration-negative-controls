@@ -3,7 +3,7 @@
 
 Audits Nearing et al., Nature Communications (2022) (`PMC8763921`,
 `nearinj/Comparison_of_DA_microbiome_methods`). Reads public datasets from
-DATA_DIR (default: `../data/case_07` or `data/case_07/`)
+DATA_DIR (default: `../data/case_07` or the staged benchmark pack)
 and writes flat numeric metrics to `audit_metrics.json` and safe aggregate
 summaries to `intermediate_results.json`.
 
@@ -41,7 +41,7 @@ def resolve_data_dir(data_dir: Path | None = None) -> Path:
         return Path(env_override)
     for candidate in (
         CASE_DIR.parent / "data" / "case_07",
-        REPO_ROOT / "benchmarks" / "nc_v1_pack" / "cases" / "case_07" / "data",
+        REPO_ROOT.joinpath("benchmarks", "nc_v1_pack", "cases", "case_07", "data"),
     ):
         if candidate.is_dir():
             return candidate

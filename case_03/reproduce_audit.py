@@ -42,10 +42,6 @@ def resolve_data_dir(data_dir: Path | None = None) -> Path:
     if env_override:
         return Path(env_override)
     candidates = [CASE_DIR.parent / "data" / CASE_ID]
-    if len(CASE_DIR.parents) >= 2:
-        candidates.append(
-            CASE_DIR.parents[1] / "benchmarks" / "nc_v1_pack" / "cases" / CASE_ID / "data"
-        )
     for cand in candidates:
         if cand.is_dir():
             return cand

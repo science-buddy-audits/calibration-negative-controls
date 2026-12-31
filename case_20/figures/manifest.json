@@ -1,0 +1,22 @@
+[
+  {
+    "layer": 1,
+    "filename": "fig1_layer1_plain_english.png",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Date-Only Repair Preserves Author Null; log10 Scale Drives Reversal",
+    "caption": "Repairing the 48/148 mixed-format dates alone preserves the authors' raw-scale LME null (p = 0.705 -> 0.715). Switching RNA from raw to log10 scale\u2014even on the authors' unfixed dates (p = 9.0e-6)\u2014is what drives statistical significance, exposing a multi-change error in the Rev. 1 automated verifier.",
+    "func": "plot_layer1_plain_english",
+    "sha256": "2a5357f91deef2b2a932a257f57f7db03cdc54cf9d6e13baf950bdfdd24e6acd",
+    "width": 2434,
+    "height": 1054
+  },
+  {
+    "layer": 2,
+    "filename": "fig2_layer2_factorial_and_seasons.png",
+    "title": "Figure 2 \u00b7 32-Specification Factorial Sensitivity Matrix & Manuscript-Aligned Seasonal Shift",
+    "caption": "Left: Across all 32 combinations of date parsing, week binning, aggregation, NA handling, and RNA scale, every raw-scale LME is null (p > 0.09) while every log10-scale LME is significant (p < 0.008). Right: On repaired dates (Jan\u2013Apr Spring, May\u2013Jul Summer), Spring 2022 is +2.330 log10 (214x) higher than Spring 2021, contradicting the manuscript's prose claim.",
+    "func": "plot_layer2_factorial_and_seasons",
+    "sha256": "b04055cb756bfd630d42bb3e29c55f505d03be07457073acbbe064cb1cf8362d",
+    "width": 2854,
+    "height": 1174
+  }
+]

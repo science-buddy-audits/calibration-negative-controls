@@ -40,7 +40,7 @@ def resolve_data_dir(data_dir: Path | None = None) -> Path:
     pub_candidate = CASE_DIR.parent / "data" / "case_05"
     if pub_candidate.is_dir():
         return pub_candidate
-    return REPO_ROOT / "benchmarks" / "nc_v1_pack" / "cases" / "case_05" / "data"
+    return REPO_ROOT.joinpath("benchmarks", "nc_v1_pack", "cases", "case_05", "data")
 
 
 def ancom_bc_py(

@@ -1,0 +1,22 @@
+[
+  {
+    "layer": 1,
+    "filename": "fig1_layer1_plain_english.png",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Primary RCT Null Holds While Secondary PVD Reverses",
+    "caption": "Primary messaging null findings and preregistered TOST (\u00b10.5) hold cleanly (N = 1,104). In the secondary pre- vs. during-COVID PVD comparison (df = 2,684), fixing the analysis.R L325\u2013338 reverse-scoring omission flips Perceived Infectability from d = \u22120.287 to +0.200 and raises Germ Aversion from d = +0.042 (NS) to +0.760.",
+    "func": "plot_layer1_plain_english",
+    "sha256": "d344924ecfb63b98573af3ca0170e33176f45ce87b77952b0d1a86586538278f",
+    "width": 2435,
+    "height": 1024
+  },
+  {
+    "layer": 2,
+    "filename": "fig2_layer2_tost_and_pvd_alpha.png",
+    "title": "Figure 2 \u00b7 Primary TOST (Pair Status vs. Margin Status) & Secondary PVD Reliability Proof",
+    "caption": "Left: Separates the planned comparison (spreading vs. control) from worst-of-3-pair summaries (which include post-hoc spreading vs. spreader and spreader vs. control) across preregistered \u00b10.50, power-implied \u00b10.32, and post-hoc literature \u00b10.17 margins. Right: Un-reversed PVD.after produces negative Cronbach's \u03b1 (\u22120.098, \u22120.025); applying PVDchange.after restores valid reliability (0.860, 0.769).",
+    "func": "plot_layer2_tost_and_pvd_alpha",
+    "sha256": "ead1f4bce542a818be323e0de607d7731b90de3e23ed9f4af0d967554ac880ca",
+    "width": 2854,
+    "height": 1174
+  }
+]

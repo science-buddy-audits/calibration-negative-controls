@@ -1,0 +1,22 @@
+[
+  {
+    "layer": 1,
+    "filename": "fig1_layer1_plain_english.png",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Fixing Two Feature-Selection Bugs Removes LMS Survival Significance",
+    "caption": "In leiomyosarcoma (n=165), the upstream MIRV MaxCos log-rank association (p=0.0072, FDR=0.058) weakens to p=0.0400 (FDR=0.320) after fixing column-index misalignment and becomes non-significant (p=0.1682, FDR=0.269) after enforcing the stated |rho| <= 0.10 volume filter.",
+    "func": "plot_layer1_plain_english",
+    "sha256": "c1a060fea6864c6289ca7c190db71a8061e691102bb6768ca5a6d07e3ab1d94b",
+    "width": 2434,
+    "height": 859
+  },
+  {
+    "layer": 2,
+    "filename": "fig2_layer2_endpoints_and_volume.png",
+    "title": "Figure 2 \u00b7 Volume-Leakage Audit & 4-Row ctDNA Decomposition (Original vs. Corrected)",
+    "caption": "Left: Upstream code retained volume-correlated features (max |rho| 0.65\u20130.74 vs. stated <=0.10 cap); both fixes restore compliance (<=0.10; actual max 0.092). Right: Lesion-count (K) adjustment already renders both ctDNA associations non-significant in both pipelines (Original |K p=0.1510 / 0.0895; Corrected |K p=0.6049 / 0.1378), whereas feature-selection fixes independently weaken unadjusted MaxCos (p=0.0074 \u2192 0.3792) while unadjusted MaxEuc stays nominally significant (p=0.0169 \u2192 0.0191). Lung |K endpoints hold (p<=0.0047).",
+    "func": "plot_layer2_endpoints_and_volume",
+    "sha256": "b91bdb2f6fda2e6d123683bfec02bc5b1db7e6281489f841d6fb4bf82e1adc19",
+    "width": 2854,
+    "height": 1039
+  }
+]

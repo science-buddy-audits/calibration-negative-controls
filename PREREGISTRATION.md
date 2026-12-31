@@ -106,30 +106,30 @@ Every candidate screened top-down up to each subframe's quota-filling rank is pr
 | `W2-C4_v2_1` | 10 | 1 | 9 | `case_24` |
 | `W2-C5_v2_0` | 44 | 1 | 43 | `case_25` |
 
-#### Top Exclusion Reason Codes Across All 722 Exclusions
+#### Top Exclusion Reason Codes Across All 752 Exclusions (767 Screening Rows; 732 Distinct PMCIDs)
 
 | Primary Exclusion Reason Code | Count |
 | --- | ---: |
-| `controlled_access_primary_data_upon_request_or_restricted` | 66 |
+| `controlled_access_primary_data_upon_request_or_restricted` | 67 |
 | `crossref_post_publication_update_present` | 38 |
+| `missing_primary_analytical_data_in_public_repositories` | 38 |
 | `controlled_or_restricted_primary_data_deposit` | 37 |
 | `controlled_access_primary_data_ega` | 37 |
-| `missing_primary_analytical_data_in_public_repositories` | 33 |
+| `not_empirical_stage2_registered_report` | 26 |
 | `exceeds_pack_storage_size_cap` | 26 |
 | `missing_jats_xml_fulltext_body` | 25 |
-| `not_empirical_stage2_registered_report` | 23 |
+| `out_of_scope_non_biomedical_domain` | 24 |
 | `controlled_access_primary_data_gsa_human` | 21 |
 | `raw_sequencing_or_array_pipeline_missing_self_contained_tabular_matrix` | 19 |
 | `missing_primary_analytical_dataset` | 16 |
-| `out_of_scope_non_biomedical_domain` | 16 |
 | `exceeds_artifact_size_ceiling` | 14 |
+| `crossref_correction_or_update_present` | 13 |
 | `forbidden_binary_data_formats` | 13 |
 | `not_randomized_controlled_trial_design` | 12 |
+| `missing_author_analysis_scripts` | 11 |
 | `unsupported_primary_estimator_gpu_deep_learning` | 11 |
 | `controlled_access_restricted_zenodo_record` | 11 |
 | `forbidden_raw_binary_data_format` | 11 |
-| `crossref_correction_or_update_present` | 10 |
-| `missing_author_analysis_scripts` | 10 |
 
 #### Disposition of Historical Draft v0 Candidates & Reconciled Governance Entries
 

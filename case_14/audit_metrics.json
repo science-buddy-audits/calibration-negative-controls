@@ -1,0 +1,347 @@
+{
+  "case_id": "case_14",
+  "rev1_automated_verdict": "fragile",
+  "post_execution_review_note": "Critical calibration case: the authors ALREADY disclosed in the manuscript that the full 11-item numeracy score does not mediate the age-risk-taking link. Framed as a disclosed measurement limitation and materiality review rather than an undisclosed author error; author script uses unseeded psych::mediate(n.iter=500) whereas OLS point estimates are deterministic.",
+  "authors_already_disclosed_11item_nonmediation": true,
+  "n_raw": 489,
+  "n_analytic": 469,
+  "n_younger": 232,
+  "n_older": 237,
+  "retention_pct": 95.91,
+  "numeracy_kr20": 0.6576,
+  "numeracy_std_alpha": 0.6797,
+  "numeracy_items_sig_of_11": 1,
+  "h1a_age": {
+    "B": -0.169677,
+    "SE": 0.044995,
+    "t": -3.771,
+    "p": 0.00018348687779989227,
+    "n": 469,
+    "r2": 0.02955
+  },
+  "h1a_no_transport_mask": {
+    "B": -0.197221,
+    "SE": 0.046606,
+    "t": -4.2317,
+    "p": 2.7930062860972258e-05,
+    "n": 469,
+    "r2": 0.036929
+  },
+  "h1a_sei_adjusted": {
+    "B": -0.146202,
+    "SE": 0.045514,
+    "t": -3.2122,
+    "p": 0.0014102813650241788,
+    "n": 469,
+    "r2": 0.131258
+  },
+  "h1a_sei_employment": {
+    "B": -0.143135,
+    "SE": 0.078564,
+    "t": -1.8219,
+    "p": 0.06913494333558086,
+    "n": 469,
+    "r2": 0.143097
+  },
+  "vif_age_sei": 1.12,
+  "vif_age_employment": 3.33,
+  "h1b_objrisk_total": {
+    "B": -0.026167,
+    "SE": 0.011097,
+    "t": -2.358,
+    "p": 0.018787276187946525,
+    "n": 469,
+    "r2": 0.011766
+  },
+  "h1b_embedded_age_pts": {
+    "B": -0.055357,
+    "SE": 0.014692,
+    "t": -3.7679,
+    "p": 0.00018569058018522996,
+    "n": 469,
+    "r2": 0.029504
+  },
+  "h1b_nonage_pts": {
+    "B": 0.014788,
+    "SE": 0.019481,
+    "t": 0.7591,
+    "p": 0.4481754981011469,
+    "n": 469,
+    "r2": 0.001232
+  },
+  "h1b_comorb_age_male_adj": {
+    "B": -0.028724,
+    "SE": 0.022583,
+    "t": -1.2719,
+    "p": 0.20403487298659068,
+    "n": 469,
+    "r2": 0.088999
+  },
+  "h1c_dospert_beta": {
+    "B": -0.005685,
+    "SE": 0.033069,
+    "t": -0.1719,
+    "p": 0.8635927240162545,
+    "n": 441,
+    "r2": 6.7e-05
+  },
+  "dospert_likelihood_biv": {
+    "B": 0.198767,
+    "SE": 0.020372,
+    "t": 9.757,
+    "p": 1.362439663632069e-20,
+    "n": 469,
+    "r2": 0.169334
+  },
+  "dospert_perception_biv": {
+    "B": -0.225044,
+    "SE": 0.020917,
+    "t": -10.7588,
+    "p": 2.8793066230216982e-24,
+    "n": 469,
+    "r2": 0.198631
+  },
+  "h1d_numeracy3": {
+    "B": 0.216023,
+    "SE": 0.046092,
+    "t": 4.6867,
+    "p": 3.6476815500171397e-06,
+    "n": 469,
+    "r2": 0.044922
+  },
+  "h1d_numeracy3_sei": {
+    "B": 0.149454,
+    "SE": 0.04732,
+    "t": 3.1584,
+    "p": 0.0016917263035428913,
+    "n": 469,
+    "r2": 0.131258
+  },
+  "h1d_numeracy3_full": {
+    "B": 0.124933,
+    "SE": 0.041225,
+    "t": 3.0305,
+    "p": 0.0025811994198341797,
+    "n": 469,
+    "r2": 0.352779
+  },
+  "med_h2a_objrisk": {
+    "n": 469,
+    "a": 2.952677,
+    "b": 0.003095,
+    "c_prime": -0.155221,
+    "ab": 0.009137,
+    "ci_low": -0.070107,
+    "ci_high": 0.090796,
+    "p_boot": 0.83,
+    "sig_95": false
+  },
+  "med_h2c_numeracy3": {
+    "n": 469,
+    "a": -0.119944,
+    "b": 0.196701,
+    "c_prime": -0.155221,
+    "ab": -0.023593,
+    "ci_low": -0.045403,
+    "ci_high": -0.006139,
+    "p_boot": 0.0064,
+    "sig_95": true
+  },
+  "med_h2c_numeracy3_prop_mediated": 0.139,
+  "med_h2c_numeracy_total_11item": {
+    "n": 469,
+    "a": -0.267114,
+    "b": 0.050806,
+    "c_prime": -0.170562,
+    "ab": -0.013571,
+    "ci_low": -0.030114,
+    "ci_high": 0.002631,
+    "p_boot": 0.0936,
+    "sig_95": false
+  },
+  "med_h2c_numeracy_pca1": {
+    "n": 469,
+    "a": -0.168497,
+    "b": 0.053522,
+    "c_prime": -0.179765,
+    "ab": -0.009018,
+    "ci_low": -0.024331,
+    "ci_high": 0.007519,
+    "p_boot": 0.2648,
+    "sig_95": false
+  },
+  "med_h2c_numeracy3_sei": {
+    "n": 469,
+    "a": -0.052538,
+    "b": 0.149454,
+    "c_prime": -0.146202,
+    "ab": -0.007852,
+    "ci_low": -0.024138,
+    "ci_high": 0.005431,
+    "p_boot": 0.2572,
+    "sig_95": false
+  },
+  "med_h2c_exact_age_numtotal_unadj": {
+    "n": 469,
+    "a": -0.007504,
+    "b": 0.049751,
+    "c_prime": -0.003982,
+    "ab": -0.000373,
+    "ci_low": -0.000749,
+    "ci_high": -2.6e-05,
+    "p_boot": 0.0404,
+    "sig_95": true
+  },
+  "med_h2c_exact_age_numtotal_sei": {
+    "n": 469,
+    "a": -0.003203,
+    "b": 0.037895,
+    "c_prime": -0.003889,
+    "ab": -0.000121,
+    "ci_low": -0.000396,
+    "ci_high": 0.00018,
+    "p_boot": 0.4028,
+    "sig_95": false
+  },
+  "a_path_age_to_num3_sei": {
+    "B": -0.052538,
+    "SE": 0.044926,
+    "t": -1.1694,
+    "p": 0.24283975907295036,
+    "n": 469,
+    "r2": 0.116145
+  },
+  "age_by_education_interaction_num3": {
+    "B": 0.185359,
+    "SE": 0.089203,
+    "t": 2.0779,
+    "p": 0.03826264205476498,
+    "n": 469,
+    "r2": 0.042438
+  },
+  "med_dospert_likelihood": {
+    "n": 469,
+    "a": -0.56511,
+    "b": 0.190363,
+    "c_prime": -0.062101,
+    "ab": -0.107576,
+    "ci_low": -0.152286,
+    "ci_high": -0.069502,
+    "p_boot": 0.0002,
+    "sig_95": true
+  },
+  "med_dospert_likelihood_prop_mediated": 0.634,
+  "med_dospert_perception": {
+    "n": 469,
+    "a": 0.192401,
+    "b": -0.218618,
+    "c_prime": -0.127614,
+    "ab": -0.042062,
+    "ci_low": -0.081748,
+    "ci_high": -0.004573,
+    "p_boot": 0.0292,
+    "sig_95": true
+  },
+  "med_dospert_perception_prop_mediated": 0.2479,
+  "med_expl_rp_self": {
+    "n": 469,
+    "a": -0.069679,
+    "b": -0.497016,
+    "c_prime": -0.204308,
+    "ab": 0.034631,
+    "ci_low": 0.011768,
+    "ci_high": 0.063889,
+    "p_boot": 0.0004,
+    "sig_95": true
+  },
+  "med_expl_rp_others": {
+    "n": 469,
+    "a": -0.074173,
+    "b": -0.724714,
+    "c_prime": -0.223431,
+    "ab": 0.053754,
+    "ci_low": 0.023537,
+    "ci_high": 0.091118,
+    "p_boot": 0.0002,
+    "sig_95": true
+  },
+  "per_item_numeracy_mediation": [
+    {
+      "item": "numeracy1",
+      "ab": -0.006308,
+      "ci_low": -0.016676,
+      "ci_high": 0.002604,
+      "sig_95": false
+    },
+    {
+      "item": "numeracy2",
+      "ab": -0.002019,
+      "ci_low": -0.011215,
+      "ci_high": 0.005503,
+      "sig_95": false
+    },
+    {
+      "item": "numeracy3",
+      "ab": -0.023593,
+      "ci_low": -0.045907,
+      "ci_high": -0.004916,
+      "sig_95": true
+    },
+    {
+      "item": "numeracy4",
+      "ab": 0.001026,
+      "ci_low": -0.005041,
+      "ci_high": 0.010386,
+      "sig_95": false
+    },
+    {
+      "item": "numeracy5",
+      "ab": -0.002126,
+      "ci_low": -0.007637,
+      "ci_high": 0.004509,
+      "sig_95": false
+    },
+    {
+      "item": "numeracy6",
+      "ab": 0.000948,
+      "ci_low": -0.006066,
+      "ci_high": 0.011158,
+      "sig_95": false
+    },
+    {
+      "item": "numeracy7",
+      "ab": 0.009789,
+      "ci_low": -0.002369,
+      "ci_high": 0.024327,
+      "sig_95": false
+    },
+    {
+      "item": "numeracy8",
+      "ab": 0.001582,
+      "ci_low": -0.002186,
+      "ci_high": 0.011742,
+      "sig_95": false
+    },
+    {
+      "item": "numeracy9",
+      "ab": 0.000635,
+      "ci_low": -0.005471,
+      "ci_high": 0.008873,
+      "sig_95": false
+    },
+    {
+      "item": "numeracy10",
+      "ab": -0.011222,
+      "ci_low": -0.02595,
+      "ci_high": 0.000996,
+      "sig_95": false
+    },
+    {
+      "item": "numeracy11",
+      "ab": -0.003453,
+      "ci_low": -0.014865,
+      "ci_high": 0.002736,
+      "sig_95": false
+    }
+  ]
+}

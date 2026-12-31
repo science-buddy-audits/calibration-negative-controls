@@ -1,0 +1,22 @@
+[
+  {
+    "layer": 1,
+    "filename": "fig1_layer1_plain_english.png",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Half of Bulk RNA-Seq Reads Are Non-Informative",
+    "caption": "Across 2,179 bulk RNA-seq datasets from 48 cohorts, the median informative (MEND) read fraction is 50.22% (IQR 30.44%\u201361.27%), remaining stable under count-vector deduplication (50.21%), Cohort 4 exclusion (52.06%), and cohort-equal weighting (58.91%).",
+    "func": "plot_layer1_plain_english",
+    "sha256": "42cbcf21910641b16d72c2d90e2e6c519903f623f1aa3c8c1b8cbe0e5ce317d4",
+    "width": 2434,
+    "height": 1024
+  },
+  {
+    "layer": 2,
+    "filename": "fig2_layer2_composition_and_encode.png",
+    "title": "Figure 2 \u00b7 Read-Type Composition & ENCODE Guideline Audit",
+    "caption": "Left: Dataset-weighted (N=2,179) vs cohort-weighted (k=48) medians for unmapped, duplicate, non-exonic, and MEND fractions. Right: Among 2,078 datasets meeting Mapped >30M, 339/2,078 (16.31%) have <25% MEND (12.15% excluding Cohort 4) and 1,042/2,078 (50.14%) have MEND fraction <50%\u2014distinct in both numerator and denominator from the 261/2,083 (12.53%) subset under Total_reads >31M and MEND <=15.5M (manuscript reports 13% [261]).",
+    "func": "plot_layer2_composition_and_encode",
+    "sha256": "628b141cd963e4d4b2871e33264f58b580f8788b52050ff87631e3e309cfa472",
+    "width": 2854,
+    "height": 1174
+  }
+]
