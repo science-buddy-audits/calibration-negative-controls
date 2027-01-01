@@ -17,7 +17,7 @@ Runs with zero private imports so external reviewers and CI can verify:
 
 Usage:
     uv run --frozen python verify_publication.py
-    uv run --frozen python verify_publication.py --case case_01 --with-data
+    uv run --frozen python verify_publication.py --case case_04 --with-data
 """
 from __future__ import annotations
 
@@ -91,6 +91,7 @@ MAX_ALLOWED_CROSS_TOL = 1e-3
 
 ALLOWED_ROOT_FILENAMES = {
     "README.md", "METHODOLOGY.md", "PREREGISTRATION.md", "REVISION_HISTORY.md",
+    "CONSISTENCY.md", "consistency_audit.json",
     "LICENSE", ".gitignore", ".python-version", "pyproject.toml", "uv.lock",
     "download_data.py", "data_manifest.json", "publication_inventory.json",
     "verify_publication.py",

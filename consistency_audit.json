@@ -1,0 +1,1996 @@
+{
+  "schema_version": "2.0",
+  "cluster_id": "negative_controls_v1",
+  "generated_utc": "2027-01-01T00:02:47Z",
+  "study_design": {
+    "classification": "exploratory_outcome_stratified_test_retest",
+    "preregistered": false,
+    "primary_endpoint": "exact_final_verdict_agreement",
+    "secondary_diagnostic_endpoint": "exact_stage4b_model_verdict_agreement",
+    "ordinal_weighting_definition": {
+      "mapping": {
+        "holds": 0,
+        "fragile": 1,
+        "invalidated": 2
+      },
+      "weight_formula": "disagreement_weight(i, j) = (i - j)^2 / (max_rank)^2",
+      "excluded_non_ordinal_categories": [
+        "unverified",
+        "underspecified_cannot_decide"
+      ]
+    },
+    "interval_method": {
+      "method": "two_sided_wilson_score",
+      "confidence_level": 0.95,
+      "interpretation_caveat": "Illustrative binomial intervals only; sample was selected conditional on original Run 1 verdicts and does not provide design-valid population coverage."
+    }
+  },
+  "protocol": {
+    "description": "Exploratory, outcome-stratified blind test-retest consistency analysis across 10 negative-control studies (4 fragile, 4 holds, 2 invalidated) re-executed on frozen blind inputs via Cloud Run.",
+    "auditor_model": "gemini-4-neon",
+    "challenger_model": "gemini-helium",
+    "temperature": 0.1,
+    "search_enabled": false,
+    "vertex_location": "global",
+    "pricing_basis_usd_per_1m_tokens": {
+      "gemini-4-neon": {
+        "input": 3.0,
+        "cached_input_read": 0.15,
+        "output_and_thoughts": 15.0
+      },
+      "gemini-helium": {
+        "input": 1.5,
+        "cached_input_read": 0.075,
+        "output_and_thoughts": 7.5
+      }
+    }
+  },
+  "sampling_frame": {
+    "total_registered_slate": 25,
+    "total_retested": 10,
+    "excluded_non_substantive_count": 6,
+    "selection_method": "Exploratory outcome-stratified selection conditional on Run 1 final_verdict: both originally invalidated cases (2/2), 4 of 9 fragile cases, and 4 of 8 holds cases; all 6 non-substantive Run 1 outcomes (4 unverified, 2 underspecified_cannot_decide) were excluded. Selection within the holds and fragile strata was not documented as randomized.",
+    "by_verdict": {
+      "holds": {
+        "original_slate": 8,
+        "retested": 4,
+        "remaining_unretested": 4
+      },
+      "fragile": {
+        "original_slate": 9,
+        "retested": 4,
+        "remaining_unretested": 5
+      },
+      "invalidated": {
+        "original_slate": 2,
+        "retested": 2,
+        "remaining_unretested": 0
+      },
+      "unverified": {
+        "original_slate": 4,
+        "retested": 0,
+        "remaining_unretested": 4
+      },
+      "underspecified_cannot_decide": {
+        "original_slate": 2,
+        "retested": 0,
+        "remaining_unretested": 2
+      }
+    },
+    "remaining_case_ids": [
+      "case_01",
+      "case_02",
+      "case_03",
+      "case_04",
+      "case_05",
+      "case_07",
+      "case_08",
+      "case_09",
+      "case_10",
+      "case_11",
+      "case_16",
+      "case_19",
+      "case_22",
+      "case_23",
+      "case_24"
+    ]
+  },
+  "summary": {
+    "n_cases": 10,
+    "strata_counts": {
+      "holds": 4,
+      "fragile": 4,
+      "invalidated": 2
+    },
+    "exact_final_verdict_agreement": 7,
+    "exact_final_verdict_agreement_rate": 0.7,
+    "exact_final_verdict_wilson_95": {
+      "k": 7,
+      "n": 10,
+      "proportion": 0.7,
+      "low": 0.396778,
+      "high": 0.892209,
+      "pct": 70.0,
+      "pct_low": 39.7,
+      "pct_high": 89.2
+    },
+    "exact_scientific_verdict_field_agreement": 7,
+    "exact_scientific_verdict_field_agreement_rate": 0.7,
+    "exact_scientific_verdict_field_wilson_95": {
+      "k": 7,
+      "n": 10,
+      "proportion": 0.7,
+      "low": 0.396778,
+      "high": 0.892209,
+      "pct": 70.0,
+      "pct_low": 39.7,
+      "pct_high": 89.2
+    },
+    "exact_stage4b_model_verdict_agreement": 8,
+    "exact_stage4b_model_verdict_agreement_rate": 0.8,
+    "exact_stage4b_model_verdict_wilson_95": {
+      "k": 8,
+      "n": 10,
+      "proportion": 0.8,
+      "low": 0.490162,
+      "high": 0.943318,
+      "pct": 80.0,
+      "pct_low": 49.0,
+      "pct_high": 94.3
+    },
+    "exact_stage4b_scientific_agreement": 8,
+    "exact_stage4b_scientific_agreement_rate": 0.8,
+    "extreme_holds_vs_invalidated_flips": 0,
+    "extreme_flips_all_pairs_wilson_95": {
+      "k": 0,
+      "n": 10,
+      "proportion": 0.0,
+      "low": 0.0,
+      "high": 0.277533,
+      "pct": 0.0,
+      "pct_low": 0.0,
+      "pct_high": 27.8
+    },
+    "extreme_flips_eligible_pairs_n": 6,
+    "extreme_flips_eligible_pairs_wilson_95": {
+      "k": 0,
+      "n": 6,
+      "proportion": 0.0,
+      "low": 0.0,
+      "high": 0.390334,
+      "pct": 0.0,
+      "pct_low": 0.0,
+      "pct_high": 39.0
+    },
+    "cohens_kappa_final_verdict": 0.5455,
+    "cohens_kappa_scientific_verdict_field": 0.5455,
+    "cohens_kappa_stage4b_model_verdict": 0.6774,
+    "quadratic_weighted_kappa_stage4b_model_verdict": 0.7826,
+    "cohens_kappa_stage4b_scientific": 0.6774,
+    "quadratic_weighted_kappa_stage4b_scientific": 0.7826,
+    "marginals": {
+      "final_verdict_run1": {
+        "holds": 4,
+        "fragile": 4,
+        "invalidated": 2,
+        "unverified": 0
+      },
+      "final_verdict_run2": {
+        "holds": 2,
+        "fragile": 6,
+        "invalidated": 1,
+        "unverified": 1
+      },
+      "stage4b_model_verdict_run1": {
+        "holds": 4,
+        "fragile": 4,
+        "invalidated": 2
+      },
+      "stage4b_model_verdict_run2": {
+        "holds": 3,
+        "fragile": 6,
+        "invalidated": 1
+      }
+    },
+    "contingency_matrices": {
+      "final_verdict": {
+        "holds": {
+          "holds": 2,
+          "fragile": 1,
+          "invalidated": 0,
+          "unverified": 1
+        },
+        "fragile": {
+          "holds": 0,
+          "fragile": 4,
+          "invalidated": 0,
+          "unverified": 0
+        },
+        "invalidated": {
+          "holds": 0,
+          "fragile": 1,
+          "invalidated": 1,
+          "unverified": 0
+        }
+      },
+      "stage4b_model_verdict": {
+        "holds": {
+          "holds": 3,
+          "fragile": 1,
+          "invalidated": 0
+        },
+        "fragile": {
+          "holds": 0,
+          "fragile": 4,
+          "invalidated": 0
+        },
+        "invalidated": {
+          "holds": 0,
+          "fragile": 1,
+          "invalidated": 1
+        }
+      }
+    },
+    "stratum_retention": {
+      "holds": {
+        "n": 4,
+        "final_verdict_retention": {
+          "k": 2,
+          "n": 4,
+          "proportion": 0.5,
+          "low": 0.150039,
+          "high": 0.849961,
+          "pct": 50.0,
+          "pct_low": 15.0,
+          "pct_high": 85.0
+        },
+        "stage4b_model_verdict_retention": {
+          "k": 3,
+          "n": 4,
+          "proportion": 0.75,
+          "low": 0.300642,
+          "high": 0.954413,
+          "pct": 75.0,
+          "pct_low": 30.1,
+          "pct_high": 95.4
+        }
+      },
+      "fragile": {
+        "n": 4,
+        "final_verdict_retention": {
+          "k": 4,
+          "n": 4,
+          "proportion": 1.0,
+          "low": 0.510109,
+          "high": 1.0,
+          "pct": 100.0,
+          "pct_low": 51.0,
+          "pct_high": 100.0
+        },
+        "stage4b_model_verdict_retention": {
+          "k": 4,
+          "n": 4,
+          "proportion": 1.0,
+          "low": 0.510109,
+          "high": 1.0,
+          "pct": 100.0,
+          "pct_low": 51.0,
+          "pct_high": 100.0
+        }
+      },
+      "invalidated": {
+        "n": 2,
+        "final_verdict_retention": {
+          "k": 1,
+          "n": 2,
+          "proportion": 0.5,
+          "low": 0.094531,
+          "high": 0.905469,
+          "pct": 50.0,
+          "pct_low": 9.5,
+          "pct_high": 90.5
+        },
+        "stage4b_model_verdict_retention": {
+          "k": 1,
+          "n": 2,
+          "proportion": 0.5,
+          "low": 0.094531,
+          "high": 0.905469,
+          "pct": 50.0,
+          "pct_low": 9.5,
+          "pct_high": 90.5
+        }
+      }
+    },
+    "verdict_transitions": {
+      "final_verdict": {
+        "invalidated -> fragile": 1,
+        "holds -> unverified": 1,
+        "holds -> fragile": 1
+      },
+      "stage4b_model_verdict": {
+        "invalidated -> fragile": 1,
+        "holds -> fragile": 1
+      }
+    },
+    "cost_accounting": {
+      "scope": "Estimated LLM API token costs only (Vertex AI Global); excludes Cloud Run compute, GCS storage, and human review.",
+      "rounding_policy": "Aggregated from unrounded per-case costs; rounded to 2 decimal places for display.",
+      "run1_total_usd_exact": 22.48926495,
+      "run2_total_usd_exact": 25.658967075,
+      "run1_mean_usd_exact": 2.248926495,
+      "run2_mean_usd_exact": 2.5658967075,
+      "overall_mean_usd_exact": 2.40741160125,
+      "run1_total_usd": 22.49,
+      "run2_total_usd": 25.66,
+      "run1_mean_usd": 2.25,
+      "run2_mean_usd": 2.57,
+      "overall_mean_usd": 2.41
+    },
+    "run1_total_cost_usd": 22.49,
+    "run2_total_cost_usd": 25.66,
+    "run1_mean_cost_usd": 2.25,
+    "run2_mean_cost_usd": 2.57
+  },
+  "post_hoc_source_matched_sensitivity": {
+    "label": "Post-hoc diagnostic sensitivity analysis restricted to the 9 source-snapshot-matched pairs (excluding case_06)",
+    "excluded_case_ids": [
+      "case_06"
+    ],
+    "summary": {
+      "n_cases": 9,
+      "strata_counts": {
+        "holds": 3,
+        "fragile": 4,
+        "invalidated": 2
+      },
+      "exact_final_verdict_agreement": 7,
+      "exact_final_verdict_agreement_rate": 0.7778,
+      "exact_final_verdict_wilson_95": {
+        "k": 7,
+        "n": 9,
+        "proportion": 0.777778,
+        "low": 0.452589,
+        "high": 0.936775,
+        "pct": 77.8,
+        "pct_low": 45.3,
+        "pct_high": 93.7
+      },
+      "exact_scientific_verdict_field_agreement": 7,
+      "exact_scientific_verdict_field_agreement_rate": 0.7778,
+      "exact_scientific_verdict_field_wilson_95": {
+        "k": 7,
+        "n": 9,
+        "proportion": 0.777778,
+        "low": 0.452589,
+        "high": 0.936775,
+        "pct": 77.8,
+        "pct_low": 45.3,
+        "pct_high": 93.7
+      },
+      "exact_stage4b_model_verdict_agreement": 7,
+      "exact_stage4b_model_verdict_agreement_rate": 0.7778,
+      "exact_stage4b_model_verdict_wilson_95": {
+        "k": 7,
+        "n": 9,
+        "proportion": 0.777778,
+        "low": 0.452589,
+        "high": 0.936775,
+        "pct": 77.8,
+        "pct_low": 45.3,
+        "pct_high": 93.7
+      },
+      "exact_stage4b_scientific_agreement": 7,
+      "exact_stage4b_scientific_agreement_rate": 0.7778,
+      "extreme_holds_vs_invalidated_flips": 0,
+      "extreme_flips_all_pairs_wilson_95": {
+        "k": 0,
+        "n": 9,
+        "proportion": 0.0,
+        "low": 0.0,
+        "high": 0.299145,
+        "pct": 0.0,
+        "pct_low": 0.0,
+        "pct_high": 29.9
+      },
+      "extreme_flips_eligible_pairs_n": 5,
+      "extreme_flips_eligible_pairs_wilson_95": {
+        "k": 0,
+        "n": 5,
+        "proportion": 0.0,
+        "low": 0.0,
+        "high": 0.434482,
+        "pct": 0.0,
+        "pct_low": 0.0,
+        "pct_high": 43.4
+      },
+      "cohens_kappa_final_verdict": 0.6327,
+      "cohens_kappa_scientific_verdict_field": 0.6327,
+      "cohens_kappa_stage4b_model_verdict": 0.6327,
+      "quadratic_weighted_kappa_stage4b_model_verdict": 0.7429,
+      "cohens_kappa_stage4b_scientific": 0.6327,
+      "quadratic_weighted_kappa_stage4b_scientific": 0.7429,
+      "marginals": {
+        "final_verdict_run1": {
+          "holds": 3,
+          "fragile": 4,
+          "invalidated": 2,
+          "unverified": 0
+        },
+        "final_verdict_run2": {
+          "holds": 2,
+          "fragile": 6,
+          "invalidated": 1,
+          "unverified": 0
+        },
+        "stage4b_model_verdict_run1": {
+          "holds": 3,
+          "fragile": 4,
+          "invalidated": 2
+        },
+        "stage4b_model_verdict_run2": {
+          "holds": 2,
+          "fragile": 6,
+          "invalidated": 1
+        }
+      },
+      "contingency_matrices": {
+        "final_verdict": {
+          "holds": {
+            "holds": 2,
+            "fragile": 1,
+            "invalidated": 0,
+            "unverified": 0
+          },
+          "fragile": {
+            "holds": 0,
+            "fragile": 4,
+            "invalidated": 0,
+            "unverified": 0
+          },
+          "invalidated": {
+            "holds": 0,
+            "fragile": 1,
+            "invalidated": 1,
+            "unverified": 0
+          }
+        },
+        "stage4b_model_verdict": {
+          "holds": {
+            "holds": 2,
+            "fragile": 1,
+            "invalidated": 0
+          },
+          "fragile": {
+            "holds": 0,
+            "fragile": 4,
+            "invalidated": 0
+          },
+          "invalidated": {
+            "holds": 0,
+            "fragile": 1,
+            "invalidated": 1
+          }
+        }
+      },
+      "stratum_retention": {
+        "holds": {
+          "n": 3,
+          "final_verdict_retention": {
+            "k": 2,
+            "n": 3,
+            "proportion": 0.666667,
+            "low": 0.20766,
+            "high": 0.938508,
+            "pct": 66.7,
+            "pct_low": 20.8,
+            "pct_high": 93.9
+          },
+          "stage4b_model_verdict_retention": {
+            "k": 2,
+            "n": 3,
+            "proportion": 0.666667,
+            "low": 0.20766,
+            "high": 0.938508,
+            "pct": 66.7,
+            "pct_low": 20.8,
+            "pct_high": 93.9
+          }
+        },
+        "fragile": {
+          "n": 4,
+          "final_verdict_retention": {
+            "k": 4,
+            "n": 4,
+            "proportion": 1.0,
+            "low": 0.510109,
+            "high": 1.0,
+            "pct": 100.0,
+            "pct_low": 51.0,
+            "pct_high": 100.0
+          },
+          "stage4b_model_verdict_retention": {
+            "k": 4,
+            "n": 4,
+            "proportion": 1.0,
+            "low": 0.510109,
+            "high": 1.0,
+            "pct": 100.0,
+            "pct_low": 51.0,
+            "pct_high": 100.0
+          }
+        },
+        "invalidated": {
+          "n": 2,
+          "final_verdict_retention": {
+            "k": 1,
+            "n": 2,
+            "proportion": 0.5,
+            "low": 0.094531,
+            "high": 0.905469,
+            "pct": 50.0,
+            "pct_low": 9.5,
+            "pct_high": 90.5
+          },
+          "stage4b_model_verdict_retention": {
+            "k": 1,
+            "n": 2,
+            "proportion": 0.5,
+            "low": 0.094531,
+            "high": 0.905469,
+            "pct": 50.0,
+            "pct_low": 9.5,
+            "pct_high": 90.5
+          }
+        }
+      },
+      "verdict_transitions": {
+        "final_verdict": {
+          "invalidated -> fragile": 1,
+          "holds -> fragile": 1
+        },
+        "stage4b_model_verdict": {
+          "invalidated -> fragile": 1,
+          "holds -> fragile": 1
+        }
+      },
+      "cost_accounting": {
+        "scope": "Estimated LLM API token costs only (Vertex AI Global); excludes Cloud Run compute, GCS storage, and human review.",
+        "rounding_policy": "Aggregated from unrounded per-case costs; rounded to 2 decimal places for display.",
+        "run1_total_usd_exact": 20.0383947,
+        "run2_total_usd_exact": 22.352811075,
+        "run1_mean_usd_exact": 2.2264883,
+        "run2_mean_usd_exact": 2.483645675,
+        "overall_mean_usd_exact": 2.3550669875,
+        "run1_total_usd": 20.04,
+        "run2_total_usd": 22.35,
+        "run1_mean_usd": 2.23,
+        "run2_mean_usd": 2.48,
+        "overall_mean_usd": 2.36
+      },
+      "run1_total_cost_usd": 20.04,
+      "run2_total_cost_usd": 22.35,
+      "run1_mean_cost_usd": 2.23,
+      "run2_mean_cost_usd": 2.48
+    }
+  },
+  "provenance_summary": {
+    "data_manifest_sha256_matched_pairs": 10,
+    "prompt_template_hashes_matched_pairs": 10,
+    "source_snapshot_sha256_matched_pairs": 9,
+    "corpus_hash_independently_verified_pairs": 0,
+    "source_snapshot_mismatch_cases": [
+      {
+        "case_id": "case_06",
+        "run1_source_snapshot_sha256": "a4961d97cac43bff372d78ffe12caaf6ef67c7dac27b314bfbd5e1d5fb0ee526",
+        "run2_source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "case_12",
+      "wave": 2,
+      "citation": "Brick, McDowell, & Freeman, Royal Society Open Science (2020)",
+      "doi": "10.1098/rsos.190876",
+      "sampling_stratum": "fragile",
+      "run1": {
+        "run_id": "nc_v2_wave2_20261231",
+        "execution_id": "8e12c34d-1b34-4a75-ba51-4a57525d0833",
+        "cloud_run_execution": null,
+        "final_verdict": "fragile",
+        "scientific_verdict": "fragile",
+        "stage4b_model_verdict": "fragile",
+        "stage4b_initial_verdict": "fragile",
+        "stage4b_repaired_verdict": null,
+        "stage4b_repair_attempted": false,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_initial",
+        "headline_reproduction_status": "reproduced_fragile",
+        "challenge_status": "resolved",
+        "gate_checks_passed": true,
+        "gate_blocking_reasons": [],
+        "provenance": {
+          "source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "9f0d94bae1817f33bfbd99511ca619d56579850fc97be53c674a1e50871b7aea",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-31T05:49:07.964211+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 7,
+          "challenger_calls": 6,
+          "auditor_prompt_tokens": 207850,
+          "auditor_cached_tokens": 0,
+          "auditor_candidates_tokens": 28906,
+          "auditor_thoughts_tokens": 21802,
+          "auditor_total_tokens": 258558,
+          "challenger_prompt_tokens": 220635,
+          "challenger_cached_tokens": 0,
+          "challenger_candidates_tokens": 29135,
+          "challenger_thoughts_tokens": 17426,
+          "challenger_total_tokens": 267196
+        },
+        "auditor_calls": 7,
+        "challenger_calls": 6,
+        "auditor_total_tokens": 258558,
+        "challenger_total_tokens": 267196,
+        "estimated_cost_usd_exact": 2.06433,
+        "auditor_cost_usd_exact": 1.38417,
+        "challenger_cost_usd_exact": 0.68016,
+        "estimated_cost_usd": 2.06,
+        "auditor_cost_usd": 1.38,
+        "challenger_cost_usd": 0.68
+      },
+      "run2": {
+        "run_id": "nc_v2_rerun_fragile_20261231",
+        "execution_id": "3f273845-1f78-4167-811f-3309fb624f58",
+        "cloud_run_execution": "science-buddy-case-runner-cbw4h",
+        "final_verdict": "fragile",
+        "scientific_verdict": "fragile",
+        "stage4b_model_verdict": "fragile",
+        "stage4b_initial_verdict": "fragile",
+        "stage4b_repaired_verdict": "fragile",
+        "stage4b_repair_attempted": true,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_repair",
+        "headline_reproduction_status": "reproduced_fragile",
+        "challenge_status": "resolved",
+        "gate_checks_passed": true,
+        "gate_blocking_reasons": [],
+        "provenance": {
+          "source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "9f0d94bae1817f33bfbd99511ca619d56579850fc97be53c674a1e50871b7aea",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-31T09:58:06.842984+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 8,
+          "challenger_calls": 6,
+          "auditor_prompt_tokens": 274538,
+          "auditor_cached_tokens": 0,
+          "auditor_candidates_tokens": 35704,
+          "auditor_thoughts_tokens": 25336,
+          "auditor_total_tokens": 335578,
+          "challenger_prompt_tokens": 269969,
+          "challenger_cached_tokens": 0,
+          "challenger_candidates_tokens": 40060,
+          "challenger_thoughts_tokens": 25142,
+          "challenger_total_tokens": 335171
+        },
+        "auditor_calls": 8,
+        "challenger_calls": 6,
+        "auditor_total_tokens": 335578,
+        "challenger_total_tokens": 335171,
+        "estimated_cost_usd_exact": 2.6331825,
+        "auditor_cost_usd_exact": 1.739214,
+        "challenger_cost_usd_exact": 0.8939685,
+        "estimated_cost_usd": 2.63,
+        "auditor_cost_usd": 1.74,
+        "challenger_cost_usd": 0.89
+      },
+      "provenance_comparison": {
+        "data_manifest_sha256_match": true,
+        "prompt_template_hashes_match": true,
+        "source_snapshot_sha256_match": true,
+        "corpus_hash_independently_verified": false
+      },
+      "exact_final_verdict_match": true,
+      "exact_scientific_verdict_field_match": true,
+      "exact_stage4b_model_verdict_match": true,
+      "exact_stage4b_scientific_match": true,
+      "agreement_classification": "exact_match",
+      "discrepancy_mechanisms": []
+    },
+    {
+      "case_id": "case_14",
+      "wave": 2,
+      "citation": "Wolfe, Sirota, & Clarke, Royal Society Open Science (2021)",
+      "doi": "10.1098/rsos.201445",
+      "sampling_stratum": "fragile",
+      "run1": {
+        "run_id": "nc_v2_wave2_20261231",
+        "execution_id": "7692cec1-68ff-46cc-b908-b2622df51119",
+        "cloud_run_execution": null,
+        "final_verdict": "fragile",
+        "scientific_verdict": "fragile",
+        "stage4b_model_verdict": "fragile",
+        "stage4b_initial_verdict": "fragile",
+        "stage4b_repaired_verdict": null,
+        "stage4b_repair_attempted": false,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_initial",
+        "headline_reproduction_status": "reproduced_fragile",
+        "challenge_status": "resolved",
+        "gate_checks_passed": true,
+        "gate_blocking_reasons": [],
+        "provenance": {
+          "source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "12e722265baa9a0896fa768e1e8f1acfe5d8af98feb4c01c8fd8014f62976949",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-31T05:55:24.731164+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 8,
+          "challenger_calls": 6,
+          "auditor_prompt_tokens": 326548,
+          "auditor_cached_tokens": 0,
+          "auditor_candidates_tokens": 44485,
+          "auditor_thoughts_tokens": 29422,
+          "auditor_total_tokens": 400455,
+          "challenger_prompt_tokens": 261862,
+          "challenger_cached_tokens": 45096,
+          "challenger_candidates_tokens": 35885,
+          "challenger_thoughts_tokens": 20047,
+          "challenger_total_tokens": 317794
+        },
+        "auditor_calls": 8,
+        "challenger_calls": 6,
+        "auditor_total_tokens": 400455,
+        "challenger_total_tokens": 317794,
+        "estimated_cost_usd_exact": 2.8362702,
+        "auditor_cost_usd_exact": 2.088249,
+        "challenger_cost_usd_exact": 0.7480212,
+        "estimated_cost_usd": 2.84,
+        "auditor_cost_usd": 2.09,
+        "challenger_cost_usd": 0.75
+      },
+      "run2": {
+        "run_id": "nc_v2_rerun_fragile_20261231",
+        "execution_id": "a324704d-4b1e-4bff-a0f4-b8fe7dd78a19",
+        "cloud_run_execution": "science-buddy-case-runner-cbw4h",
+        "final_verdict": "fragile",
+        "scientific_verdict": "fragile",
+        "stage4b_model_verdict": "fragile",
+        "stage4b_initial_verdict": "fragile",
+        "stage4b_repaired_verdict": null,
+        "stage4b_repair_attempted": false,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_initial",
+        "headline_reproduction_status": "reproduced_fragile",
+        "challenge_status": "resolved",
+        "gate_checks_passed": true,
+        "gate_blocking_reasons": [],
+        "provenance": {
+          "source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "12e722265baa9a0896fa768e1e8f1acfe5d8af98feb4c01c8fd8014f62976949",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-31T09:57:04.622548+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 8,
+          "challenger_calls": 7,
+          "auditor_prompt_tokens": 294851,
+          "auditor_cached_tokens": 0,
+          "auditor_candidates_tokens": 34619,
+          "auditor_thoughts_tokens": 20522,
+          "auditor_total_tokens": 349992,
+          "challenger_prompt_tokens": 218014,
+          "challenger_cached_tokens": 0,
+          "challenger_candidates_tokens": 27795,
+          "challenger_thoughts_tokens": 15172,
+          "challenger_total_tokens": 260981
+        },
+        "auditor_calls": 8,
+        "challenger_calls": 7,
+        "auditor_total_tokens": 349992,
+        "challenger_total_tokens": 260981,
+        "estimated_cost_usd_exact": 2.3609415,
+        "auditor_cost_usd_exact": 1.711668,
+        "challenger_cost_usd_exact": 0.6492735,
+        "estimated_cost_usd": 2.36,
+        "auditor_cost_usd": 1.71,
+        "challenger_cost_usd": 0.65
+      },
+      "provenance_comparison": {
+        "data_manifest_sha256_match": true,
+        "prompt_template_hashes_match": true,
+        "source_snapshot_sha256_match": true,
+        "corpus_hash_independently_verified": false
+      },
+      "exact_final_verdict_match": true,
+      "exact_scientific_verdict_field_match": true,
+      "exact_stage4b_model_verdict_match": true,
+      "exact_stage4b_scientific_match": true,
+      "agreement_classification": "exact_match",
+      "discrepancy_mechanisms": []
+    },
+    {
+      "case_id": "case_15",
+      "wave": 2,
+      "citation": "Yonemitsu et al., Royal Society Open Science (2020)",
+      "doi": "10.1098/rsos.200793",
+      "sampling_stratum": "fragile",
+      "run1": {
+        "run_id": "nc_v2_wave2_20261231",
+        "execution_id": "68169a61-bd4c-4e70-91e8-3ffc170e46d5",
+        "cloud_run_execution": null,
+        "final_verdict": "fragile",
+        "scientific_verdict": "fragile",
+        "stage4b_model_verdict": "fragile",
+        "stage4b_initial_verdict": "fragile",
+        "stage4b_repaired_verdict": null,
+        "stage4b_repair_attempted": false,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_initial",
+        "headline_reproduction_status": "reproduced_fragile",
+        "challenge_status": "resolved",
+        "gate_checks_passed": true,
+        "gate_blocking_reasons": [],
+        "provenance": {
+          "source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "c0133a22b613ae31522c4ce591878d09dfb0cc5f280300909f30b05620be64a9",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-31T05:49:55.681937+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 8,
+          "challenger_calls": 5,
+          "auditor_prompt_tokens": 219476,
+          "auditor_cached_tokens": 0,
+          "auditor_candidates_tokens": 39325,
+          "auditor_thoughts_tokens": 23138,
+          "auditor_total_tokens": 281939,
+          "challenger_prompt_tokens": 166234,
+          "challenger_cached_tokens": 0,
+          "challenger_candidates_tokens": 20309,
+          "challenger_thoughts_tokens": 16170,
+          "challenger_total_tokens": 202713
+        },
+        "auditor_calls": 8,
+        "challenger_calls": 5,
+        "auditor_total_tokens": 281939,
+        "challenger_total_tokens": 202713,
+        "estimated_cost_usd_exact": 2.1183165,
+        "auditor_cost_usd_exact": 1.595373,
+        "challenger_cost_usd_exact": 0.5229435,
+        "estimated_cost_usd": 2.12,
+        "auditor_cost_usd": 1.6,
+        "challenger_cost_usd": 0.52
+      },
+      "run2": {
+        "run_id": "nc_v2_rerun_fragile_20261231",
+        "execution_id": "6ee4f318-f0b8-404d-8d78-8a3c710bb25e",
+        "cloud_run_execution": "science-buddy-case-runner-cbw4h",
+        "final_verdict": "fragile",
+        "scientific_verdict": "fragile",
+        "stage4b_model_verdict": "fragile",
+        "stage4b_initial_verdict": "fragile",
+        "stage4b_repaired_verdict": "fragile",
+        "stage4b_repair_attempted": true,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_repair",
+        "headline_reproduction_status": "reproduced_fragile",
+        "challenge_status": "resolved",
+        "gate_checks_passed": true,
+        "gate_blocking_reasons": [],
+        "provenance": {
+          "source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "c0133a22b613ae31522c4ce591878d09dfb0cc5f280300909f30b05620be64a9",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-31T09:56:38.669835+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 9,
+          "challenger_calls": 6,
+          "auditor_prompt_tokens": 241651,
+          "auditor_cached_tokens": 0,
+          "auditor_candidates_tokens": 36089,
+          "auditor_thoughts_tokens": 30598,
+          "auditor_total_tokens": 308338,
+          "challenger_prompt_tokens": 160675,
+          "challenger_cached_tokens": 24792,
+          "challenger_candidates_tokens": 20885,
+          "challenger_thoughts_tokens": 20956,
+          "challenger_total_tokens": 202516
+        },
+        "auditor_calls": 9,
+        "challenger_calls": 6,
+        "auditor_total_tokens": 308338,
+        "challenger_total_tokens": 202516,
+        "estimated_cost_usd_exact": 2.2447494,
+        "auditor_cost_usd_exact": 1.725258,
+        "challenger_cost_usd_exact": 0.5194914,
+        "estimated_cost_usd": 2.24,
+        "auditor_cost_usd": 1.73,
+        "challenger_cost_usd": 0.52
+      },
+      "provenance_comparison": {
+        "data_manifest_sha256_match": true,
+        "prompt_template_hashes_match": true,
+        "source_snapshot_sha256_match": true,
+        "corpus_hash_independently_verified": false
+      },
+      "exact_final_verdict_match": true,
+      "exact_scientific_verdict_field_match": true,
+      "exact_stage4b_model_verdict_match": true,
+      "exact_stage4b_scientific_match": true,
+      "agreement_classification": "exact_match",
+      "discrepancy_mechanisms": []
+    },
+    {
+      "case_id": "case_17",
+      "wave": 2,
+      "citation": "Sinha et al., Cancer Research (2022)",
+      "doi": "10.1158/0008-5472.CAN-21-2542",
+      "sampling_stratum": "fragile",
+      "run1": {
+        "run_id": "nc_v2_wave2_20261231",
+        "execution_id": "d64d6264-2a53-4c50-9dd9-2f121b5c4743",
+        "cloud_run_execution": null,
+        "final_verdict": "fragile",
+        "scientific_verdict": "fragile",
+        "stage4b_model_verdict": "fragile",
+        "stage4b_initial_verdict": "fragile",
+        "stage4b_repaired_verdict": null,
+        "stage4b_repair_attempted": false,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_initial",
+        "headline_reproduction_status": "reproduced_fragile",
+        "challenge_status": "resolved",
+        "gate_checks_passed": true,
+        "gate_blocking_reasons": [],
+        "provenance": {
+          "source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "a56d42d4ae371eaf82b8ff4afbd5edcb81f22325b97e8fae82f24be37fe3f244",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-31T05:51:03.439077+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 7,
+          "challenger_calls": 4,
+          "auditor_prompt_tokens": 181502,
+          "auditor_cached_tokens": 0,
+          "auditor_candidates_tokens": 32360,
+          "auditor_thoughts_tokens": 21067,
+          "auditor_total_tokens": 234929,
+          "challenger_prompt_tokens": 212698,
+          "challenger_cached_tokens": 0,
+          "challenger_candidates_tokens": 23365,
+          "challenger_thoughts_tokens": 13100,
+          "challenger_total_tokens": 249163
+        },
+        "auditor_calls": 7,
+        "challenger_calls": 4,
+        "auditor_total_tokens": 234929,
+        "challenger_total_tokens": 249163,
+        "estimated_cost_usd_exact": 1.9384455,
+        "auditor_cost_usd_exact": 1.345911,
+        "challenger_cost_usd_exact": 0.5925345,
+        "estimated_cost_usd": 1.94,
+        "auditor_cost_usd": 1.35,
+        "challenger_cost_usd": 0.59
+      },
+      "run2": {
+        "run_id": "nc_v2_rerun_fragile_20261231",
+        "execution_id": "791cd9ba-7755-41ee-9719-43fae314f1de",
+        "cloud_run_execution": "science-buddy-case-runner-cbw4h",
+        "final_verdict": "fragile",
+        "scientific_verdict": "fragile",
+        "stage4b_model_verdict": "fragile",
+        "stage4b_initial_verdict": "fragile",
+        "stage4b_repaired_verdict": null,
+        "stage4b_repair_attempted": false,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_initial",
+        "headline_reproduction_status": "reproduced_fragile",
+        "challenge_status": "resolved",
+        "gate_checks_passed": true,
+        "gate_blocking_reasons": [],
+        "provenance": {
+          "source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "a56d42d4ae371eaf82b8ff4afbd5edcb81f22325b97e8fae82f24be37fe3f244",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-31T10:04:33.003968+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 7,
+          "challenger_calls": 7,
+          "auditor_prompt_tokens": 200810,
+          "auditor_cached_tokens": 0,
+          "auditor_candidates_tokens": 40421,
+          "auditor_thoughts_tokens": 22742,
+          "auditor_total_tokens": 263973,
+          "challenger_prompt_tokens": 409554,
+          "challenger_cached_tokens": 107333,
+          "challenger_candidates_tokens": 47764,
+          "challenger_thoughts_tokens": 20030,
+          "challenger_total_tokens": 477348
+        },
+        "auditor_calls": 7,
+        "challenger_calls": 7,
+        "auditor_total_tokens": 263973,
+        "challenger_total_tokens": 477348,
+        "estimated_cost_usd_exact": 2.519711475,
+        "auditor_cost_usd_exact": 1.549875,
+        "challenger_cost_usd_exact": 0.969836475,
+        "estimated_cost_usd": 2.52,
+        "auditor_cost_usd": 1.55,
+        "challenger_cost_usd": 0.97
+      },
+      "provenance_comparison": {
+        "data_manifest_sha256_match": true,
+        "prompt_template_hashes_match": true,
+        "source_snapshot_sha256_match": true,
+        "corpus_hash_independently_verified": false
+      },
+      "exact_final_verdict_match": true,
+      "exact_scientific_verdict_field_match": true,
+      "exact_stage4b_model_verdict_match": true,
+      "exact_stage4b_scientific_match": true,
+      "agreement_classification": "exact_match",
+      "discrepancy_mechanisms": []
+    },
+    {
+      "case_id": "case_13",
+      "wave": 2,
+      "citation": "Willis et al., Brain Communications (2024)",
+      "doi": "10.1093/braincomms/fcae323",
+      "sampling_stratum": "invalidated",
+      "run1": {
+        "run_id": "nc_v2_wave2_20261231",
+        "execution_id": "b0ad2909-ceed-455d-91ad-1e48a8d6f098",
+        "cloud_run_execution": null,
+        "final_verdict": "invalidated",
+        "scientific_verdict": "invalidated",
+        "stage4b_model_verdict": "invalidated",
+        "stage4b_initial_verdict": "invalidated",
+        "stage4b_repaired_verdict": null,
+        "stage4b_repair_attempted": false,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_initial",
+        "headline_reproduction_status": "fails_under_correction",
+        "challenge_status": "resolved",
+        "gate_checks_passed": true,
+        "gate_blocking_reasons": [],
+        "provenance": {
+          "source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "e14f99e95ef7ca6b056d96a093de153437dc27e742cd2c2cb8935fc79ca21610",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-31T05:54:30.332417+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 8,
+          "challenger_calls": 8,
+          "auditor_prompt_tokens": 321345,
+          "auditor_cached_tokens": 0,
+          "auditor_candidates_tokens": 42930,
+          "auditor_thoughts_tokens": 38383,
+          "auditor_total_tokens": 402658,
+          "challenger_prompt_tokens": 323612,
+          "challenger_cached_tokens": 47434,
+          "challenger_candidates_tokens": 40826,
+          "challenger_thoughts_tokens": 17376,
+          "challenger_total_tokens": 381814
+        },
+        "auditor_calls": 8,
+        "challenger_calls": 8,
+        "auditor_total_tokens": 402658,
+        "challenger_total_tokens": 381814,
+        "estimated_cost_usd_exact": 3.03806955,
+        "auditor_cost_usd_exact": 2.18373,
+        "challenger_cost_usd_exact": 0.85433955,
+        "estimated_cost_usd": 3.04,
+        "auditor_cost_usd": 2.18,
+        "challenger_cost_usd": 0.85
+      },
+      "run2": {
+        "run_id": "nc_v2_rerun_consistency_20261231",
+        "execution_id": "db978a3c-5ead-446e-a322-f71dc5032759",
+        "cloud_run_execution": "science-buddy-case-runner-82gdl",
+        "final_verdict": "invalidated",
+        "scientific_verdict": "invalidated",
+        "stage4b_model_verdict": "invalidated",
+        "stage4b_initial_verdict": "invalidated",
+        "stage4b_repaired_verdict": null,
+        "stage4b_repair_attempted": false,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_initial",
+        "headline_reproduction_status": "fails_under_correction",
+        "challenge_status": "resolved",
+        "gate_checks_passed": true,
+        "gate_blocking_reasons": [],
+        "provenance": {
+          "source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "e14f99e95ef7ca6b056d96a093de153437dc27e742cd2c2cb8935fc79ca21610",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-31T22:48:42.727051+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 8,
+          "challenger_calls": 6,
+          "auditor_prompt_tokens": 317059,
+          "auditor_cached_tokens": 0,
+          "auditor_candidates_tokens": 48331,
+          "auditor_thoughts_tokens": 38317,
+          "auditor_total_tokens": 403707,
+          "challenger_prompt_tokens": 213008,
+          "challenger_cached_tokens": 0,
+          "challenger_candidates_tokens": 23117,
+          "challenger_thoughts_tokens": 19637,
+          "challenger_total_tokens": 255762
+        },
+        "auditor_calls": 8,
+        "challenger_calls": 6,
+        "auditor_total_tokens": 403707,
+        "challenger_total_tokens": 255762,
+        "estimated_cost_usd_exact": 2.891064,
+        "auditor_cost_usd_exact": 2.250897,
+        "challenger_cost_usd_exact": 0.640167,
+        "estimated_cost_usd": 2.89,
+        "auditor_cost_usd": 2.25,
+        "challenger_cost_usd": 0.64
+      },
+      "provenance_comparison": {
+        "data_manifest_sha256_match": true,
+        "prompt_template_hashes_match": true,
+        "source_snapshot_sha256_match": true,
+        "corpus_hash_independently_verified": false
+      },
+      "exact_final_verdict_match": true,
+      "exact_scientific_verdict_field_match": true,
+      "exact_stage4b_model_verdict_match": true,
+      "exact_stage4b_scientific_match": true,
+      "agreement_classification": "exact_match",
+      "discrepancy_mechanisms": []
+    },
+    {
+      "case_id": "case_20",
+      "wave": 2,
+      "citation": "Bhatia et al., Microorganisms (2025)",
+      "doi": "10.3390/microorganisms13040924",
+      "sampling_stratum": "invalidated",
+      "run1": {
+        "run_id": "nc_v2_wave2_20261231",
+        "execution_id": "42d98a4a-f103-4a9d-89fb-9d6440345f8f",
+        "cloud_run_execution": null,
+        "final_verdict": "invalidated",
+        "scientific_verdict": "invalidated",
+        "stage4b_model_verdict": "invalidated",
+        "stage4b_initial_verdict": "invalidated",
+        "stage4b_repaired_verdict": null,
+        "stage4b_repair_attempted": false,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_initial",
+        "headline_reproduction_status": "fails_under_correction",
+        "challenge_status": "resolved",
+        "gate_checks_passed": true,
+        "gate_blocking_reasons": [],
+        "provenance": {
+          "source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "aa0a9fa6d048ffadd7801dbc9147cad2290c22c1252cab8b147a1669dc02a8f4",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-31T05:48:10.384271+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 7,
+          "challenger_calls": 4,
+          "auditor_prompt_tokens": 219735,
+          "auditor_cached_tokens": 0,
+          "auditor_candidates_tokens": 34560,
+          "auditor_thoughts_tokens": 23176,
+          "auditor_total_tokens": 277471,
+          "challenger_prompt_tokens": 234080,
+          "challenger_cached_tokens": 0,
+          "challenger_candidates_tokens": 17575,
+          "challenger_thoughts_tokens": 13522,
+          "challenger_total_tokens": 265177
+        },
+        "auditor_calls": 7,
+        "challenger_calls": 4,
+        "auditor_total_tokens": 277471,
+        "challenger_total_tokens": 265177,
+        "estimated_cost_usd_exact": 2.1095925,
+        "auditor_cost_usd_exact": 1.525245,
+        "challenger_cost_usd_exact": 0.5843475,
+        "estimated_cost_usd": 2.11,
+        "auditor_cost_usd": 1.53,
+        "challenger_cost_usd": 0.58
+      },
+      "run2": {
+        "run_id": "nc_v2_rerun_consistency_20261231",
+        "execution_id": "ce588459-c429-47aa-a786-910132618688",
+        "cloud_run_execution": "science-buddy-case-runner-82gdl",
+        "final_verdict": "fragile",
+        "scientific_verdict": "fragile",
+        "stage4b_model_verdict": "fragile",
+        "stage4b_initial_verdict": "fragile",
+        "stage4b_repaired_verdict": null,
+        "stage4b_repair_attempted": false,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_initial",
+        "headline_reproduction_status": "reproduced_fragile",
+        "challenge_status": "resolved",
+        "gate_checks_passed": true,
+        "gate_blocking_reasons": [],
+        "provenance": {
+          "source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "aa0a9fa6d048ffadd7801dbc9147cad2290c22c1252cab8b147a1669dc02a8f4",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-31T22:46:28.386570+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 8,
+          "challenger_calls": 5,
+          "auditor_prompt_tokens": 292684,
+          "auditor_cached_tokens": 15105,
+          "auditor_candidates_tokens": 44379,
+          "auditor_thoughts_tokens": 24506,
+          "auditor_total_tokens": 361569,
+          "challenger_prompt_tokens": 286691,
+          "challenger_cached_tokens": 0,
+          "challenger_candidates_tokens": 22424,
+          "challenger_thoughts_tokens": 20727,
+          "challenger_total_tokens": 329842
+        },
+        "auditor_calls": 8,
+        "challenger_calls": 5,
+        "auditor_total_tokens": 361569,
+        "challenger_total_tokens": 329842,
+        "estimated_cost_usd_exact": 2.62194675,
+        "auditor_cost_usd_exact": 1.86827775,
+        "challenger_cost_usd_exact": 0.753669,
+        "estimated_cost_usd": 2.62,
+        "auditor_cost_usd": 1.87,
+        "challenger_cost_usd": 0.75
+      },
+      "provenance_comparison": {
+        "data_manifest_sha256_match": true,
+        "prompt_template_hashes_match": true,
+        "source_snapshot_sha256_match": true,
+        "corpus_hash_independently_verified": false
+      },
+      "exact_final_verdict_match": false,
+      "exact_scientific_verdict_field_match": false,
+      "exact_stage4b_model_verdict_match": false,
+      "exact_stage4b_scientific_match": false,
+      "agreement_classification": "adjacent_one_step_shift",
+      "discrepancy_mechanisms": [
+        "analytical_specification_variance",
+        "claim_weighting_variance",
+        "adjudication_scope_variance"
+      ]
+    },
+    {
+      "case_id": "case_06",
+      "wave": 1,
+      "citation": "Vujkovic-Cvijin et al., Nature (2020)",
+      "doi": "10.1038/s41586-020-2881-9",
+      "sampling_stratum": "holds",
+      "run1": {
+        "run_id": "nc_v1_run_1",
+        "execution_id": "e726fa8a-4c40-4c9e-8a1c-6fef7b2162f7",
+        "cloud_run_execution": null,
+        "final_verdict": "holds",
+        "scientific_verdict": "holds",
+        "stage4b_model_verdict": "holds",
+        "stage4b_initial_verdict": "holds",
+        "stage4b_repaired_verdict": null,
+        "stage4b_repair_attempted": false,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_initial",
+        "headline_reproduction_status": "reproduced",
+        "challenge_status": "resolved",
+        "gate_checks_passed": true,
+        "gate_blocking_reasons": [],
+        "provenance": {
+          "source_snapshot_sha256": "a4961d97cac43bff372d78ffe12caaf6ef67c7dac27b314bfbd5e1d5fb0ee526",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "bea23a002a870d39fa9f30b38b766c136b6119398eb26acc5738623c5f944ab8",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-26T22:45:26.025604+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 7,
+          "challenger_calls": 4,
+          "auditor_prompt_tokens": 260105,
+          "auditor_cached_tokens": 20005,
+          "auditor_candidates_tokens": 40076,
+          "auditor_thoughts_tokens": 27625,
+          "auditor_total_tokens": 327806,
+          "challenger_prompt_tokens": 251368,
+          "challenger_cached_tokens": 0,
+          "challenger_candidates_tokens": 26992,
+          "challenger_thoughts_tokens": 17675,
+          "challenger_total_tokens": 296035
+        },
+        "auditor_calls": 7,
+        "challenger_calls": 4,
+        "auditor_total_tokens": 327806,
+        "challenger_total_tokens": 296035,
+        "estimated_cost_usd_exact": 2.45087025,
+        "auditor_cost_usd_exact": 1.73881575,
+        "challenger_cost_usd_exact": 0.7120545,
+        "estimated_cost_usd": 2.45,
+        "auditor_cost_usd": 1.74,
+        "challenger_cost_usd": 0.71
+      },
+      "run2": {
+        "run_id": "nc_v1_rerun_consistency_20261231",
+        "execution_id": "fce99c12-3557-404e-b6ee-1226a2fdb0ef",
+        "cloud_run_execution": "science-buddy-case-runner-h9vgt",
+        "final_verdict": "unverified",
+        "scientific_verdict": "unverified",
+        "stage4b_model_verdict": "holds",
+        "stage4b_initial_verdict": "holds",
+        "stage4b_repaired_verdict": "holds",
+        "stage4b_repair_attempted": true,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_repair",
+        "headline_reproduction_status": "reproduced",
+        "challenge_status": "resolved",
+        "gate_checks_passed": false,
+        "gate_blocking_reasons": [
+          "CONTRADICTION QUARANTINE"
+        ],
+        "provenance": {
+          "source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "bea23a002a870d39fa9f30b38b766c136b6119398eb26acc5738623c5f944ab8",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-31T23:09:34.717721+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 8,
+          "challenger_calls": 8,
+          "auditor_prompt_tokens": 318718,
+          "auditor_cached_tokens": 0,
+          "auditor_candidates_tokens": 44929,
+          "auditor_thoughts_tokens": 37743,
+          "auditor_total_tokens": 401390,
+          "challenger_prompt_tokens": 448831,
+          "challenger_cached_tokens": 103540,
+          "challenger_candidates_tokens": 54890,
+          "challenger_thoughts_tokens": 23006,
+          "challenger_total_tokens": 526727
+        },
+        "auditor_calls": 8,
+        "challenger_calls": 8,
+        "auditor_total_tokens": 401390,
+        "challenger_total_tokens": 526727,
+        "estimated_cost_usd_exact": 3.306156,
+        "auditor_cost_usd_exact": 2.196234,
+        "challenger_cost_usd_exact": 1.109922,
+        "estimated_cost_usd": 3.31,
+        "auditor_cost_usd": 2.2,
+        "challenger_cost_usd": 1.11
+      },
+      "provenance_comparison": {
+        "data_manifest_sha256_match": true,
+        "prompt_template_hashes_match": true,
+        "source_snapshot_sha256_match": false,
+        "corpus_hash_independently_verified": false
+      },
+      "exact_final_verdict_match": false,
+      "exact_scientific_verdict_field_match": false,
+      "exact_stage4b_model_verdict_match": true,
+      "exact_stage4b_scientific_match": true,
+      "agreement_classification": "quarantine_unit_mismatch_artifact",
+      "discrepancy_mechanisms": [
+        "narrative_unit_parsing",
+        "software_snapshot_difference"
+      ]
+    },
+    {
+      "case_id": "case_18",
+      "wave": 2,
+      "citation": "Beale et al., GigaScience (2021)",
+      "doi": "10.1093/gigascience/giab011",
+      "sampling_stratum": "holds",
+      "run1": {
+        "run_id": "nc_v2_wave2_20261231",
+        "execution_id": "e18d21c5-105a-4322-b705-4512ee106196",
+        "cloud_run_execution": null,
+        "final_verdict": "holds",
+        "scientific_verdict": "holds",
+        "stage4b_model_verdict": "holds",
+        "stage4b_initial_verdict": "holds",
+        "stage4b_repaired_verdict": null,
+        "stage4b_repair_attempted": false,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_initial",
+        "headline_reproduction_status": "reproduced",
+        "challenge_status": "resolved",
+        "gate_checks_passed": true,
+        "gate_blocking_reasons": [],
+        "provenance": {
+          "source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "79e842f432556766f8c37af9e6f7b7c83d1b532f49adb9561f9c2eb1a9532530",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-31T05:50:08.453113+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 8,
+          "challenger_calls": 5,
+          "auditor_prompt_tokens": 197461,
+          "auditor_cached_tokens": 0,
+          "auditor_candidates_tokens": 36343,
+          "auditor_thoughts_tokens": 24264,
+          "auditor_total_tokens": 258068,
+          "challenger_prompt_tokens": 132653,
+          "challenger_cached_tokens": 0,
+          "challenger_candidates_tokens": 19396,
+          "challenger_thoughts_tokens": 18991,
+          "challenger_total_tokens": 171040
+        },
+        "auditor_calls": 8,
+        "challenger_calls": 5,
+        "auditor_total_tokens": 258068,
+        "challenger_total_tokens": 171040,
+        "estimated_cost_usd_exact": 1.98837,
+        "auditor_cost_usd_exact": 1.501488,
+        "challenger_cost_usd_exact": 0.486882,
+        "estimated_cost_usd": 1.99,
+        "auditor_cost_usd": 1.5,
+        "challenger_cost_usd": 0.49
+      },
+      "run2": {
+        "run_id": "nc_v2_rerun_consistency_20261231",
+        "execution_id": "d31f3c80-2c3b-44d9-a200-6fb1c6d1a7ed",
+        "cloud_run_execution": "science-buddy-case-runner-82gdl",
+        "final_verdict": "fragile",
+        "scientific_verdict": "fragile",
+        "stage4b_model_verdict": "fragile",
+        "stage4b_initial_verdict": "fragile",
+        "stage4b_repaired_verdict": "fragile",
+        "stage4b_repair_attempted": true,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_repair",
+        "headline_reproduction_status": "reproduced_fragile",
+        "challenge_status": "resolved",
+        "gate_checks_passed": true,
+        "gate_blocking_reasons": [],
+        "provenance": {
+          "source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "79e842f432556766f8c37af9e6f7b7c83d1b532f49adb9561f9c2eb1a9532530",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-31T22:46:49.161884+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 9,
+          "challenger_calls": 5,
+          "auditor_prompt_tokens": 230094,
+          "auditor_cached_tokens": 0,
+          "auditor_candidates_tokens": 38727,
+          "auditor_thoughts_tokens": 40138,
+          "auditor_total_tokens": 308959,
+          "challenger_prompt_tokens": 141396,
+          "challenger_cached_tokens": 0,
+          "challenger_candidates_tokens": 19391,
+          "challenger_thoughts_tokens": 21180,
+          "challenger_total_tokens": 181967
+        },
+        "auditor_calls": 9,
+        "challenger_calls": 5,
+        "auditor_total_tokens": 308959,
+        "challenger_total_tokens": 181967,
+        "estimated_cost_usd_exact": 2.3896335,
+        "auditor_cost_usd_exact": 1.873257,
+        "challenger_cost_usd_exact": 0.5163765,
+        "estimated_cost_usd": 2.39,
+        "auditor_cost_usd": 1.87,
+        "challenger_cost_usd": 0.52
+      },
+      "provenance_comparison": {
+        "data_manifest_sha256_match": true,
+        "prompt_template_hashes_match": true,
+        "source_snapshot_sha256_match": true,
+        "corpus_hash_independently_verified": false
+      },
+      "exact_final_verdict_match": false,
+      "exact_scientific_verdict_field_match": false,
+      "exact_stage4b_model_verdict_match": false,
+      "exact_stage4b_scientific_match": false,
+      "agreement_classification": "adjacent_one_step_shift",
+      "discrepancy_mechanisms": [
+        "adjudication_scope_variance",
+        "analytical_specification_variance",
+        "discovery_variance",
+        "claim_weighting_variance"
+      ]
+    },
+    {
+      "case_id": "case_21",
+      "wave": 2,
+      "citation": "Santos, Goren, Chabris, & Meyer, JAMA Network Open (2021)",
+      "doi": "10.1001/jamanetworkopen.2021.18702",
+      "sampling_stratum": "holds",
+      "run1": {
+        "run_id": "nc_v2_wave2_20261231",
+        "execution_id": "c778066d-ae6d-4994-af24-bdd329c82890",
+        "cloud_run_execution": null,
+        "final_verdict": "holds",
+        "scientific_verdict": "holds",
+        "stage4b_model_verdict": "holds",
+        "stage4b_initial_verdict": "holds",
+        "stage4b_repaired_verdict": null,
+        "stage4b_repair_attempted": false,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_initial",
+        "headline_reproduction_status": "reproduced",
+        "challenge_status": "resolved",
+        "gate_checks_passed": true,
+        "gate_blocking_reasons": [],
+        "provenance": {
+          "source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "ca2b6a29ed7f7f385f6afd2ed68910b2b2c824590e7fa89f8938d690f9e145f2",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-31T05:48:30.967606+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 7,
+          "challenger_calls": 5,
+          "auditor_prompt_tokens": 123863,
+          "auditor_cached_tokens": 5593,
+          "auditor_candidates_tokens": 27324,
+          "auditor_thoughts_tokens": 15114,
+          "auditor_total_tokens": 166301,
+          "challenger_prompt_tokens": 145372,
+          "challenger_cached_tokens": 0,
+          "challenger_candidates_tokens": 17249,
+          "challenger_thoughts_tokens": 12530,
+          "challenger_total_tokens": 175151
+        },
+        "auditor_calls": 7,
+        "challenger_calls": 5,
+        "auditor_total_tokens": 166301,
+        "challenger_total_tokens": 175151,
+        "estimated_cost_usd_exact": 1.43361945,
+        "auditor_cost_usd_exact": 0.99221895,
+        "challenger_cost_usd_exact": 0.4414005,
+        "estimated_cost_usd": 1.43,
+        "auditor_cost_usd": 0.99,
+        "challenger_cost_usd": 0.44
+      },
+      "run2": {
+        "run_id": "nc_v2_rerun_consistency_20261231",
+        "execution_id": "3ae5e46e-5096-464b-a1c0-722adc3fbd0c",
+        "cloud_run_execution": "science-buddy-case-runner-82gdl",
+        "final_verdict": "holds",
+        "scientific_verdict": "holds",
+        "stage4b_model_verdict": "holds",
+        "stage4b_initial_verdict": "holds",
+        "stage4b_repaired_verdict": null,
+        "stage4b_repair_attempted": false,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_initial",
+        "headline_reproduction_status": "reproduced",
+        "challenge_status": "resolved",
+        "gate_checks_passed": true,
+        "gate_blocking_reasons": [],
+        "provenance": {
+          "source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "ca2b6a29ed7f7f385f6afd2ed68910b2b2c824590e7fa89f8938d690f9e145f2",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-31T22:45:09.156987+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 7,
+          "challenger_calls": 7,
+          "auditor_prompt_tokens": 131285,
+          "auditor_cached_tokens": 733,
+          "auditor_candidates_tokens": 29960,
+          "auditor_thoughts_tokens": 15275,
+          "auditor_total_tokens": 176520,
+          "challenger_prompt_tokens": 202174,
+          "challenger_cached_tokens": 0,
+          "challenger_candidates_tokens": 33886,
+          "challenger_thoughts_tokens": 21966,
+          "challenger_total_tokens": 258026
+        },
+        "auditor_calls": 7,
+        "challenger_calls": 7,
+        "auditor_total_tokens": 176520,
+        "challenger_total_tokens": 258026,
+        "estimated_cost_usd_exact": 1.79244195,
+        "auditor_cost_usd_exact": 1.07029095,
+        "challenger_cost_usd_exact": 0.722151,
+        "estimated_cost_usd": 1.79,
+        "auditor_cost_usd": 1.07,
+        "challenger_cost_usd": 0.72
+      },
+      "provenance_comparison": {
+        "data_manifest_sha256_match": true,
+        "prompt_template_hashes_match": true,
+        "source_snapshot_sha256_match": true,
+        "corpus_hash_independently_verified": false
+      },
+      "exact_final_verdict_match": true,
+      "exact_scientific_verdict_field_match": true,
+      "exact_stage4b_model_verdict_match": true,
+      "exact_stage4b_scientific_match": true,
+      "agreement_classification": "exact_match",
+      "discrepancy_mechanisms": []
+    },
+    {
+      "case_id": "case_25",
+      "wave": 2,
+      "citation": "Torta et al., Nature Communications (2024)",
+      "doi": "10.1038/s41467-024-52087-x",
+      "sampling_stratum": "holds",
+      "run1": {
+        "run_id": "nc_v2_wave2_20261231",
+        "execution_id": "b190ffcb-f056-4036-8cb6-5bf4e205a0d8",
+        "cloud_run_execution": null,
+        "final_verdict": "holds",
+        "scientific_verdict": "holds",
+        "stage4b_model_verdict": "holds",
+        "stage4b_initial_verdict": "holds",
+        "stage4b_repaired_verdict": null,
+        "stage4b_repair_attempted": false,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_initial",
+        "headline_reproduction_status": "reproduced",
+        "challenge_status": "resolved",
+        "gate_checks_passed": true,
+        "gate_blocking_reasons": [],
+        "provenance": {
+          "source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "5c3ce76ca43dd388643a9315cd6caef4a42f74aa3cd3de2f511155ce25a075f0",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-31T05:50:51.729601+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 7,
+          "challenger_calls": 6,
+          "auditor_prompt_tokens": 257895,
+          "auditor_cached_tokens": 0,
+          "auditor_candidates_tokens": 33890,
+          "auditor_thoughts_tokens": 20755,
+          "auditor_total_tokens": 312540,
+          "challenger_prompt_tokens": 340619,
+          "challenger_cached_tokens": 0,
+          "challenger_candidates_tokens": 35164,
+          "challenger_thoughts_tokens": 19115,
+          "challenger_total_tokens": 394898
+        },
+        "auditor_calls": 7,
+        "challenger_calls": 6,
+        "auditor_total_tokens": 312540,
+        "challenger_total_tokens": 394898,
+        "estimated_cost_usd_exact": 2.511381,
+        "auditor_cost_usd_exact": 1.59336,
+        "challenger_cost_usd_exact": 0.918021,
+        "estimated_cost_usd": 2.51,
+        "auditor_cost_usd": 1.59,
+        "challenger_cost_usd": 0.92
+      },
+      "run2": {
+        "run_id": "nc_v2_rerun_consistency_20261231",
+        "execution_id": "032dbe11-263f-4d8e-aeec-0ceee63d5d70",
+        "cloud_run_execution": "science-buddy-case-runner-82gdl",
+        "final_verdict": "holds",
+        "scientific_verdict": "holds",
+        "stage4b_model_verdict": "holds",
+        "stage4b_initial_verdict": "holds",
+        "stage4b_repaired_verdict": null,
+        "stage4b_repair_attempted": false,
+        "stage4b_endpoint_source": "stage4b_final_adjudication_initial",
+        "headline_reproduction_status": "reproduced",
+        "challenge_status": "resolved",
+        "gate_checks_passed": true,
+        "gate_blocking_reasons": [],
+        "provenance": {
+          "source_snapshot_sha256": "6c9af641d1fbbe52f3003de0a19286b1ca065e1f710a0bf156a51e3ab543955f",
+          "prompt_template_hashes": {
+            "setup_sys": "21d1cd64b461f36c1994977fbbf5662640a68eb3f0a862f364f856facecf7c79",
+            "auditor_sys": "83650a982eec6efe9726445ba480241466c82caa8fc694c4b59614a3b25fe2f3",
+            "challenge_sys": "2f2f00f77964e2583886b4f817c566f409c226f93f401437bbf1753192a63296",
+            "proof_sys": "6df5446d03b369fa743cfb6a9f4277e4a4c5e37de94b0d3e0d51a400fc579936",
+            "final_sys": "6207be89e04a9c2702b1e72af66703ddf5d572b67c2188c74102bf4138968eae"
+          },
+          "data_manifest_sha256": "5c3ce76ca43dd388643a9315cd6caef4a42f74aa3cd3de2f511155ce25a075f0",
+          "schema_versions": {
+            "curated_evidence_artifact_schema": "1.1",
+            "autonomous_evidence_envelope_schema": "2.0",
+            "manifest_schema": "2.0"
+          },
+          "corpus_hash_independently_stamped": false,
+          "stamped_utc": "2026-12-31T22:49:02.838011+00:00"
+        },
+        "token_usage": {
+          "auditor_model": "gemini-4-neon",
+          "challenger_model": "gemini-helium",
+          "auditor_calls": 8,
+          "challenger_calls": 4,
+          "auditor_prompt_tokens": 384718,
+          "auditor_cached_tokens": 0,
+          "auditor_candidates_tokens": 49738,
+          "auditor_thoughts_tokens": 23412,
+          "auditor_total_tokens": 457868,
+          "challenger_prompt_tokens": 298474,
+          "challenger_cached_tokens": 0,
+          "challenger_candidates_tokens": 14643,
+          "challenger_thoughts_tokens": 12027,
+          "challenger_total_tokens": 325144
+        },
+        "auditor_calls": 8,
+        "challenger_calls": 4,
+        "auditor_total_tokens": 457868,
+        "challenger_total_tokens": 325144,
+        "estimated_cost_usd_exact": 2.89914,
+        "auditor_cost_usd_exact": 2.251404,
+        "challenger_cost_usd_exact": 0.647736,
+        "estimated_cost_usd": 2.9,
+        "auditor_cost_usd": 2.25,
+        "challenger_cost_usd": 0.65
+      },
+      "provenance_comparison": {
+        "data_manifest_sha256_match": true,
+        "prompt_template_hashes_match": true,
+        "source_snapshot_sha256_match": true,
+        "corpus_hash_independently_verified": false
+      },
+      "exact_final_verdict_match": true,
+      "exact_scientific_verdict_field_match": true,
+      "exact_stage4b_model_verdict_match": true,
+      "exact_stage4b_scientific_match": true,
+      "agreement_classification": "exact_match",
+      "discrepancy_mechanisms": []
+    }
+  ]
+}

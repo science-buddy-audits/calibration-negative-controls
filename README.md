@@ -4,11 +4,15 @@ Calibration batch of 25 preregistered expected-robust, open-access, open-code/op
 
 ## Calibration Scorecard
 
-- **Registered studies:** **25** open-access studies locked prior to execution under the standardized audit protocol ([Methodology](./METHODOLOGY.md) · [Original Registration](./PREREGISTRATION.md) · [Revision History](./REVISION_HISTORY.md)).
+- **Registered studies:** **25** open-access studies locked prior to execution under the standardized audit protocol ([Methodology](./METHODOLOGY.md) · [Original Registration](./PREREGISTRATION.md) · [Revision History](./REVISION_HISTORY.md) · [Test-Retest Consistency](./CONSISTENCY.md)).
 - **Substantive coverage:** **19 / 25** (`76%`) substantively adjudicated · **6** abstained / unverified (4 `UNVERIFIED`, 2 `UNDERSPECIFIED_CANNOT_DECIDE`) (documented transparently below).
 - **Observed invalidations:** **`2 / 19`** among substantively adjudicated studies (**`2 / 25`** across the registered slate).
 - **Outcome breakdown:** **8 `HOLDS`** · **9 `FRAGILE`** · **2 `INVALIDATED`** · **6 Abstained / Unverified**.
 - **Calibration-proxy caveat:** Expected-robust study selection is a calibration proxy; the observed invalidation proportion does not establish a population false-positive rate, independently validated ground truth, or perfect specificity.
+
+## Exploratory Test–Retest Consistency
+
+> 10 studies selected by their original verdicts (4 `holds`, 4 `fragile`, 2 `invalidated`) underwent separate blind reruns. Exact end-to-end verdict agreement was **7/10** (70%, illustrative 95% Wilson interval 40–89%). Pre-quarantine Stage 4b model-verdict agreement was **8/10**. 1 additional disagreement arose during numerical certification, and 2 substantive verdicts shifted to `fragile`. No `holds`-to-`invalidated` or `invalidated`-to-`holds` reversals were observed. These results describe a small, outcome-stratified sample and do not establish scientific accuracy. See [`CONSISTENCY.md`](./CONSISTENCY.md) and [`consistency_audit.json`](./consistency_audit.json) for methods, paired outcomes, and limitations.
 
 ## Substantive Audit Dossiers
 
