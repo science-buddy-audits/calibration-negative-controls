@@ -2410,8 +2410,8 @@
         }
       },
       "expected_figure_hashes": {
-        "fig1_brca_survival_batch_calibration.png": "1a82f9dcc9b200dbacdfbb4c088babaf9952d7efdda6686def469a6b983a39ca",
-        "fig2_ablations_and_confounding.png": "5ce8f4098c27faf08181ffb261466f58aec3c71f3a93f5b71d6a9e96a7804211"
+        "fig1_brca_survival_batch_calibration.png": "1f82e8d739b042d583c9d805ca8ca75e780b7409d2d85450770010fb34588df3",
+        "fig2_ablations_and_confounding.png": "74f3fb2654d8ad4ea6588c1c97f684f493700d3aa4308fc1b19dae4fd0e0d69a"
       },
       "expected_figures": [
         "fig1_brca_survival_batch_calibration.png",
@@ -2420,6 +2420,17 @@
       "expected_paired_trial_blocks": {},
       "expected_pdf": "case_26_audit_brief.pdf",
       "expected_sensitivity_check_bindings": {
+        "S1B_BRCA_PFS_MEDIAN_SPLIT_TSS": {
+          "baseline_metric_key": "c5_author_median_split_pfs_hr",
+          "expected_baseline_value": 1.810573,
+          "expected_delta": -0.323353,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 869,
+          "expected_p_value": 0.03106022163191195,
+          "expected_perturbed_value": 1.48722,
+          "p_value_metric_key": "c5_tss_strata_median_split_pfs_p",
+          "perturbed_metric_key": "c5_tss_strata_median_split_pfs_hr"
+        },
         "S1_BRCA_PFS_TSS_STRATIFICATION": {
           "baseline_metric_key": "c5_author_cont_rz_pfs_hr",
           "expected_baseline_value": 1.250341,
@@ -2442,15 +2453,25 @@
           "p_value_metric_key": "c5_tss_strata_fib_lymph_ratio_pfs_p",
           "perturbed_metric_key": "c5_tss_strata_fib_lymph_ratio_pfs_hr"
         },
+        "S3B_BP_LYMPH_NO_STD_SOLIDITY": {
+          "baseline_metric_key": "c1_bp_lymph_morph14_auc",
+          "expected_baseline_value": 0.973265,
+          "expected_delta": -0.032458,
+          "expected_direction_preserved": true,
+          "expected_n_evaluated": 1272,
+          "expected_perturbed_value": 0.940807,
+          "p_value_must_be_null": true,
+          "perturbed_metric_key": "c1_bp_lymph_morph14_no_std_sol_matched_auc"
+        },
         "S3_BP_LYMPH_STD_TAIL_ABLATION": {
           "baseline_metric_key": "c1_bp_lymph_morph14_auc",
           "expected_baseline_value": 0.973265,
-          "expected_delta": -0.262262,
+          "expected_delta": -0.26035,
           "expected_direction_preserved": true,
-          "expected_n_evaluated": 1278,
-          "expected_perturbed_value": 0.711003,
+          "expected_n_evaluated": 1272,
+          "expected_perturbed_value": 0.712915,
           "p_value_must_be_null": true,
-          "perturbed_metric_key": "c1_bp_lymph_mean7_auc"
+          "perturbed_metric_key": "c1_bp_lymph_mean7_matched_auc"
         },
         "S4_PANCANCER_ANEUPLOIDY_FULL_ADJ": {
           "baseline_metric_key": "c2_pan_aneu_r",
@@ -2458,7 +2479,7 @@
           "expected_delta": -0.307491,
           "expected_direction_preserved": true,
           "expected_n_evaluated": 1536,
-          "expected_p_value": 1.2444973758601944e-09,
+          "expected_p_value": 3.689643974391022e-09,
           "expected_perturbed_value": 0.154189,
           "p_value_metric_key": "c2_pan_aneu_adj_p",
           "perturbed_metric_key": "c2_pan_aneu_adj_r"
@@ -2476,8 +2497,10 @@
       },
       "expected_sensitivity_check_ids": [
         "S1_BRCA_PFS_TSS_STRATIFICATION",
+        "S1B_BRCA_PFS_MEDIAN_SPLIT_TSS",
         "S2_BRCA_PFS_LYMPH_RATIO_RECOVERY",
         "S3_BP_LYMPH_STD_TAIL_ABLATION",
+        "S3B_BP_LYMPH_NO_STD_SOLIDITY",
         "S4_PANCANCER_ANEUPLOIDY_FULL_ADJ",
         "S5_PRAD_WGD_STAIN_VS_MORPH"
       ],

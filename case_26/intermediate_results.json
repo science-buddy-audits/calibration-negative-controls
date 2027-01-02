@@ -57,7 +57,7 @@
     {
       "check_id": "S1_BRCA_PFS_TSS_STRATIFICATION",
       "label": "BRCA continuous fibroblast nuclear area PFS HR: unstratified vs TSS-stratified",
-      "assumption_changed": "Stratify Cox baseline hazard by TCGA Tissue Source Site (TSS)",
+      "assumption_changed": "Stratify Cox baseline hazard by TCGA Tissue Source Site (TSS) using continuous robust-z fibroblast nuclear area",
       "baseline_value": 1.250341,
       "perturbed_value": 1.090759,
       "delta": -0.159582,
@@ -67,12 +67,27 @@
       "p_value_metric_key": "c5_tss_strata_cont_rz_pfs_p",
       "n_evaluated": 869,
       "direction_preserved": true,
-      "note": "Continuous uncalibrated fibroblast area attenuates from HR=1.250 (p=0.0026) to HR=1.091 (p=0.326) under TSS stratification."
+      "note": "Continuous robust-z fibroblast nuclear area attenuates from HR=1.250 (p=0.0026) to HR=1.091 (p=0.326) under TSS stratification."
+    },
+    {
+      "check_id": "S1B_BRCA_PFS_MEDIAN_SPLIT_TSS",
+      "label": "BRCA median-split fibroblast nuclear area PFS HR: unstratified vs TSS-stratified",
+      "assumption_changed": "Stratify Cox baseline hazard by TCGA Tissue Source Site (TSS) using the published binary median split",
+      "baseline_value": 1.810573,
+      "perturbed_value": 1.48722,
+      "delta": -0.323353,
+      "baseline_metric_key": "c5_author_median_split_pfs_hr",
+      "perturbed_metric_key": "c5_tss_strata_median_split_pfs_hr",
+      "p_value": 0.03106022163191195,
+      "p_value_metric_key": "c5_tss_strata_median_split_pfs_p",
+      "n_evaluated": 869,
+      "direction_preserved": true,
+      "note": "Under TSS stratification, the published binary median-split PFS HR attenuates from 1.811 to 1.487 (95% CI 1.037-2.133) but remains nominally significant (p=0.0311)."
     },
     {
       "check_id": "S2_BRCA_PFS_LYMPH_RATIO_RECOVERY",
-      "label": "BRCA TSS-stratified PFS HR: uncalibrated fibroblast area vs fibroblast/lymphocyte ratio",
-      "assumption_changed": "Normalize fibroblast nuclear area by internal slide lymphocyte nuclear area",
+      "label": "BRCA TSS-stratified PFS HR: continuous fibroblast area vs exploratory fibroblast/lymphocyte ratio",
+      "assumption_changed": "Replace absolute fibroblast nuclear area with exploratory fibroblast-to-lymphocyte nuclear area ratio within TSS strata",
       "baseline_value": 1.090759,
       "perturbed_value": 1.269797,
       "delta": 0.179038,
@@ -82,41 +97,55 @@
       "p_value_metric_key": "c5_tss_strata_fib_lymph_ratio_pfs_p",
       "n_evaluated": 869,
       "direction_preserved": true,
-      "note": "Same-slide lymphocyte ratio calibration restores a significant TSS-stratified PFS signal (HR=1.270, p=0.00287)."
+      "note": "Exploratory fibroblast-to-lymphocyte nuclear area ratio retains a TSS-stratified PFS association (HR=1.270, p=0.00287); jointly adjusting for lymphocyte area, PAM50 subtype, MPP, and stain PCs also retains PFS HR=1.472 (p=0.00509)."
     },
     {
       "check_id": "S3_BP_LYMPH_STD_TAIL_ABLATION",
-      "label": "BRCA vs PRAD lymphocyte AUROC: Morph14 (MEAN+STD) vs MEAN7 (no STD tail features)",
-      "assumption_changed": "Drop STD morphometric tail features (including STD_SOLIDITY) leaving only MEAN7 features",
+      "label": "Matched-sample BRCA vs PRAD lymphocyte AUROC: Morph14 (MEAN+STD) vs MEAN7 (N=1,272)",
+      "assumption_changed": "Drop all 7 STD dispersion features on identical MPP-matched slides (0.245 <= mpp <= 0.255, N=1,272) and identical CV folds",
       "baseline_value": 0.973265,
-      "perturbed_value": 0.711003,
-      "delta": -0.262262,
+      "perturbed_value": 0.712915,
+      "delta": -0.26035,
       "baseline_metric_key": "c1_bp_lymph_morph14_auc",
-      "perturbed_metric_key": "c1_bp_lymph_mean7_auc",
+      "perturbed_metric_key": "c1_bp_lymph_mean7_matched_auc",
       "p_value": null,
-      "n_evaluated": 1278,
+      "n_evaluated": 1272,
       "direction_preserved": true,
-      "note": "Removing STD tail features drops BRCA-PRAD lymphocyte AUROC sharply from 0.973 to 0.711."
+      "note": "On identical MPP-matched slides (N=1,272), removing all 7 STD dispersion features reduces BRCA-PRAD lymphocyte AUROC from 0.973 to 0.713 (-0.260)."
+    },
+    {
+      "check_id": "S3B_BP_LYMPH_NO_STD_SOLIDITY",
+      "label": "Matched-sample BRCA vs PRAD lymphocyte AUROC: Morph14 vs Morph14 excluding STD_SOLIDITY alone (N=1,272)",
+      "assumption_changed": "Drop only STD_SOLIDITY from Morph14 on identical MPP-matched slides (N=1,272) and identical CV folds",
+      "baseline_value": 0.973265,
+      "perturbed_value": 0.940807,
+      "delta": -0.032458,
+      "baseline_metric_key": "c1_bp_lymph_morph14_auc",
+      "perturbed_metric_key": "c1_bp_lymph_morph14_no_std_sol_matched_auc",
+      "p_value": null,
+      "n_evaluated": 1272,
+      "direction_preserved": true,
+      "note": "Removing STD_SOLIDITY alone reduces matched BRCA-PRAD lymphocyte AUROC modestly from 0.973 to 0.941 (-0.032), showing substantial remaining discrimination from other dispersion features."
     },
     {
       "check_id": "S4_PANCANCER_ANEUPLOIDY_FULL_ADJ",
       "label": "Pan-cancer cancer area STD vs aneuploidy Spearman r: pooled vs full covariate adjustment",
-      "assumption_changed": "Control for cancer type, TSS, mean cancer nuclear area, and mean lymphocyte nuclear area",
+      "assumption_changed": "Control for cancer type, TSS, mean cancer nuclear area, and mean lymphocyte nuclear area (effective-rank df t-test)",
       "baseline_value": 0.46168,
       "perturbed_value": 0.154189,
       "delta": -0.307491,
       "baseline_metric_key": "c2_pan_aneu_r",
       "perturbed_metric_key": "c2_pan_aneu_adj_r",
-      "p_value": 1.2444973758601944e-09,
+      "p_value": 3.689643974391022e-09,
       "p_value_metric_key": "c2_pan_aneu_adj_p",
       "n_evaluated": 1536,
       "direction_preserved": true,
-      "note": "Pan-cancer correlation attenuates from 0.462 to 0.154 but remains significant (p=1.24e-9); LUAD mean-area adjusted r drops to 0.031 (p=0.542)."
+      "note": "Pan-cancer correlation attenuates from 0.462 to 0.154 but remains significant (effective-rank df t-test); LUAD mean-area adjusted r attenuates to 0.031 (not statistically significant)."
     },
     {
       "check_id": "S5_PRAD_WGD_STAIN_VS_MORPH",
-      "label": "PRAD WGD 5x5 CV AUROC: Stain16 color features vs Morph14 pure shape/size features",
-      "assumption_changed": "Restrict PRAD WGD classifier to pure nuclear morphometry (Morph14) without slide stain/color features",
+      "label": "PRAD WGD 5x5 CV AUROC: Stain16 color/intensity features vs Morph14 size/shape features",
+      "assumption_changed": "Train separate PRAD WGD classifier on size/shape features (Morph14) vs color/intensity features (Stain16) in N=366 (29 WGD+)",
       "baseline_value": 0.682503,
       "perturbed_value": 0.567203,
       "delta": -0.1153,
@@ -125,7 +154,7 @@
       "p_value": null,
       "n_evaluated": 366,
       "direction_preserved": true,
-      "note": "PRAD WGD discrimination relies on stain/color features (0.683) rather than pure morphometry (0.567)."
+      "note": "Separately trained PRAD WGD models achieve AUROC 0.683 with Stain16 color/intensity features vs 0.567 with Morph14 size/shape features (N=366, 29 WGD+)."
     }
   ],
   "paired_trials": {}

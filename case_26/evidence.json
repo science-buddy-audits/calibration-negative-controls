@@ -3,7 +3,7 @@
   "case_id": "case_26",
   "study": {
     "title": "AI powered quantification of nuclear morphology in cancers enables prediction of genome instability and prognosis",
-    "citation": "Abel, Kirkup et al., npj Precision Oncology (2024)",
+    "citation": "Abel et al., npj Precision Oncology (2024)",
     "doi": "10.1038/s41698-024-00623-9",
     "pmcid": "PMC11187064",
     "journal": "npj Precision Oncology",
@@ -11,10 +11,10 @@
   },
   "verdict": {
     "final_verdict": "FRAGILE",
-    "badge_label": "FRAGILE",
+    "badge_label": "Verdict: Fragile (Sensitivity-Dependent)",
     "mixed_evidence": true,
-    "combination_rule": "Study-level verdict is FRAGILE because downstream published estimates replicate closely and BRCA WGD/PAM50 morphometry holds (C4: HOLDS), yet uncalibrated BRCA fibroblast survival fails TCGA Tissue Source Site (TSS) stratification (C1: FRAGILE; restored only via same-slide lymphocyte-ratio calibration), inter-cancer classification has zero shared TSS and drops sharply without STD tail features (C2: FRAGILE), LUAD STD genomic instability vanishes after mean-area adjustment (C3: FRAGILE), and PRAD WGD relies on stain/color features rather than pure morphometry (C5: FRAGILE).",
-    "rationale": "Offline reanalysis of Path-AI/nuclear-features (N=1,704: 886 BRCA, 426 LUAD, 392 PRAD) reproduces BRCA median-split fibroblast area PFS HR=1.8106 (p=0.000236) and OS HR=1.7729 (p=0.00229), pan-cancer aneuploidy r=0.4617 and HRD r=0.4199, BRCA WGD AUROC=0.7860 (TSS-grouped 0.7897, Morph14 0.7821), and PAM50 Basal AUROC=0.8402. However, TSS stratification attenuates uncalibrated continuous BRCA fibroblast area to null (PFS HR=1.0908, p=0.3264; OS HR=1.0949, p=0.3765; 30-feature FDR<0.05 drops 10->1 PFS, 5->2 OS) until recalibrated by internal lymphocyte area (PFS HR=1.2698, p=0.00287); inter-cancer cohorts share 0 TSS and BRCA-PRAD lymphocyte AUROC drops 0.9733->0.7110 without STD tail features; LUAD mean-area adjusted instability is null (r=0.0306, p=0.5417); and PRAD WGD pure morphometry drops to 0.5672 vs Stain16 0.6825."
+    "combination_rule": "Study-level verdict is FRAGILE because principal downstream published estimates reproduce closely and BRCA WGD/PAM50 morphometry holds (C4: HOLDS), while selected downstream associations are sensitive to analytical choices and cohort composition: continuous BRCA fibroblast survival attenuates under TSS stratification although binary median-split PFS remains significant (C1: FRAGILE), inter-cancer cohorts share 0 TSS and lymphocyte AUROC drops on matched slides when dispersion features are removed (C2: FRAGILE), pan-cancer instability holds after adjustment while LUAD attenuates after mean-area adjustment (C3: FRAGILE), and small-sample PRAD WGD models (29 WGD+) show higher AUROC with color/intensity features than size/shape features alone (C5: FRAGILE).",
+    "rationale": "Offline reanalysis of Path-AI/nuclear-features (N=1,704: 886 BRCA, 426 LUAD, 392 PRAD) reproduces BRCA median-split fibroblast area PFS HR=1.8106 (p=0.000236) and OS HR=1.7729 (p=0.00229), pan-cancer aneuploidy r=0.4617 and HRD r=0.4199, BRCA WGD All30 AUROC=0.7860 (TSS-grouped 0.7897, Morph14 0.7821), and PAM50 Basal AUROC=0.8402. Under TSS stratification (33 sites), binary median-split PFS remains nominally significant (HR=1.4872, 95% CI 1.0368-2.1333, p=0.0311) and both an exploratory fibroblast/lymphocyte ratio (PFS HR=1.2698, p=0.00287) and a jointly adjusted multivariable model (PFS HR=1.4720, p=0.00509; OS HR=1.6752, p=0.00248) retain significance, whereas continuous uncalibrated fibroblast area attenuates (PFS HR=1.0908, p=0.3264; OS HR=1.0949, p=0.3765; 30-feature FDR<0.05 drops 10->1 PFS, 5->2 OS). On identical MPP-matched slides (N=1,272, 0 shared TSS), BRCA-PRAD lymphocyte AUROC is 0.9733 (Morph14), 0.9408 excluding STD_SOLIDITY alone, and 0.7129 without all 7 STD dispersion features; pan-cancer adjusted instability remains significant (aneuploidy partial r=0.1542, p=3.69e-09, df=1,446) while LUAD mean-area adjusted r attenuates (0.0306, p=0.5422); and PRAD WGD (N=366, 29 WGD+) yields Stain16 0.6825 vs Morph14 0.5672 (patient-level OOF diff +0.1442, 95% CI +0.0192 to +0.2796)."
   },
   "inputs": [
     {
@@ -254,25 +254,25 @@
   ],
   "unavailable_inputs_and_manual_review": [
     {
-      "item": "Proprietary PathAI WSI nucleus-segmentation weights/inference engine and BRCA bulk RNA-seq matrix for GSEA",
+      "item": "Proprietary PathAI WSI nucleus-segmentation weights/inference engine, external segmentation test datasets, and BRCA bulk RNA-seq matrix for GSEA",
       "status": "proprietary_or_unstaged",
-      "impact_on_audit": "Audit evaluates the complete downstream extracted nuclear-morphology feature tables (N=1,704) used for all classification, genomic-instability, and survival claims, without re-running raw WSI segmentation or RNA-seq GSEA.",
-      "manual_review_or_reopening_path": "Release raw WSI segmentation model weights and BRCA bulk RNA-seq expression tables to verify upstream extraction and GSEA claims."
+      "impact_on_audit": "Audit evaluates the complete downstream extracted nuclear-feature tables (N=1,704) used for all classification, genomic-instability, and survival claims, without re-running raw WSI segmentation or RNA-seq GSEA.",
+      "manual_review_or_reopening_path": "Release raw WSI segmentation model weights, external test sets, and BRCA bulk RNA-seq expression tables to verify upstream extraction and GSEA claims."
     }
   ],
   "numerical_tolerances": {
     "locked_env_abs_tol": 1e-06,
     "cross_platform_abs_tol": 0.0005,
     "brief_display_rounding_tol": 0.005,
-    "notes": "Deterministic Cox PH and partial Spearman match within 1e-6 on locked Python 3.11; Random Forest 5-fold CV matches within 5e-4 across platforms."
+    "notes": "Deterministic Cox PH and effective-rank partial Spearman match within 1e-6 on locked Python 3.11; Random Forest 5-fold CV matches within 5e-4 across platforms."
   },
   "headline_claims": [
     {
       "claim_id": "C1_BRCA_FIBROBLAST_SURVIVAL",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "Author median-split BRCA fibroblast nuclear area Cox PFS HR reproduces at 1.811 (95% CI 1.319-2.484, p=0.000236; OS HR=1.773), but TCGA Tissue Source Site (TSS) stratification attenuates continuous uncalibrated fibroblast area to non-significance (PFS HR=1.091, p=0.326; OS HR=1.095, p=0.376), rescued only by same-slide lymphocyte-ratio calibration (PFS HR=1.270, p=0.00287).",
-      "paper_claim": "Larger mean fibroblast nuclear area independently predicts worse progression-free survival (HR=1.81, p=0.0002) and overall survival (HR=1.77, p=0.002) in BRCA.",
+      "headline_statement": "Author median-split BRCA fibroblast nuclear area Cox PFS HR reproduces at 1.811 (95% CI 1.319-2.484, p=0.000236; OS HR=1.773). Under TCGA Tissue Source Site (TSS) stratification (33 sites), binary median-split PFS remains nominally significant (HR=1.487, 95% CI 1.037-2.133, p=0.0311) while continuous robust-z fibroblast area attenuates from HR=1.250 to 1.091 (p=0.326; OS HR=1.095, p=0.376); both an exploratory fibroblast-to-lymphocyte nuclear area ratio (PFS HR=1.270, p=0.00287) and a jointly adjusted multivariable model (PFS HR=1.472, p=0.00509; OS HR=1.675, p=0.00248) retain TSS-stratified associations.",
+      "paper_claim": "Larger mean fibroblast nuclear area is prognostic of worse progression-free survival (HR=1.81, p=0.0002) and overall survival (HR=1.77, p=0.002) in BRCA.",
       "paper_or_code_location": "Results / Fig. 7 and nuclear-features/code/result-5-survival.ipynb",
       "input_version": {
         "source_label": "Path-AI/nuclear-features GitHub repository",
@@ -299,11 +299,11 @@
         "direction_check": {
           "operator": ">",
           "threshold": 1.0,
-          "rationale": "Exact unstratified replication reproduces PFS HR=1.811 (vs reported 1.81), though TSS-stratified continuous HR attenuates to 1.091 (p=0.326)."
+          "rationale": "Unstratified replication closely matches published PFS HR=1.811 (vs 1.81); TSS-stratified median-split PFS remains 1.487 (p=0.0311) while continuous robust-z attenuates from 1.250 to 1.091 (p=0.326)."
         }
       },
       "denominator": {
-        "cohort": "TCGA BRCA survival-complete cohort (N=869 of 886; 161 PFS events, 119 OS events)",
+        "cohort": "TCGA BRCA survival-complete cohort (N=869 of 886 across 33 TSS; 161 PFS events across 20 sites, 119 OS events across 18 sites)",
         "cohort_accounting_key": "brca_survival",
         "eligible_n": 886,
         "evaluated_n": 869,
@@ -320,27 +320,27 @@
         "ci_upper_metric_key": "c5_author_median_split_pfs_ci_hi",
         "p_value": 0.00023564939497926562,
         "p_value_metric_key": "c5_author_median_split_pfs_p",
-        "p_test": "Two-sided Wald test in multivariable Cox PH model; TSS-stratified continuous robust-z gives HR=1.0908 (p=0.3264) while calibrated fibroblast/lymphocyte ratio gives HR=1.2698 (p=0.00287).",
+        "p_test": "Two-sided Wald test in multivariable Cox PH model; TSS-stratified median-split PFS HR=1.4872 (p=0.0311); TSS-stratified continuous robust-z HR=1.0908 (p=0.3264); exploratory fib/lymph ratio HR=1.2698 (p=0.00287); jointly adjusted model HR=1.4720 (p=0.00509).",
         "paired_split_summary": "30-feature fibroblast FDR<0.05 drops 10->1 (PFS) and 5->2 (OS) under TSS stratification; fibroblast-lymphocyte area Pearson r=0.707, TSS ANOVA R2=0.2698.",
         "notes": "Ordinal stage violates proportional hazards in the unstratified model (p=0.00131)."
       },
-      "limitations": "Uncalibrated raw fibroblast nuclear area absorbs strong hospital-site scale variation (TSS R2=0.270) and attenuates to null under TSS stratification; calibrated ratio signal is concentrated in Basal-like BRCA.",
+      "limitations": "Continuous uncalibrated fibroblast nuclear area is sensitive to TSS stratification (TSS R2=0.270), though binary median-split PFS, an exploratory fib/lymph ratio, and a jointly adjusted model retain associations; external cohort validation is needed.",
       "verdict": "FRAGILE",
-      "verdict_rationale": "Published unstratified HRs replicate exactly, but the uncalibrated continuous biomarker fails TSS stratification until recalibrated by same-slide lymphocyte area.",
+      "verdict_rationale": "Published unstratified HRs replicate closely and TSS-stratified median-split PFS remains significant (1.487, p=0.0311), but continuous uncalibrated fibroblast area attenuates under TSS stratification (1.250->1.091, p=0.326) and 30-feature FDR survivors drop sharply.",
       "brief_anchors": [
-        "1.81",
-        "1.77",
-        "1.09",
-        "1.27"
+        "1.811",
+        "1.487",
+        "1.091",
+        "1.270"
       ]
     },
     {
       "claim_id": "C2_INTERCANCER_CLASSIFICATION",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "MPP-matched BRCA vs PRAD lymphocyte Morph14 5-fold CV AUROC reproduces at 0.9733 (N=1,272), but BRCA/LUAD/PRAD share 0 TCGA Tissue Source Sites and removing STD tail features (MEAN7) drops AUROC to 0.7110 (-0.2623).",
-      "paper_claim": "Nuclear morphometry of tumor-microenvironment cells (lymphocytes and fibroblasts) distinguishes cancer types with high accuracy.",
-      "paper_or_code_location": "Results / Fig. 2 and nuclear-features/code/result-2-cancer-type-classification.ipynb",
+      "headline_statement": "On identical MPP-matched 40x BRCA vs PRAD slides (N=1,272), lymphocyte Morph14 5-fold CV AUROC is 0.9733, drops modestly to 0.9408 (-0.0325) when excluding STD_SOLIDITY alone, and drops to 0.7129 (-0.2604) when removing all 7 STD dispersion features (MEAN7); BRCA/LUAD/PRAD share 0 TCGA TSS codes.",
+      "paper_claim": "Nuclear features of tumor-microenvironment cells (lymphocytes and fibroblasts) distinguish cancer types in cross-validation.",
+      "paper_or_code_location": "Results / Fig. 4d and nuclear-features/code/result-2-cancer-type-classification.ipynb",
       "input_version": {
         "source_label": "Path-AI/nuclear-features GitHub repository",
         "version_or_commit": "GitHub nuclear-features (HEAD)",
@@ -373,17 +373,17 @@
         "paper_reported_value": null,
         "direction_check": {
           "operator": ">",
-          "comparator_metric_key": "c1_bp_lymph_mean7_auc",
-          "rationale": "Morph14 (0.9733) strongly exceeds STD-ablated MEAN7 (0.7110), confirming heavy dependence on STD tail features."
+          "comparator_metric_key": "c1_bp_lymph_mean7_matched_auc",
+          "rationale": "On identical MPP-matched slides (N=1,272), Morph14 (0.9733) substantially exceeds STD-ablated MEAN7 (0.7129), while removing STD_SOLIDITY alone retains 0.9408."
         }
       },
       "denominator": {
-        "cohort": "MPP-matched 40x BRCA vs PRAD slides (N=1,272 of 1,278 non-missing)",
+        "cohort": "MPP-matched 40x BRCA vs PRAD slides (N=1,272 of 1,278 non-missing; identical folds across ablations)",
         "cohort_accounting_key": "intercancer_bp_matched",
         "eligible_n": 1278,
         "evaluated_n": 1272,
         "events": null,
-        "exclusions_or_missing": "6 slides outside 0.245-0.255 MPP excluded for resolution-matched comparison; 0 shared TSS across cohorts."
+        "exclusions_or_missing": "6 slides outside 0.245-0.255 MPP excluded for matched-sample ablation; 0 shared TSS across cohorts."
       },
       "uncertainty": {
         "estimand": "5-fold StratifiedKFold Random Forest ROC AUROC separating BRCA from PRAD using lymphocyte Morph14 features",
@@ -392,26 +392,26 @@
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
-        "p_test": "Deterministic 5-fold CV (random_state=42); univariate STD_SOLIDITY alone achieves AUROC=0.8627 while median solidity is nearly identical (0.9673 vs 0.9667).",
-        "paired_split_summary": "BRCA-PRAD lymphocyte AUROC drops from 0.9733 (Morph14) to 0.7110 (MEAN7) upon removing STD tail features (-0.2623).",
-        "notes": "Zero shared TCGA Tissue Source Sites across BRCA, LUAD, and PRAD makes institutional batch confounding inseparable from tissue identity."
+        "p_test": "Deterministic 5-fold CV (random_state=42) on identical N=1,272 cohort: Morph14=0.9733, Morph14 ex. STD_SOLIDITY=0.9408, MEAN7=0.7129; univariate STD_SOLIDITY=0.8627.",
+        "paired_split_summary": "Matched BRCA-PRAD lymphocyte AUROC drops -0.0325 without STD_SOLIDITY alone (0.9733->0.9408) and -0.2604 without all 7 STD dispersion features (0.9733->0.7129); unrestricted MEAN7 (N=1,278) is 0.7110.",
+        "notes": "Zero shared TCGA Tissue Source Sites across BRCA, LUAD, and PRAD means cancer type and contributing site cannot be independently distinguished in these cohorts."
       },
-      "limitations": "Zero cross-cohort TSS overlap prevents distinguishing true tissue-of-origin morphometry from institutional slide-processing artifacts, and separation relies heavily on a PRAD STD_SOLIDITY tail.",
+      "limitations": "Zero cross-cohort TSS overlap prevents separating tissue-of-origin differences from institutional site variation, and aggregate slide-level dispersion features cannot establish whether differences reflect biology or segmentation effects.",
       "verdict": "FRAGILE",
-      "verdict_rationale": "High CV AUROC replicates, but zero shared hospital sites and a -0.262 drop upon removing STD tail features render the biological interpretation fragile.",
+      "verdict_rationale": "High CV AUROC replicates, but zero shared contributing sites and a -0.260 drop upon removing dispersion features require qualification of biological interpretations.",
       "brief_anchors": [
-        "97%",
-        "71%",
-        "0.863"
+        "0.973",
+        "0.941",
+        "0.713"
       ]
     },
     {
       "claim_id": "C3_GENOMIC_INSTABILITY",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "Pooled pan-cancer Spearman correlation between cancer nuclear area STD and aneuploidy reproduces at 0.4617 (p=6.21e-82; HRD r=0.4199, N=1,536) and attenuates to partial r=0.1542 under full adjustment, while LUAD mean-area adjusted correlations become null (aneuploidy r=0.0306, p=0.542; HRD r=0.0794, p=0.113).",
+      "headline_statement": "Pooled pan-cancer Spearman correlation between cancer nuclear area STD and aneuploidy reproduces at 0.4617 (p=6.21e-82; HRD r=0.4199, N=1,536) and remains significant under full covariate adjustment (partial r=0.1542, p=3.69e-09; HRD partial r=0.2374, p=5.34e-20; effective-rank df=1,446), whereas within LUAD (N=400, df=397) associations attenuate to non-significance after adjusting for mean cancer nuclear area (aneuploidy r=0.0306, p=0.542; HRD r=0.0794, p=0.113).",
       "paper_claim": "Cancer nuclear area variability (STD) correlates with chromosomal instability (aneuploidy and HRD) across and within cancer types.",
-      "paper_or_code_location": "Results / Fig. 3 and nuclear-features/code/result-3-instability.ipynb",
+      "paper_or_code_location": "Results / Fig. 5a-b and nuclear-features/code/result-3-instability.ipynb",
       "input_version": {
         "source_label": "Path-AI/nuclear-features GitHub repository",
         "version_or_commit": "GitHub nuclear-features (HEAD)",
@@ -445,7 +445,7 @@
         "direction_check": {
           "operator": ">",
           "comparator_metric_key": "c2_pan_aneu_adj_r",
-          "rationale": "Pooled pan-cancer r (0.4617) attenuates markedly under full adjustment (0.1542) and vanishes in LUAD after mean-area adjustment (0.0306)."
+          "rationale": "Pooled pan-cancer r (0.4617) attenuates under full covariate adjustment (0.1542, p=3.69e-09) and is not statistically significant in LUAD after mean-area adjustment (0.0306, p=0.542)."
         }
       },
       "denominator": {
@@ -464,13 +464,13 @@
         "ci_upper": null,
         "p_value": 6.213862636140509e-82,
         "p_value_metric_key": "c2_pan_aneu_p",
-        "p_test": "Two-sided Spearman test (p=6.21e-82); full partial Spearman adjusted for cancer type, TSS, mean cancer area, and lymphocyte area gives r=0.1542 (p=1.24e-9) for aneuploidy and r=0.2374 (p=4.05e-21) for HRD.",
-        "paired_split_summary": "Within LUAD (N=400), controlling for mean cancer nuclear area yields null partial r=0.0306 (p=0.5417) for aneuploidy and r=0.0794 (p=0.1129) for HRD.",
-        "notes": "BRCA HRD adjusted for PAM50 subtype retains partial r=0.1497 (p=3.09e-5, N=769)."
+        "p_test": "Two-sided Spearman test (p=6.21e-82); partial Spearman residualizes ranked endpoints on original-scale covariates using effective-rank df=1,446 (aneuploidy r=0.1542, p=3.69e-09; HRD r=0.2374, p=5.34e-20).",
+        "paired_split_summary": "Within LUAD (N=400, df=397), controlling for mean cancer nuclear area yields partial r=0.0306 (p=0.5422) for aneuploidy and r=0.0794 (p=0.1133) for HRD.",
+        "notes": "BRCA HRD adjusted for PAM50 subtype retains partial r=0.1497 (p=3.24e-05, N=769, df=763)."
       },
-      "limitations": "Within LUAD, nuclear area STD adds no significant correlation with aneuploidy or HRD beyond mean cancer nuclear area.",
+      "limitations": "Conditioning on mean nuclear area tests incremental dispersion signal beyond average size (which may itself reflect tumor biology); within LUAD, no statistically significant residual association was detected.",
       "verdict": "FRAGILE",
-      "verdict_rationale": "Pan-cancer adjusted correlations remain significant but strongly attenuated, and LUAD STD instability correlations vanish once mean cancer nuclear area is controlled.",
+      "verdict_rationale": "Pan-cancer adjusted correlations remain statistically significant though attenuated, while LUAD associations attenuate to non-significance after adjusting for mean cancer nuclear area.",
       "brief_anchors": [
         "0.462",
         "0.154",
@@ -481,9 +481,9 @@
       "claim_id": "C4_BRCA_WGD_AND_PAM50",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "BRCA whole-genome doubling (WGD) prediction reproduces at All30 AUROC=0.7860 (N=770, 335 WGD+), remaining invariant under TSS-grouped CV (0.7897) and pure Morph14 (0.7821 vs Stain16 0.5767), alongside BRCA PAM50 Basal AUROC=0.8402 and LumA=0.7932 (N=789).",
-      "paper_claim": "Cancer nuclear morphometry predicts whole-genome doubling and PAM50 molecular subtypes in breast cancer.",
-      "paper_or_code_location": "Results / Figs. 4 & 6 and nuclear-features/code/result-4-wgd.ipynb, result-7-brca-subtype.ipynb",
+      "headline_statement": "BRCA whole-genome doubling (WGD) prediction reproduces at All30 AUROC=0.7860 (N=770, 335 WGD+), remains stable under TSS-grouped CV (0.7897) and size/shape Morph14 alone (0.7821 vs Stain16 0.5767), alongside BRCA PAM50 Basal AUROC=0.8402 and LumA=0.7932 (N=789).",
+      "paper_claim": "Cancer nuclear morphology predicts whole-genome doubling and PAM50 molecular subtypes in breast cancer.",
+      "paper_or_code_location": "Results / Figs. 5c & 6 and nuclear-features/code/result-4-wgd.ipynb, result-7-brca-subtype.ipynb",
       "input_version": {
         "source_label": "Path-AI/nuclear-features GitHub repository",
         "version_or_commit": "GitHub nuclear-features (HEAD)",
@@ -527,27 +527,27 @@
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
-        "p_test": "Deterministic 5-fold CV (random_state=42); TSS-grouped GroupKFold achieves 0.7897 and pure Morph14 achieves 0.7821.",
-        "paired_split_summary": "BRCA WGD: All30=0.7860, TSS-grouped=0.7897, Morph14=0.7821, Stain16=0.5767; BRCA PAM50 (N=789): Basal=0.8402, LumA=0.7932.",
-        "notes": "Genuine morphometric signal in BRCA persists under hospital-site grouped CV and stain removal."
+        "p_test": "Deterministic 5-fold CV (random_state=42); TSS-grouped GroupKFold achieves 0.7897 and size/shape Morph14 achieves 0.7821.",
+        "paired_split_summary": "BRCA WGD: All30=0.7860, TSS-grouped=0.7897, Morph14=0.7821, Stain16=0.5767; BRCA PAM50 (N=789): Basal=0.8402, LumA=0.7932, 6-feature lymph shape=0.7774.",
+        "notes": "Strong size/shape signal in BRCA persists under site-grouped CV and color/intensity removal."
       },
-      "limitations": "Evaluated via cross-validation within TCGA BRCA without an external non-TCGA hospital cohort.",
+      "limitations": "Evaluated via cross-validation within TCGA BRCA without an external non-TCGA cohort (a limitation also noted by the authors).",
       "verdict": "HOLDS",
-      "verdict_rationale": "BRCA WGD prediction is driven by pure nuclear morphometry (0.7821 vs stain 0.5767) and invariant to TSS-grouped CV (0.7897), and PAM50 subtypes replicate cleanly.",
+      "verdict_rationale": "BRCA WGD prediction is retained by size/shape features (0.7821 vs Stain16 0.5767) and stable under TSS-grouped CV (0.7897), and PAM50 subtypes replicate cleanly.",
       "brief_anchors": [
-        "770",
-        "335",
+        "0.786",
         "0.790",
-        "0.793"
+        "0.782",
+        "0.840"
       ]
     },
     {
       "claim_id": "C5_PRAD_WGD_STAIN_ABLATION",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "In PRAD (N=366, 29 WGD+), 5x5 repeated CV WGD prediction drops to Morph14 AUROC=0.5672 under pure morphometry while cancer Stain16 reaches 0.6825 (and lymphocyte Stain16 reaches 0.6041), showing stain-driven confounding.",
-      "paper_claim": "Nuclear morphometry predicts whole-genome doubling in prostate adenocarcinoma (PRAD).",
-      "paper_or_code_location": "Results / Fig. 4 and nuclear-features/code/result-4-wgd.ipynb",
+      "headline_statement": "In PRAD (N=366, 29 WGD+), where the authors reported contributions from both color and shape features and noted low WGD prevalence, separately trained 5x5 repeated CV models achieve AUROC=0.6825 with Stain16 color/intensity features vs 0.5672 with Morph14 size/shape features (All30=0.6440; lymphocyte Stain16=0.6041; patient-level OOF paired diff +0.1442, 95% CI +0.0192 to +0.2796).",
+      "paper_claim": "Nuclear morphology (defined by the authors to include color, intensity, texture, size, and shape) predicts whole-genome doubling in prostate adenocarcinoma (PRAD), with more performance variability expected due to low WGD frequency.",
+      "paper_or_code_location": "Results / Fig. 5c; Suppl. Table 4 and nuclear-features/code/result-4-wgd.ipynb",
       "input_version": {
         "source_label": "Path-AI/nuclear-features GitHub repository",
         "version_or_commit": "GitHub nuclear-features (HEAD)",
@@ -573,7 +573,7 @@
         "direction_check": {
           "operator": "<",
           "comparator_metric_key": "c3_prad_wgd_stain16_auc",
-          "rationale": "Pure morphometry (0.5672) is substantially weaker than cancer Stain16 (0.6825) and even lymphocyte Stain16 (0.6041)."
+          "rationale": "In separately trained PRAD WGD models, Morph14 size/shape features (0.5672) achieve lower AUROC than Stain16 color/intensity features (0.6825)."
         }
       },
       "denominator": {
@@ -582,23 +582,25 @@
         "eligible_n": 392,
         "evaluated_n": 366,
         "events": 29,
-        "exclusions_or_missing": "26 of 392 PRAD patients lack WGD status or nuclear features; rare positive class (7.9%)."
+        "exclusions_or_missing": "26 of 392 PRAD patients lack WGD status or nuclear features; low WGD prevalence (7.9%)."
       },
       "uncertainty": {
-        "estimand": "5x5 repeated StratifiedKFold Random Forest ROC AUROC for PRAD WGD using pure Morph14 features",
+        "estimand": "5x5 repeated StratifiedKFold Random Forest ROC AUROC for PRAD WGD using Morph14 size/shape features",
         "estimate_type": "repeated_cv_auroc",
         "interval_type": "deterministic_cv_point_estimate",
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
-        "p_test": "5x5 repeated StratifiedKFold (seeds=0..4); All30=0.6440, Morph14=0.5672, Stain16=0.6825, lymphocyte Stain16=0.6041.",
-        "paired_split_summary": "Pure morphometry (0.5672) is near chance while stain/color features alone reach 0.6825.",
-        "notes": "Low event count (29 WGD+ cases) and strong stain dominance indicate PRAD WGD performance is not morphometry-driven."
+        "p_test": "5x5 repeated StratifiedKFold (seeds=0..4): All30=0.6440, Morph14=0.5672, Stain16=0.6825, lymphocyte Stain16=0.6041; patient-level paired OOF bootstrap diff (Stain16 - Morph14) = +0.1442 (95% CI +0.0192 to +0.2796).",
+        "paired_split_summary": "Much of the available PRAD WGD discrimination is retained by color/intensity descriptors alone (0.6825 vs 0.5672), though biological chromatin vs technical staining effects remain unresolved.",
+        "notes": "Separately trained feature-family models do not establish a causal decomposition of the full classifier, and small WGD+ count (29) limits precision."
       },
-      "limitations": "Only 29 WGD+ cases exist in PRAD, limiting statistical precision for subgroup ablations.",
+      "limitations": "Only 29 WGD+ cases exist in PRAD, and hematoxylin intensity can reflect biological chromatin characteristics as well as technical staining or scanner variation.",
       "verdict": "FRAGILE",
-      "verdict_rationale": "PRAD WGD discrimination relies primarily on slide staining/color features (0.6825) rather than nuclear shape/size (0.5672).",
+      "verdict_rationale": "With 29 WGD+ cases, much of the PRAD WGD discrimination resides in color/intensity features (0.6825) rather than size/shape features (0.5672), leaving biological vs technical attribution unresolved.",
       "brief_anchors": [
+        "0.683",
+        "0.567",
         "366",
         "29"
       ]
@@ -607,82 +609,99 @@
   "challenges_and_negative_controls": [
     {
       "challenge_id": "CH1_TSS_STRATIFIED_BRCA_SURVIVAL",
-      "title": "TCGA Tissue Source Site (TSS) Stratification on Uncalibrated BRCA Fibroblast Area Survival (N=869)",
+      "title": "TCGA Tissue Source Site (TSS) Stratification on Continuous BRCA Fibroblast Area Survival (N=869, 33 sites)",
       "kind": "sensitivity_challenge",
-      "selection_rationale": "Tests whether BRCA continuous fibroblast nuclear area remains prognostic when comparing patients strictly within the same contributing hospital site.",
+      "selection_rationale": "Tests whether continuous robust-z BRCA fibroblast nuclear area retains prognostic association when comparing patients strictly within the same contributing site.",
       "analysis_type": "alternative_specification",
       "execution_mode": "alternative_specification",
       "analysis_function": "audit_cohort_and_brca_survival",
       "metric_key": "c5_tss_strata_cont_rz_pfs_hr",
       "observed_value": 1.090759,
-      "expected_benchmark": "Significant HR > 1.25 (p < 0.05) if uncalibrated raw fibroblast area is free of site-level scale confounding",
+      "expected_benchmark": "Significant HR near 1.25 (p < 0.05) if continuous fibroblast nuclear area is invariant to TSS stratification",
       "supports_authors": false,
-      "material_effect_on_interpretation": "TSS stratification attenuates uncalibrated continuous fibroblast area to non-significance (PFS HR=1.091, p=0.326; OS HR=1.095, p=0.376) and collapses 30-feature FDR<0.05 survivors from 10 to 1 (PFS).",
+      "material_effect_on_interpretation": "TSS stratification attenuates continuous fibroblast area from HR=1.250 to 1.091 (PFS p=0.326; OS 1.095, p=0.376) and reduces 30-feature FDR<0.05 survivors from 10 to 1 (PFS), although binary median-split PFS remains significant (HR=1.487, p=0.0311).",
       "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_26'); import reproduce_audit as ra; print(ra.audit_cohort_and_brca_survival()['c5_tss_strata_cont_rz_pfs_hr'])\""
     },
     {
       "challenge_id": "CH2_STD_SOLIDITY_TAIL_ABLATION",
-      "title": "STD Tail-Feature Ablation on BRCA vs PRAD Lymphocyte Classification (N=1,278)",
+      "title": "Matched-Sample Dispersion-Feature Ablation on BRCA vs PRAD Lymphocyte Classification (N=1,272)",
       "kind": "sensitivity_challenge",
-      "selection_rationale": "Tests whether near-perfect BRCA vs PRAD lymphocyte separation (0.9733) persists when STD tail features are removed (MEAN7).",
+      "selection_rationale": "Tests whether BRCA vs PRAD lymphocyte separation (0.9733) persists on identical MPP-matched slides and CV folds when STD_SOLIDITY alone or all 7 STD dispersion features are removed.",
       "analysis_type": "alternative_specification",
       "execution_mode": "alternative_specification",
       "analysis_function": "audit_intercancer_classification",
-      "metric_key": "c1_bp_lymph_mean7_auc",
-      "observed_value": 0.711003,
+      "metric_key": "c1_bp_lymph_mean7_matched_auc",
+      "observed_value": 0.712915,
       "expected_benchmark": "AUROC near 0.97 if mean nuclear morphometry drives inter-cancer lymphocyte separation",
       "supports_authors": false,
-      "material_effect_on_interpretation": "Removing STD tail features drops BRCA-PRAD lymphocyte AUROC by -0.2623 (0.9733 to 0.7110) on cohorts with zero shared TSS.",
-      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_26'); import reproduce_audit as ra; print(ra.audit_intercancer_classification()['c1_bp_lymph_mean7_auc'])\""
+      "material_effect_on_interpretation": "On identical MPP-matched slides (N=1,272), removing STD_SOLIDITY alone reduces AUROC modestly (0.9733->0.9408), whereas removing all 7 STD dispersion features reduces AUROC by -0.2604 (0.9733->0.7129) across cohorts with 0 shared TSS.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_26'); import reproduce_audit as ra; print(ra.audit_intercancer_classification()['c1_bp_lymph_mean7_matched_auc'])\""
     },
     {
       "challenge_id": "CH3_PRAD_WGD_LYMPHOCYTE_STAIN_CONTROL",
-      "title": "Non-Tumor Lymphocyte Stain16 Negative Control for PRAD WGD (N=366)",
+      "title": "Non-Tumor Lymphocyte Color/Intensity Feature Check for PRAD WGD (N=366, 29 WGD+)",
       "kind": "negative_control",
-      "selection_rationale": "Tests whether slide-staining features extracted from non-tumor lymphocytes predict tumor WGD in PRAD better than cancer-cell pure morphometry.",
+      "selection_rationale": "Tests whether color/intensity features extracted from non-tumor lymphocytes carry WGD signal in PRAD relative to cancer-cell size/shape features.",
       "analysis_type": "alternative_specification",
       "execution_mode": "alternative_specification",
       "analysis_function": "audit_wgd_and_pam50",
       "metric_key": "c3_prad_wgd_lymph_stain16_auc",
       "observed_value": 0.604139,
-      "expected_benchmark": "AUROC near 0.50 for non-tumor lymphocyte staining if WGD prediction reflects tumor nuclear morphometry",
+      "expected_benchmark": "AUROC near 0.50 for non-tumor lymphocyte color/intensity if signal is specific to cancer-cell size/shape",
       "supports_authors": false,
-      "material_effect_on_interpretation": "Non-tumor lymphocyte staining (0.6041) outperforms cancer-cell pure morphometry (0.5672), confirming stain-driven confounding in PRAD WGD.",
+      "material_effect_on_interpretation": "Non-tumor lymphocyte color/intensity features achieve AUROC=0.6041 vs 0.5672 for cancer-cell size/shape, an informative sensitivity observation that does not by itself prove technical confounding.",
       "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_26'); import reproduce_audit as ra; print(ra.audit_wgd_and_pam50()['c3_prad_wgd_lymph_stain16_auc'])\""
     }
   ],
   "counterevidence_retained": [
     {
       "counterevidence_id": "CE1_LYMPHOCYTE_RATIO_CALIBRATED_SURVIVAL",
-      "summary": "Dividing BRCA fibroblast nuclear area by internal slide lymphocyte nuclear area recovers a statistically significant TSS-stratified PFS association (HR=1.2698, p=0.00287; TSS-clustered SE p=0.000178; OS HR=1.2734, p=0.01155).",
+      "summary": "Both an exploratory fibroblast-to-lymphocyte nuclear area ratio (TSS-stratified PFS HR=1.2698, p=0.00287; OS HR=1.2734, p=0.01155) and a jointly adjusted multivariable model (PFS HR=1.4720, p=0.00509; OS HR=1.6752, p=0.00248) retain statistically significant within-site survival associations.",
       "analysis_type": "alternative_specification",
       "execution_mode": "alternative_specification",
       "analysis_function": "audit_cohort_and_brca_survival",
       "metric_key": "c5_tss_strata_fib_lymph_ratio_pfs_hr",
       "observed_value": 1.269797,
-      "how_it_supports_authors_or_temp_criticism": "Demonstrates that a genuine within-hospital biological signal underlies BRCA fibroblast enlargement once slide-level scale confounding is removed via internal calibration."
+      "how_it_supports_authors_or_temp_criticism": "Shows that within-site prognostic associations persist under both exploratory relative-size and jointly adjusted models, tempering conclusions drawn solely from unadjusted continuous fibroblast area."
     },
     {
       "counterevidence_id": "CE2_BRCA_WGD_TSS_GROUPED_CV",
-      "summary": "BRCA WGD prediction remains virtually unchanged under hospital-site-grouped 5-fold CV (AUROC=0.7897 vs standard 0.7860) and pure Morph14 (0.7821 vs Stain16 0.5767).",
+      "summary": "BRCA WGD prediction remains stable under TSS-grouped 5-fold CV (AUROC=0.7897 vs standard 0.7860) and pure Morph14 size/shape features (0.7821 vs Stain16 0.5767).",
       "analysis_type": "alternative_specification",
       "execution_mode": "alternative_specification",
       "analysis_function": "audit_wgd_and_pam50",
       "metric_key": "c3_brca_wgd_tss_auc",
       "observed_value": 0.789738,
-      "how_it_supports_authors_or_temp_criticism": "Confirms that BRCA WGD prediction is driven by true nuclear morphometry and generalizes cleanly across TCGA contributing hospitals."
+      "how_it_supports_authors_or_temp_criticism": "Confirms that BRCA WGD discrimination is retained by size/shape features and generalizes cleanly across TCGA contributing sites."
+    },
+    {
+      "counterevidence_id": "CE3_TSS_MEDIAN_SPLIT_PFS",
+      "summary": "Under TSS stratification across 33 contributing sites, the published binary median-split BRCA PFS association attenuates from HR=1.8106 to 1.4872 (95% CI 1.0368-2.1333) but remains nominally statistically significant (p=0.0311).",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_cohort_and_brca_survival",
+      "metric_key": "c5_tss_strata_median_split_pfs_hr",
+      "observed_value": 1.48722,
+      "how_it_supports_authors_or_temp_criticism": "Directly demonstrates that the authors' published binary median-split PFS association does not disappear under tissue-source-site stratification."
     }
   ],
   "allowed_metric_keys": [
     "brca_os_events",
     "brca_pfs_events",
+    "brca_survival_n_tss",
+    "brca_survival_n_tss_os_events",
+    "brca_survival_n_tss_pfs_events",
     "c1_bl_cancer_mean7_auc",
     "c1_bl_cancer_morph14_auc",
     "c1_bl_fib_mean7_auc",
     "c1_bp_fib_morph14_auc",
     "c1_bp_lymph_drop",
+    "c1_bp_lymph_matched_drop",
     "c1_bp_lymph_mean7_auc",
+    "c1_bp_lymph_mean7_matched_auc",
     "c1_bp_lymph_morph14_auc",
+    "c1_bp_lymph_morph14_no_std_sol_matched_auc",
+    "c1_bp_lymph_no_std_sol_matched_drop",
     "c1_bp_lymph_std_solidity_auc",
     "c1_lymph_median_solidity_brca",
     "c1_lymph_median_solidity_luad",
@@ -695,13 +714,16 @@
     "c1_n_bp_matched",
     "c2_brca_hrd_pam50_adj_p",
     "c2_brca_hrd_pam50_adj_r",
+    "c2_brca_pam50_adj_df",
     "c2_luad_aneu_meanadj_p",
     "c2_luad_aneu_meanadj_r",
     "c2_luad_hrd_meanadj_p",
     "c2_luad_hrd_meanadj_r",
+    "c2_luad_meanadj_df",
     "c2_n_brca_pam50",
     "c2_n_luad",
     "c2_n_pancancer",
+    "c2_pan_adj_df",
     "c2_pan_aneu_adj_p",
     "c2_pan_aneu_adj_r",
     "c2_pan_aneu_p",
@@ -722,6 +744,9 @@
     "c3_prad_wgd_morph14_auc",
     "c3_prad_wgd_pos",
     "c3_prad_wgd_stain16_auc",
+    "c3_prad_wgd_stain_minus_morph_ci_hi",
+    "c3_prad_wgd_stain_minus_morph_ci_lo",
+    "c3_prad_wgd_stain_minus_morph_oof_diff",
     "c4_n_brca_pam50",
     "c4_pam50_basal_all3_auc",
     "c4_pam50_basal_lymph_shape6_auc",

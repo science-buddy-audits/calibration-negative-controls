@@ -4,21 +4,21 @@
       "layer": 1,
       "section_id": "layer-1",
       "filename": "fig1_brca_survival_batch_calibration.png",
-      "title": "Figure 1 \u00b7 Breast Cancer Fibroblast Nuclear Area Survival Under Hospital-Site Control and Lymphocyte Calibration",
-      "caption": "Multivariable Cox proportional hazards ratios (with 95% confidence intervals) in TCGA breast cancer (N = 869 patients; 161 progression-free survival [PFS] events, 119 overall survival [OS] events). Circles show exact replications of the published unstratified models; red squares show attenuation to non-significance when stratified by TCGA Tissue Source Site (TSS); green diamonds show recovery of a significant TSS-stratified association after calibrating fibroblast area against internal slide lymphocyte nuclear area or adjusting jointly for lymphocyte area, PAM50 subtype, resolution, and stain PCs.",
-      "sha256": "1a82f9dcc9b200dbacdfbb4c088babaf9952d7efdda6686def469a6b983a39ca",
-      "width": 2250,
-      "height": 1230
+      "title": "Figure 1 \u00b7 Breast Cancer Fibroblast Nuclear Area Survival Under Tissue-Source-Site Stratification and Exploratory Ratio Adjustment",
+      "caption": "Multivariable Cox proportional hazards ratios (with 95% confidence intervals) in TCGA breast cancer (N = 869 patients across 33 tissue-source sites; 161 progression-free survival [PFS] events across 20 sites, 119 overall survival [OS] events across 18 sites). Top two rows (above divider) report binary median-split HRs (above vs. below median fibroblast nuclear area); bottom four rows report continuous HRs per 1 robust-z unit (IQR-scaled). Binary and continuous HRs are on different scales and should only be compared within scale. Under TSS stratification, median-split PFS remains nominally significant (HR 1.49, p = 0.031) while continuous PFS (HR 1.09, p = 0.326) and both OS models are non-significant; both an exploratory fibroblast-to-lymphocyte nuclear area ratio and a jointly adjusted multivariable model retain significant TSS-stratified associations.",
+      "sha256": "1f82e8d739b042d583c9d805ca8ca75e780b7409d2d85450770010fb34588df3",
+      "width": 2280,
+      "height": 1335
     },
     {
       "layer": 2,
       "section_id": "layer-2",
       "filename": "fig2_ablations_and_confounding.png",
-      "title": "Figure 2 \u00b7 Feature-Tail, Stain, and Mean-Area Sensitivity Ablations Across Cancer Cohorts",
-      "caption": "Panel A: Cross-validated AUROC (0 to 1 scale; dashed line = 0.50 chance; hatched bars = ablated sensitivity tests; dotted bar = stain-only features) comparing inter-cancer BRCA vs. PRAD lymphocyte classification with vs. without STD tail features (N = 1,272 MPP-matched / N = 1,278 full), BRCA WGD (N = 770, 335 WGD+), and PRAD WGD (N = 366, 29 WGD+, 5x5 repeated CV). Panel B: Spearman and partial Spearman correlations between cancer nuclear area STD and genomic instability scores (aneuploidy solid, HRD hatched), showing attenuation to non-significance (ns, p >= 0.05) in LUAD once mean cancer nuclear area is controlled.",
-      "sha256": "5ce8f4098c27faf08181ffb261466f58aec3c71f3a93f5b71d6a9e96a7804211",
-      "width": 2250,
-      "height": 1260
+      "title": "Figure 2 \u00b7 Matched-Sample Feature-Family Ablations and Genomic Instability Partial Correlations",
+      "caption": "Panel A: Cross-validated AUROC (0 to 1 scale; dashed line = 0.50 chance; hatched bars = sensitivity ablations; dotted bar = color/intensity features). Inter-cancer BRCA vs. PRAD lymphocyte ablations evaluate identical MPP-matched slides (0.245\u20130.255 MPP, N = 1,272) and identical 5-fold CV splits: Morph14 (0.973), Morph14 excluding STD_SOLIDITY alone (0.941), and MEAN7 excluding all 7 dispersion features (0.713). BRCA WGD (N = 770, 335 WGD+) remains strong with pure size/shape features (0.782 vs. All30 0.786), whereas separately trained PRAD WGD models (N = 366, 29 WGD+, 5x5 repeated CV) achieve 0.683 with Stain16 color/intensity features versus 0.567 with Morph14 size/shape features. Panel B: Pooled Spearman and covariate-adjusted partial Spearman correlations (effective-rank df t-test) between cancer nuclear area STD and aneuploidy (solid) or HRD (hatched); ns denotes p >= 0.05.",
+      "sha256": "74f3fb2654d8ad4ea6588c1c97f684f493700d3aa4308fc1b19dae4fd0e0d69a",
+      "width": 2280,
+      "height": 1335
     }
   ]
 }

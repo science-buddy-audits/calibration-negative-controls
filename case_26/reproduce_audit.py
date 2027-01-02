@@ -162,15 +162,26 @@ def _fit_cox(
     raise last_err
 
 
-def _partial_spearman(df: pd.DataFrame, xcol: str, ycol: str, cov_df: pd.DataFrame) -> tuple[float, float, int]:
+def _partial_spearman(df: pd.DataFrame, xcol: str, ycol: str, cov_df: pd.DataFrame) -> tuple[float, float, int, int]:
+    """Partial Spearman correlation via OLS residualization of ranked endpoints on covariates.
+
+    Endpoints (xcol, ycol) are rank-transformed; adjustment covariates (continuous covariates and
+    indicator columns) enter on their original scale. Two-sided Student's t p-value accounts for the
+    effective rank of the covariate design matrix (handling collinear cohort/TSS indicators):
+    df_eff = n - matrix_rank([1, Z]) - 1.
+    """
     tmp = pd.concat([df[[xcol, ycol]].reset_index(drop=True), cov_df.reset_index(drop=True)], axis=1).dropna()
     xr = stats.rankdata(tmp[xcol].values)
     yr = stats.rankdata(tmp[ycol].values)
     cmat = np.column_stack([np.ones(len(tmp)), tmp.iloc[:, 2:].values.astype(float)])
     rx = xr - cmat @ np.linalg.lstsq(cmat, xr, rcond=None)[0]
     ry = yr - cmat @ np.linalg.lstsq(cmat, yr, rcond=None)[0]
-    r, p = stats.pearsonr(rx, ry)
-    return float(r), float(p), int(len(tmp))
+    r = float(np.corrcoef(rx, ry)[0, 1])
+    eff_rank = int(np.linalg.matrix_rank(cmat))
+    df_eff = max(int(len(tmp) - eff_rank - 1), 1)
+    t_stat = r * np.sqrt(df_eff / max(1.0 - r * r, 1e-15))
+    p = float(2.0 * stats.t.sf(abs(t_stat), df=df_eff))
+    return r, p, int(len(tmp)), df_eff
 
 
 def _rf_cv_auc(X: pd.DataFrame, y: np.ndarray, groups: np.ndarray | None = None, seeds: tuple[int, ...] = (42,)) -> float:
@@ -192,6 +203,42 @@ def _rf_cv_auc(X: pd.DataFrame, y: np.ndarray, groups: np.ndarray | None = None,
             fold_scores.append(roc_auc_score(yv[te], rf.predict_proba(xv[te])[:, 1]))
         seed_means.append(float(np.mean(fold_scores)))
     return float(np.mean(seed_means))
+
+
+def _rf_oof_mean_probs(X: pd.DataFrame, y: np.ndarray, seeds: tuple[int, ...] = (0, 1, 2, 3, 4)) -> np.ndarray:
+    """Return patient-level mean out-of-fold probabilities across repeated 5-fold CV."""
+    xv = np.asarray(X, dtype=float)
+    yv = np.asarray(y, dtype=int)
+    oof_sum = np.zeros(len(yv), dtype=float)
+    for sd in seeds:
+        preds = np.zeros(len(yv), dtype=float)
+        for tr, te in StratifiedKFold(n_splits=5, shuffle=True, random_state=sd).split(xv, yv):
+            rf = RandomForestClassifier(n_estimators=100, class_weight="balanced", random_state=42, n_jobs=-1)
+            rf.fit(xv[tr], yv[tr])
+            preds[te] = rf.predict_proba(xv[te])[:, 1]
+        oof_sum += preds
+    return oof_sum / float(len(seeds))
+
+
+def _paired_auc_diff_bootstrap(
+    y: np.ndarray,
+    p_a: np.ndarray,
+    p_b: np.ndarray,
+    n_boot: int = 2000,
+    seed: int = 42,
+) -> tuple[float, float, float]:
+    """Stratified patient-level bootstrap 95% CI for AUROC(p_a) - AUROC(p_b)."""
+    yv = np.asarray(y, dtype=int)
+    pos_idx = np.where(yv == 1)[0]
+    neg_idx = np.where(yv == 0)[0]
+    obs_diff = float(roc_auc_score(yv, p_a) - roc_auc_score(yv, p_b))
+    rng = np.random.default_rng(seed)
+    diffs = np.empty(n_boot, dtype=float)
+    for i in range(n_boot):
+        idx = np.concatenate([rng.choice(pos_idx, len(pos_idx), replace=True), rng.choice(neg_idx, len(neg_idx), replace=True)])
+        diffs[i] = roc_auc_score(yv[idx], p_a[idx]) - roc_auc_score(yv[idx], p_b[idx])
+    lo, hi = np.percentile(diffs, [2.5, 97.5])
+    return obs_diff, float(lo), float(hi)
 
 
 def audit_cohort_and_brca_survival(
@@ -266,6 +313,9 @@ def audit_cohort_and_brca_survival(
         "table1_overlap_prad": int(len(ov_tab1["prad"])),
         "cross_cohort_shared_tss": int(shared_tss),
         "n_brca_survival": int(len(surv)),
+        "brca_survival_n_tss": int(surv["tss"].nunique()),
+        "brca_survival_n_tss_pfs_events": int((surv.groupby("tss")["pfs"].sum() > 0).sum()),
+        "brca_survival_n_tss_os_events": int((surv.groupby("tss")["os"].sum() > 0).sum()),
         "brca_pfs_events": int(surv["pfs"].sum()),
         "brca_os_events": int(surv["os"].sum()),
         "r_fib_lymph_area": round(r_fib_lym, 4),
@@ -330,6 +380,8 @@ def audit_intercancer_classification(
         return _rf_cv_auc(xmat, yvec), len(yvec), xmat, yvec
 
     bp_lym_m14, n_bp_matched, x_bp, y_bp = _pair_auc(matched["brca"], "brca", matched["prad"], "prad", "lymphocyte", ["MEAN", "STD"])
+    bp_lym_m14_no_std_sol = _rf_cv_auc(x_bp.drop(columns=["STD_SOLIDITY"]), y_bp)
+    bp_lym_mean7_matched, _, _, _ = _pair_auc(matched["brca"], "brca", matched["prad"], "prad", "lymphocyte", ["MEAN"])
     bp_lym_std_sol_auc = float(max(roc_auc_score(y_bp, x_bp["STD_SOLIDITY"]), 1.0 - roc_auc_score(y_bp, x_bp["STD_SOLIDITY"])))
     bp_fib_m14, _, _, _ = _pair_auc(matched["brca"], "brca", matched["prad"], "prad", "fibroblast", ["MEAN", "STD"])
     brca_nn = cohorts["brca"].dropna(subset=["MEAN[FIBROBLAST_NUCLEUS_AREA]_H & E"])
@@ -342,6 +394,10 @@ def audit_intercancer_classification(
 
     return {
         "c1_bp_lymph_morph14_auc": round(bp_lym_m14, 6),
+        "c1_bp_lymph_morph14_no_std_sol_matched_auc": round(bp_lym_m14_no_std_sol, 6),
+        "c1_bp_lymph_mean7_matched_auc": round(bp_lym_mean7_matched, 6),
+        "c1_bp_lymph_matched_drop": round(bp_lym_m14 - bp_lym_mean7_matched, 6),
+        "c1_bp_lymph_no_std_sol_matched_drop": round(bp_lym_m14 - bp_lym_m14_no_std_sol, 6),
         "c1_bp_lymph_std_solidity_auc": round(bp_lym_std_sol_auc, 6),
         "c1_bp_fib_morph14_auc": round(bp_fib_m14, 6),
         "c1_bp_lymph_mean7_auc": round(bp_lym_mean7, 6),
@@ -391,13 +447,13 @@ def audit_genomic_instability(
         [pd.get_dummies(pdf["c"], drop_first=True, dtype=float), pd.get_dummies(pdf["tss"], drop_first=True, dtype=float), pdf[["c_mean", "l_mean"]]],
         axis=1,
     )
-    pan_aneu_pr, pan_aneu_pp, n_pan = _partial_spearman(pdf, "c_std", "aneu", cov_pan)
-    pan_hrd_pr, pan_hrd_pp, _ = _partial_spearman(pdf, "c_std", "hrd", cov_pan)
+    pan_aneu_pr, pan_aneu_pp, n_pan, df_pan = _partial_spearman(pdf, "c_std", "aneu", cov_pan)
+    pan_hrd_pr, pan_hrd_pp, _, _ = _partial_spearman(pdf, "c_std", "hrd", cov_pan)
     luad_df = pan_parts[1]
-    luad_aneu_pr, luad_aneu_pp, n_luad_c2 = _partial_spearman(luad_df, "c_std", "aneu", luad_df[["c_mean"]])
-    luad_hrd_pr, luad_hrd_pp, _ = _partial_spearman(luad_df, "c_std", "hrd", luad_df[["c_mean"]])
+    luad_aneu_pr, luad_aneu_pp, n_luad_c2, df_luad = _partial_spearman(luad_df, "c_std", "aneu", luad_df[["c_mean"]])
+    luad_hrd_pr, luad_hrd_pp, _, _ = _partial_spearman(luad_df, "c_std", "hrd", luad_df[["c_mean"]])
     brca_pam_df = cohorts["brca"][["STD[CANCER_NUCLEUS_AREA]_H & E", "hrd_score", "subtype"]].dropna()
-    brca_hrd_pam_r, brca_hrd_pam_p, n_brca_pam = _partial_spearman(
+    brca_hrd_pam_r, brca_hrd_pam_p, n_brca_pam, df_brca_pam = _partial_spearman(
         brca_pam_df,
         "STD[CANCER_NUCLEUS_AREA]_H & E",
         "hrd_score",
@@ -405,6 +461,7 @@ def audit_genomic_instability(
     )
     return {
         "c2_n_pancancer": int(n_pan),
+        "c2_pan_adj_df": int(df_pan),
         "c2_pan_aneu_r": round(float(pan_aneu_r), 6),
         "c2_pan_aneu_p": float(pan_aneu_p),
         "c2_pan_hrd_r": round(float(pan_hrd_r), 6),
@@ -414,11 +471,13 @@ def audit_genomic_instability(
         "c2_pan_hrd_adj_r": round(pan_hrd_pr, 6),
         "c2_pan_hrd_adj_p": float(pan_hrd_pp),
         "c2_n_luad": int(n_luad_c2),
+        "c2_luad_meanadj_df": int(df_luad),
         "c2_luad_aneu_meanadj_r": round(luad_aneu_pr, 6),
         "c2_luad_aneu_meanadj_p": float(luad_aneu_pp),
         "c2_luad_hrd_meanadj_r": round(luad_hrd_pr, 6),
         "c2_luad_hrd_meanadj_p": float(luad_hrd_pp),
         "c2_n_brca_pam50": int(n_brca_pam),
+        "c2_brca_pam50_adj_df": int(df_brca_pam),
         "c2_brca_hrd_pam50_adj_r": round(brca_hrd_pam_r, 6),
         "c2_brca_hrd_pam50_adj_p": float(brca_hrd_pam_p),
     }
@@ -440,10 +499,17 @@ def audit_wgd_and_pam50(
 
     pw = cohorts["prad"].dropna(subset=["genome_doublings", "MEAN[CANCER_NUCLEUS_AREA]_H & E", "MEAN[LYMPHOCYTE_NUCLEUS_AREA]_H & E"])
     y_pw = (pw["genome_doublings"] > 0).astype(int).values
-    prad_wgd_all = _rf_cv_auc(_get_feats(pw, "prad", "cancer", ["MEAN", "STD"], ALL15), y_pw, seeds=(0, 1, 2, 3, 4))
-    prad_wgd_m14 = _rf_cv_auc(_get_feats(pw, "prad", "cancer", ["MEAN", "STD"], MORPH), y_pw, seeds=(0, 1, 2, 3, 4))
-    prad_wgd_s16 = _rf_cv_auc(_get_feats(pw, "prad", "cancer", ["MEAN", "STD"], STAIN), y_pw, seeds=(0, 1, 2, 3, 4))
-    prad_lym_s16 = _rf_cv_auc(_get_feats(pw, "prad", "lymphocyte", ["MEAN", "STD"], STAIN), y_pw, seeds=(0, 1, 2, 3, 4))
+    x_pw_all = _get_feats(pw, "prad", "cancer", ["MEAN", "STD"], ALL15)
+    x_pw_m14 = _get_feats(pw, "prad", "cancer", ["MEAN", "STD"], MORPH)
+    x_pw_s16 = _get_feats(pw, "prad", "cancer", ["MEAN", "STD"], STAIN)
+    x_pw_lym_s16 = _get_feats(pw, "prad", "lymphocyte", ["MEAN", "STD"], STAIN)
+    prad_wgd_all = _rf_cv_auc(x_pw_all, y_pw, seeds=(0, 1, 2, 3, 4))
+    prad_wgd_m14 = _rf_cv_auc(x_pw_m14, y_pw, seeds=(0, 1, 2, 3, 4))
+    prad_wgd_s16 = _rf_cv_auc(x_pw_s16, y_pw, seeds=(0, 1, 2, 3, 4))
+    prad_lym_s16 = _rf_cv_auc(x_pw_lym_s16, y_pw, seeds=(0, 1, 2, 3, 4))
+    oof_s16 = _rf_oof_mean_probs(x_pw_s16, y_pw, seeds=(0, 1, 2, 3, 4))
+    oof_m14 = _rf_oof_mean_probs(x_pw_m14, y_pw, seeds=(0, 1, 2, 3, 4))
+    prad_diff_obs, prad_diff_lo, prad_diff_hi = _paired_auc_diff_bootstrap(y_pw, oof_s16, oof_m14, n_boot=2000, seed=42)
 
     bp = cohorts["brca"].dropna(
         subset=["subtype", "MEAN[CANCER_NUCLEUS_AREA]_H & E", "MEAN[FIBROBLAST_NUCLEUS_AREA]_H & E", "MEAN[LYMPHOCYTE_NUCLEUS_AREA]_H & E"]
@@ -472,6 +538,9 @@ def audit_wgd_and_pam50(
         "c3_prad_wgd_morph14_auc": round(prad_wgd_m14, 6),
         "c3_prad_wgd_stain16_auc": round(prad_wgd_s16, 6),
         "c3_prad_wgd_lymph_stain16_auc": round(prad_lym_s16, 6),
+        "c3_prad_wgd_stain_minus_morph_oof_diff": round(prad_diff_obs, 6),
+        "c3_prad_wgd_stain_minus_morph_ci_lo": round(prad_diff_lo, 6),
+        "c3_prad_wgd_stain_minus_morph_ci_hi": round(prad_diff_hi, 6),
         "c4_n_brca_pam50": int(len(bp)),
         "c4_pam50_basal_all3_auc": round(pam_basal_auc, 6),
         "c4_pam50_luma_all3_auc": round(pam_luma_auc, 6),
@@ -550,7 +619,7 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
             {
                 "check_id": "S1_BRCA_PFS_TSS_STRATIFICATION",
                 "label": "BRCA continuous fibroblast nuclear area PFS HR: unstratified vs TSS-stratified",
-                "assumption_changed": "Stratify Cox baseline hazard by TCGA Tissue Source Site (TSS)",
+                "assumption_changed": "Stratify Cox baseline hazard by TCGA Tissue Source Site (TSS) using continuous robust-z fibroblast nuclear area",
                 "baseline_value": c5["c5_author_cont_rz_pfs_hr"],
                 "perturbed_value": c5["c5_tss_strata_cont_rz_pfs_hr"],
                 "delta": round(c5["c5_tss_strata_cont_rz_pfs_hr"] - c5["c5_author_cont_rz_pfs_hr"], 6),
@@ -560,12 +629,27 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
                 "p_value_metric_key": "c5_tss_strata_cont_rz_pfs_p",
                 "n_evaluated": c5["n_brca_survival"],
                 "direction_preserved": True,
-                "note": "Continuous uncalibrated fibroblast area attenuates from HR=1.250 (p=0.0026) to HR=1.091 (p=0.326) under TSS stratification.",
+                "note": "Continuous robust-z fibroblast nuclear area attenuates from HR=1.250 (p=0.0026) to HR=1.091 (p=0.326) under TSS stratification.",
+            },
+            {
+                "check_id": "S1B_BRCA_PFS_MEDIAN_SPLIT_TSS",
+                "label": "BRCA median-split fibroblast nuclear area PFS HR: unstratified vs TSS-stratified",
+                "assumption_changed": "Stratify Cox baseline hazard by TCGA Tissue Source Site (TSS) using the published binary median split",
+                "baseline_value": c5["c5_author_median_split_pfs_hr"],
+                "perturbed_value": c5["c5_tss_strata_median_split_pfs_hr"],
+                "delta": round(c5["c5_tss_strata_median_split_pfs_hr"] - c5["c5_author_median_split_pfs_hr"], 6),
+                "baseline_metric_key": "c5_author_median_split_pfs_hr",
+                "perturbed_metric_key": "c5_tss_strata_median_split_pfs_hr",
+                "p_value": c5["c5_tss_strata_median_split_pfs_p"],
+                "p_value_metric_key": "c5_tss_strata_median_split_pfs_p",
+                "n_evaluated": c5["n_brca_survival"],
+                "direction_preserved": True,
+                "note": "Under TSS stratification, the published binary median-split PFS HR attenuates from 1.811 to 1.487 (95% CI 1.037-2.133) but remains nominally significant (p=0.0311).",
             },
             {
                 "check_id": "S2_BRCA_PFS_LYMPH_RATIO_RECOVERY",
-                "label": "BRCA TSS-stratified PFS HR: uncalibrated fibroblast area vs fibroblast/lymphocyte ratio",
-                "assumption_changed": "Normalize fibroblast nuclear area by internal slide lymphocyte nuclear area",
+                "label": "BRCA TSS-stratified PFS HR: continuous fibroblast area vs exploratory fibroblast/lymphocyte ratio",
+                "assumption_changed": "Replace absolute fibroblast nuclear area with exploratory fibroblast-to-lymphocyte nuclear area ratio within TSS strata",
                 "baseline_value": c5["c5_tss_strata_cont_rz_pfs_hr"],
                 "perturbed_value": c5["c5_tss_strata_fib_lymph_ratio_pfs_hr"],
                 "delta": round(c5["c5_tss_strata_fib_lymph_ratio_pfs_hr"] - c5["c5_tss_strata_cont_rz_pfs_hr"], 6),
@@ -575,26 +659,40 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
                 "p_value_metric_key": "c5_tss_strata_fib_lymph_ratio_pfs_p",
                 "n_evaluated": c5["n_brca_survival"],
                 "direction_preserved": True,
-                "note": "Same-slide lymphocyte ratio calibration restores a significant TSS-stratified PFS signal (HR=1.270, p=0.00287).",
+                "note": "Exploratory fibroblast-to-lymphocyte nuclear area ratio retains a TSS-stratified PFS association (HR=1.270, p=0.00287); jointly adjusting for lymphocyte area, PAM50 subtype, MPP, and stain PCs also retains PFS HR=1.472 (p=0.00509).",
             },
             {
                 "check_id": "S3_BP_LYMPH_STD_TAIL_ABLATION",
-                "label": "BRCA vs PRAD lymphocyte AUROC: Morph14 (MEAN+STD) vs MEAN7 (no STD tail features)",
-                "assumption_changed": "Drop STD morphometric tail features (including STD_SOLIDITY) leaving only MEAN7 features",
+                "label": "Matched-sample BRCA vs PRAD lymphocyte AUROC: Morph14 (MEAN+STD) vs MEAN7 (N=1,272)",
+                "assumption_changed": "Drop all 7 STD dispersion features on identical MPP-matched slides (0.245 <= mpp <= 0.255, N=1,272) and identical CV folds",
                 "baseline_value": c1["c1_bp_lymph_morph14_auc"],
-                "perturbed_value": c1["c1_bp_lymph_mean7_auc"],
-                "delta": round(c1["c1_bp_lymph_mean7_auc"] - c1["c1_bp_lymph_morph14_auc"], 6),
+                "perturbed_value": c1["c1_bp_lymph_mean7_matched_auc"],
+                "delta": round(c1["c1_bp_lymph_mean7_matched_auc"] - c1["c1_bp_lymph_morph14_auc"], 6),
                 "baseline_metric_key": "c1_bp_lymph_morph14_auc",
-                "perturbed_metric_key": "c1_bp_lymph_mean7_auc",
+                "perturbed_metric_key": "c1_bp_lymph_mean7_matched_auc",
                 "p_value": None,
-                "n_evaluated": c1["c1_n_bp_all"],
+                "n_evaluated": c1["c1_n_bp_matched"],
                 "direction_preserved": True,
-                "note": "Removing STD tail features drops BRCA-PRAD lymphocyte AUROC sharply from 0.973 to 0.711.",
+                "note": "On identical MPP-matched slides (N=1,272), removing all 7 STD dispersion features reduces BRCA-PRAD lymphocyte AUROC from 0.973 to 0.713 (-0.260).",
+            },
+            {
+                "check_id": "S3B_BP_LYMPH_NO_STD_SOLIDITY",
+                "label": "Matched-sample BRCA vs PRAD lymphocyte AUROC: Morph14 vs Morph14 excluding STD_SOLIDITY alone (N=1,272)",
+                "assumption_changed": "Drop only STD_SOLIDITY from Morph14 on identical MPP-matched slides (N=1,272) and identical CV folds",
+                "baseline_value": c1["c1_bp_lymph_morph14_auc"],
+                "perturbed_value": c1["c1_bp_lymph_morph14_no_std_sol_matched_auc"],
+                "delta": round(c1["c1_bp_lymph_morph14_no_std_sol_matched_auc"] - c1["c1_bp_lymph_morph14_auc"], 6),
+                "baseline_metric_key": "c1_bp_lymph_morph14_auc",
+                "perturbed_metric_key": "c1_bp_lymph_morph14_no_std_sol_matched_auc",
+                "p_value": None,
+                "n_evaluated": c1["c1_n_bp_matched"],
+                "direction_preserved": True,
+                "note": "Removing STD_SOLIDITY alone reduces matched BRCA-PRAD lymphocyte AUROC modestly from 0.973 to 0.941 (-0.032), showing substantial remaining discrimination from other dispersion features.",
             },
             {
                 "check_id": "S4_PANCANCER_ANEUPLOIDY_FULL_ADJ",
                 "label": "Pan-cancer cancer area STD vs aneuploidy Spearman r: pooled vs full covariate adjustment",
-                "assumption_changed": "Control for cancer type, TSS, mean cancer nuclear area, and mean lymphocyte nuclear area",
+                "assumption_changed": "Control for cancer type, TSS, mean cancer nuclear area, and mean lymphocyte nuclear area (effective-rank df t-test)",
                 "baseline_value": c2["c2_pan_aneu_r"],
                 "perturbed_value": c2["c2_pan_aneu_adj_r"],
                 "delta": round(c2["c2_pan_aneu_adj_r"] - c2["c2_pan_aneu_r"], 6),
@@ -604,12 +702,12 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
                 "p_value_metric_key": "c2_pan_aneu_adj_p",
                 "n_evaluated": c2["c2_n_pancancer"],
                 "direction_preserved": True,
-                "note": "Pan-cancer correlation attenuates from 0.462 to 0.154 but remains significant (p=1.24e-9); LUAD mean-area adjusted r drops to 0.031 (p=0.542).",
+                "note": "Pan-cancer correlation attenuates from 0.462 to 0.154 but remains significant (effective-rank df t-test); LUAD mean-area adjusted r attenuates to 0.031 (not statistically significant).",
             },
             {
                 "check_id": "S5_PRAD_WGD_STAIN_VS_MORPH",
-                "label": "PRAD WGD 5x5 CV AUROC: Stain16 color features vs Morph14 pure shape/size features",
-                "assumption_changed": "Restrict PRAD WGD classifier to pure nuclear morphometry (Morph14) without slide stain/color features",
+                "label": "PRAD WGD 5x5 CV AUROC: Stain16 color/intensity features vs Morph14 size/shape features",
+                "assumption_changed": "Train separate PRAD WGD classifier on size/shape features (Morph14) vs color/intensity features (Stain16) in N=366 (29 WGD+)",
                 "baseline_value": c34["c3_prad_wgd_stain16_auc"],
                 "perturbed_value": c34["c3_prad_wgd_morph14_auc"],
                 "delta": round(c34["c3_prad_wgd_morph14_auc"] - c34["c3_prad_wgd_stain16_auc"], 6),
@@ -618,7 +716,7 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
                 "p_value": None,
                 "n_evaluated": c34["c3_n_prad_wgd"],
                 "direction_preserved": True,
-                "note": "PRAD WGD discrimination relies on stain/color features (0.683) rather than pure morphometry (0.567).",
+                "note": "Separately trained PRAD WGD models achieve AUROC 0.683 with Stain16 color/intensity features vs 0.567 with Morph14 size/shape features (N=366, 29 WGD+).",
             },
         ],
         "paired_trials": {},
