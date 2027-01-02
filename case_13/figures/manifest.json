@@ -15,7 +15,7 @@
     "title": "Figure 2 \u00b7 Empirical SE Ratios Across 5 Diffusion Metrics & Centroid Displacement Sensitivity",
     "caption": "Left: Across all 5 diffusion metrics (FA, NDI, ODI, MD, ISOVF), high within-scan lag-1 residual autocorrelation (r = 0.93\u20130.97) coincides with empirically observed participant-level paired-test SEs that are 3.05x\u20134.10x larger than the random-intercept LMM SEs. Right: Euclidean centroid shift in supplied CSV coordinate units strongly correlates with participant distal FA change (r = +0.903), with three subjects (R013, R017, R023) exceeding 10 coordinate units.",
     "func": "plot_layer2_pseudoreplication_and_displacement",
-    "sha256": "f282af0c9e1ef85027417f00a15b571fe9107783cee06192edea2dacc340f50b",
+    "sha256": "3dd05c45666d967f5e7c0b9bf5bf4dff9e56bcf6b63736fb72e0e6b3de607924",
     "width": 2284,
     "height": 1234
   }

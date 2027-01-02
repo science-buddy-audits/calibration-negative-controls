@@ -881,7 +881,7 @@
       "expected_claim_bindings": {},
       "expected_figure_hashes": {
         "fig1_layer1_plain_english.png": "b296f28127180c33e0e9148113b61a53cb9ad62cca000654827beb99683f496f",
-        "fig2_layer2_pseudoreplication_and_displacement.png": "f282af0c9e1ef85027417f00a15b571fe9107783cee06192edea2dacc340f50b"
+        "fig2_layer2_pseudoreplication_and_displacement.png": "3dd05c45666d967f5e7c0b9bf5bf4dff9e56bcf6b63736fb72e0e6b3de607924"
       },
       "expected_figures": [
         "fig1_layer1_plain_english.png",

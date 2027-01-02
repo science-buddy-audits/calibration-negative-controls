@@ -92,7 +92,7 @@ MAX_ALLOWED_CROSS_TOL = 1e-3
 ALLOWED_ROOT_FILENAMES = {
     "README.md", "METHODOLOGY.md", "PREREGISTRATION.md", "REVISION_HISTORY.md",
     "CONSISTENCY.md", "consistency_audit.json",
-    "LICENSE", ".gitignore", ".python-version", "pyproject.toml", "uv.lock",
+    "LICENSE", ".gitignore", ".nojekyll", ".python-version", "pyproject.toml", "uv.lock",
     "download_data.py", "data_manifest.json", "publication_inventory.json",
     "verify_publication.py",
 }

@@ -144,9 +144,14 @@ def plot_layer2_pseudoreplication_and_displacement(metrics: dict[str, Any]) -> p
     ax2.scatter(dx[~hi_mask], dy[~hi_mask], color="#0f766e", marker="o", s=46, label="Shift < 10 units (n=13)", zorder=3)
     ax2.scatter(dx[hi_mask], dy[hi_mask], color="#d97706", marker="D", edgecolor="#7c2d12", s=64, label="Shift >= 10 units (n=3)", zorder=4)
 
-    slope, intercept = np.polyfit(dx, dy, 1)
-    xs = np.linspace(0, max(dx) * 1.05, 100)
-    ax2.plot(xs, slope * xs + intercept, color="#475569", linestyle="--", linewidth=1.1, zorder=2)
+    xm = float(np.mean(dx))
+    ym = float(np.mean(dy))
+    slope = round(float(np.sum((dx - xm) * (dy - ym)) / np.sum((dx - xm) ** 2)), 8)
+    intercept = round(ym - slope * xm, 8)
+    x_max = round(float(np.max(dx) * 1.05), 6)
+    xs = np.array([0.0, x_max], dtype=float)
+    ys = np.array([intercept, round(slope * x_max + intercept, 8)], dtype=float)
+    ax2.plot(xs, ys, color="#475569", linestyle="--", linewidth=1.1, zorder=2)
     ax2.axhline(0.0, color="#94a3b8", linestyle=":", linewidth=0.9)
 
     offsets = {"R013": (-1.5, -0.019), "R017": (-3.6, 0.011), "R023": (0.8, -0.016)}
