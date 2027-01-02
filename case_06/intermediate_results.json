@@ -14,7 +14,7 @@
       "evaluated_n": 18,
       "events": 15,
       "non_events": 3,
-      "note": "18 of 19 paper diseases present in public metadat.csv (Celiac Disease omitted); 15/18 show reduced F after matching."
+      "note": "18 of 19 paper diseases present in public metadat.csv (Celiac Disease omitted); Diabetes Type II, IBD, and ASD use separate eligibility rules while the other 15 use the 4,324-person core pool; 15/18 show smaller Canberra F after matching under each of three methods."
     },
     "t2d_matched_cohort": {
       "eligible_n": 120,
@@ -43,7 +43,12 @@
     "depression_fullcore_marginal": {
       "eligible_n": 2943,
       "evaluated_n": 2943,
-      "note": "Full-core Aitchison CLR marginal PERMANOVA cohort for Depression (N=2,943) without 1:1 downsampling."
+      "note": "Full-core Aitchison CLR marginal PERMANOVA cohort for Depression (N=2,943 with non-missing Depression indicator) without 1:1 downsampling."
+    },
+    "thyroid_fullcore_marginal": {
+      "eligible_n": 4237,
+      "evaluated_n": 4237,
+      "note": "Full-core Aitchison CLR marginal PERMANOVA cohort for Thyroid Disorder (N=4,237 with non-missing Thyroid indicator) without 1:1 downsampling."
     }
   },
   "model_settings_and_seeds": {
@@ -96,7 +101,7 @@
       "p_value_metric_key": "t2d_pm",
       "n_evaluated": 120,
       "direction_preserved": true,
-      "note": "T2D Canberra F drops substantially from 1.7922 to 1.3737 (p=0.006), whereas IBD persists at F=1.7732 (p=0.002)."
+      "note": "T2D Canberra F drops from 1.7922 to 1.3737 (median matched-analysis permutation p=0.006 across 25 draws, not a direct test of the drop), whereas IBD persists at matched F=1.7732 (p=0.002)."
     },
     {
       "check_id": "S4_SUPPTABLE5_ADJ_TO_MATCHED_Q05",
@@ -110,7 +115,7 @@
       "p_value": null,
       "n_evaluated": 709,
       "direction_preserved": true,
-      "note": "Exact recomputation reproduces [5, 2, 0] Q<0.05 ASVs in SuppTable 5; independent draw yields [0, 0, 0]."
+      "note": "Exact recount of published SuppTable 5 reproduces [5, 2, 0] Q<0.05 ASVs; independent single-draw OLS with country indicators (not a mixed-effects replication) yields [0, 0, 0]."
     },
     {
       "check_id": "S5_FULLCORE_AITCHISON_THYROID_VS_DEPRESSION",
@@ -125,7 +130,7 @@
       "p_value_metric_key": "thy_marg_p",
       "n_evaluated": 2943,
       "direction_preserved": true,
-      "note": "Thyroid Disorder attenuates strongly (ratio=0.461, p=0.005) while Depression shows minimal attenuation without downsampling (ratio=0.918, p=0.010)."
+      "note": "Condition-specific full-core denominators: Thyroid Disorder (N=4,237) attenuates strongly (ratio=0.461, p=0.005) while Depression (N=2,943) shows minimal attenuation without downsampling (ratio=0.918, p=0.010)."
     }
   ],
   "paired_trials": {}

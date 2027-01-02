@@ -2,21 +2,21 @@
   {
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
-    "title": "Figure 1 \u00b7 Plain-English Summary: Exchangeable-Null FDR Control vs. Unequal-Dispersion Estimand Sensitivity",
-    "caption": "Under a matched-distribution exchangeable NB null (20 independent families \u00d7 1,000 genes, rank probability 0.500), Wilcoxon controls family empirical FDR at 0.0%. Under an equal-mean unequal-dispersion NB estimand-sensitivity stress test (disp 0.2 vs 2.0, exact tie-adjusted rank probability 0.658), Wilcoxon rejects 73.1% (n=50) to 100.0% (n=200) of genes at BH<0.05 vs. 1.5% for Welch's raw t-test\u2014reflecting stochastic-equality vs. mean-equality estimands rather than exchangeable-null Type I error.",
+    "title": "Figure 1 \u00b7 Matched-Null Discovery Check vs. Unequal-Dispersion Estimand Sensitivity",
+    "caption": "In 20 independent identical-distribution NB families of 1,000 genes at n=50/group (rank probability 0.500), both Wilcoxon and Welch produced 0 discoveries (0/20 families; finite empirical check, not universal FDR proof). In the equal-mean unequal-dispersion stress test (1 family of 1,000 genes per sample size; disp 0.2 vs 2.0; exact tie-adjusted rank probability 0.657953), Wilcoxon rejects 73.1% vs. 1.5% for Welch at n=50/group and 100.0% vs. 0.0% for Welch at n=200/group (BH<0.05), reflecting stochastic-equality vs. mean-equality estimands.",
     "func": "plot_layer1_plain_english",
-    "sha256": "29dea67f7330171fb90b222e7d7a9493eae704b5c6cc05704935b64f7c9e050c",
-    "width": 2736,
-    "height": 1054
+    "sha256": "c61440e820ed81ccdb8d3c6f94866a27cff6d60fb2295fc074a88813c7d9649e",
+    "width": 2327,
+    "height": 1324
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_perm_and_pairing.png",
-    "title": "Figure 2 \u00b7 TCGA Permutation Leakage & Evidence-Based Author-Script Taxonomy",
-    "caption": "Left: Wilcoxon yields 0.00 mean FP on balanced TCGA IQR/random shuffles, but leaks 9.60 mean FP on top-15 extreme-overlap TCGA-LUAD permutations; within-patient paired sign-flips give 2.10 mean FP for a Python MOM NB-Log proxy (distinct from R DESeq2/edgeR). Right: Evidence-based classification of 4 audited script checks distinguishes 1 confirmed TCGA real-data NOISeq -s=l discrepancy (L286 vs. -s=n at L308) from 1 documented methodological choice, 1 sensitivity concern, and 1 unresolved plot-filename provenance inconsistency.",
+    "title": "Figure 2 \u00b7 TCGA Shuffle Discoveries & Evidence-Based Author-Script Taxonomy",
+    "caption": "Left: Mean discoveries (not universal FDR proof): Wilcoxon averaged 0.00 across 15 central and 15 random shuffles per cohort (BH<0.01) and 0.060 across 200 example shuffles (BH<0.05); the 15 extreme-overlap TCGA-LUAD shuffles yielded 14 zeros and one 144 (mean 9.60, median 0; rejections under residual signal, not verified false positives); 10 within-pair sign-flips averaged 2.10 under the approximate Python NB-Log proxy. Right: 4 audited script checks separate 1 confirmed NOISeq -s=l discrepancy (dataProcessing.sh L286 vs. -s=n at L308) from 3 distinct caveats.",
     "func": "plot_layer2_perm_and_pairing",
-    "sha256": "607edcd640a816669d780de14c279bbd3187ec68d6bc2bb5226f35ae6a458662",
-    "width": 2914,
-    "height": 1174
+    "sha256": "444ec5093fcfd054601492a0bc21caec84441a6257def990cf9bfeafe7c57393",
+    "width": 2284,
+    "height": 1234
   }
 ]

@@ -339,6 +339,7 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
         metrics[f"recal_{mslug}_mean_fold"] = round(float(np.mean(folds)), 2)
         metrics[f"recal_{mslug}_min_fold"] = round(float(min(folds)), 2)
         metrics[f"recal_{mslug}_max_fold"] = round(float(max(folds)), 2)
+        metrics[f"recal_{mslug}_flt_mean_fold"] = round(float(np.mean(flt_folds)), 2)
         metrics[f"recal_{mslug}_flt_min_fold"] = round(float(min(flt_folds)), 2)
         metrics[f"recal_{mslug}_flt_max_fold"] = round(float(max(flt_folds)), 2)
         metrics[f"recal_{mslug}_max_loo_cv_pct"] = round(float(max(loo_cvs)), 2)

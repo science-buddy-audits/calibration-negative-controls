@@ -13,8 +13,8 @@
     "final_verdict": "FRAGILE",
     "badge_label": "FRAGILE",
     "mixed_evidence": true,
-    "combination_rule": "Study-level verdict is FRAGILE (not INVALIDATED) because Wilcoxon exchangeable-null FDR control genuinely reproduces on balanced TCGA permutations (0.0 mean FP) and matched-distribution NB null controls (0.0% family empirical FDR across 20 independent families), whereas the broad comparative recommendation is qualified across all three claims (C1: FRAGILE, C2: FRAGILE, C3: FRAGILE) by equal-mean unequal-dispersion estimand sensitivity (rank prob 0.657953), 100% unmodeled TCGA donor pairing across 401 pairs (802 samples), 1 confirmed TCGA real-data NOISeq -s=l dispatch discrepancy plus 1 sensitivity concern and 1 unresolved plot-filename provenance inconsistency, and unstaged GSE91061/GTEx cohorts with Python NB-Log proxy checks rather than R DESeq2/edgeR.",
-    "rationale": "On staged TCGA-LIHC (N=100) and TCGA-LUAD (N=114), Wilcoxon rank-sum yields 0.0 mean FP under balanced IQR and random permutations at BH < 0.01 (and 0.060 on the 100-gene example matrix across 200 permutations at BH < 0.05), and on a matched-distribution exchangeable NB(mu=100, size=1.0) null control across 20 independent families x 1,000 genes (n=50/group) it yields 0.0% per-gene rejection and 0.0% family-level empirical FDR (0/20 families). However, static inspection of xihuimeijing/DEGs_Analysis_FDR identifies 1 confirmed implementation discrepancy (dataProcessing.sh L286 passes -s=l instead of -s=n for TCGA real-data NOISeq, whereas L308 uses -s=n for permutations), alongside 1 documented methodological choice (DESeq2 without filterByExpr, matching Methods), 1 sensitivity concern (edgeR without robust=TRUE), and 1 unresolved provenance inconsistency (1st-3rd vs 1000Perm plot filenames). In addition, all 6 staged TCGA cohorts (802 samples = 401 tumor + 401 matched normal from 401 exact donor pairs, explicitly noted as paired normal tissues in Methods) are analyzed unpaired, extreme-overlap LUAD permutations leak 9.6 mean FP into Wilcoxon, and under an equal-mean unequal-dispersion NB estimand-sensitivity stress test (mu=100, size=5.0 vs 0.5, exact tie-adjusted rank prob 0.657953) Wilcoxon rejects 73.1% (n=50) and 100.0% (n=200) vs 1.5% and 0.0% for Welch raw t-test (with GSE91061/GTEx unstaged locally and R DESeq2/edgeR not re-executed)."
+    "combination_rule": "Study-level verdict is FRAGILE (not INVALIDATED) because Wilcoxon yielded 0 discoveries across 20 independent matched-distribution NB families (1,000 genes each, n=50/group) and 0.0 mean discoveries across balanced TCGA shuffles (empirical finite-run observations rather than universal FDR proof), whereas the broad comparative recommendation is qualified across all three claims (C1: FRAGILE, C2: FRAGILE, C3: FRAGILE) by equal-mean unequal-dispersion estimand sensitivity (1 stress family of 1,000 genes/size, tie-adjusted rank prob 0.657953), 100% unmodeled TCGA donor pairing across 401 pairs (802 samples), 1 confirmed TCGA real-data NOISeq -s=l dispatch discrepancy (dataProcessing.sh L286 vs L308 -s=n) distinct from 3 caveats, and unstaged GSE91061/GTEx cohorts with an approximate Python NB-Log count proxy rather than R DESeq2/edgeR.",
+    "rationale": "On staged TCGA-LIHC (N=100) and TCGA-LUAD (N=114), Wilcoxon rank-sum averaged 0.0 discoveries across 15 central (IQR) and 15 random shuffles per cohort at BH < 0.01 (and 0.060 across 200 shuffles of the 100-gene example at BH < 0.05), and on a matched-distribution identical NB(mu=100, size=1.0) simulation across 20 independent families of 1,000 genes at n=50/group it produced 0 discoveries (0/20 families; empirical finite-run observations rather than universal population FDR proof). Static inspection of xihuimeijing/DEGs_Analysis_FDR confirms 1 implementation discrepancy (dataProcessing.sh L286 passes -s=l instead of -s=n for TCGA real-data NOISeq, whereas L308 uses -s=n for permutations), kept distinct from 1 documented methodological choice (DESeq2 without filterByExpr, matching Methods), 1 sensitivity concern (edgeR without robust=TRUE), and 1 unresolved provenance inconsistency (1st-3rd vs 1000Perm plot filenames). All 6 staged TCGA cohorts (802 samples = 401 tumor + 401 matched normal from 401 exact donor pairs) are analyzed unpaired; the 15 deliberately extreme-overlap LUAD shuffles yielded 14 zeros and one result of 144 discoveries (mean 9.6, median 0; rejections under residual signal, not verified false positives), while 10 within-pair sign-flips averaged 2.1 discoveries under the approximate Python NB-Log proxy. Under the equal-mean unequal-dispersion NB stress test (1 family of 1,000 genes/size; mu=100, size=5.0 vs 0.5, exact tie-adjusted rank prob 0.657953), Wilcoxon rejects 73.1% vs 1.5% for Welch at n=50/group and 100.0% vs 0.0% at n=200/group (with GSE91061/GTEx unstaged locally and R DESeq2/edgeR not re-executed)."
   },
   "inputs": [
     {
@@ -264,7 +264,7 @@
       "claim_id": "C1_WILCOXON_PERM_AND_HETEROSKEDASTICITY",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "Wilcoxon achieves 0.0 mean FP on balanced TCGA permutations and 0.0% family empirical FDR under an exchangeable NB null (20 families x 1,000 genes), yet in an equal-mean unequal-dispersion NB estimand-sensitivity stress test (tie-adjusted rank prob 0.657953) it rejects 73.1% (n=50) and 100.0% (n=200) of genes vs 1.5% / 0.0% for Welch raw t-test.",
+      "headline_statement": "Wilcoxon produced 0 discoveries across 20 independent matched-distribution NB families (1,000 genes each, n=50/group) and 0.0 mean discoveries on balanced TCGA shuffles, yet in an equal-mean unequal-dispersion NB stress test (1 family of 1,000 genes/size, tie-adjusted rank prob 0.657953) it rejects 73.1% vs 1.5% for Welch at n=50/group and 100.0% vs 0.0% at n=200/group.",
       "paper_claim": "Wilcoxon rank-sum test reliably controls FDR on large population-level RNA-seq datasets and is recommended over parametric DEG methods.",
       "paper_or_code_location": "Results / Fig. 1 & Discussion (Wilcoxon rank-sum recommendation)",
       "input_version": {
@@ -314,11 +314,11 @@
         "p_value": null,
         "p_test": "BH-FDR < 0.05 across 1 simulated family of 1,000 genes (seed=42); exchangeable null control uses 20 independent families x 1,000 genes (seed=109).",
         "paired_split_summary": "Exchangeable null (20 fam x 1,000 genes, n=50): Wilcoxon 0.0 per-gene rej / 0.0 family empirical FDR (Welch raw 0.0 / 0.0). Equal-mean unequal-dispersion stress test (rank prob 0.657953): n=50 Wilcoxon 0.731 vs Welch raw 0.015; n=200 Wilcoxon 1.000 vs Welch raw 0.000. Exploratory TCGA Welch-nonsig log2-CPM >2x var ratios: LIHC 0.755485, LUAD 0.580528.",
-        "notes": "Explicitly separates exchangeable-null Type I error/FDR control (which holds at 0.0%) from equal-mean unequal-dispersion estimand sensitivity (where Wilcoxon's stochastic-equality null is false because P(X>Y)+0.5*P(X==Y)=0.657953)."
+        "notes": "Separates finite identical-distribution null observations (0 discoveries across 20 independent families of 1,000 genes at n=50/group; empirical result, not universal FDR proof) from equal-mean unequal-dispersion estimand sensitivity (1 stress family of 1,000 genes/size; P(X>Y)+0.5*P(X==Y)=0.657953)."
       },
-      "limitations": "GSE91061 and GTEx matrices are unstaged locally; parametric checks use a Python MOM NB-Log proxy rather than R DESeq2/edgeR; exploratory TCGA log2-CPM variance ratios do not identify true non-DEGs or prove the synthetic raw-count NB model.",
+      "limitations": "GSE91061 and GTEx matrices are unstaged locally; parametric checks use an approximate Python MOM NB-Log proxy rather than R DESeq2/edgeR; finite simulation and shuffle discovery counts do not establish universal population FDR control; exploratory TCGA log2-CPM variance ratios do not identify true non-DEGs or prove the synthetic raw-count NB model.",
       "verdict": "FRAGILE",
-      "verdict_rationale": "Exchangeable-null FDR control reproduces cleanly (0.0 balanced TCGA FP; 0.0% family empirical FDR across 20 exchangeable NB families), but Wilcoxon tests stochastic equality rather than mean equality and rejects 73.1%\u2013100.0% of equal-mean heteroskedastic genes when dispersion differs, qualifying its broad comparative recommendation.",
+      "verdict_rationale": "Zero discoveries were observed in balanced TCGA shuffles and 20 identical-distribution NB families (n=50/group), but Wilcoxon tests stochastic equality rather than mean equality and rejects 73.1% (vs 1.5% Welch at n=50) and 100.0% (vs 0.0% Welch at n=200) of equal-mean heteroskedastic genes when dispersion differs, qualifying its broad comparative recommendation.",
       "brief_anchors": [
         "73.1%",
         "100.0%",
@@ -331,7 +331,7 @@
       "claim_id": "C2_TCGA_PAIRING_AND_PERMUTATIONS",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "All 6 staged TCGA cohorts (802 samples: 401 tumor + 401 matched normal from 401/401 exact donor pairs, 100%) are analyzed unpaired despite Methods noting paired normal tissues, and extreme-overlap LUAD permutations leak 9.6 mean FP into Wilcoxon.",
+      "headline_statement": "All 6 staged TCGA cohorts (802 samples: 401 tumor + 401 matched normal from 401/401 exact donor pairs, 100%) are analyzed unpaired despite Methods noting paired normal tissues; 15 extreme-overlap LUAD shuffles yielded 14 zeros and one 144 (mean 9.6, median 0; rejections under residual signal, not verified false positives).",
       "paper_claim": "Parametric methods exhibit exaggerated false positives under 1,000-permutation negative-control analyses across human population datasets including six TCGA normal-tumor cohorts.",
       "paper_or_code_location": "Results / Fig. 1\u20132 & Methods",
       "input_version": {
@@ -376,12 +376,12 @@
         "ci_upper": null,
         "p_value": null,
         "p_test": "Exact barcode enumeration across 802 TCGA samples; no hypothesis-test p-value applies.",
-        "paired_split_summary": "802/802 samples (401 tumor + 401 matched normal from 401 exact donor pairs); TCGA-LUAD extreme-overlap Wilcoxon mean FP = 9.6; within-patient paired sign-flip Python NB-Log proxy mean FP = 2.1 vs 0.0 balanced.",
+        "paired_split_summary": "802/802 samples (401 tumor + 401 matched normal from 401 exact donor pairs); 15 extreme-overlap TCGA-LUAD shuffles yielded 14 zeros and one 144 (mean 9.6, median 0; rejections under residual signal, not verified false positives); 10 within-pair sign-flips averaged 2.1 discoveries under the approximate Python NB-Log count proxy vs 0.0 on balanced shuffles.",
         "notes": "Paper Methods explicitly note paired normal tissues, yet the benchmark runs unpaired two-group tests and unrestricted permutations."
       },
       "limitations": "Direct R Bioconductor DESeq2/edgeR refits with donor pairing were not executed; Python MOM NB-Log proxy used for paired sign-flips.",
       "verdict": "FRAGILE",
-      "verdict_rationale": "100% exact donor pairing across all 6 TCGA cohorts (802 samples, 401 pairs) is unmodeled in the authors' unpaired two-group and unrestricted permutation design, and extreme-overlap LUAD permutations leak true signal.",
+      "verdict_rationale": "100% exact donor pairing across all 6 TCGA cohorts (802 samples, 401 pairs) is unmodeled in the authors' unpaired two-group and unrestricted shuffle design, and extreme-overlap LUAD shuffles yield rejections under residual tumor-normal signal (14 zeros and one 144; mean 9.6, median 0).",
       "brief_anchors": [
         "401 / 401",
         "100%",
@@ -491,7 +491,7 @@
       "observed_value": 9.6,
       "expected_benchmark": "Near 0.0 if unrestricted permutations were immune to true-signal leakage",
       "supports_authors": false,
-      "material_effect_on_interpretation": "Wilcoxon mean FP rises from 0.0 on balanced shuffles to 9.6 on top-15 extreme-overlap TCGA-LUAD permutations.",
+      "material_effect_on_interpretation": "Across 15 deliberately extreme-overlap TCGA-LUAD shuffles, Wilcoxon yielded 14 zeros and one result of 144 discoveries (mean 9.6, median 0), reflecting rejections under residual tumor-normal signal rather than verified false positives.",
       "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_09'); import reproduce_audit as ra; print(ra.audit_example_and_tcga_permutations()['luad_extreme_overlap_wilc_mean_fp'])\""
     },
     {
@@ -513,33 +513,33 @@
   "counterevidence_retained": [
     {
       "counterevidence_id": "CE1_WILCOXON_BALANCED_PERM_FDR_HOLDS",
-      "summary": "On staged TCGA-LIHC (N=100) and TCGA-LUAD (N=114), Wilcoxon rank-sum achieves 0.0 mean false positives across balanced IQR and random permutations at BH < 0.01.",
+      "summary": "On staged TCGA-LIHC (N=100) and TCGA-LUAD (N=114), Wilcoxon rank-sum averaged 0.0 discoveries across 15 central (IQR) and 15 random shuffles per cohort at BH < 0.01.",
       "analysis_type": "published_summary_recalculation",
       "execution_mode": "published_summary_recalculation",
       "analysis_function": "audit_example_and_tcga_permutations",
       "metric_key": "tcga_iqr_rand_wilc_mean_fp",
       "observed_value": 0.0,
-      "how_it_supports_authors_or_temp_criticism": "Confirms that Wilcoxon's balanced-permutation FDR control genuinely reproduces on real TCGA matrices, preventing an INVALIDATED verdict."
+      "how_it_supports_authors_or_temp_criticism": "Shows zero mean discoveries on balanced real-data shuffles (an empirical finite-run observation rather than proof of population FDR control), preventing an INVALIDATED verdict."
     },
     {
       "counterevidence_id": "CE2_EXAMPLE_200PERM_FDR_CONTROL",
-      "summary": "On the staged 100-gene x 114-sample RMarkdown example matrix, Wilcoxon averages 0.060 false positives across 200 random label permutations at BH < 0.05.",
+      "summary": "On the staged 100-gene x 114-sample RMarkdown example matrix, Wilcoxon averaged 0.060 discoveries across 200 random label shuffles at BH < 0.05.",
       "analysis_type": "published_summary_recalculation",
       "execution_mode": "published_summary_recalculation",
       "analysis_function": "audit_example_and_tcga_permutations",
       "metric_key": "example_wilc_200perm_mean_fp",
       "observed_value": 0.06,
-      "how_it_supports_authors_or_temp_criticism": "Confirms tight permutation FDR control on the authors' tutorial dataset under balanced random shuffles."
+      "how_it_supports_authors_or_temp_criticism": "Shows low mean discovery counts on the authors' tutorial dataset under balanced random shuffles."
     },
     {
       "counterevidence_id": "CE3_EXCHANGEABLE_NB_NULL_CONTROL_HOLDS",
-      "summary": "Under a matched-distribution exchangeable NB(mu=100, size=1.0) null control across 20 independent families x 1,000 genes (n=50/group), Wilcoxon achieves 0.0 per-gene rejection and 0.0 family-level empirical FDR (0/20 families with any BH < 0.05 discovery).",
+      "summary": "Under an identical-distribution NB(mu=100, size=1.0) simulation across 20 independent families of 1,000 genes at n=50/group, Wilcoxon produced 0 discoveries (0.0 per-gene rejection and 0/20 families with any BH < 0.05 discovery).",
       "analysis_type": "simulation",
       "execution_mode": "simulation",
       "analysis_function": "simulate_heteroskedastic_nb_null",
       "metric_key": "exch_nb_n50_wilc_family_fdr",
       "observed_value": 0.0,
-      "how_it_supports_authors_or_temp_criticism": "Confirms that Wilcoxon maintains valid Type I error and family-level empirical FDR under an exchangeable null, clarifying that the 73.1%\u2013100.0% unequal-dispersion result is estimand sensitivity rather than null calibration failure."
+      "how_it_supports_authors_or_temp_criticism": "Shows 0 discoveries in 20 finite identical-distribution families (without claiming universal FDR control), clarifying that the 73.1%\u2013100.0% unequal-dispersion result is estimand sensitivity rather than identical-distribution null inflation."
     }
   ],
   "allowed_metric_keys": [

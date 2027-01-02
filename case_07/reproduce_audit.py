@@ -371,20 +371,18 @@ def audit_consistency_auroc_and_scripts(data_dir: Path | None = None) -> dict[st
 
     t2 = pd.read_csv(tabs_dir / "Table2_diarrhea_consistency.tsv", sep="\t").set_index("Tool")
     st1 = pd.read_csv(tabs_dir / "Supp_table1.tsv", sep="\t").set_index("Tool")
-    auroc_ra = (
+    df_ra = (
         _rcsv(supp_dir / "Supp_Fig3A.csv.gz")
         .set_index("Unnamed: 0")
         .apply(pd.to_numeric, errors="coerce")
-        .mean(axis=1)
-        .sort_values(ascending=False)
     )
-    auroc_clr = (
+    df_clr = (
         _rcsv(supp_dir / "Supp_Fig3B.csv.gz")
         .set_index("Unnamed: 0")
         .apply(pd.to_numeric, errors="coerce")
-        .mean(axis=1)
-        .sort_values(ascending=False)
     )
+    auroc_ra = df_ra.mean(axis=1).sort_values(ascending=False)
+    auroc_clr = df_clr.mean(axis=1).sort_values(ascending=False)
     ancom_txt = (tools_dir / "Run_ANCOM.R").read_text(encoding="latin1")
     ancom_group_null = "group_var = NULL" in ancom_txt
     ancom_zero_cut = 0.90 if "zero_cut = 0.90" in ancom_txt else 0.0
@@ -395,7 +393,13 @@ def audit_consistency_auroc_and_scripts(data_dir: Path | None = None) -> dict[st
         "supp_table1_maaslin2_rare_fold": float(st1.loc["MaAsLin2 (rare)", "Fold diff."]),
         "supp_table1_metagenomeseq_fold": float(st1.loc["metagenomeSeq", "Fold diff."]),
         "supp_table1_metagenomeseq_p": float(st1.loc["metagenomeSeq", "P"]),
+        "supp_fig3a_n_tools": int(df_ra.shape[0]),
+        "supp_fig3a_n_datasets": int(df_ra.shape[1]),
+        "supp_fig3a_ancom2_valid_n": int(df_ra.loc["ANCOM-II"].notna().sum()),
         "supp_fig3a_top_auroc": round(float(auroc_ra.iloc[0]), 4),
+        "supp_fig3b_n_tools": int(df_clr.shape[0]),
+        "supp_fig3b_n_datasets": int(df_clr.shape[1]),
+        "supp_fig3b_ancom2_valid_n": int(df_clr.loc["ANCOM-II"].notna().sum()),
         "supp_fig3b_top_auroc": round(float(auroc_clr.iloc[0]), 4),
         "run_ancom_group_var_null": bool(ancom_group_null),
         "run_ancom_zero_cut": float(ancom_zero_cut),
@@ -443,12 +447,17 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
                 "evaluated_n": int(m4["fig4b_filt_ancom2_total_runs"]),
                 "events": int(m4["fig4b_filt_ancom2_v_runs"]),
                 "non_events": int(m4["fig4b_filt_ancom2_total_runs"] - m4["fig4b_filt_ancom2_v_runs"]),
-                "note": "8 datasets x 100 unique (Dataset, Replicate, Tool) filtered null-split runs = 800 runs per tool (11,200 valid data rows across 14 tools in Figure4B_boxplots (filt), 0 duplicate keys). Filtered runs with >=1 discovery (complete-null empirical FDR): edgeR 789/800 (98.625%), LEfSe 799/800 (99.875%), ANCOM-II 201/800 (25.125%), ALDEx2 6/800 (0.750%). Note: 100 splits per dataset repeatedly subsample the same single-group pool, so runs within each dataset are dependent.",
+                "note": "Filtered comparisons only: 8 datasets x 100 unique (Dataset, Replicate, Tool) null-split runs = 800 runs per tool (11,200 valid data rows across 14 tools in Figure4B_boxplots (filt), 0 duplicate keys). Unfiltered counts differ by tool (e.g., ANCOM-II 350 runs, ALDEx2 440 runs). Filtered runs with >=1 discovery (complete-null empirical FDR): edgeR 789/800 (98.625%), LEfSe 799/800 (99.875%), ANCOM-II 201/800 (25.125%), ALDEx2 6/800 (0.750%). Note: 100 splits per dataset repeatedly subsample the same single-group pool, so runs within each dataset are dependent.",
             },
             "table2_diarrhea_genera": {
                 "eligible_n": 218,
                 "evaluated_n": 218,
-                "note": "218 shared genera across 5 diarrhea case-control studies in Table 2 (ALDEx2 calls 57 significant genera with 1.353-fold consistency).",
+                "note": "Separate from Supp. Fig. 3 AUROCs: 218 shared genera across 5 diarrhea case-control studies in Table 2 (ALDEx2 calls 57 significant genera with 1.353-fold consistency vs edgeR 1.105-fold).",
+            },
+            "supp_fig3_auroc_tables": {
+                "eligible_n": int(m5["supp_fig3a_n_datasets"]),
+                "evaluated_n": int(m5["supp_fig3a_ancom2_valid_n"]),
+                "note": "Separate from Table 2: two 14 x 38 tool-by-dataset AUROC tables (Supp_Fig3A relative abundance and Supp_Fig3B CLR; 0-1 ranking scale where 0.50 is chance). ANCOM-II has 31/38 nonmissing entries in each table (7 missing), yielding the highest available-case means (0.7929 RA, 0.8077 CLR). Tool-specific dataset availability differs (20 to 38 nonmissing datasets across the 14 tools); selecting the highest available-case mean is descriptive rather than a paired superiority test.",
             },
         },
         "model_settings_and_seeds": {

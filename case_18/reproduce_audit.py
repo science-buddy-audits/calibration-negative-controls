@@ -155,6 +155,7 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
 
     m30 = df[df["Mapped"] > 30e6]
     m30_noc4 = no_c4[no_c4["Mapped"] > 30e6]
+    low_mend = df[df["pct_mend"] < 0.25]
     t31 = df[df["Total_reads"] > 31e6]
     enc_lt25 = float((m30["pct_mend"] < 0.25).mean())
     enc_lt25_n = int((m30["pct_mend"] < 0.25).sum())
@@ -162,6 +163,9 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
     enc_lt50_n = int((m30["pct_mend"] < 0.50).sum())
     enc_le155_m30 = float((m30["MEND"] <= 15.5e6).mean())
     enc_lt25_noc4 = float((m30_noc4["pct_mend"] < 0.25).mean())
+    enc_lt25_noc4_n = int((m30_noc4["pct_mend"] < 0.25).sum())
+    low_mend_n = int(len(low_mend))
+    low_mend_m30_pct = float((low_mend["Mapped"] > 30e6).mean())
     t31_le155_n = int((t31["MEND"] <= 15.5e6).sum())
     t31_le155_pct = float((t31["MEND"] <= 15.5e6).mean())
     t31_lt10_n = int((t31["pct_mend"] < 0.10).sum())
@@ -208,8 +212,20 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
     dur_n_expr = int(df["duration_of_expression"].notna().sum())
     dur_n_mend = int(df["duration_of_mend"].notna().sum())
     sub_dur = df[(df["Total_reads"] >= 51e6) & (df["Total_reads"] <= 71e6) & df["duration_of_expression"].notna()]
+    sub_dur_mend = df[(df["Total_reads"] >= 51e6) & (df["Total_reads"] <= 71e6) & df["duration_of_mend"].notna()]
+    sub_dur_paired = df[
+        (df["Total_reads"] >= 51e6)
+        & (df["Total_reads"] <= 71e6)
+        & df["duration_of_expression"].notna()
+        & df["duration_of_mend"].notna()
+    ]
     med_dur_expr = float(sub_dur["duration_of_expression"].median())
-    med_dur_mend = float(sub_dur["duration_of_mend"].dropna().median())
+    med_dur_mend = float(sub_dur_mend["duration_of_mend"].median())
+    med_dur_paired_expr = float(sub_dur_paired["duration_of_expression"].median())
+    med_dur_paired_mend = float(sub_dur_paired["duration_of_mend"].median())
+    med_dur_paired_ratio_51_71 = float(
+        (sub_dur_paired["duration_of_mend"] / sub_dur_paired["duration_of_expression"]).median()
+    )
     both_dur = df[df["duration_of_expression"].notna() & df["duration_of_mend"].notna()]
     med_dur_ratio = float((both_dur["duration_of_mend"] / both_dur["duration_of_expression"]).median())
 
@@ -274,7 +290,11 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
         "encode_mapped_gt30m_n": int(len(m30)),
         "encode_mapped_gt30m_lt25_mend_n": enc_lt25_n,
         "encode_mapped_gt30m_lt25_mend_pct": round(enc_lt25 * 100.0, 6),
+        "encode_mapped_gt30m_excl_c4_n": int(len(m30_noc4)),
+        "encode_mapped_gt30m_excl_c4_lt25_mend_n": enc_lt25_noc4_n,
         "encode_mapped_gt30m_excl_c4_lt25_mend_pct": round(enc_lt25_noc4 * 100.0, 6),
+        "low_mend_lt25_n": low_mend_n,
+        "low_mend_lt25_mapped_gt30m_pct": round(low_mend_m30_pct * 100.0, 6),
         "encode_mapped_gt30m_lt50_mend_n": enc_lt50_n,
         "encode_mapped_gt30m_lt50_mend_pct": round(enc_lt50 * 100.0, 6),
         "encode_mapped_gt30m_le155m_mend_pct": round(enc_le155_m30 * 100.0, 6),
@@ -299,9 +319,16 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
         "proxy_norm_qc_partial_p_nonex": float(f"{float(part_p_nonex):.6e}"),
         "runtime_n_expr": dur_n_expr,
         "runtime_n_mend": dur_n_mend,
+        "runtime_paired_n": int(len(both_dur)),
         "runtime_51_71m_n": int(len(sub_dur)),
+        "runtime_51_71m_n_expr": int(len(sub_dur)),
+        "runtime_51_71m_n_mend": int(len(sub_dur_mend)),
         "runtime_51_71m_med_expr_min": round(med_dur_expr, 4),
         "runtime_51_71m_med_mend_min": round(med_dur_mend, 4),
+        "runtime_51_71m_paired_n": int(len(sub_dur_paired)),
+        "runtime_51_71m_paired_med_expr_min": round(med_dur_paired_expr, 4),
+        "runtime_51_71m_paired_med_mend_min": round(med_dur_paired_mend, 4),
+        "runtime_51_71m_paired_ratio": round(med_dur_paired_ratio_51_71, 6),
         "runtime_paired_ratio": round(med_dur_ratio, 6),
         "age_staged_pedaya_n": n_pedaya,
         "age_staged_adult_n": n_adult,

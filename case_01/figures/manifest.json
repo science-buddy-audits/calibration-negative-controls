@@ -3,20 +3,20 @@
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
     "title": "Figure 1 \u00b7 Plain-English Summary: Cross-Country CRC Signatures Replicate Cleanly",
-    "caption": "Multi-study leave-one-country-out models achieve mean AUROC 0.839 (species) and 0.834 (KEGG) across 5 discovery cohorts and 0.802 across 3 completely unseen external cohorts (IT1, IT2, JP), beating single-study transfer (0.743).",
+    "caption": "Multi-study leave-one-country-out models achieve mean AUROC 0.839 (species) and 0.834 (KEGG) across 5 discovery cohorts (575 samples) and 0.802 across 3 external cohorts in 2 unseen countries (two in Italy, one in Japan; 193 samples), beating single-study transfer (0.743).",
     "func": "plot_layer1_plain_english",
-    "sha256": "5e4d045defa0d3da5569d17b72d396602a918ae222953e9fd3e9db9f0b040f50",
-    "width": 2434,
-    "height": 994
+    "sha256": "3a5101bab10faa54358fd97fe1f1970e1923eafdc123e7b8d34b64d891712663",
+    "width": 2254,
+    "height": 1144
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_per_cohort_and_specificity.png",
-    "title": "Figure 2 \u00b7 Per-Cohort AUROC Across 8 Countries & Cross-Disease Specificity",
-    "caption": "Left: Every discovery (LOSO) and external validation cohort achieves strong CRC discrimination (0.734\u20130.925). Right: Pooling training studies cuts external control FPR from 18.8% to 9.1% and non-CRC disease FPR from 26.3% to 20.5%.",
+    "title": "Figure 2 \u00b7 Per-Cohort AUROC Across 8 Studies (7 Countries) & Cross-Disease Specificity",
+    "caption": "Left: Every discovery (LOSO) and external validation cohort achieves strong CRC discrimination (0.734\u20130.925). Right: Average false-positive rates across 5 model configurations drop from 18.8% to 9.1% on 409 external controls (halved) and from 26.3% to 20.5% on 310 non-CRC disease samples.",
     "func": "plot_layer2_per_cohort_and_specificity",
-    "sha256": "adbba565d39d233d918afdbbd5791cc10333e50a2b2750ff6e02e37b55a514d8",
-    "width": 2854,
-    "height": 1174
+    "sha256": "55ed7847bee03f932f9b2d71e5a2ece7ab7aecaa6d33581944d2ddafa4528d26",
+    "width": 2284,
+    "height": 1234
   }
 ]

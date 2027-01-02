@@ -29,10 +29,10 @@ def _apply_style() -> None:
             "grid.color": "#e2e8f0",
             "grid.linestyle": "--",
             "grid.linewidth": 0.65,
-            "axes.titlesize": 10.2,
-            "axes.labelsize": 9.2,
-            "xtick.labelsize": 8.6,
-            "ytick.labelsize": 8.6,
+            "axes.titlesize": 10.5,
+            "axes.labelsize": 9.5,
+            "xtick.labelsize": 9.0,
+            "ytick.labelsize": 9.0,
         }
     )
 
@@ -45,47 +45,39 @@ def load_metrics(path: Path | None = None) -> dict[str, Any]:
 def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
     """Layer 1 (Plain-English): Age->risk-taking indirect effects across numeracy & DOSPERT specifications."""
     _apply_style()
-    fig, ax = plt.subplots(figsize=(8.0, 3.4), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(7.4, 3.8), constrained_layout=True)
 
     rows = [
-        ("Single-Item numeracy3 (Published Headline)", metrics["med_h2c_numeracy3"], "#2563eb"),
-        ("Full 11-Item Numeracy (Disclosed by Authors)", metrics["med_h2c_numeracy_total_11item"], "#d97706"),
-        ("11-Item Numeracy First Principal Component", metrics["med_h2c_numeracy_pca1"], "#64748b"),
-        ("numeracy3 Adjusted for Sex, Ed. & Income", metrics["med_h2c_numeracy3_sei"], "#64748b"),
-        ("DOSPERT Health/Safety Perception Subscale", metrics["med_dospert_perception"], "#0d9488"),
-        ("DOSPERT Health/Safety Likelihood Subscale", metrics["med_dospert_likelihood"], "#0f766e"),
+        ("Single Math Question (Published Headline)", metrics["med_h2c_numeracy3"], "#2563eb"),
+        ("Full 11-Item Math Score (Disclosed by Authors)", metrics["med_h2c_numeracy_total_11item"], "#d97706"),
+        ("11-Item Math First Principal Component", metrics["med_h2c_numeracy_pca1"], "#64748b"),
+        ("Single Math Question (Sex, Ed. & Income Adj.)", metrics["med_h2c_numeracy3_sei"], "#64748b"),
+        ("DOSPERT Health/Safety Perception (Sep. Model)", metrics["med_dospert_perception"], "#0d9488"),
+        ("DOSPERT Health/Safety Likelihood (Sep. Model)", metrics["med_dospert_likelihood"], "#0f766e"),
     ]
     y = np.arange(len(rows))[::-1]
     ax.axvline(0.0, color="#334155", linestyle=":", linewidth=1.1)
 
     for yi, (lbl, m, col) in zip(y, rows):
         ab, lo, hi = m["ab"], m["ci_low"], m["ci_high"]
-        ax.errorbar(
-            ab,
-            yi,
-            xerr=[[ab - lo], [hi - ab]],
-            fmt="o",
-            color=col,
-            ecolor=col,
-            elinewidth=2.0,
-            capsize=4,
-            markersize=6.5,
-            zorder=4,
-        )
+        mk = "D" if m["sig_95"] else "o"
+        ax.hlines(yi, lo, hi, color=col, linewidth=2.2, zorder=3)
+        ax.vlines([lo, hi], yi - 0.14, yi + 0.14, color=col, linewidth=1.4, zorder=3)
+        ax.scatter([ab], [yi], color=col, marker=mk, s=46, edgecolor="#0f172a", linewidth=0.6, zorder=4)
         ax.text(
             0.015,
             yi,
             f"ab = {ab:+.4f} [{lo:+.3f}, {hi:+.3f}]",
             va="center",
-            fontsize=8.3,
+            fontsize=9.0,
             fontweight="bold" if m["sig_95"] else "normal",
             color="#0f172a",
             bbox=dict(facecolor="white", edgecolor="none", pad=1.0),
         )
 
     ax.set_yticks(y)
-    ax.set_yticklabels([r[0] for r in rows], fontsize=8.4)
-    ax.set_xlim(-0.175, 0.145)
+    ax.set_yticklabels([r[0] for r in rows], fontsize=9.0)
+    ax.set_xlim(-0.175, 0.185)
     ax.set_xlabel("Indirect Effect (ab) of Older Age on COVID-19 Risk-Taking (95% Bootstrap CI)")
     return fig
 
@@ -93,31 +85,24 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
 def plot_layer2_items_and_decomposition(metrics: dict[str, Any]) -> plt.Figure:
     """Layer 2 (Methodological): Per-item numeracy mediation (1/11 sig) & OLS main-effect decomposition."""
     _apply_style()
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.8), constrained_layout=True)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.5, 4.1), constrained_layout=True)
 
     items = metrics["per_item_numeracy_mediation"]
     y1 = np.arange(len(items))[::-1]
     ax1.axvline(0.0, color="#334155", linestyle=":", linewidth=1.0)
     for yi, row in zip(y1, items):
         col = "#2563eb" if row["sig_95"] else "#94a3b8"
+        mk = "D" if row["sig_95"] else "o"
         ab, lo, hi = row["ab"], row["ci_low"], row["ci_high"]
-        ax1.errorbar(
-            ab,
-            yi,
-            xerr=[[ab - lo], [hi - ab]],
-            fmt="o",
-            color=col,
-            ecolor=col,
-            elinewidth=1.6,
-            capsize=3,
-            markersize=5.2,
-        )
+        ax1.hlines(yi, lo, hi, color=col, linewidth=1.8, zorder=3)
+        ax1.vlines([lo, hi], yi - 0.18, yi + 0.18, color=col, linewidth=1.2, zorder=3)
+        ax1.scatter([ab], [yi], color=col, marker=mk, s=34, edgecolor="#0f172a", linewidth=0.5, zorder=4)
     ax1.set_yticks(y1)
-    ax1.set_yticklabels([r["item"] for r in items], fontsize=8.0)
+    ax1.set_yticklabels([r["item"] for r in items], fontsize=9.0)
     ax1.set_xlim(-0.055, 0.032)
-    ax1.set_xlabel("Parallel Mediation Indirect Effect ab (95% CI)")
+    ax1.set_xlabel("Parallel Mediation Indirect Effect ab")
     ax1.set_title(
-        f"A. All 11 Numeracy Items ({metrics['numeracy_items_sig_of_11']}/11 Sig; KR-20={metrics['numeracy_kr20']:.2f})",
+        f"A. 11 Numeracy Items ({metrics['numeracy_items_sig_of_11']}/11 Sig)",
         fontweight="bold",
         pad=8,
     )
@@ -126,31 +111,25 @@ def plot_layer2_items_and_decomposition(metrics: dict[str, Any]) -> plt.Figure:
         ("H1a: Age (Unadj.)", metrics["h1a_age"]["B"], metrics["h1a_age"]["SE"], "#0f766e"),
         ("H1a: Age (SEI Adj.)", metrics["h1a_sei_adjusted"]["B"], metrics["h1a_sei_adjusted"]["SE"], "#0d9488"),
         ("H1d: Num3 (Unadj.)", metrics["h1d_numeracy3"]["B"], metrics["h1d_numeracy3"]["SE"], "#2563eb"),
-        ("H1d: Num3 (Full Adj.)", metrics["h1d_numeracy3_full"]["B"], metrics["h1d_numeracy3_full"]["SE"], "#3b82f6"),
+        ("H1d: Num3 (Full)", metrics["h1d_numeracy3_full"]["B"], metrics["h1d_numeracy3_full"]["SE"], "#3b82f6"),
         ("H1b: ObjRisk Total", metrics["h1b_objrisk_total"]["B"], metrics["h1b_objrisk_total"]["SE"], "#d97706"),
-        ("H1b: Embedded Age Pts", metrics["h1b_embedded_age_pts"]["B"], metrics["h1b_embedded_age_pts"]["SE"], "#b45309"),
+        ("H1b: Age Points", metrics["h1b_embedded_age_pts"]["B"], metrics["h1b_embedded_age_pts"]["SE"], "#b45309"),
         ("H1b: Non-Age Pts", metrics["h1b_nonage_pts"]["B"], metrics["h1b_nonage_pts"]["SE"], "#94a3b8"),
         ("H1c: DOSPERT Beta", metrics["h1c_dospert_beta"]["B"], metrics["h1c_dospert_beta"]["SE"], "#94a3b8"),
     ]
     y2 = np.arange(len(ols_rows))[::-1]
     ax2.axvline(0.0, color="#334155", linestyle=":", linewidth=1.0)
     for yi, (_, b, se, col) in zip(y2, ols_rows):
-        ax2.errorbar(
-            b,
-            yi,
-            xerr=1.96 * se,
-            fmt="s",
-            color=col,
-            ecolor=col,
-            elinewidth=1.7,
-            capsize=3.2,
-            markersize=5.2,
-        )
+        lo, hi = b - 1.96 * se, b + 1.96 * se
+        mk = "s" if col != "#94a3b8" else "o"
+        ax2.hlines(yi, lo, hi, color=col, linewidth=1.8, zorder=3)
+        ax2.vlines([lo, hi], yi - 0.18, yi + 0.18, color=col, linewidth=1.2, zorder=3)
+        ax2.scatter([b], [yi], color=col, marker=mk, s=34, edgecolor="#0f172a", linewidth=0.5, zorder=4)
     ax2.set_yticks(y2)
-    ax2.set_yticklabels([r[0] for r in ols_rows], fontsize=8.0)
+    ax2.set_yticklabels([r[0] for r in ols_rows], fontsize=9.0)
     ax2.set_xlim(-0.30, 0.34)
     ax2.set_xlabel("Deterministic OLS Slope B (95% CI)")
-    ax2.set_title("B. Direct Effects & Objective-Risk Decomposition", fontweight="bold", pad=8)
+    ax2.set_title("B. Direct Effects & Decomposition", fontweight="bold", pad=8)
     return fig
 
 
@@ -159,14 +138,14 @@ FIGURES: list[dict[str, Any]] = [
         "layer": 1,
         "filename": "fig1_layer1_plain_english.png",
         "title": "Figure 1 · Plain-English Summary: Mediation Sensitivity Across Numeracy & DOSPERT Operationalizations",
-        "caption": "Single-item numeracy3 mediates 13.9% of the age effect (ab = -0.0236), whereas the full 11-item numeracy score (ab = -0.0136, already disclosed by the authors in the manuscript), PCA1 (ab = -0.0090), and SEI-adjusted numeracy3 (ab = -0.0079) cross zero. Standard DOSPERT health/safety subscales mediate 24.8% (perception) and 63.4% (likelihood) of the age difference.",
+        "caption": "The single math question yields ab = -0.0236 (95% CI [-0.0454, -0.0061], 13.9% indirect-to-total ratio; 1/11 items without multiplicity correction), whereas the full 11-item math score (ab = -0.0136, CI [-0.0301, +0.0026], already disclosed by the authors), first principal component (ab = -0.0090), and demographic-adjusted single item (ab = -0.0079, CI [-0.0241, +0.0054]) cross zero. Separate DOSPERT health/safety models yield 24.79% (perception) and 63.4% (likelihood) ratios—not additive or proven causal shares.",
         "func": "plot_layer1_plain_english",
     },
     {
         "layer": 2,
         "filename": "fig2_layer2_items_and_decomposition.png",
         "title": "Figure 2 · Item-Level Numeracy Mediation (1/11 Significant) & Direct-Effect Decomposition",
-        "caption": "Left: Across all 11 objective numeracy items (KR-20 = 0.658), only numeracy3 shows a significant 95% bootstrap indirect effect. Right: Direct effects of older age (H1a) and higher numeracy3 (H1d) remain robust under covariate adjustment, while H1b objective-risk prediction is carried by embedded age points rather than non-age points.",
+        "caption": "Left: Across all 11 objective numeracy items (KR-20 = 0.658), only numeracy3 shows a 95% bootstrap interval excluding zero (without multiplicity correction). Right: Observational associations for older age (H1a) and numeracy3 (H1d) persist under adjustment; in separate regressions, embedded age points associate with self-reported risk-taking (B = -0.0554, p = 0.000186) while non-age points (B = +0.0148, p = 0.448) are non-significant.",
         "func": "plot_layer2_items_and_decomposition",
     },
 ]

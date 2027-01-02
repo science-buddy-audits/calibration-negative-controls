@@ -36,7 +36,7 @@
       "reference_group": "Dysbiosis vs non-dysbiosis within CD and UC patients in HMP2",
       "executed_metric_key": "hmp2_bovatus_m1_cd_beta",
       "uncertainty": "B. ovatus M1 CD beta=-2.8847 (p=7.95e-19, q=8.02e-17), UC beta=-1.8112 (p=1.71e-5, q=1.91e-4); CLR CD=-1.2033, UC=-0.7558; R expected_results_run1 CD=-0.0228, UC=-0.0399; Python-vs-R coef r=0.999986 (N=207)",
-      "limitation": "Python statsmodels MixedLM reproduces R lmerTest fixed effects with r=0.999986 on Run1 TSS+AST (86/87 converged, 6 Powell fallbacks), while canonical F. prausnitzii (-5.431) and E. coli (+2.361) shifts cleanly hold.",
+      "limitation": "Python statsmodels MixedLM reproduces R lmerTest fixed effects with r=0.999986 on Run1 TSS+AST (86/87 converged, 7 Powell fallbacks), while canonical F. prausnitzii (-5.431) and E. coli (+2.361) shifts cleanly hold.",
       "verdict": "FRAGILE",
       "rationale": "Canonical F. prausnitzii and E. coli dysbiosis associations hold, but the highlighted novel B. ovatus increase is strongly negative across every MaAsLin 2 model (site+subject M1, subject-only M1, CLR), raw prevalence/medians, and the authors' own R expected_results_run1."
     },
@@ -54,10 +54,10 @@
       "estimator": "Multiverse LMM specifications (M1, M1_subjonly, M4, M6, M8, M11, SubjMean), pooled vs unpooled BH (excluding nonfinite p-values), and exact-REML RI-LMM permutation controls",
       "reference_group": "M1 default TSS+LOG site+subject RE pooled-BH discovery set vs CLR, site FE + collection, subject-only RE, and unpooled BH",
       "executed_metric_key": "mv_m11_jaccard_vs_m1",
-      "uncertainty": "CLR vs M1 Jaccard=0.4362; Site FE+collection Jaccard=0.8418 (diag hits 40->22 pooled, 9->6 unpooled); M1 pooled->unpooled BH 40->9 (subject-only sensitivity 51->28, Jaccard 0.9063); subject-block perm RI-LMM 0.0367 vs OLS 0.5217; row-perm OLS 0.0450",
-      "limitation": "Permutation negative controls evaluate 20 permutations across 15 prevalence-stratified species (600 diagnosis tests per scheme) using exact-REML RI-LMM; M1 has 4 nonfinite-p age rows excluded from the pooled BH family (denom=605/609).",
+      "uncertainty": "CLR vs M1 diagnosis+dysbiosis Jaccard=0.4239 (M11 diag hits 37 pooled / 11 unpooled); Site FE+collection Jaccard=0.8418 (diag hits 40->22 pooled, 9->6 unpooled); M8 global PC 39 pooled / 10 unpooled (Jaccard 0.9176); M1 pooled->unpooled BH 40->9 (subject-only sensitivity 51->28, Jaccard 0.9063); subject-block perm RI-LMM 22/600 (0.0367) vs OLS 313/600 (0.5217); row-perm OLS 0.0450",
+      "limitation": "Permutation negative controls evaluate 15 prevalence-stratified species x 20 permutations x 2 diagnosis contrasts (600 dependent tests per scheme; a limited comparative check, not a general calibration guarantee) using exact-REML RI-LMM; M1 has 1 nonconverged fit and 4 nonfinite-p age rows excluded from the pooled BH family (denom=605/609).",
       "verdict": "FRAGILE",
-      "rationale": "RI-LMM genuinely controls Type I error under subject-block permutation (0.0367 vs OLS 0.5217), but S13 unrestricted row permutation is non-diagnostic (OLS passes at 0.0450) and HMP2 discoveries are strongly sensitive to pooled BH (40->9), site FE, and CLR normalization (Jaccard 0.4362)."
+      "rationale": "RI-LMM controls Type I error in the subject-block permutation check (22/600 = 0.0367 vs OLS 313/600 = 0.5217), but S13 unrestricted row permutation is non-diagnostic (OLS passes at 0.0450) and HMP2 discoveries are strongly sensitive to pooled BH (40->9), site FE (22->6), and CLR normalization (diagnosis+dysbiosis Jaccard 0.4239)."
     }
   ]
 }

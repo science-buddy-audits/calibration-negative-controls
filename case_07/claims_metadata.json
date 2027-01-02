@@ -35,7 +35,7 @@
       "estimator": "Benjamini-Hochberg FDR adjustment across all 112 filtered tool-by-attribute Spearman tests",
       "reference_group": "Nominal p < 0.05 significance count (68/112 filtered, 68/126 unfiltered)",
       "executed_metric_key": "fig2b_bh_survival_prop",
-      "uncertainty": "68/68 (100%) filtered and 50/68 (73.5%) unfiltered nominal associations survive BH-FDR < 0.05; no paper numeric comparator exists because Fig. 2 displayed uncorrected p < 0.05",
+      "uncertainty": "BH-FDR applied separately to 126 unfiltered tests (50/68, 73.5%, nominal survive) and 112 filtered tests (68/68, 100%, nominal survive); no paper numeric comparator exists because Fig. 2 displayed uncorrected p < 0.05",
       "limitation": "Evaluates staged per-tool Spearman correlation and p-value matrices rather than recomputing PERMANOVA from raw OTU/ASV tables.",
       "verdict": "HOLDS",
       "rationale": "100% of nominally significant filtered correlations (68/68) survive Benjamini-Hochberg FDR correction, including 13/14 tools for Aitchison effect size."
@@ -85,17 +85,17 @@
       "paper_location": "Results / Table 2 & Supp. Fig. 3A\u20133B",
       "exact_claim": "Across five diarrhea case-control datasets (218 shared genera), all 14 tools exceed random cross-study consistency (p < 0.05), led by ALDEx2 (1.353-fold) and lowest for edgeR (1.105-fold).",
       "analysis_type": "published_summary_recalculation",
-      "dataset": "Table2_diarrhea_consistency.tsv (218 shared genera across 5 studies; ALDEx2 calls 57 significant genera)",
+      "dataset": "Two separate sources: (1) Table2_diarrhea_consistency.tsv (5 diarrhea studies, 218 shared genera); (2) Supp_Fig3A.csv.gz & Supp_Fig3B.csv.gz (two 14 x 38 tool-by-dataset AUROC tables; ANCOM-II has 31/38 nonmissing in each, tool availability 20-38/38)",
       "eligible_n": 218,
       "events": null,
-      "endpoint": "Observed-over-expected cross-study genus consistency fold ratio for ALDEx2",
-      "estimator": "Published Table 2 cross-study consistency ratio and Supp. Fig. 3 mean AUROC",
-      "reference_group": "Random expectation (1.0) and edgeR lowest consistency (1.105-fold)",
+      "endpoint": "Observed-over-expected cross-study genus consistency fold ratio for ALDEx2 (Table 2; separate from Supp. Fig. 3A/B available-case AUROCs)",
+      "estimator": "Published Table 2 cross-study consistency ratio (5 diarrhea studies) and descriptive available-case mean AUROC (0-1 ranking scale) across separate 14 x 38 Supp. Fig. 3A/B tables",
+      "reference_group": "Random expectation (1.0) and edgeR lowest consistency (1.105-fold) in Table 2; 0.50 chance on 0-1 AUROC scale in Supp. Fig. 3A/B",
       "executed_metric_key": "table2_aldex2_fold",
-      "uncertainty": "ALDEx2 1.353-fold (Table 2 p < 0.001) vs edgeR 1.105-fold (p = 0.002); ANCOM-II top mean AUROC 0.7929 (RA) / 0.8077 (CLR)",
-      "limitation": "Cross-study consistency ratios are verified from staged Table 2 and Supp. Table 1 outputs rather than recomputed from raw genus tables.",
+      "uncertainty": "Table 2 (5 diarrhea studies, 218 genera): ALDEx2 1.353-fold (p < 0.001) vs edgeR 1.105-fold (p = 0.002). Separately, in Supp. Fig. 3A/B (two 14 x 38 tables with differing tool availability, 20-38/38), ANCOM-II has 31/38 nonmissing entries in each with highest available-case mean AUROC 0.7929 (RA) and 0.8077 (CLR)\u2014a descriptive ranking rather than a paired superiority test.",
+      "limitation": "Cross-study consistency ratios are verified from staged Table 2 and Supp. Table 1 outputs rather than recomputed from raw genus tables; Supp. Fig. 3A/B tool means use different nonmissing dataset subsets (e.g., ANCOM-II 31/38, ALDEx2 21/38, LEfSe 38/38) and do not constitute a paired superiority test.",
       "verdict": "HOLDS",
-      "rationale": "Table 2 diarrhea consistency ratios (ALDEx2 1.353, edgeR 1.105) and Supp. Fig. 3 top discriminatory AUROCs (0.7929 / 0.8077) match exactly."
+      "rationale": "Table 2 diarrhea consistency ratios (5 studies, 218 genera: ALDEx2 1.353, edgeR 1.105) and separate Supp. Fig. 3A/B available-case AUROC means (two 14 x 38 tables; ANCOM-II 31/38 nonmissing, 0.7929 RA / 0.8077 CLR) match published values."
     }
   ]
 }

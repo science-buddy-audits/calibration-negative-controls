@@ -218,6 +218,7 @@ def audit_cohort_and_core_species(
     n_tot = n_disc + n_val
     dup_ext = meta[meta["External_ID"].notna() & meta["External_ID"].duplicated(keep=False)]
     n_xdup = int((dup_ext.groupby("External_ID")["Study"].nunique() > 1).sum())
+    us_crc_todo = int((m_disc.loc[m_disc["Study"] == "US-CRC", "External_ID"].astype(str) == "TODO").sum())
 
     z1, p1 = _blocked_wilcoxon(feat.values, y_disc, block_disc.values)
     fdr1 = multipletests(p1, method="fdr_bh")[1]
@@ -266,6 +267,7 @@ def audit_cohort_and_core_species(
         "n_discovery": n_disc,
         "n_validation": n_val,
         "n_cross_study_dup_ids": n_xdup,
+        "us_crc_external_id_todo_count": us_crc_todo,
         "n_filtered_species": int(feat.shape[0]),
         "n_core_fdr_1e5": n_core29,
         "n_core_enriched": n_core_enr,

@@ -31,7 +31,7 @@
       "eligible_n": 1000,
       "evaluated_n": 1000,
       "n_repeated_evaluations": 20,
-      "note": "Matched-distribution exchangeable null control: 20 independent families x 1,000 genes (n=50/group; identical NB(mu=100, size=1.0) in both groups, P(X>Y)+0.5*P(X==Y)=0.5), reporting both per-gene rejection proportion and family-level empirical FDR mean(any_BH_discovery)."
+      "note": "Matched-distribution identical-distribution null check: 20 independent families x 1,000 genes (n=50/group; identical NB(mu=100, size=1.0) in both groups, P(X>Y)+0.5*P(X==Y)=0.5), yielding 0 discoveries across all 20 families (finite empirical observation, not universal FDR proof)."
     },
     "pipeline_script_checks": {
       "eligible_n": 4,
@@ -76,12 +76,12 @@
       "n_evaluated": 1000,
       "p_value": null,
       "direction_preserved": false,
-      "note": "Under the matched-distribution exchangeable null (20 independent families x 1,000 genes), Wilcoxon yields 0.0 per-gene rejection and 0.0 family-level empirical FDR (0/20 families), confirming valid Type I error/FDR control when groups are exchangeable."
+      "note": "Under the matched-distribution identical-distribution null (20 independent families x 1,000 genes at n=50/group), Wilcoxon yielded 0 discoveries (0/20 families; finite empirical observation rather than universal FDR proof)."
     },
     {
       "check_id": "S2_LUAD_BALANCED_VS_EXTREME_OVERLAP_WILC",
-      "label": "TCGA-LUAD Wilcoxon mean FP: balanced IQR/random vs extreme-overlap permutations",
-      "assumption_changed": "Evaluate top-15 extreme-overlap permutations (|r1 - 0.5|) instead of balanced IQR/random shuffles",
+      "label": "TCGA-LUAD Wilcoxon mean discoveries: balanced IQR/random vs 15 extreme-overlap shuffles",
+      "assumption_changed": "Evaluate top-15 extreme-overlap shuffles (|r1 - 0.5|) instead of balanced IQR/random shuffles",
       "baseline_value": 0.0,
       "perturbed_value": 9.6,
       "delta": 9.6,
@@ -90,12 +90,12 @@
       "n_evaluated": 114,
       "p_value": null,
       "direction_preserved": false,
-      "note": "Wilcoxon mean FP rises from 0.0 under balanced shuffles to 9.6 under extreme-overlap TCGA-LUAD permutations."
+      "note": "Across the 15 extreme-overlap TCGA-LUAD shuffles, Wilcoxon yielded 14 zeros and one result of 144 discoveries (mean 9.6, median 0)\u2014rejections under residual tumor-normal signal, not verified false positives."
     },
     {
       "check_id": "S3_LUAD_BALANCED_VS_PAIRED_FLIP_NBLOG",
-      "label": "TCGA-LUAD Python MOM NB-Log proxy mean FP: balanced IQR/random vs within-patient paired sign-flips",
-      "assumption_changed": "Respect exact donor pairing via within-patient sign-flip permutations (Python NB-Log approximation, not R DESeq2/edgeR)",
+      "label": "TCGA-LUAD approximate Python NB-Log proxy mean discoveries: balanced vs 10 within-pair sign-flips",
+      "assumption_changed": "Respect exact donor pairing via 10 within-pair sign-flip shuffles using the approximate Python NB-Log count proxy (not R DESeq2/edgeR)",
       "baseline_value": 0.0,
       "perturbed_value": 2.1,
       "delta": 2.1,
@@ -104,7 +104,7 @@
       "n_evaluated": 114,
       "p_value": null,
       "direction_preserved": false,
-      "note": "Within-patient paired sign-flips yield 2.1 mean FP for the Python NB-Log proxy vs 0.0 on balanced unpaired shuffles (distinct from R DESeq2/edgeR re-execution)."
+      "note": "10 within-pair sign-flips averaged 2.1 discoveries under the approximate Python NB-Log count proxy vs 0.0 on balanced shuffles (distinct from R DESeq2/edgeR)."
     }
   ],
   "paired_trials": {}

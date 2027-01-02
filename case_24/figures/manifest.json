@@ -2,21 +2,21 @@
   {
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
-    "title": "Figure 1 \u00b7 Plain-English Summary: Multi-Lead ECG Signal Holds Despite External TrelAmp Shift",
-    "caption": "Models trained on the 70 unshifted ECG features (HistGB AUROC 0.905, 300-tree RF 0.894, L2 LogReg 0.856) strongly outperform the ST80-only baseline (0.659), confirming genuine multi-lead diagnostic signal. Under frozen z-score scaling on all 74 features, the external TrelAmp sign/distribution discrepancy (2,985/3,287 negative values) collapses linear LogReg to AUROC 0.360.",
+    "title": "Figure 1 \u00b7 Plain-English Summary: Multi-Lead ECG Ranking Performance & TrelAmp Shift Sensitivity",
+    "caption": "External pairwise ranking performance (AUROC, 0\u20131 scale) across reconstructed and exploratory models. Exploratory models trained on the 70 unshifted ECG features (HistGB 0.905, 300-tree RF 0.894, L2 LogReg 0.856) and the reconstructed published RF (0.868) strongly outperform the ST80-only baseline (0.659), confirming genuine multi-lead diagnostic signal. Under frozen z-score scaling on all 74 features, the external TrelAmp sign/distribution discrepancy (2,985/3,287 negative values) drops linear LogReg to AUROC 0.360.",
     "func": "plot_layer1_plain_english",
-    "sha256": "9f6925fb002f935481fb24346f5c0d3f4325f260a233bf0b616f81e1ab94a8be",
-    "width": 2434,
-    "height": 1054
+    "sha256": "c78a4580666034b434816321c2145db53d5094079a41434c8f81d2529985bd54",
+    "width": 2220,
+    "height": 1200
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_thresholds_and_subgroups.png",
     "title": "Figure 2 \u00b7 Matched Single-Threshold vs. 3-Tier Operating Points & Subgroup Heterogeneity",
-    "caption": "Left: Separating matched single-threshold comparisons from the 2-threshold (3-tier) Low<5 rule-out shows that Notebook RF ties reported clinicians at Spec=0.93 (0.589 vs 0.58) and trails Philips DXL at Spec=0.80 (0.761 vs 0.79), whereas 70-feature HistGB outperforms both. Right: External Notebook RF discrimination declines in wide-QRS (>=120 ms, AUROC 0.776) and non-contiguous-ST80 ECGs (AUROC 0.725).",
+    "caption": "Left: Separating matched single-threshold comparisons from the 2-threshold (3-tier) Low<5 rule-out shows that interpolated Reconstructed RF sensitivity is similar to the fixed clinician reference at Spec=0.93 (0.589 vs. 0.58) and lower than the fixed Philips DXL reference at Spec=0.80 (0.761 vs. 0.79), whereas exploratory 70-feature HistGB shows higher observed sensitivity (0.665 and 0.833). Right (0\u20131 scale): External Reconstructed RF ranking performance declines in wide-QRS (\u2265120 ms, AUROC 0.776) and non-contiguous-ST80 ECGs (AUROC 0.725).",
     "func": "plot_layer2_thresholds_and_subgroups",
-    "sha256": "8a5c8743835ca573c70c8413b8fff6cca3ea96d552a88ffaab55d160efba131b",
-    "width": 2854,
-    "height": 1174
+    "sha256": "995083c094e2e678e1ea7218780f9c6f07585a14f226f4734389422fc507c2bf",
+    "width": 2280,
+    "height": 1230
   }
 ]

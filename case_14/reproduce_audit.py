@@ -133,6 +133,17 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
     )
     df = raw.loc[mask].copy().reset_index(drop=True)
     assert len(df) == len(df_an) == 469, f"Cohort mismatch: {len(df)} vs {len(df_an)}"
+    expected_agegroup = np.where(df["objectiverisk_age"] >= 65, "older", "younger")
+    assert (expected_agegroup == df_an["agegroup"].to_numpy()).all(), (
+        "Row-alignment mismatch on agegroup between filtered raw data and data_analysis.csv"
+    )
+    for shared_col in ("covid_numbers", "policies_UK"):
+        assert df[shared_col].notna().all() and df_an[shared_col].notna().all(), (
+            f"Unexpected missing values in shared alignment column {shared_col}"
+        )
+        assert np.array_equal(
+            df[shared_col].to_numpy(dtype=int), df_an[shared_col].to_numpy(dtype=int)
+        ), f"Row-alignment mismatch on {shared_col} between filtered raw data and data_analysis.csv"
     for c in df_an.columns:
         if c != "Unnamed: 0":
             df["an_" + c] = df_an[c].values

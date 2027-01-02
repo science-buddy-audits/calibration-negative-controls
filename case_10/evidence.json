@@ -14,7 +14,7 @@
     "badge_label": "HOLDS",
     "mixed_evidence": false,
     "combination_rule": "Study-level verdict is HOLDS because both core empirical claims of Gihawi et al. (2023)\u2014Table 2 >=10x raw-count inflation across BLCA, HNSC, and BRCA (C1: HOLDS) and Voom-SNM normalization leakage into strictly all-zero submatrices (C2: HOLDS)\u2014reproduce directly on the original datasets, while minor single-genus prose caveats (C3: HOLDS_WITH_CAVEATS) refine rather than undermine the central critique.",
-    "rationale": "Direct comparison of Poore et al. raw Kraken counts against Gihawi et al.'s Tables S8\u2013S10 reproduces every Table 2 inflation count to the exact integer: BLCA 36,714/37,258 (98.54%, p=1.19e-27), HNSC 106,544/114,640 (92.94%, p=8.37e-57), and BRCA 81,736/83,476 (97.92%, p=4.27e-41), persisting at 98.84% across all 1,353 KrakenUniq-DB-verified genera in BLCA and across Bacteria, Viruses, and Archaea. Strictly all-zero submatrices of Poore's Voom-SNM Full matrix (V24 N=13,508, V34 N=12,862) classify 32 cancers under patient-grouped 3-fold CV at median AUROC 0.8211\u20130.8818 (single-batch UNC 0.7666, PC2..PC24 0.8591), with 6 batch covariates explaining R^2=0.9997 of PC2..PC24. All-zero Thiorhodospira in KICH WGS (N=84) achieves Voom-SNM AUROC 0.9949 (pre-SNM voom0 1.0000, p=4.16e-15), while Nitrospira in LUSC already shows a raw right-shift (raw AUROC 0.8034 vs Voom-SNM 0.7600)."
+    "rationale": "Direct comparison of Poore et al. raw Kraken counts against Gihawi et al.'s Tables S8\u2013S10 across 728 samples (235,374 eligible pairs; repeated samples limit pair independence) reproduces every Table 2 inflation count to the exact integer: BLCA 36,714/37,258 (98.54%, per-sample summed-count Wilcoxon p=1.19e-27), HNSC 106,544/114,640 (92.94%, p=8.37e-57), and BRCA 81,736/83,476 (97.92%, p=4.27e-41), persisting at 98.84% (47,031 pairs) across all 1,353 KrakenUniq-DB-verified genera in BLCA (zero-filling absent Table S8 columns) and across Bacteria, Viruses, and Archaea. Zero raw counts with varying adjusted values in Poore's Voom-SNM Full matrix (V24 13,508 samples/9,630 IDs, 32 types; V34 12,862/9,412, 32 types) classify 32 cancers under patient-grouped 3-fold CV at median AUROC 0.8211 (V24), 0.8616 (V34), and 0.8818 (PC2..PC24, with pre-CV SVD), and 0.7666 (PC2..PC24 0.8591) inside single-batch UNC (8,347 rows, 28 types), with 6 batch covariates explaining R^2=0.999729 of full-V24 PC2..PC24 and tissue source site alone explaining R^2=0.904022 within UNC. For all-zero Thiorhodospira in KICH WGS (N=84: 46 tumors, 38 normals), lower adjusted values identify tumors (direct tumor-positive AUROC 0.005149 Voom-SNM, 0.000000 pre-SNM voom0; direction-free max(AUC, 1-AUC) magnitudes 0.994851 and 1.000000, pre-SNM p=4.16e-15), while Nitrospira in LUSC already shows a raw right-shift (raw AUROC 0.8034 vs Voom-SNM 0.7600)."
   },
   "inputs": [
     {
@@ -254,7 +254,7 @@
       "claim_id": "C2_ALL_ZERO_VOOM_SNM_CLASSIFICATION",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "Strictly all-zero submatrices of Poore's Voom-SNM Full matrix (V24 N=13,508; V34 N=12,862) classify 32 cancers at median AUROC 0.8211 (V24), 0.8619 (V34), and 0.8818 (PC2..PC24), and 0.7666 inside a single UNC RNA-Seq batch.",
+      "headline_statement": "Zero raw counts with varying adjusted values in Poore's Voom-SNM Full matrix (V24: 13,508 samples/9,630 IDs; V34: 12,862/9,412) classify 32 cancers at median AUROC 0.8211 (V24), 0.8616 (V34), and 0.8818 (PC2..PC24, pre-CV SVD), and 0.7666 across 28 cancers inside single-batch UNC (8,347 rows).",
       "paper_claim": "Voom-SNM normalization injects strong pan-cancer discriminating signals into a strictly all-zero raw count submatrix, yielding high cross-validated cancer classification accuracy.",
       "paper_or_code_location": "Results / Fig. 6 (Voom-SNM normalization leakage on all-zero raw matrix)",
       "input_version": {
@@ -304,17 +304,17 @@
         "p_value": 2.3283064365386963e-10,
         "p_value_metric_key": "clf_m1_v24_p",
         "p_test": "One-sided Wilcoxon signed-rank test of 32 cancer AUROCs > 0.5",
-        "paired_split_summary": "V24=0.8211 (N=13,508), V34=0.8619 (N=12,862), PC2..PC24=0.8818, single-batch UNC V24=0.7666 (PC2..PC24=0.8591, N=8,347); 6 batch covariates explain R^2=0.9997 of PC2..PC24.",
-        "notes": "Confirms strong pan-cancer information leakage into strictly zero-count Voom-SNM entries."
+        "paired_split_summary": "V24=0.8211 (13,508/9,630 IDs, 32 types), V34=0.8616 (12,862/9,412 IDs, 32 types), PC2..PC24=0.8818 (pre-CV SVD), single-batch UNC V24=0.7666 (PC2..PC24=0.8591, 8,347 rows, 28 types); full-V24 6-batch R^2=0.999729, within-UNC TSS R^2=0.904022.",
+        "notes": "Confirms strong pan-cancer information leakage into zero-raw-count Voom-SNM entries; grouped center holdout (8 centers in 5 folds of 1/1/1/2/3 centers, 24 evaluable types) yields 0.5912 (V24) and 0.7115 (PC2..PC24)."
       },
-      "limitations": "Proxy test on staged Voom-SNM Full matrix (V24/V34) rather than the unstaged 66-genus MSD Voom-SNM matrix.",
+      "limitations": "Proxy test on staged Voom-SNM Full matrix (V24/V34) rather than the unstaged 66-genus MSD Voom-SNM matrix; SVD precedes CV splitting.",
       "verdict": "HOLDS",
-      "verdict_rationale": "Strictly all-zero Voom-SNM submatrices achieve median AUROC 0.8211\u20130.8818 across 32 cancers under patient-grouped 3-fold CV.",
+      "verdict_rationale": "Zero raw counts with varying adjusted values in Voom-SNM submatrices achieve median AUROC 0.8211\u20130.8818 across 32 cancers under patient-grouped 3-fold CV.",
       "brief_anchors": [
         "0.821",
-        "0.862",
-        "0.882",
-        "0.767",
+        "0.8616",
+        "0.8818",
+        "0.7666",
         "0.9997"
       ]
     },
@@ -322,7 +322,7 @@
       "claim_id": "C3_THIORHODOSPIRA_AND_NITROSPIRA",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "All-zero Thiorhodospira in KICH WGS (N=84) separates PT vs STN at Voom-SNM AUROC 0.9949 (pre-SNM voom0 AUROC 1.0000, p=4.16e-15), while Nitrospira in LUSC already shows a raw right-shift (raw AUROC 0.8034 > Voom-SNM 0.7600).",
+      "headline_statement": "For all-zero Thiorhodospira in KICH WGS (N=84: 46 tumors, 38 normals), lower adjusted values identify tumors: direct tumor-positive AUROC is 0.005149 (Voom-SNM) and 0.000000 (pre-SNM voom0), yielding direction-free separation magnitudes max(AUC, 1-AUC) of 0.9949 and 1.0000 (pre-SNM p=4.16e-15), while Nitrospira in LUSC already shows a raw right-shift (raw AUROC 0.8034 > Voom-SNM 0.7600).",
       "paper_claim": "Single-genus examples show artificial separation of all-zero Thiorhodospira in KICH WGS under Voom-SNM and no raw right-shift for Nitrospira in LUSC.",
       "paper_or_code_location": "Results / Fig. 3 & Fig. 4 (Single-genus Voom-SNM examples: Thiorhodospira KICH & Nitrospira LUSC)",
       "input_version": {
@@ -347,12 +347,12 @@
         "metric_key": "kich_wgs_thiorhodospira_voom_auc",
         "value": 0.994851,
         "direction": "higher_is_better",
-        "unit_or_scale": "Directional AUROC [0.5, 1] on all-zero KICH WGS samples",
+        "unit_or_scale": "Direction-free separation magnitude max(AUC, 1-AUC) [0.5, 1] on all-zero KICH WGS samples (lower values = tumor; direct tumor-positive AUROC = 0.005149)",
         "paper_reported_value": null,
         "direction_check": {
           "operator": ">",
           "threshold": 0.95,
-          "rationale": "All-zero Thiorhodospira in KICH WGS achieves near-perfect separation (AUROC 0.994851) despite zero raw reads."
+          "rationale": "All-zero Thiorhodospira in KICH WGS achieves near-perfect separation magnitude (max(AUC, 1-AUC) = 0.994851; direct tumor-positive AUROC = 0.005149, lower values identify tumors) despite zero raw reads."
         }
       },
       "denominator": {
@@ -364,24 +364,24 @@
         "exclusions_or_missing": "Restricted to KICH WGS PT and STN samples with exactly 0 raw reads for Thiorhodospira."
       },
       "uncertainty": {
-        "estimand": "Directional AUROC of all-zero Thiorhodospira separating KICH WGS PT vs STN",
-        "estimate_type": "univariate_roc_auroc",
+        "estimand": "Direction-free separation magnitude max(AUC, 1-AUC) of all-zero Thiorhodospira in KICH WGS (46 PT vs 38 STN; lower values identify tumors)",
+        "estimate_type": "univariate_roc_auroc_magnitude",
         "interval_type": "none_point_estimate",
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
-        "p_test": "No formal p-value attached directly to the Voom-SNM AUROC (0.9949); auxiliary two-sided Mann-Whitney U test on pre-SNM voom0 library-size offset (AUROC=1.0000, PT vs STN) gives p=4.16e-15.",
-        "paired_split_summary": "KICH WGS Thiorhodospira Voom-SNM AUROC=0.994851, pre-SNM voom0 AUROC=1.000000 (p=4.16e-15); Nitrospira LUSC PT raw AUROC=0.803351 vs Voom-SNM 0.760030.",
-        "notes": "Refines mechanism (library-size voom0 drives KICH separation) and notes Nitrospira prose caveat."
+        "p_test": "No formal p-value attached to post-SNM Voom-SNM (direct AUROC 0.005149, max(AUC, 1-AUC)=0.994851); auxiliary two-sided Mann-Whitney U test attached strictly to pre-SNM voom0 (direct AUROC 0.000000, max(AUC, 1-AUC)=1.000000) gives p=4.16e-15.",
+        "paired_split_summary": "KICH WGS Thiorhodospira (lower = tumor): Voom-SNM direct AUROC=0.005149 (|AUC|=0.994851), pre-SNM voom0 direct AUROC=0.000000 (|AUC|=1.000000, p=4.16e-15); Nitrospira LUSC PT raw AUROC=0.803351 vs Voom-SNM 0.760030.",
+        "notes": "Refines mechanism (library-size voom0 drives KICH separation with lower values in tumors; retrospective max(AUC, 1-AUC) orientation disclosed) and notes Nitrospira prose caveat."
       },
-      "limitations": "Nitrospira raw counts already separate LUSC (AUROC 0.8034 > Voom-SNM 0.7600), contradicting the prose claim of no raw right-shift.",
+      "limitations": "Retrospective direction selection max(AUC, 1-AUC) is used for KICH Thiorhodospira (lower adjusted values identify tumors); Nitrospira raw counts already separate LUSC (AUROC 0.8034 > Voom-SNM 0.7600), contradicting the prose claim of no raw right-shift.",
       "verdict": "HOLDS_WITH_CAVEATS",
-      "verdict_rationale": "All-zero KICH Thiorhodospira separation replicates cleanly (AUROC 0.9949) via pre-SNM library-size offset, with a minor prose caveat on Nitrospira.",
+      "verdict_rationale": "All-zero KICH Thiorhodospira separation replicates cleanly with lower adjusted values identifying tumors (direct AUROC 0.005149, |AUC| 0.9949; pre-SNM direct 0.000000, |AUC| 1.0000, p=4.16e-15), with a minor prose caveat on Nitrospira.",
       "brief_anchors": [
         "0.9949",
         "1.0000",
         "Thiorhodospira",
-        "N=84"
+        "84 all-zero kidney samples"
       ]
     }
   ],

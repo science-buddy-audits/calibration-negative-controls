@@ -531,8 +531,10 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
         "ind_lmm_q05_matched": ll_res["ind_lmm_q05_matched"],
         "dep_marg_ratio": mg_res["dep_marg_ratio"],
         "dep_marg_p": mg_res["dep_marg_p"],
+        "depression_marginal_n": int(mg_res["dep_marg_n"]),
         "thy_marg_ratio": mg_res["thy_marg_ratio"],
         "thy_marg_p": mg_res["thy_marg_p"],
+        "thyroid_marginal_n": int(mg_res["thy_marg_n"]),
     }
 
     intermediates: dict[str, Any] = {
@@ -551,7 +553,7 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
                 "evaluated_n": 18,
                 "events": 15,
                 "non_events": 3,
-                "note": "18 of 19 paper diseases present in public metadat.csv (Celiac Disease omitted); 15/18 show reduced F after matching.",
+                "note": "18 of 19 paper diseases present in public metadat.csv (Celiac Disease omitted); Diabetes Type II, IBD, and ASD use separate eligibility rules while the other 15 use the 4,324-person core pool; 15/18 show smaller Canberra F after matching under each of three methods.",
             },
             "t2d_matched_cohort": {
                 "eligible_n": int(m_res["t2d_n"]),
@@ -580,7 +582,12 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
             "depression_fullcore_marginal": {
                 "eligible_n": int(mg_res["dep_marg_n"]),
                 "evaluated_n": int(mg_res["dep_marg_n"]),
-                "note": "Full-core Aitchison CLR marginal PERMANOVA cohort for Depression (N=2,943) without 1:1 downsampling.",
+                "note": "Full-core Aitchison CLR marginal PERMANOVA cohort for Depression (N=2,943 with non-missing Depression indicator) without 1:1 downsampling.",
+            },
+            "thyroid_fullcore_marginal": {
+                "eligible_n": int(mg_res["thy_marg_n"]),
+                "evaluated_n": int(mg_res["thy_marg_n"]),
+                "note": "Full-core Aitchison CLR marginal PERMANOVA cohort for Thyroid Disorder (N=4,237 with non-missing Thyroid indicator) without 1:1 downsampling.",
             },
         },
         "model_settings_and_seeds": {
@@ -633,7 +640,7 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
                 "p_value_metric_key": "t2d_pm",
                 "n_evaluated": int(m_res["t2d_n"]),
                 "direction_preserved": True,
-                "note": "T2D Canberra F drops substantially from 1.7922 to 1.3737 (p=0.006), whereas IBD persists at F=1.7732 (p=0.002).",
+                "note": "T2D Canberra F drops from 1.7922 to 1.3737 (median matched-analysis permutation p=0.006 across 25 draws, not a direct test of the drop), whereas IBD persists at matched F=1.7732 (p=0.002).",
             },
             {
                 "check_id": "S4_SUPPTABLE5_ADJ_TO_MATCHED_Q05",
@@ -647,7 +654,7 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
                 "p_value": None,
                 "n_evaluated": int(ll_res["st5_asv_n"]),
                 "direction_preserved": True,
-                "note": "Exact recomputation reproduces [5, 2, 0] Q<0.05 ASVs in SuppTable 5; independent draw yields [0, 0, 0].",
+                "note": "Exact recount of published SuppTable 5 reproduces [5, 2, 0] Q<0.05 ASVs; independent single-draw OLS with country indicators (not a mixed-effects replication) yields [0, 0, 0].",
             },
             {
                 "check_id": "S5_FULLCORE_AITCHISON_THYROID_VS_DEPRESSION",
@@ -662,7 +669,7 @@ def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[st
                 "p_value_metric_key": "thy_marg_p",
                 "n_evaluated": int(mg_res["dep_marg_n"]),
                 "direction_preserved": True,
-                "note": "Thyroid Disorder attenuates strongly (ratio=0.461, p=0.005) while Depression shows minimal attenuation without downsampling (ratio=0.918, p=0.010).",
+                "note": "Condition-specific full-core denominators: Thyroid Disorder (N=4,237) attenuates strongly (ratio=0.461, p=0.005) while Depression (N=2,943) shows minimal attenuation without downsampling (ratio=0.918, p=0.010).",
             },
         ],
         "paired_trials": {},

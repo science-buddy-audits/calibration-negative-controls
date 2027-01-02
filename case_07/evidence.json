@@ -2408,7 +2408,7 @@
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
-        "p_test": "Benjamini-Hochberg FDR applied across all 112 Fig. 2B and 126 Fig. 2A Spearman tests.",
+        "p_test": "Benjamini-Hochberg FDR applied separately to 126 Fig. 2A unfiltered tests and 112 Fig. 2B filtered Spearman tests.",
         "paired_split_summary": "Fig. 2A unfiltered: 50/68 nominal survive BH-FDR (73.5%); Fig. 2B filtered: 68/68 (100%) survive BH-FDR, including 13/14 tools for Aitchison effect size.",
         "notes": "paper_reported_value is null because Fig. 2 explicitly displayed uncorrected p < 0.05 correlations without BH-FDR adjustment."
       },
@@ -2561,7 +2561,7 @@
       "claim_id": "C5_DIARRHEA_CONSISTENCY",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "Across 5 diarrhea case-control studies (218 shared genera), ALDEx2 leads cross-study consistency at 1.353-fold vs 1.105-fold for edgeR, and ANCOM-II achieves top filtered discriminatory AUROC (0.7929 RA, 0.8077 CLR).",
+      "headline_statement": "In Table 2 (5 diarrhea studies, 218 shared genera), ALDEx2 leads cross-study consistency at 1.353-fold vs 1.105-fold for edgeR; separately, across two 14 x 38 Supp. Fig. 3A/B AUROC tables (0-1 scale), ANCOM-II has 31/38 nonmissing entries in each with highest available-case mean AUROC (0.7929 RA, 0.8077 CLR).",
       "paper_claim": "Across five diarrhea case-control datasets (218 shared genera), all 14 tools exceed random cross-study consistency (p < 0.05), led by ALDEx2 (1.353-fold, p < 0.001) and lowest for edgeR (1.105-fold, p = 0.002).",
       "paper_or_code_location": "Results / Table 2 & Supp. Fig. 3A\u20133B",
       "input_version": {
@@ -2599,32 +2599,33 @@
         }
       },
       "denominator": {
-        "cohort": "218 shared genera across 5 diarrhea case-control studies (Table 2; ALDEx2 calls 57 significant genera)",
+        "cohort": "Table 2: 218 shared genera across 5 diarrhea studies (ALDEx2 calls 57 significant genera). Separate Supp. Fig. 3A/B tables: 14 tools x 38 datasets each (ANCOM-II has 31/38 nonmissing in each; tool availability ranges 20-38/38).",
         "cohort_accounting_key": "table2_diarrhea_genera",
         "eligible_n": 218,
         "evaluated_n": 218,
         "events": null,
-        "exclusions_or_missing": "None (all 14 tools present in Table 2 and Supp. Fig. 3A/3B)."
+        "exclusions_or_missing": "Table 2 has all 14 tools across 218 shared genera (5 diarrhea studies). Separately, in the two 14 x 38 Supp. Fig. 3A/B AUROC tables, tool availability varies (20-38/38 nonmissing datasets per tool); ANCOM-II is missing in 7/38 datasets (31/38 valid in each)."
       },
       "uncertainty": {
-        "estimand": "Observed-over-expected cross-study genus consistency fold ratio for ALDEx2",
+        "estimand": "Observed-over-expected cross-study genus consistency fold ratio for ALDEx2 (Table 2), reported separately from descriptive available-case mean AUROCs (0-1 ranking scale) in Supp. Fig. 3A/B",
         "estimate_type": "cross_study_consistency_ratio",
         "interval_type": "none_point_estimate",
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
-        "p_test": "Published Table 2 permutation test (ALDEx2 p < 0.001, edgeR p = 0.002; stored as threshold string in TSV).",
-        "paired_split_summary": "Table 2 diarrhea fold: ALDEx2 1.353 vs edgeR 1.105; Supp. Fig. 3 top mean AUROC: ANCOM-II 0.7929 (RA) and 0.8077 (CLR).",
-        "notes": "Exact match to published Table 2 (1.353) and Supp. Fig. 3."
+        "p_test": "Published Table 2 permutation test (ALDEx2 p < 0.001, edgeR p = 0.002; stored as threshold string in TSV). Supp. Fig. 3A/B available-case mean AUROCs are descriptive rankings across differing dataset subsets, not a paired superiority test.",
+        "paired_split_summary": "Table 2 (5 diarrhea studies, 218 genera): ALDEx2 1.353 vs edgeR 1.105. Separate Supp. Fig. 3A/B (two 14 x 38 tables, 0-1 scale): ANCOM-II has 31/38 nonmissing in each with highest available-case mean AUROC 0.7929 (RA) and 0.8077 (CLR); tool availability ranges 20-38/38.",
+        "notes": "Exact match to published Table 2 (1.353) and Supp. Fig. 3A/B available-case means, with Table 2 and Supp. Fig. 3A/B populations and missingness explicitly separated."
       },
-      "limitations": "Consistency ratios are verified from staged Table 2 and Supp. Fig. 3 outputs; Run_ANCOM.R sets group_var=NULL (making ANCOM-II more conservative rather than inflating false positives).",
+      "limitations": "Consistency ratios are verified from staged Table 2 outputs; Supp. Fig. 3A/B available-case means average over differing nonmissing subsets across the 38 datasets (ANCOM-II 31/38, ALDEx2 21/38, LEfSe 38/38) and do not constitute a paired superiority test; Run_ANCOM.R sets group_var=NULL (making ANCOM-II more conservative rather than inflating false positives).",
       "verdict": "HOLDS",
-      "verdict_rationale": "All Table 2 diarrhea consistency ratios and Supp. Fig. 3 discriminatory AUROCs match published values.",
+      "verdict_rationale": "Table 2 diarrhea consistency ratios (5 studies, 218 genera) and separate Supp. Fig. 3A/B available-case AUROCs (two 14 x 38 tables; ANCOM-II 31/38 nonmissing) match published values.",
       "brief_anchors": [
         "1.353",
         "1.105",
         "0.7929",
-        "0.808"
+        "0.8077",
+        "31/38"
       ]
     }
   ],
@@ -2796,7 +2797,13 @@
     "run_ancom_zero_cut",
     "supp_fig1c_aldex2_hits",
     "supp_fig1d_aldex2_hits",
+    "supp_fig3a_ancom2_valid_n",
+    "supp_fig3a_n_datasets",
+    "supp_fig3a_n_tools",
     "supp_fig3a_top_auroc",
+    "supp_fig3b_ancom2_valid_n",
+    "supp_fig3b_n_datasets",
+    "supp_fig3b_n_tools",
     "supp_fig3b_top_auroc",
     "supp_table1_maaslin2_rare_fold",
     "supp_table1_metagenomeseq_fold",

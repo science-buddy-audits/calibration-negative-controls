@@ -32,8 +32,8 @@ def _apply_style() -> None:
             "grid.linewidth": 0.65,
             "axes.titlesize": 10.5,
             "axes.labelsize": 9.5,
-            "xtick.labelsize": 8.8,
-            "ytick.labelsize": 8.8,
+            "xtick.labelsize": 9.0,
+            "ytick.labelsize": 9.0,
         }
     )
 
@@ -46,12 +46,12 @@ def load_metrics(path: Path | None = None) -> dict[str, Any]:
 def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
     """Layer 1 (Plain-English): Cross-country CRC classification holds across all 8 cohorts."""
     _apply_style()
-    fig, ax = plt.subplots(figsize=(8.0, 3.2), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(7.4, 3.7), constrained_layout=True)
 
     labels = [
         "Multi-Study Species Model\nLeave-one-country-out (5 cohorts, n=575)",
         "Multi-Study Functional (KEGG)\nLeave-one-country-out (5 cohorts, n=575)",
-        "Independent External Validation\n3 unseen countries (IT1, IT2, JP; n=193)",
+        "Independent External Validation\n3 cohorts, 2 unseen countries (IT1, IT2, JP; n=193)",
         "Single-Study Transfer Baseline\nTrain 1 country → test another (n=575)",
     ]
     vals = [
@@ -60,26 +60,30 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
         metrics["species_ext_val_mean_auc"],
         metrics["species_transfer_mean_auc"],
     ]
+    colors = ["#0f766e", "#0d9488", "#2563eb", "#64748b"]
+    markers = ["o", "s", "D", "^"]
     y = np.arange(len(labels))[::-1]
-    ax.barh(y, vals, color=["#0f766e", "#0d9488", "#2563eb", "#64748b"], height=0.56)
-    ax.axvline(0.5, color="#334155", linestyle=":", linewidth=1.0)
-    for yi, v in zip(y, vals):
+    ax.axvline(0.50, color="#334155", linestyle=":", linewidth=1.1, label="Chance (0.50)")
+    for yi, v, c, mk in zip(y, vals, colors, markers):
+        ax.hlines(yi, 0.50, v, color=c, linewidth=2.4, alpha=0.55)
+        ax.scatter([v], [yi], color=c, marker=mk, s=95, zorder=4, edgecolors="white", linewidth=0.9)
         ax.text(
-            v + 0.015, yi, f"AUROC {v:.3f}", va="center", fontweight="bold", fontsize=9.0, color="#0f172a",
-            bbox=dict(facecolor="white", edgecolor="none", pad=1.2),
+            v + 0.014, yi, f"AUROC {v:.3f}", va="center", fontweight="bold", fontsize=9.2, color="#0f172a",
+            bbox=dict(facecolor="white", edgecolor="none", pad=1.2), clip_on=False,
         )
     ax.set_yticks(y)
-    ax.set_yticklabels(labels, fontsize=8.5)
-    ax.set_xlim(0.45, 1.02)
+    ax.set_yticklabels(labels, fontsize=9.0)
+    ax.set_ylim(-0.6, len(labels) - 0.4)
+    ax.set_xlim(0.48, 1.00)
     ax.set_xticks([0.50, 0.60, 0.70, 0.80, 0.90, 1.00])
-    ax.set_xlabel("Colorectal Cancer Classification AUROC (0.50 = Coin Flip, 1.00 = Perfect)")
+    ax.set_xlabel("Colorectal Cancer Discrimination AUROC\n(Restricted axis: 0.48–1.00; 0.50 = chance, 1.00 = perfect)")
     return fig
 
 
 def plot_layer2_per_cohort_and_specificity(metrics: dict[str, Any]) -> plt.Figure:
     """Layer 2 (Methodological): Per-study LOSO & external AUROC plus cross-disease FPR drop."""
     _apply_style()
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.8), constrained_layout=True)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.5, 4.0), constrained_layout=True)
 
     loso = {
         "AT-CRC": metrics["species_loso_auc_at_crc"],
@@ -96,15 +100,23 @@ def plot_layer2_per_cohort_and_specificity(metrics: dict[str, Any]) -> plt.Figur
     studies = list(loso.keys()) + list(ext.keys())
     vals = [loso[k] for k in loso] + [ext[k] for k in ext]
     cols = ["#0f766e"] * len(loso) + ["#2563eb"] * len(ext)
+    mks = ["o"] * len(loso) + ["D"] * len(ext)
     y1 = np.arange(len(studies))[::-1]
-    ax1.barh(y1, vals, color=cols, height=0.60)
-    ax1.axvline(0.80, color="#475569", linestyle=":", linewidth=0.9)
-    for y, v in zip(y1, vals):
-        ax1.text(v + 0.012, y, f"{v:.3f}", va="center", fontsize=8.2, fontweight="bold", bbox=dict(facecolor="white", edgecolor="none", pad=1.0))
+    ax1.axvline(0.50, color="#334155", linestyle=":", linewidth=0.9)
+    ax1.axvline(0.80, color="#64748b", linestyle="--", linewidth=0.85, alpha=0.8)
+    for y, v, c, mk in zip(y1, vals, cols, mks):
+        ax1.hlines(y, 0.50, v, color=c, linewidth=2.0, alpha=0.5)
+        ax1.scatter([v], [y], color=c, marker=mk, s=62, zorder=4, edgecolors="white", linewidth=0.8)
+        if v > 0.89:
+            ax1.text(v - 0.018, y, f"{v:.3f}", va="center", ha="right", fontsize=9.0, fontweight="bold", bbox=dict(facecolor="white", edgecolor="none", pad=0.8))
+        else:
+            ax1.text(v + 0.014, y, f"{v:.3f}", va="center", ha="left", fontsize=9.0, fontweight="bold", bbox=dict(facecolor="white", edgecolor="none", pad=0.8))
     ax1.set_yticks(y1)
-    ax1.set_yticklabels(studies, fontsize=8.4)
-    ax1.set_xlim(0.50, 1.02)
-    ax1.set_xlabel("Species LASSO AUROC (Teal = LOSO, Blue = External)")
+    ax1.set_yticklabels(studies, fontsize=9.0)
+    ax1.set_ylim(-0.6, len(studies) - 0.4)
+    ax1.set_xlim(0.48, 1.00)
+    ax1.set_xticks([0.50, 0.60, 0.70, 0.80, 0.90, 1.00])
+    ax1.set_xlabel("Species LASSO AUROC (0.48–1.00; 0.50 = chance)\n(Circle = LOSO, Diamond = External)")
     ax1.set_title("A. Per-Cohort Replication (8 Studies)", fontweight="bold", pad=8)
 
     groups = ["External Controls\n(n=409)", "Non-CRC Diseases\n(n=310)"]
@@ -112,20 +124,20 @@ def plot_layer2_per_cohort_and_specificity(metrics: dict[str, Any]) -> plt.Figur
     l_fpr = [metrics["ext_ctr_fpr_loso"] * 100, metrics["ext_dis_fpr_loso"] * 100]
     x2 = np.arange(2)
     w = 0.34
-    b1 = ax2.bar(x2 - w / 2, s_fpr, width=w, color="#94a3b8", label="Single-Study Model")
-    b2 = ax2.bar(x2 + w / 2, l_fpr, width=w, color="#0f766e", label="Multi-Study LOSO")
+    b1 = ax2.bar(x2 - w / 2, s_fpr, width=w, color="#94a3b8", edgecolor="#334155", linewidth=0.6, hatch="//", label="Single-Study")
+    b2 = ax2.bar(x2 + w / 2, l_fpr, width=w, color="#0f766e", edgecolor="#0f172a", linewidth=0.6, label="Multi-Study LOSO")
     for r, v in zip(b1, s_fpr):
         vr = Decimal(f"{v:.4f}").quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
-        ax2.text(r.get_x() + r.get_width() / 2, v + 0.7, f"{vr}%", ha="center", va="bottom", fontsize=8.4, fontweight="bold")
+        ax2.text(r.get_x() + r.get_width() / 2, v + 0.8, f"{vr}%", ha="center", va="bottom", fontsize=9.0, fontweight="bold")
     for r, v in zip(b2, l_fpr):
         vr = Decimal(f"{v:.4f}").quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
-        ax2.text(r.get_x() + r.get_width() / 2, v + 0.7, f"{vr}%", ha="center", va="bottom", fontsize=8.4, fontweight="bold", color="#115e59")
+        ax2.text(r.get_x() + r.get_width() / 2, v + 0.8, f"{vr}%", ha="center", va="bottom", fontsize=9.0, fontweight="bold", color="#115e59")
     ax2.set_xticks(x2)
-    ax2.set_xticklabels(groups, fontsize=8.6)
-    ax2.set_ylim(0, 34)
+    ax2.set_xticklabels(groups, fontsize=9.0)
+    ax2.set_ylim(0, 36)
     ax2.set_ylabel("False-Positive Rate (%)")
     ax2.set_title("B. Multi-Study Pooling Cuts FPR", fontweight="bold", pad=8)
-    ax2.legend(frameon=False, loc="upper left", fontsize=8.2)
+    ax2.legend(frameon=False, loc="upper left", fontsize=9.0)
     return fig
 
 
@@ -134,14 +146,14 @@ FIGURES: list[dict[str, Any]] = [
         "layer": 1,
         "filename": "fig1_layer1_plain_english.png",
         "title": "Figure 1 · Plain-English Summary: Cross-Country CRC Signatures Replicate Cleanly",
-        "caption": "Multi-study leave-one-country-out models achieve mean AUROC 0.839 (species) and 0.834 (KEGG) across 5 discovery cohorts and 0.802 across 3 completely unseen external cohorts (IT1, IT2, JP), beating single-study transfer (0.743).",
+        "caption": "Multi-study leave-one-country-out models achieve mean AUROC 0.839 (species) and 0.834 (KEGG) across 5 discovery cohorts (575 samples) and 0.802 across 3 external cohorts in 2 unseen countries (two in Italy, one in Japan; 193 samples), beating single-study transfer (0.743).",
         "func": "plot_layer1_plain_english",
     },
     {
         "layer": 2,
         "filename": "fig2_layer2_per_cohort_and_specificity.png",
-        "title": "Figure 2 · Per-Cohort AUROC Across 8 Countries & Cross-Disease Specificity",
-        "caption": "Left: Every discovery (LOSO) and external validation cohort achieves strong CRC discrimination (0.734–0.925). Right: Pooling training studies cuts external control FPR from 18.8% to 9.1% and non-CRC disease FPR from 26.3% to 20.5%.",
+        "title": "Figure 2 · Per-Cohort AUROC Across 8 Studies (7 Countries) & Cross-Disease Specificity",
+        "caption": "Left: Every discovery (LOSO) and external validation cohort achieves strong CRC discrimination (0.734–0.925). Right: Average false-positive rates across 5 model configurations drop from 18.8% to 9.1% on 409 external controls (halved) and from 26.3% to 20.5% on 310 non-CRC disease samples.",
         "func": "plot_layer2_per_cohort_and_specificity",
     },
 ]

@@ -29,10 +29,10 @@ def _apply_style() -> None:
             "grid.color": "#e2e8f0",
             "grid.linestyle": "--",
             "grid.linewidth": 0.65,
-            "axes.titlesize": 10.5,
+            "axes.titlesize": 10.2,
             "axes.labelsize": 9.5,
-            "xtick.labelsize": 8.8,
-            "ytick.labelsize": 8.8,
+            "xtick.labelsize": 9.0,
+            "ytick.labelsize": 9.0,
         }
     )
 
@@ -45,7 +45,7 @@ def load_metrics(path: Path | None = None) -> dict[str, Any]:
 def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
     """Layer 1 (Plain-English): Primary RCT null holds; secondary PVD bug reverses Perceived Infectability."""
     _apply_style()
-    fig, ax = plt.subplots(figsize=(8.0, 3.3), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(7.4, 3.7), constrained_layout=True)
 
     labels = [
         "Perceived Infectability (PVD-PI)\nAuthor bug (un-reversed PVD.after)",
@@ -63,6 +63,11 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
     y = np.arange(len(labels))[::-1]
 
     ax.barh(y, vals, color=cols, height=0.55)
+    for bar, h in zip(ax.patches, ["//", "", "//", ""]):
+        if h:
+            bar.set_hatch(h)
+            bar.set_edgecolor("#0f172a")
+            bar.set_linewidth(0.5)
     ax.axvline(0.0, color="#334155", linewidth=1.0)
     for yi, v in zip(y, vals):
         if v >= 0:
@@ -72,7 +77,7 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
                 f"d = {v:+.3f}",
                 va="center",
                 ha="left",
-                fontsize=8.8,
+                fontsize=9.2,
                 fontweight="bold",
                 color="#0f172a",
                 bbox=dict(facecolor="white", edgecolor="none", pad=1.0),
@@ -84,15 +89,15 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
                 f"d = {v:+.3f}",
                 va="center",
                 ha="right",
-                fontsize=8.8,
+                fontsize=9.2,
                 fontweight="bold",
                 color="#991b1b",
                 bbox=dict(facecolor="white", edgecolor="none", pad=1.0),
             )
 
     ax.set_yticks(y)
-    ax.set_yticklabels(labels, fontsize=8.5)
-    ax.set_xlim(-0.55, 1.02)
+    ax.set_yticklabels(labels, fontsize=9.0)
+    ax.set_xlim(-0.58, 1.05)
     ax.set_xlabel("During-COVID Minus Pre-COVID Effect Size (Cohen's d, df = 2,684)")
     ax.text(
         0.98,
@@ -101,7 +106,7 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
         transform=ax.transAxes,
         ha="right",
         va="top",
-        fontsize=8.2,
+        fontsize=9.0,
         fontweight="bold",
         color="#0f766e",
         bbox=dict(facecolor="#f0fdfa", edgecolor="#99f6e4", boxstyle="round,pad=0.35"),
@@ -112,16 +117,16 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
 def plot_layer2_tost_and_pvd_alpha(metrics: dict[str, Any]) -> plt.Figure:
     """Layer 2 (Methodological): Planned vs post-hoc TOST bounds and PVD Cronbach's alpha proof."""
     _apply_style()
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.8), constrained_layout=True)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.6, 4.1), constrained_layout=True, gridspec_kw={"width_ratios": [1.18, 1.0]})
 
     # Panel A: Horizontal grouped bar chart separating Planned pair from Worst of 3 pairs across margins
     groups = [
-        "±0.50 Prereg.\nPlanned pair",
-        "±0.50 Prereg.\nWorst of 3 pairs*",
-        "±0.32 Power\nPlanned pair",
-        "±0.32 Power\nWorst of 3 pairs*",
-        "±0.17 Post-Hoc Lit.\nPlanned pair",
-        "±0.17 Post-Hoc Lit.\nWorst of 3 pairs*",
+        "±0.50 Prereg.\nPlanned",
+        "±0.50 Prereg.\nWorst of 3*",
+        "±0.32 Power\nPlanned",
+        "±0.32 Power\nWorst of 3*",
+        "±0.17 Post-Hoc\nPlanned",
+        "±0.17 Post-Hoc\nWorst of 3*",
     ]
     raw_i = [
         metrics["ip_intention_tost50_spreading_vs_control_p"],
@@ -144,28 +149,28 @@ def plot_layer2_tost_and_pvd_alpha(metrics: dict[str, Any]) -> plt.Figure:
     y1 = np.arange(len(groups))[::-1]
     h = 0.36
     ax1.barh(y1 + h / 2, pi_p, height=h, color="#0f766e", label="IP-Intention")
-    ax1.barh(y1 - h / 2, pb_p, height=h, color="#2563eb", label="IP-Behaviour")
+    ax1.barh(y1 - h / 2, pb_p, height=h, color="#2563eb", hatch="//", edgecolor="#1e3a8a", linewidth=0.5, label="IP-Behaviour")
     ax1.axvline(-np.log10(0.05), color="#dc2626", linestyle="--", linewidth=1.1, label="p = 0.05")
     for yi, p_i, p_b, ni, nb in zip(y1, raw_i, raw_b, pi_p, pb_p):
         li = f"{p_i:.1e}" if p_i < 0.001 else f"{p_i:.3f}"
         lb = f"{p_b:.1e}" if p_b < 0.001 else f"{p_b:.3f}"
-        ax1.text(ni + 0.14, yi + h / 2, li, va="center", fontsize=6.9, fontweight="bold", color="#0f766e")
-        ax1.text(nb + 0.14, yi - h / 2, lb, va="center", fontsize=6.9, fontweight="bold", color="#1d4ed8")
+        ax1.text(ni + 0.16, yi + h / 2, li, va="center", fontsize=9.0, fontweight="bold", color="#0f766e", bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
+        ax1.text(nb + 0.16, yi - h / 2, lb, va="center", fontsize=9.0, fontweight="bold", color="#1d4ed8", bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
     ax1.set_yticks(y1)
-    ax1.set_yticklabels(groups, fontsize=7.4)
-    ax1.set_xlim(0, 11.4)
-    ax1.set_xlabel("TOST Evidence (−log₁₀ p; *incl. 2 post-hoc pairs)")
-    ax1.set_title("A. TOST: Pair Status vs. Margin Status", fontweight="bold", pad=8)
-    ax1.legend(frameon=False, loc="lower right", fontsize=7.6)
+    ax1.set_yticklabels(groups, fontsize=9.0)
+    ax1.set_xlim(0, 13.0)
+    ax1.set_xlabel("TOST Evidence (−log₁₀ p; *incl. 2 post-hoc)")
+    ax1.set_title("A. TOST: Pair vs. Margin Status", fontweight="bold", pad=22)
+    ax1.legend(frameon=False, loc="lower right", fontsize=9.0)
 
     # Panel B: During-COVID PVD Cronbach's alpha (Bugged vs Corrected)
-    subscales = ["Perceived Infectability\n(7 items, n=1,304)", "Germ Aversion\n(8 items, n=1,304)"]
+    subscales = ["Perceived\nInfectability\n(7 items)", "Germ\nAversion\n(8 items)"]
     bug_a = [metrics["pvd_pi_bug_alpha"], metrics["pvd_ga_bug_alpha"]]
     cor_a = [metrics["pvd_pi_corr_alpha"], metrics["pvd_ga_corr_alpha"]]
     x2 = np.arange(len(subscales))
     w = 0.34
-    b3 = ax2.bar(x2 - w / 2, bug_a, width=w, color="#dc2626", alpha=0.85, label="Un-reversed (analysis.R L333)")
-    b4 = ax2.bar(x2 + w / 2, cor_a, width=w, color="#0f766e", label="Corrected (PVDchange.after)")
+    b3 = ax2.bar(x2 - w / 2, bug_a, width=w, color="#dc2626", alpha=0.85, hatch="//", edgecolor="#7f1d1d", linewidth=0.5, label="Un-reversed (L333)")
+    b4 = ax2.bar(x2 + w / 2, cor_a, width=w, color="#0f766e", label="Corrected (PVDchange)")
     ax2.axhline(0.0, color="#334155", linewidth=0.9)
     for r, v in zip(b3, bug_a):
         ax2.text(
@@ -174,7 +179,7 @@ def plot_layer2_tost_and_pvd_alpha(metrics: dict[str, Any]) -> plt.Figure:
             f"α = {v:.3f}",
             ha="center",
             va="top",
-            fontsize=8.2,
+            fontsize=9.0,
             fontweight="bold",
             color="#991b1b",
         )
@@ -185,16 +190,25 @@ def plot_layer2_tost_and_pvd_alpha(metrics: dict[str, Any]) -> plt.Figure:
             f"α = {v:.3f}",
             ha="center",
             va="bottom",
-            fontsize=8.2,
+            fontsize=9.0,
             fontweight="bold",
             color="#0f766e",
         )
     ax2.set_xticks(x2)
-    ax2.set_xticklabels(subscales, fontsize=8.4)
-    ax2.set_ylim(-0.28, 1.05)
-    ax2.set_ylabel("During-COVID Cronbach's α")
-    ax2.set_title("B. Secondary PVD Bug: Negative → Valid α", fontweight="bold", pad=8)
-    ax2.legend(frameon=False, loc="upper right", fontsize=7.8)
+    ax2.set_xticklabels(subscales, fontsize=9.0)
+    ax2.set_ylim(-0.32, 1.00)
+    ax2.set_yticks([-0.2, 0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    ax2.set_ylabel("During-COVID Cronbach's α (n = 1,304)")
+    ax2.set_title("B. Secondary PVD Bug: Reliability", fontweight="bold", pad=22)
+    ax2.legend(
+        frameon=False,
+        loc="lower center",
+        bbox_to_anchor=(0.48, 1.01),
+        ncol=2,
+        fontsize=8.5,
+        columnspacing=0.6,
+        handletextpad=0.3,
+    )
     return fig
 
 
@@ -209,8 +223,8 @@ FIGURES: list[dict[str, Any]] = [
     {
         "layer": 2,
         "filename": "fig2_layer2_tost_and_pvd_alpha.png",
-        "title": "Figure 2 · Primary TOST (Pair Status vs. Margin Status) & Secondary PVD Reliability Proof",
-        "caption": "Left: Separates the planned comparison (spreading vs. control) from worst-of-3-pair summaries (which include post-hoc spreading vs. spreader and spreader vs. control) across preregistered ±0.50, power-implied ±0.32, and post-hoc literature ±0.17 margins. Right: Un-reversed PVD.after produces negative Cronbach's α (−0.098, −0.025); applying PVDchange.after restores valid reliability (0.860, 0.769).",
+        "title": "Figure 2 · Primary TOST (Pair Status vs. Margin Status) & Secondary PVD Reliability Evidence",
+        "caption": "Left: Separates the planned comparison (spreading vs. control) from worst-of-3-pair summaries (which include post-hoc spreading vs. spreader and spreader vs. control) across preregistered ±0.50, power-implied ±0.32, and post-hoc literature ±0.17 margins. Right: Bypassing reverse-coding in PVD.after produces negative Cronbach's α (−0.098, −0.025); applying PVDchange.after markedly improves internal consistency (0.860, 0.769).",
         "func": "plot_layer2_tost_and_pvd_alpha",
     },
 ]
@@ -226,7 +240,7 @@ def main() -> None:
         fn = globals()[spec["func"]]
         fig = fn(metrics)
         out = FIGURES_DIR / spec["filename"]
-        fig.savefig(out, dpi=300, bbox_inches="tight")
+        fig.savefig(out, dpi=300)
         plt.close(fig)
         manifest.append(
             {

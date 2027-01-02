@@ -3,20 +3,20 @@
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
     "title": "Figure 1 \u00b7 Plain-English Summary: Comprehension Holds Strongly While 6-Week Recall Is Fragile",
-    "caption": "After repairing the Flu item 8 scoring bug, Fact boxes strongly improve baseline (H1, d = 0.392, 95% CI [0.310, 0.475]) and 6-week comprehension (H3, d = 0.425). By contrast, 6-week recall (H2, d = 0.127) falls below the preregistered 0.20 benchmark and has a recalculated participant-level 95% CI (pooled-SD Wald: 0.031\u20130.223) 3.2\u00d7 wider than published (0.09\u20130.15).",
+    "caption": "After repairing Text Flu item 8, fact boxes strongly improve baseline comprehension (H1: 79.64% vs. 69.67%, d = 0.392, 95% CI [0.310, 0.475]) and 6-week open-book comprehension among returning respondents (H3: d = 0.425). By contrast, 6-week closed-book recall (H2: d = 0.127) has a reconstructed approximate pooled-SD 95% CI (0.031\u20130.223) 3.21\u00d7 as wide as published (0.09\u20130.15) that crosses the 0.20 benchmark.",
     "func": "plot_layer1_plain_english",
-    "sha256": "59858f9d53903fb1045bc41ca136671182cca917428ef4aa11ca4d0459f74802",
-    "width": 2434,
-    "height": 1024
+    "sha256": "88e1ecc67a02003a696f1a70a5fcb35c976592a0fb4e17f115b79336f74586af",
+    "width": 2254,
+    "height": 1144
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_bug_and_h2_sensitivity.png",
     "title": "Figure 2 \u00b7 Flu Item 8 Scoring Bug Audit & H2 Recall Model/Weighting Sensitivity",
-    "caption": "Left: Unfixed OSF data inflate H1 (d = 0.447) and H3 (d = 0.470) because 172 T1 and 112 T2 Text responses of '62' were scored 0; repair restores published estimates. Right: H2 recall varies sharply across identical-formula Type I vs. Type II ANCOVA (both archived format*comp and manuscript additive +topic+comp), unadjusted total effect (p = 0.010), YouGov W8 survey weighting (total p = 0.097; ANCOVA p = 0.055), and IPAW ANCOVA (p = 0.115).",
+    "caption": "Left: Unfixed OSF data inflate H1 (d = 0.447) and H3 (d = 0.470) because 172/552 baseline and 112/382 follow-up open-book Text '62' responses were scored 0 (4 and 5 false credits removed; recall: 0 new 62s, 12 false '1' credits removed). Right: H2 recall paired under identical scoring conditions\u2014unrepaired archived Type I vs. Type II (0.006 vs. 0.101), repaired archived Type I vs. Type II (0.004 vs. 0.290), and repaired manuscript additive Type I vs. Type II (0.003 vs. 0.151)\u2014plus unweighted total (0.010), IPAW attrition total (0.015), YouGov W8 total (0.097), and weighted ANCOVAs.",
     "func": "plot_layer2_bug_and_h2_sensitivity",
-    "sha256": "60c475eb11d5b03ce7f5349d08592931f96bae248816e4a9573d2af03e48f0f9",
-    "width": 2989,
-    "height": 1174
+    "sha256": "7e372facef2924672d29cf0d4cb0012deab62931310484cb658f180c3febf6a9",
+    "width": 2314,
+    "height": 1444
   }
 ]

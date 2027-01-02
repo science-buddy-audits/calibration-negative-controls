@@ -3,20 +3,20 @@
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
     "title": "Figure 1 \u00b7 Plain-English Summary: Exact Reproduction of Poore \u226510\u00d7 Read Inflation",
-    "caption": "Gihawi et al.'s Table 2 raw-count inflation reproduces to the exact integer across BLCA (98.54%), BRCA (97.92%), and HNSC (92.94%), and persists at 98.84% when restricted to the 1,353 genera verified present in the KrakenUniq database.",
+    "caption": "Gihawi et al.'s Table 2 raw-count inflation reproduces to the exact integer across BLCA (98.54%), BRCA (97.92%), and HNSC (92.94%), and persists at 98.84% across the 1,353 genera verified present in the KrakenUniq database (zero-filling absent Table S8 columns).",
     "func": "plot_layer1_plain_english",
-    "sha256": "30c42d7e98514d4e6a2273a63b03b5dc83c28b56b1610403f47755a4ad9d87ca",
-    "width": 2434,
-    "height": 994
+    "sha256": "622f9f2026e722791e5b719564ac86cf9af3fee74ddbf7fa4d56a6102323e7d3",
+    "width": 2254,
+    "height": 1144
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_kingdoms_and_zeros.png",
-    "title": "Figure 2 \u00b7 Kingdom-Wide Inflation & All-Zero Voom-SNM Classification Verification",
-    "caption": "Left: \u226510\u00d7 inflation persists across Bacteria (92.5%\u201398.5%), Viruses (98.5%\u201399.8%), and Archaea (99.9%\u2013100.0%). Right: Strictly all-zero submatrices of Poore's Voom-SNM Full matrix yield median AUROC 0.821\u20130.882 across 32 cancers (and 0.995 for Thiorhodospira in KICH).",
+    "title": "Figure 2 \u00b7 Kingdom-Wide Inflation & All-Zero Voom-SNM Ranking Verification",
+    "caption": "Left (restricted axis, 90%\u2013100%): \u226510\u00d7 inflation persists across Bacteria (92.5%\u201398.5%), Viruses (98.5%\u201399.8%), and Archaea (99.9%\u2013100.0%). Right (0\u20131 scale): Zero raw counts with varying adjusted values in Poore's Voom-SNM Full matrix yield median one-versus-rest AUROC 0.821\u20130.882 across 32 cancers (and 0.995 direction-free separation magnitude for Thiorhodospira in KICH, where lower adjusted values identify tumors).",
     "func": "plot_layer2_kingdoms_and_zeros",
-    "sha256": "8efa0d50efb73c94f51d2f5ac115623a35a523cc13d8a7346a40f2064ef86e68",
-    "width": 2854,
-    "height": 1174
+    "sha256": "b7af0b8f454afdf08b482488cd62613cab46bc0b5239347cb1a235891f99ccc5",
+    "width": 2287,
+    "height": 1264
   }
 ]

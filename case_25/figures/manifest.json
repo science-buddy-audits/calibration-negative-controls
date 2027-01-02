@@ -2,21 +2,21 @@
   {
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
-    "title": "Figure 1 \u00b7 Plain-English Summary: Authentic Standards Keep Inter-Lab CV Below 14%",
-    "caption": "Across 39 active workbooks (representing 34 unique laboratories before analyte-specific Tukey filtering; 29\u201334 retained workbooks and 27\u201330 unique laboratories per analyte: Cer 16:0: 30, Cer 18:0: 28, Cer 24:0: 30, Cer 24:1: 27), authentic isotope-labeled internal standards yield 8.3%\u201313.7% inter-laboratory CV in NIST SRM 1950 (dashed line = 14%), whereas normalizing Cer 24:0 with non-authentic D7-Cer 16:0 inflates CV 5.16-fold to 58.3%.",
+    "title": "Figure 1 \u00b7 Authentic Standards Kept SRM 1950 Variability at 8.3%\u201313.7%",
+    "caption": "Across 39 active workbooks (34 distinct laboratories before analyte-specific Tukey filtering; 29\u201334 retained workbooks and 27\u201330 unique laboratories per analyte), authentic isotope-labeled internal standards yield 8.33%\u201313.69% between-laboratory variability (CV) in the NIST SRM 1950 reference pool. Specifically for Cer 24:0 across 34 retained workbooks, normalizing with non-authentic D7-Cer 16:0 increases variability 5.16-fold from 11.29% to 58.28%.",
     "func": "plot_layer1_plain_english",
-    "sha256": "2d5963b29fdc72b1dec313d9cdddafe2b2affdb4dc28509ac4155c9d49cd44ba",
-    "width": 2434,
-    "height": 1024
+    "sha256": "4bc374d7d9006fd1c5548e59643dec460c0e653e64ff7ddd150372e9b97ee7d1",
+    "width": 2160,
+    "height": 1110
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_recal_and_foldchange.png",
-    "title": "Figure 2 \u00b7 SRM 1950 Recalibration & Matched Paired Biological Fold Changes",
-    "caption": "Left: Rescaling RM 8231 materials by shared SRM 1950 cuts inter-lab CVs 6.23x (DB), 2.66x (hTAG), and 2.12x (YAA). Right: Matched paired intersections confirm strong hTAG elevation (up to 1.55x) and YAA depletion (0.60x), plus modest but consistent DB shifts for Cer 16:0 (0.89x) and Cer 18:0 (1.15x).",
+    "title": "Figure 2 \u00b7 SRM 1950 Recalibration & Matched Biological Fold Changes",
+    "caption": "Left: Rescaling RM 8231 materials by shared SRM 1950 cuts mean between-laboratory CV 6.23x (DB), 2.66x (hTAG), and 2.12x (YAA) across all 39 workbooks, and 2.85x (DB), 2.02x (hTAG), and 2.06x (YAA) as arithmetic means across the four analytes after Tukey filtering. Right: Matched paired intersections (paired workbook counts shown) confirm hTAG elevation (up to 1.55x) and YAA depletion (0.60x), plus modest DB shifts for Cer 16:0 (0.89x) and Cer 18:0 (1.15x).",
     "func": "plot_layer2_recal_and_foldchange",
-    "sha256": "01f337203edf9da92d92b7278b10bae523c8685de856c4b830a2243d80ab5226",
-    "width": 2854,
-    "height": 1174
+    "sha256": "65b6faa94c8e7084b3b53d002e4faff68c9ff468faf238cff70d97a8d9967ad4",
+    "width": 2160,
+    "height": 1200
   }
 ]

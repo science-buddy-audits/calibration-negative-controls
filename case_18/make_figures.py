@@ -29,10 +29,10 @@ def _apply_style() -> None:
             "grid.color": "#e2e8f0",
             "grid.linestyle": "--",
             "grid.linewidth": 0.65,
-            "axes.titlesize": 10.5,
+            "axes.titlesize": 10.2,
             "axes.labelsize": 9.5,
-            "xtick.labelsize": 8.8,
-            "ytick.labelsize": 8.8,
+            "xtick.labelsize": 9.0,
+            "ytick.labelsize": 9.0,
         }
     )
 
@@ -45,7 +45,7 @@ def load_metrics(path: Path | None = None) -> dict[str, Any]:
 def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
     """Layer 1 (Plain-English): MEND read fraction across weighting & sensitivity checks."""
     _apply_style()
-    fig, ax = plt.subplots(figsize=(8.0, 3.3), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(7.4, 3.7), constrained_layout=True)
 
     labels = [
         "All Datasets (Dataset-Weighted)\nN = 2,179 across 48 cohorts (IQR 30.4%–61.3%)",
@@ -75,17 +75,19 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
             bbox=dict(facecolor="white", edgecolor="none", pad=1.2),
         )
     ax.set_yticks(y)
-    ax.set_yticklabels(labels, fontsize=8.5)
-    ax.set_xlim(0, 74)
+    ax.set_yticklabels(labels, fontsize=9.0)
+    ax.set_xlim(0, 75)
     ax.set_xticks([0, 10, 20, 30, 40, 50, 60, 70])
-    ax.set_xlabel("Median Informative (MEND) Fraction of Total RNA-Seq Reads (%)")
+    ax.set_xlabel("Median Mapped Exonic Nonduplicate (MEND) Fraction (%)")
     return fig
 
 
 def plot_layer2_composition_and_encode(metrics: dict[str, Any]) -> plt.Figure:
     """Layer 2 (Methodological): Read-loss breakdown & ENCODE threshold / depth-duplicate checks."""
     _apply_style()
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.8), constrained_layout=True)
+    fig, (ax1, ax2) = plt.subplots(
+        1, 2, figsize=(7.6, 4.1), gridspec_kw={"width_ratios": [1.38, 1.0]}, constrained_layout=True
+    )
 
     cats = ["Unmapped\n(% Total)", "Duplicate\n(% Mapped)", "Non-Exonic\n(% MND)", "MEND\n(% Total)"]
     ds_vals = [
@@ -103,23 +105,23 @@ def plot_layer2_composition_and_encode(metrics: dict[str, Any]) -> plt.Figure:
     x1 = np.arange(len(cats))
     w = 0.35
     b1 = ax1.bar(x1 - w / 2, ds_vals, width=w, color="#0f766e", label="Dataset-weighted (N=2,179)")
-    b2 = ax1.bar(x1 + w / 2, coh_vals, width=w, color="#64748b", label="Cohort-weighted (k=48)")
+    b2 = ax1.bar(x1 + w / 2, coh_vals, width=w, color="#64748b", hatch="//", edgecolor="#334155", linewidth=0.5, label="Cohort-weighted (k=48)")
     for r, v in zip(b1, ds_vals):
-        ax1.text(r.get_x() + r.get_width() / 2, v + 1.0, f"{v:.1f}%", ha="center", va="bottom", fontsize=8.5, fontweight="bold", color="#0f172a")
+        ax1.text(r.get_x() + r.get_width() / 2 - 0.05, v + 1.0, f"{v:.1f}%", ha="center", va="bottom", fontsize=9.0, fontweight="bold", color="#0f172a")
     for r, v in zip(b2, coh_vals):
-        ax1.text(r.get_x() + r.get_width() / 2, v + 1.0, f"{v:.1f}%", ha="center", va="bottom", fontsize=8.5, color="#334155")
+        ax1.text(r.get_x() + r.get_width() / 2 + 0.05, v + 1.0, f"{v:.1f}%", ha="center", va="bottom", fontsize=9.0, color="#334155")
     ax1.set_xticks(x1)
-    ax1.set_xticklabels(cats, fontsize=8.5)
-    ax1.set_ylim(0, 72)
+    ax1.set_xticklabels(cats, fontsize=9.0)
+    ax1.set_ylim(0, 78)
     ax1.set_ylabel("Median Read Fraction (%)")
-    ax1.set_title("A. Compositional Breakdown (Dataset vs Cohort)", fontweight="bold", pad=8)
-    ax1.legend(frameon=False, loc="upper left", fontsize=8.5)
+    ax1.set_title("A. Composition (Dataset vs Cohort)", fontweight="bold", pad=8)
+    ax1.legend(frameon=False, loc="upper left", fontsize=9.0)
 
     enc_labels = [
-        "Mapped > 30M\n< 25% MEND\n(n=2,078)",
-        "Mapped > 30M\nExcl. Cohort 4\n< 25% MEND",
-        "Total > 31M &\nMEND <= 15.5M\n(261/2,083; ms '13%')",
-        "Mapped > 30M &\nMEND frac < 50%\n(1,042/2,078)",
+        "Mapped >30M\n<25% MEND",
+        "Mapped >30M (No C4)\n<25% MEND",
+        "Total >31M &\nMEND ≤15.5M",
+        "Mapped >30M\n<50% MEND",
     ]
     enc_vals = [
         metrics["encode_mapped_gt30m_lt25_mend_pct"],
@@ -136,16 +138,16 @@ def plot_layer2_composition_and_encode(metrics: dict[str, Any]) -> plt.Figure:
             yi,
             f"{v:.1f}%",
             va="center",
-            fontsize=8.5,
+            fontsize=9.0,
             fontweight="bold",
             color="#0f172a",
             bbox=dict(facecolor="white", edgecolor="none", pad=1.0),
         )
     ax2.set_yticks(y2)
-    ax2.set_yticklabels(enc_labels, fontsize=8.5)
-    ax2.set_xlim(0, 65)
+    ax2.set_yticklabels(enc_labels, fontsize=9.0)
+    ax2.set_xlim(0, 68)
     ax2.set_xlabel("Share of Qualifying Datasets (%)")
-    ax2.set_title("B. ENCODE Depth Thresholds & Prose Audit", fontweight="bold", pad=8)
+    ax2.set_title("B. ENCODE Depth Thresholds", fontweight="bold", pad=8)
     return fig
 
 
@@ -153,15 +155,15 @@ FIGURES: list[dict[str, Any]] = [
     {
         "layer": 1,
         "filename": "fig1_layer1_plain_english.png",
-        "title": "Figure 1 · Plain-English Summary: Half of Bulk RNA-Seq Reads Are Non-Informative",
-        "caption": "Across 2,179 bulk RNA-seq datasets from 48 cohorts, the median informative (MEND) read fraction is 50.22% (IQR 30.44%–61.27%), remaining stable under count-vector deduplication (50.21%), Cohort 4 exclusion (52.06%), and cohort-equal weighting (58.91%).",
+        "title": "Figure 1 · Plain-English Summary: Median Mapped Exonic Nonduplicate (MEND) Read Share",
+        "caption": "Across 2,179 bulk RNA-seq datasets from 48 cohorts, the median mapped exonic nonduplicate (MEND) read fraction is 50.22% (IQR 30.44%–61.27%), remaining stable under count-vector deduplication (50.21%), Cohort 4 exclusion (52.06%), and cohort-equal weighting (58.91%).",
         "func": "plot_layer1_plain_english",
     },
     {
         "layer": 2,
         "filename": "fig2_layer2_composition_and_encode.png",
         "title": "Figure 2 · Read-Type Composition & ENCODE Guideline Audit",
-        "caption": "Left: Dataset-weighted (N=2,179) vs cohort-weighted (k=48) medians for unmapped, duplicate, non-exonic, and MEND fractions. Right: Among 2,078 datasets meeting Mapped >30M, 339/2,078 (16.31%) have <25% MEND (12.15% excluding Cohort 4) and 1,042/2,078 (50.14%) have MEND fraction <50%—distinct in both numerator and denominator from the 261/2,083 (12.53%) subset under Total_reads >31M and MEND <=15.5M (manuscript reports 13% [261]).",
+        "caption": "Left: Dataset-weighted (N=2,179) vs cohort-weighted (k=48) medians using sequential denominators—unmapped (% of total), duplicate (% of mapped), non-exonic (% of mapped nonduplicate, MND), and MEND (% of total); disjoint counts add to total reads, whereas sequential percentages do not sum to 100%. Right: Among 2,078 libraries meeting Mapped >30M, 339/2,078 (16.31%) have <25% MEND (237/1,951 = 12.15% excluding Cohort 4; conversely, 339/355 = 95.49% of <25% MEND libraries pass Mapped >30M) and 1,042/2,078 (50.14%) have <50% MEND—distinct in both numerator and denominator from the 261/2,083 (12.53%) subset under Total_reads >31M and MEND <=15.5M (manuscript reports 13% [261]).",
         "func": "plot_layer2_composition_and_encode",
     },
 ]
@@ -177,7 +179,7 @@ def main() -> None:
         fn = globals()[spec["func"]]
         fig = fn(metrics)
         out = FIGURES_DIR / spec["filename"]
-        fig.savefig(out, dpi=300, bbox_inches="tight")
+        fig.savefig(out, dpi=300)
         plt.close(fig)
         manifest.append(
             {

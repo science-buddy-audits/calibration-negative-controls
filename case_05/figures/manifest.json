@@ -2,21 +2,21 @@
   {
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
-    "title": "Figure 1 \u00b7 Plain-English Summary: ANCOM-BC Controls FDR Where Competitors Inflate",
-    "caption": "Across 600 Poisson-Gamma and Global Patterns simulations, ANCOM-BC keeps mean FDR at 0.005\u20130.050 (80.5%\u201385.3% power), whereas edgeR (0.226) and ZIG (0.460) inflate false discoveries 4.5\u00d7\u20139.2\u00d7 above target.",
+    "title": "Figure 1 \u00b7 Plain-English Summary: ANCOM-BC Controls FDR Across 600 Poisson-Gamma and 600 Soil Runs",
+    "caption": "Across 600 archived Poisson-Gamma runs and 600 archived Global Patterns soil runs (600 each; plotted on the full 0\u20131 probability scale), ANCOM-BC keeps mean FDR at 0.005\u20130.050 (80.5%\u201385.3% power), whereas edgeR (0.226), DESeq2 (0.275), and ZIG (0.460) inflate false discoveries well above the 0.05 target.",
     "func": "plot_layer1_plain_english",
-    "sha256": "299a3da01cd8056ac3ef9b5d2ff4fef7caa2b71b79d0912bd7026924ef23aa25",
-    "width": 2434,
-    "height": 994
+    "sha256": "030cd982b9f6861672322fb2bb4aad3bb2644d4cb5cbe838be388dde3e43fc1a",
+    "width": 2254,
+    "height": 1174
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_stress_and_bias.png",
-    "title": "Figure 2 \u00b7 Fresh Python Stress Tests & Sampling-Fraction Bias Removal",
-    "caption": "Left: Fresh Python reimplementation confirms low FDR under nominal, correlated (\u03c1=0.5), and 40% asymmetric shifts, with an expected boundary failure only at extreme 60% all-up shift. Right: ANCOM-BC eliminates sampling-fraction residual variance (0.00013 vs. TSS 0.17821).",
+    "title": "Figure 2 \u00b7 40 Fresh Python Stress-Test Runs & Fig. 3 Overall Residual Variance (N = 60)",
+    "caption": "Left: 40 fresh Python reimplementation runs (4 scenarios \u00d7 10 runs, plotted on the 0\u20131 scale) confirm low FDR under nominal, correlated (\u03c1=0.5), and 40% all-up shifts, with an expected 62.4% (0.6240) FDR breakdown at 60% all-up shift. Right: Overall sample residual variance across all 60 observations in Fig. 3 drops from 0.178208 (TSS) to 0.000128 (ANCOM-BC), distinct from the group-mean separation gap (0.837224 vs. 0.003483).",
     "func": "plot_layer2_stress_and_bias",
-    "sha256": "68d2918f5c3ea51f900910f72d719c88d4d029b2da9d0c487ca98faecac1523e",
-    "width": 2854,
-    "height": 1174
+    "sha256": "956c0505e08ffeeedb16a2ad864dc87a3e11985d0cd0e890746f2c25f2eaedce",
+    "width": 2357,
+    "height": 1234
   }
 ]

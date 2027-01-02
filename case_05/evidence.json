@@ -14,7 +14,7 @@
     "badge_label": "HOLDS",
     "mixed_evidence": true,
     "combination_rule": "Study-level verdict is HOLDS because all four primary methodological, simulation, stress-test, and ordination claims (C1\u2013C4) reproduce from the authors' archive and survive independent Python reimplementation and label-permutation testing. Subordinate caveats (C5\u2013C6) are confined to the illustrative unadjusted Global Gut infant application and do not undermine ANCOM-BC's statistical properties.",
-    "rationale": "Across FrederickHuangLin/ANCOM-BC-Code-Archive and an independent Python ANCOM-BC reimplementation, sampling-fraction residual variance drops to 0.000128 vs 0.178208 for TSS (Fig. 3, N=60), Poisson-Gamma FDR stays at 0.0053 (Bonferroni, power 80.5%) and 0.0496 (matched BH, power 85.3%) vs edgeR 0.2263 and ZIG 0.4602 (N=600), Global Patterns soil FDR is 0.0051 (power 85.1%) vs DESeq2 0.2750, 1,000-taxa CPU runtime is 0.509 min vs 210.74 min for ANCOM (414.1x speedup), independent Python stress tests maintain FDR <= 0.05 under rho=0.5 correlation (0.0022) and 40% unidirectional DA (0.0265), and Fig. 5 NMDS shows no supervised label leakage (real 0.1149 vs permuted null 0.0039). Secondary caveats are limited to illustrative Global Gut infant confounding (B/F ratio attenuates after age/sex/library/run adjustment) and archived infant Euryarchaeota (q=1.00)."
+    "rationale": "Across FrederickHuangLin/ANCOM-BC-Code-Archive and 40 fresh Python ANCOM-BC reimplementation runs, overall sampling-fraction residual variance drops to 0.000128 vs 0.178208 for TSS (Fig. 3, N=60; distinct from group-mean gap 0.003483 vs 0.837224), Poisson-Gamma FDR stays at 0.0053 (Bonferroni, power 80.5%) and 0.0496 (matched BH, power 85.3%) vs edgeR 0.2263 and ZIG 0.4602 (600 runs), Global Patterns soil FDR is 0.0051 (power 85.1%) vs DESeq2 0.2750 (600 runs), archived 1,000-taxa CPU runtime is 0.509 min vs 210.745 min for ANCOM (414.1x archived speedup), fresh Python stress tests maintain FDR <= 0.05 under rho=0.5 correlation (0.0022) and 40% unidirectional DA (0.0265) before breaking down as expected at 60% all-up DA (0.6240), and 5 shuffled-label Fig. 5 NMDS runs on 213 mixed-age MA/VEN records (including 74 aged <= 2 overlapping the 124-infant analysis) yield 0.1149 vs 0.0039, offering limited reassurance without ruling out leakage. Secondary caveats cover illustrative Global Gut infant B/F ratio confounding (attenuating after log-age, sex, log library size, and modal-run indicator adjustment; 84 twin flags counted only, not adjusted) and archived infant Euryarchaeota (q=1.00)."
   },
   "inputs": [
     {
@@ -2284,8 +2284,8 @@
       "claim_id": "C1_SAMPLING_FRACTION_BIAS",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "In the Fig. 3 large-variability normalization benchmark (N=60), ANCOM-BC reduces centered sampling-fraction residual variance to 0.000128 (between-group separation 0.00348) vs 0.178208 (separation 0.8372) for TSS.",
-      "paper_claim": "ANCOM-BC eliminates sampling-fraction bias with the smallest centered residual variance across normalization methods (Fig. 3).",
+      "headline_statement": "In the Fig. 3 large-variability normalization benchmark (N=60), ANCOM-BC reduces overall centered sampling-fraction residual variance to 0.000128 (distinct from group-mean separation 0.00348) vs 0.178208 (separation 0.8372) for TSS.",
+      "paper_claim": "ANCOM-BC sharply reduces sampling-fraction bias with the smallest centered residual variance across normalization methods (Fig. 3).",
       "paper_or_code_location": "Results / Fig. 3 and ANCOM-BC-Code-Archive/data/sim_norm/norm_large.csv",
       "input_version": {
         "source_label": "FrederickHuangLin/ANCOM-BC-Code-Archive",
@@ -2334,10 +2334,10 @@
       },
       "limitations": "Evaluates the archived Fig. 3 large-variability simulation table directly.",
       "verdict": "HOLDS",
-      "verdict_rationale": "ANCOM-BC eliminates sampling-fraction bias with residual variance 0.000128 vs 0.178208 for TSS.",
+      "verdict_rationale": "ANCOM-BC sharply reduces overall sampling-fraction residual variance to 0.000128 vs 0.178208 for TSS (group-mean gap 0.003483 vs 0.837224).",
       "brief_anchors": [
         "0.00013",
-        "0.17821",
+        "0.178208",
         "0.0035"
       ]
     },
@@ -2482,7 +2482,7 @@
       "claim_id": "C4_NMDS_ORDINATION_NO_LEAKAGE",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "Recomputing Fig. 5 scaled NMDS BSS/TSS on Malawi vs Venezuela (n=213) reproduces ANCOM-BC=0.2972 vs TSS=0.2019, and a 5-permutation label-shuffling test collapses log-shifted Bray-Curtis BSS/TSS from 0.1149 to 0.0039, ruling out supervised label leakage.",
+      "headline_statement": "Recomputing Fig. 5 scaled NMDS BSS/TSS on 213 mixed-age Malawi/Venezuela records (including 74 aged <= 2 overlapping the 124-infant analysis) reproduces ANCOM-BC=0.2972 vs TSS=0.2019, and 5 shuffled-label runs with simplified normalization drop log-shifted Bray-Curtis BSS/TSS from 0.1149 to 0.0039, offering limited reassurance without ruling out supervised label leakage.",
       "paper_claim": "ANCOM-BC yields highest scaled between-group separation in Malawi vs Venezuela genus NMDS without supervised label leakage (Fig. 5).",
       "paper_or_code_location": "Results / Fig. 5 and ANCOM-BC-Code-Archive/data/global_gut/nmds.csv",
       "input_version": {
@@ -2518,7 +2518,7 @@
         }
       },
       "denominator": {
-        "cohort": "Global Gut Malawi vs Venezuela genus-level cohort (n=213)",
+        "cohort": "Global Gut mixed-age Malawi vs Venezuela genus-level cohort (n=213, including 74 aged <= 2 overlapping the 124-infant analysis)",
         "cohort_accounting_key": "global_gut_nmds_ma_ven",
         "eligible_n": 213,
         "evaluated_n": 213,
@@ -2534,7 +2534,7 @@
         "p_value": null,
         "p_test": "5-permutation null label check on log-shifted Bray-Curtis NMDS (real=0.1149 vs null=0.0039).",
         "paired_split_summary": "Archived scaled BSS/TSS: ANCOM-BC=0.2972 vs TSS=0.2019; log-shifted Bray-Curtis real=0.1149 vs permuted null=0.0039.",
-        "notes": "Rules out supervised label leakage from ANCOM-BC's group-level bias estimation."
+        "notes": "Provides limited reassurance against supervised label leakage from 5 shuffled-label runs with simplified normalization; does not rule out leakage."
       },
       "limitations": "Permutation check uses 5 random label permutations with scikit-learn non-metric MDS as a fast proxy for vegan::metaMDS.",
       "verdict": "HOLDS",
@@ -2618,7 +2618,7 @@
       "claim_id": "C6_GLOBAL_GUT_INFANT_BF_RATIO",
       "claim_role": "subordinate_audit_check",
       "parent_claim_id": "C2_SIMULATION_FDR_AND_RUNTIME",
-      "headline_statement": "In Global Gut infants (n=124, 84 twins), infant age differs across countries (KW p=4.48e-05) and unadjusted log(B/F) differences attenuate to non-significance after adjusting for log(age), sex, library size, and run date (VEN-US +1.583 -> -0.329, p=0.574; MA-US +1.168 -> +0.694, p=0.243).",
+      "headline_statement": "In Global Gut infants (n=124, 84 twin flags counted only and not adjusted), infant age differs across countries (KW p=4.48e-05) and unadjusted log(B/F) differences attenuate to non-significance after adjusting for log(age), sex, log(library size), and a modal-run indicator with HC3 SEs (VEN-US +1.583 -> -0.329, p=0.574; MA-US +1.168 -> +0.694, p=0.243); family/twin dependence remains unresolved.",
       "paper_claim": "Global Gut Bacteroidetes-to-Firmicutes log-ratio is significantly larger in Malawi and Venezuela infants than US infants (Fig. 6b).",
       "paper_or_code_location": "Results / Fig. 6b and ANCOM-BC-Code-Archive/data/global_gut/global_gut_metadata.txt",
       "input_version": {
@@ -2667,7 +2667,7 @@
         "ci_upper": null,
         "p_value": 0.5738849006261559,
         "p_value_metric_key": "gg_infants_bf_ven_us_adj_p",
-        "p_test": "HC3 robust OLS Wald test adjusting for log(age), sex, log(library size), and run date.",
+        "p_test": "HC3 robust OLS Wald test adjusting for log(age), sex, log(library size), and a modal-run indicator (no family/twin clustering).",
         "paired_split_summary": "VEN-US: unadj +1.583 -> adj -0.329 (p=0.574); MA-US: unadj +1.168 -> adj +0.694 (p=0.243); KW age p=4.48e-05, US rho(age,BF)=0.656.",
         "notes": "Qualifies the illustrative unadjusted Fig. 6b application without undermining ANCOM-BC's methodological validity."
       },
@@ -2724,7 +2724,7 @@
       "observed_value": 0.0039429568430802125,
       "expected_benchmark": "Null permuted BSS/TSS near 0.0 (< 0.02), far below real-label separation (0.1149)",
       "supports_authors": true,
-      "material_effect_on_interpretation": "Permuted null BSS/TSS collapses to 0.0039, ruling out supervised label leakage in Fig. 5.",
+      "material_effect_on_interpretation": "Permuted null BSS/TSS drops to 0.0039 across 5 shuffled-label runs with simplified normalization, offering limited reassurance without ruling out supervised label leakage in Fig. 5.",
       "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_05'); import reproduce_audit as ra; print(ra.audit_global_gut_nmds_and_infants()['nmds_logshift_null_perm_ancombc'])\""
     }
   ],

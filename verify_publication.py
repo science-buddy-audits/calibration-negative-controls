@@ -17,7 +17,7 @@ Runs with zero private imports so external reviewers and CI can verify:
 
 Usage:
     uv run --frozen python verify_publication.py
-    uv run --frozen python verify_publication.py --case case_04 --with-data
+    uv run --frozen python verify_publication.py --case case_01 --with-data
 """
 from __future__ import annotations
 

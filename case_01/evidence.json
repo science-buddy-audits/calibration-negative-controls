@@ -1432,6 +1432,7 @@
     "stage_early_auc",
     "stage_late_auc",
     "stage_p",
+    "us_crc_external_id_todo_count",
     "ushmp_cd_auc",
     "ushmp_cd_p"
   ]

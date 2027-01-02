@@ -31,8 +31,8 @@ def _apply_style() -> None:
             "grid.linewidth": 0.65,
             "axes.titlesize": 10.5,
             "axes.labelsize": 9.5,
-            "xtick.labelsize": 8.8,
-            "ytick.labelsize": 8.8,
+            "xtick.labelsize": 9.0,
+            "ytick.labelsize": 9.0,
         }
     )
 
@@ -43,58 +43,85 @@ def load_metrics(path: Path | None = None) -> dict[str, Any]:
 
 
 def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
-    """Layer 1 (Plain-English): Exchangeable-null FDR control vs. unequal-dispersion estimand sensitivity."""
+    """Layer 1 (Plain-English): Matched-null discovery check vs. unequal-dispersion estimand sensitivity."""
     _apply_style()
-    fig, ax = plt.subplots(figsize=(8.2, 3.4), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(7.4, 4.3), constrained_layout=True)
 
     rank_p = metrics["het_nb_tie_adj_rank_prob"]
     labels = [
-        f"Wilcoxon (n=200/grp) · Estimand Stress Test\nEqual-mean NB, disp 0.2 vs 2.0 (rank prob {rank_p:.3f})",
-        f"Wilcoxon (n=50/grp) · Estimand Stress Test\nEqual-mean NB, disp 0.2 vs 2.0 (rank prob {rank_p:.3f})",
-        "Welch Raw t-test (n=50/grp) · Same Stress Test\nTests mean equality under unequal dispersion",
-        "Wilcoxon (n=50/grp) · Exchangeable Null Control\nFamily FDR across 20 fam × 1,000 genes (rank prob 0.500)",
-        "Welch Raw t-test (n=50/grp) · Exchangeable Null\nFamily FDR across 20 fam × 1,000 genes (rank prob 0.500)",
+        f"Wilcoxon (n=200/grp) · Stress\n1×1,000; disp 0.2 vs 2.0 (p={rank_p:.6f})",
+        "Welch t-test (n=200/grp) · Stress\nSame equal-mean unequal-disp family",
+        f"Wilcoxon (n=50/grp) · Stress\n1×1,000; disp 0.2 vs 2.0 (p={rank_p:.6f})",
+        "Welch t-test (n=50/grp) · Stress\nSame equal-mean unequal-disp family",
+        "Wilcoxon (n=50/grp) · Matched Null\n0/20 families (20×1,000; p=0.500)",
+        "Welch t-test (n=50/grp) · Matched Null\n0/20 families (20×1,000; p=0.500)",
     ]
     vals = [
         metrics["het_nb_n200_wilc_bh05"] * 100,
+        metrics["het_nb_n200_welch_raw_bh05"] * 100,
         metrics["het_nb_n50_wilc_bh05"] * 100,
         metrics["het_nb_n50_welch_raw_bh05"] * 100,
         metrics["exch_nb_n50_wilc_family_fdr"] * 100,
         metrics["exch_nb_n50_welch_raw_family_fdr"] * 100,
     ]
     y = np.arange(len(labels))[::-1]
-    ax.barh(y, vals, color=["#b91c1c", "#dc2626", "#0f766e", "#0d9488", "#0284c7"], height=0.56)
-    ax.axvline(5.0, color="#334155", linestyle="--", linewidth=1.0, label="5% Nominal BH-FDR Threshold")
+    bars = ax.barh(
+        y,
+        vals,
+        color=["#b91c1c", "#0f766e", "#dc2626", "#0d9488", "#0284c7", "#38bdf8"],
+        edgecolor="#0f172a",
+        linewidth=0.6,
+        height=0.58,
+    )
+    for bar, h in zip(bars, ["//", "//", "//", "//", "", ""]):
+        if h:
+            bar.set_hatch(h)
+    ax.axvline(5.0, color="#334155", linestyle="--", linewidth=1.0, label="5% BH Threshold")
     for yi, v in zip(y, vals):
-        ax.text(
-            v + 1.8,
-            yi,
-            f"{v:.1f}%",
-            va="center",
-            fontweight="bold",
-            fontsize=8.8,
-            color="#0f172a",
-            bbox=dict(facecolor="white", edgecolor="none", pad=1.2),
-        )
+        if v >= 65.0:
+            ax.text(
+                v - 2.0,
+                yi,
+                f"{v:.1f}%",
+                va="center",
+                ha="right",
+                fontweight="bold",
+                fontsize=9.0,
+                color="#0f172a",
+                bbox=dict(facecolor="white", edgecolor="none", pad=1.2, alpha=0.92),
+            )
+        else:
+            ax.text(
+                v + 1.8,
+                yi,
+                f"{v:.1f}%",
+                va="center",
+                ha="left",
+                fontweight="bold",
+                fontsize=9.0,
+                color="#0f172a",
+                bbox=dict(facecolor="white", edgecolor="none", pad=1.2),
+            )
     ax.set_yticks(y)
-    ax.set_yticklabels(labels, fontsize=8.1)
-    ax.set_xlim(0, 115)
-    ax.set_xlabel("BH < 0.05 Rejection Proportion (Stress Test) or Family Empirical FDR (Exchangeable Null) (%)")
-    ax.legend(frameon=False, loc="lower right", fontsize=8.3)
+    ax.set_yticklabels(labels, fontsize=9.0)
+    ax.set_xlim(0, 100)
+    ax.set_xticks([0, 20, 40, 60, 80, 100])
+    ax.set_xlabel("BH < 0.05 Rejection % (Stress) or % of Families with Discoveries (Matched Null)")
+    ax.legend(frameon=False, loc="lower right", fontsize=9.0)
     return fig
 
 
 def plot_layer2_perm_and_pairing(metrics: dict[str, Any]) -> plt.Figure:
     """Layer 2 (Methodological): TCGA permutation regimes & evidence-based author-script taxonomy."""
     _apply_style()
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.6, 3.8), constrained_layout=True)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.5, 4.0), constrained_layout=True)
 
-    # Panel A: Mean FP across TCGA permutation regimes
+    # Panel A: Mean discoveries across TCGA shuffle regimes
     p_labels = [
-        "TCGA IQR/Rand\n(Wilcoxon)",
-        "Example 100g\n(200 Perms)",
-        "LUAD Paired\n(Python NB-Log)",
-        "LUAD Extreme\nOverlap (Wilc.)",
+        "TCGA Bal.\n(15+15)",
+        "Example\n200 Shuf.",
+        "LUAD Flips\n(NB-Log)",
+        "LUAD Ext.\n(15 Shuf.)",
     ]
     p_vals = [
         metrics["tcga_iqr_rand_wilc_mean_fp"],
@@ -103,7 +130,10 @@ def plot_layer2_perm_and_pairing(metrics: dict[str, Any]) -> plt.Figure:
         metrics["luad_extreme_overlap_wilc_mean_fp"],
     ]
     x1 = np.arange(len(p_labels))
-    bars = ax1.bar(x1, p_vals, color=["#0f766e", "#0d9488", "#d97706", "#b91c1c"], width=0.52)
+    bars = ax1.bar(x1, p_vals, color=["#0f766e", "#0d9488", "#d97706", "#b91c1c"], edgecolor="#0f172a", linewidth=0.6, width=0.52)
+    for bar, h in zip(bars, ["", "", "//", "//"]):
+        if h:
+            bar.set_hatch(h)
     for r, v in zip(bars, p_vals):
         ax1.text(
             r.get_x() + r.get_width() / 2,
@@ -111,21 +141,21 @@ def plot_layer2_perm_and_pairing(metrics: dict[str, Any]) -> plt.Figure:
             f"{v:.2f}",
             ha="center",
             va="bottom",
-            fontsize=8.3,
+            fontsize=9.0,
             fontweight="bold",
         )
     ax1.set_xticks(x1)
-    ax1.set_xticklabels(p_labels, fontsize=7.9)
+    ax1.set_xticklabels(p_labels, fontsize=9.0)
     ax1.set_ylim(0, 11.4)
-    ax1.set_ylabel("Mean False Positives per Permutation")
-    ax1.set_title("A. Permutation FP & Overlap Leakage", fontweight="bold", pad=8)
+    ax1.set_ylabel("Mean Discoveries per Shuffle")
+    ax1.set_title("A. Shuffle Discoveries & Residual Signal", fontweight="bold", pad=8)
 
     # Panel B: Evidence-based taxonomy of the 4 audited author-script checks
     t_labels = [
-        "Confirmed Discrepancy\n(NOISeq -s=l at L286)",
-        "Methodological Choice\n(DESeq2 no filterByExpr)",
-        "Sensitivity Concern\n(edgeR no robust=TRUE)",
-        "Unresolved Provenance\n(1st-3rd vs 1000Perm)",
+        "Confirmed Discrep.\n(NOISeq -s=l L286)",
+        "Method Choice\n(DESeq2 filter)",
+        "Sensitivity Concern\n(edgeR robust)",
+        "Unresolved Prov.\n(1st-3rd vs 1000P)",
     ]
     t_vals = [
         metrics["confirmed_implementation_discrepancy_count"],
@@ -134,23 +164,26 @@ def plot_layer2_perm_and_pairing(metrics: dict[str, Any]) -> plt.Figure:
         metrics["unresolved_provenance_inconsistency_count"],
     ]
     y2 = np.arange(len(t_labels))[::-1]
-    ax2.barh(y2, t_vals, color=["#b91c1c", "#0284c7", "#d97706", "#64748b"], height=0.54)
+    bars2 = ax2.barh(y2, t_vals, color=["#b91c1c", "#0284c7", "#d97706", "#64748b"], edgecolor="#0f172a", linewidth=0.6, height=0.54)
+    for bar, h in zip(bars2, ["//", "", "..", "\\\\"]):
+        if h:
+            bar.set_hatch(h)
     for yi, v in zip(y2, t_vals):
         ax2.text(
             v + 0.06,
             yi,
             f"{int(v)}",
             va="center",
-            fontsize=8.6,
+            fontsize=9.0,
             fontweight="bold",
             bbox=dict(facecolor="white", edgecolor="none", pad=1.0),
         )
     ax2.set_yticks(y2)
-    ax2.set_yticklabels(t_labels, fontsize=8.0)
+    ax2.set_yticklabels(t_labels, fontsize=9.0)
     ax2.set_xlim(0, 1.45)
     ax2.set_xticks([0, 1])
-    ax2.set_xlabel("Count Among 4 Audited Script Checks")
-    ax2.set_title("B. Author-Script Taxonomy (Not 4 Bugs)", fontweight="bold", pad=8)
+    ax2.set_xlabel("Count Among 4 Audited Checks")
+    ax2.set_title("B. Script Taxonomy (Not 4 Bugs)", fontweight="bold", pad=8)
     return fig
 
 
@@ -158,15 +191,15 @@ FIGURES: list[dict[str, Any]] = [
     {
         "layer": 1,
         "filename": "fig1_layer1_plain_english.png",
-        "title": "Figure 1 · Plain-English Summary: Exchangeable-Null FDR Control vs. Unequal-Dispersion Estimand Sensitivity",
-        "caption": "Under a matched-distribution exchangeable NB null (20 independent families × 1,000 genes, rank probability 0.500), Wilcoxon controls family empirical FDR at 0.0%. Under an equal-mean unequal-dispersion NB estimand-sensitivity stress test (disp 0.2 vs 2.0, exact tie-adjusted rank probability 0.658), Wilcoxon rejects 73.1% (n=50) to 100.0% (n=200) of genes at BH<0.05 vs. 1.5% for Welch's raw t-test—reflecting stochastic-equality vs. mean-equality estimands rather than exchangeable-null Type I error.",
+        "title": "Figure 1 · Matched-Null Discovery Check vs. Unequal-Dispersion Estimand Sensitivity",
+        "caption": "In 20 independent identical-distribution NB families of 1,000 genes at n=50/group (rank probability 0.500), both Wilcoxon and Welch produced 0 discoveries (0/20 families; finite empirical check, not universal FDR proof). In the equal-mean unequal-dispersion stress test (1 family of 1,000 genes per sample size; disp 0.2 vs 2.0; exact tie-adjusted rank probability 0.657953), Wilcoxon rejects 73.1% vs. 1.5% for Welch at n=50/group and 100.0% vs. 0.0% for Welch at n=200/group (BH<0.05), reflecting stochastic-equality vs. mean-equality estimands.",
         "func": "plot_layer1_plain_english",
     },
     {
         "layer": 2,
         "filename": "fig2_layer2_perm_and_pairing.png",
-        "title": "Figure 2 · TCGA Permutation Leakage & Evidence-Based Author-Script Taxonomy",
-        "caption": "Left: Wilcoxon yields 0.00 mean FP on balanced TCGA IQR/random shuffles, but leaks 9.60 mean FP on top-15 extreme-overlap TCGA-LUAD permutations; within-patient paired sign-flips give 2.10 mean FP for a Python MOM NB-Log proxy (distinct from R DESeq2/edgeR). Right: Evidence-based classification of 4 audited script checks distinguishes 1 confirmed TCGA real-data NOISeq -s=l discrepancy (L286 vs. -s=n at L308) from 1 documented methodological choice, 1 sensitivity concern, and 1 unresolved plot-filename provenance inconsistency.",
+        "title": "Figure 2 · TCGA Shuffle Discoveries & Evidence-Based Author-Script Taxonomy",
+        "caption": "Left: Mean discoveries (not universal FDR proof): Wilcoxon averaged 0.00 across 15 central and 15 random shuffles per cohort (BH<0.01) and 0.060 across 200 example shuffles (BH<0.05); the 15 extreme-overlap TCGA-LUAD shuffles yielded 14 zeros and one 144 (mean 9.60, median 0; rejections under residual signal, not verified false positives); 10 within-pair sign-flips averaged 2.10 under the approximate Python NB-Log proxy. Right: 4 audited script checks separate 1 confirmed NOISeq -s=l discrepancy (dataProcessing.sh L286 vs. -s=n at L308) from 3 distinct caveats.",
         "func": "plot_layer2_perm_and_pairing",
     },
 ]

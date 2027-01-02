@@ -57,6 +57,7 @@
   "stage_early_auc": 0.8054,
   "stage_late_auc": 0.8732,
   "stage_p": 0.04803,
+  "us_crc_external_id_todo_count": 104,
   "ushmp_cd_auc": 0.6838,
   "ushmp_cd_p": 0.00902
 }

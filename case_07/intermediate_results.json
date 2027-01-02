@@ -26,12 +26,17 @@
       "evaluated_n": 800,
       "events": 201,
       "non_events": 599,
-      "note": "8 datasets x 100 unique (Dataset, Replicate, Tool) filtered null-split runs = 800 runs per tool (11,200 valid data rows across 14 tools in Figure4B_boxplots (filt), 0 duplicate keys). Filtered runs with >=1 discovery (complete-null empirical FDR): edgeR 789/800 (98.625%), LEfSe 799/800 (99.875%), ANCOM-II 201/800 (25.125%), ALDEx2 6/800 (0.750%). Note: 100 splits per dataset repeatedly subsample the same single-group pool, so runs within each dataset are dependent."
+      "note": "Filtered comparisons only: 8 datasets x 100 unique (Dataset, Replicate, Tool) null-split runs = 800 runs per tool (11,200 valid data rows across 14 tools in Figure4B_boxplots (filt), 0 duplicate keys). Unfiltered counts differ by tool (e.g., ANCOM-II 350 runs, ALDEx2 440 runs). Filtered runs with >=1 discovery (complete-null empirical FDR): edgeR 789/800 (98.625%), LEfSe 799/800 (99.875%), ANCOM-II 201/800 (25.125%), ALDEx2 6/800 (0.750%). Note: 100 splits per dataset repeatedly subsample the same single-group pool, so runs within each dataset are dependent."
     },
     "table2_diarrhea_genera": {
       "eligible_n": 218,
       "evaluated_n": 218,
-      "note": "218 shared genera across 5 diarrhea case-control studies in Table 2 (ALDEx2 calls 57 significant genera with 1.353-fold consistency)."
+      "note": "Separate from Supp. Fig. 3 AUROCs: 218 shared genera across 5 diarrhea case-control studies in Table 2 (ALDEx2 calls 57 significant genera with 1.353-fold consistency vs edgeR 1.105-fold)."
+    },
+    "supp_fig3_auroc_tables": {
+      "eligible_n": 38,
+      "evaluated_n": 31,
+      "note": "Separate from Table 2: two 14 x 38 tool-by-dataset AUROC tables (Supp_Fig3A relative abundance and Supp_Fig3B CLR; 0-1 ranking scale where 0.50 is chance). ANCOM-II has 31/38 nonmissing entries in each table (7 missing), yielding the highest available-case means (0.7929 RA, 0.8077 CLR). Tool-specific dataset availability differs (20 to 38 nonmissing datasets across the 14 tools); selecting the highest available-case mean is descriptive rather than a paired superiority test."
     }
   },
   "model_settings_and_seeds": {

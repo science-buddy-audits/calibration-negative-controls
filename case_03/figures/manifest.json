@@ -2,21 +2,21 @@
   {
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
-    "title": "Figure 1 \u00b7 Plain-English Summary: MaAsLin 2 Beats ZIB/CPLM Yet Exceeds 0.05 Nominal FDR",
-    "caption": "MaAsLin 2's default longitudinal model (LM.TSS.LOG) has much lower FDR than ZIB (0.556) and CPLM (0.628), but still exceeds the nominal 0.05 FDR target across 71%\u201380% of author-supplied SparseDOSSA simulation cells (mean 0.080\u20130.180).",
+    "title": "Figure 1 \u00b7 Plain-English Summary: MaAsLin 2 Beats Rival Tools Yet Exceeds the 0.05 Target",
+    "caption": "MaAsLin 2's default longitudinal model has much lower false discovery rate (0.080 across 48 multivariable settings) than zero-inflated beta (0.556 across 25 settings) and compound-Poisson rivals (0.628 across 40 settings), yet still exceeds the nominal 0.05 target in 34 of 48 multivariable settings (70.8%) and 45\u201348 of 60 univariate settings (mean 0.132\u20130.180).",
     "func": "plot_layer1_plain_english",
-    "sha256": "0050543b8339c082cb77c5d2676fabf798af84838a43601f57c9343df5a2bc52",
-    "width": 2434,
-    "height": 994
+    "sha256": "700aaca75478cbfeb1f1f37bc4d5e99d2690137c50ff4230314d17edfff4d7fa",
+    "width": 2254,
+    "height": 1144
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_bovatus_and_multiverse.png",
     "title": "Figure 2 \u00b7 B. ovatus Sign Reversal & HMP2 Diagnosis Discovery Sensitivity",
-    "caption": "Left: B. ovatus (described in text as increased in UC/CD dysbiosis) is negative across every model including the authors' own R expected_results_run1. Right: Under the nested site+subject LMM, HMP2 diagnosis hits drop sharply from pooled to unpooled BH (40 \u2192 9) and under site fixed effects (22 \u2192 6).",
+    "caption": "Left: B. ovatus (described in text as increased in UC/CD dysbiosis) is negative across every model including the authors' own R expected_results_run1. Right: Under the nested site+subject LMM, HMP2 diagnosis hits drop sharply from pooled to unpooled BH across M1 (40 \u2192 9), M6 site fixed effects (22 \u2192 6), M8 global pseudocount (39 \u2192 10), and M11 CLR normalization (37 \u2192 11).",
     "func": "plot_layer2_bovatus_and_multiverse",
-    "sha256": "7453a271192f3db3a0bef9a178eb7cfa60934344a41126491b0da35e8c2a8a16",
-    "width": 2854,
-    "height": 1174
+    "sha256": "eb45bdfd41b62c1a371a64f461e0d57f491745bdcbf2d9828e9cc87143d0fd62",
+    "width": 2284,
+    "height": 1234
   }
 ]

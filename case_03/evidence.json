@@ -13,8 +13,8 @@
     "final_verdict": "FRAGILE",
     "badge_label": "FRAGILE",
     "mixed_evidence": true,
-    "combination_rule": "Study-level verdict is FRAGILE because MaAsLin 2's core mixed-effects advantages (far lower longitudinal FDR than ZIB/CPLM, calibrated subject-block permutation Type I error of 0.0367 vs 0.5217 for naive OLS, and reproducible canonical HMP2 F. prausnitzii and E. coli dysbiosis shifts) genuinely hold, while all three primary claims exhibit concrete verified fragilities: LM.TSS.LOG exceeds 0.05 FDR in 71%-80% of author SparseDOSSA longitudinal cells (C1: FRAGILE), the named novel B. ovatus increase has inverted negative sign across every model including the corrected site+subject LMM and R expected_results_run1 (C2: FRAGILE), and S13 row-permutation is non-diagnostic alongside strong HMP2 sensitivity to pooled BH (40->9), site FE (22->6, Jaccard 0.8418), and CLR normalization (Jaccard 0.4362) (C3: FRAGILE).",
-    "rationale": "Direct verification on biobakery/Maaslin2 and NCBI BioC supplementary tables s008-s010 confirms subject-within-site nesting (124 subjects across 5 sites, max 1 site/subject), Python-to-R nested site+subject LMM parity (r=0.999986 across 207 expected_results_run1 rows; 86/87 converged, 6 Powell fallbacks), LM.TSS.LOG superiority over ZIB (0.0800 vs 0.5564, p=1.04e-8) and CPLM (0.6276), canonical HMP2 dysbiosis shifts (F. prausnitzii -5.4314, E. coli +2.3613), and calibrated subject-block permutation Type I error (0.0367 vs 0.5217 OLS; median ICC=0.6513, DEFF=8.63). However, LM.TSS.LOG exceeds the 0.05 nominal FDR target in 70.8% of s010 cells (mean 0.0800, p=2.40e-4; 0.2385 at n200/e10) and 75%-80% of s008-s009 cells (mean 0.1798/0.1318); B. ovatus is negative in CD/UC dysbiosis across M1 (-2.8847/-1.8112), CLR (-1.2033/-0.7558), and R expected_results_run1 (-0.0228/-0.0399); S13 unrestricted row permutation passes naive OLS at 0.0450; and HMP2 diagnosis hits drop sharply under unpooled BH (40->9; subject-only sensitivity 51->28), site FE+collection (22->6, Jaccard 0.8418), and CLR (Jaccard 0.4362)."
+    "combination_rule": "Study-level verdict is FRAGILE because MaAsLin 2's core mixed-effects advantages (far lower longitudinal FDR than ZIB/CPLM, subject-block permutation rejection fraction 22/600 = 0.0367 vs 313/600 = 0.5217 for naive OLS, and reproducible canonical HMP2 F. prausnitzii and E. coli dysbiosis shifts) genuinely hold, while all three primary claims exhibit concrete verified fragilities: LM.TSS.LOG exceeds 0.05 FDR in 34/48 (70.8%) multivariable and 75%-80% univariate author SparseDOSSA longitudinal cells (C1: FRAGILE), the named novel B. ovatus increase has inverted negative sign across every model including the corrected site+subject LMM and R expected_results_run1 (C2: FRAGILE), and S13 row-permutation is non-diagnostic alongside strong HMP2 sensitivity to pooled BH (40->9), site FE (22->6, Jaccard 0.8418), and CLR normalization (diagnosis+dysbiosis Jaccard 0.4239) (C3: FRAGILE).",
+    "rationale": "Direct verification on biobakery/Maaslin2 and NCBI BioC supplementary tables s008-s010 confirms subject-within-site nesting (124 subjects across 5 sites, max 1 site/subject), Python-to-R nested site+subject LMM parity (r=0.999986 across 207 expected_results_run1 rows; 86/87 converged, 7 Powell fallbacks), LM.TSS.LOG superiority over ZIB (0.0800 across 48 cells vs 0.5564 across 25 cells, Welch p=1.04e-8) and CPLM (0.6276 across 40 cells), canonical HMP2 dysbiosis shifts (F. prausnitzii -5.4314, E. coli +2.3613), and subject-block permutation rejection fraction 22/600 (0.0367) vs 313/600 (0.5217) for naive OLS (median ICC=0.6513, DEFF=8.63; targeted 15-species x 20-draw check). However, LM.TSS.LOG exceeds the 0.05 nominal FDR target in 34/48 (70.8%) s010 cells (mean 0.0800, p=2.40e-4; 0.2385 at n200/e10) and 45/60-48/60 (75%-80%) s008-s009 cells (mean 0.1798/0.1318); B. ovatus is negative in CD/UC dysbiosis across M1 (-2.8847/-1.8112), CLR (-1.2033/-0.7558), and R expected_results_run1 (-0.0228/-0.0399); S13 unrestricted row permutation passes naive OLS at 0.0450; and HMP2 diagnosis hits drop sharply under unpooled BH (40->9; subject-only sensitivity 51->28), site FE+collection (22->6, Jaccard 0.8418), and CLR (37->11, diagnosis+dysbiosis Jaccard 0.4239)."
   },
   "inputs": [
     {
@@ -447,7 +447,7 @@
         "paired_split_summary": "Raw B. ovatus prevalence drops CD 0.908->0.455 and UC 0.907->0.569; CLR CD=-1.2033, UC=-0.7558; subject-only M1 CD=-2.8847; R expected_results_run1 CD=-0.0228, UC=-0.0399.",
         "notes": "Canonical F. prausnitzii (beta=-5.431, p=3.02e-80) and E. coli (beta=+2.361, p=2.44e-08) cleanly reproduce in the same model."
       },
-      "limitations": "Python statsmodels MixedLM (re_formula=\"1\", vc_formula={\"subject\": \"0 + C(subject)\"}, fallback lbfgs->powell->nm) reproduces R lmerTest fixed effects with r=0.999986 on Run1 TSS+AST (86/87 converged, 6 Powell fallbacks), while canonical F. prausnitzii (-5.431) and E. coli (+2.361) shifts cleanly hold.",
+      "limitations": "Python statsmodels MixedLM (re_formula=\"1\", vc_formula={\"subject\": \"0 + C(subject)\"}, fallback lbfgs->powell->nm) reproduces R lmerTest fixed effects with r=0.999986 on Run1 TSS+AST (86/87 converged, 7 Powell fallbacks), while canonical F. prausnitzii (-5.431) and E. coli (+2.361) shifts cleanly hold.",
       "verdict": "FRAGILE",
       "verdict_rationale": "Canonical F. prausnitzii and E. coli dysbiosis associations hold, but the highlighted novel B. ovatus increase is strongly negative across every MaAsLin 2 model (site+subject M1, subject-only M1, CLR), raw prevalence/medians, and the authors' own R expected_results_run1.",
       "brief_anchors": [
@@ -462,7 +462,7 @@
       "claim_id": "C3_HMP2_PERMUTATION_AND_MULTIVERSE",
       "claim_role": "primary_paper_claim",
       "parent_claim_id": null,
-      "headline_statement": "RI-LMM controls subject-block permutation Type I error (0.0367 vs 0.5217 naive OLS), but S13 row permutation is non-diagnostic (naive OLS passes at 0.0450) and under the nested site+subject LMM HMP2 discovery sets shift substantially under unpooled BH (40->9), site FE+collection (22->6, Jaccard 0.8418), and CLR normalization (Jaccard 0.4362).",
+      "headline_statement": "RI-LMM holds subject-block permutation rejection rate to 22/600 (0.0367 vs 313/600 = 0.5217 naive OLS), but S13 row permutation is non-diagnostic (naive OLS passes at 0.0450) and under the nested site+subject LMM HMP2 discovery sets shift substantially under unpooled BH (40->9), site FE+collection (22->6, Jaccard 0.8418), and CLR normalization (diagnosis+dysbiosis Jaccard 0.4239).",
       "paper_claim": "MaAsLin 2 linear mixed model maintains Type I error control in HMP2 real-data permutation negative controls (S13 Fig) and yields robust HMP2 association sets across modeling choices.",
       "paper_or_code_location": "Results / S13 Fig and Maaslin2/R/fit.R L334 (p.adjust(paras$pval, method = correction))",
       "input_version": {
@@ -485,14 +485,14 @@
       "metric": {
         "name": "jaccard_overlap",
         "metric_key": "mv_m11_jaccard_vs_m1",
-        "value": 0.436214,
+        "value": 0.423868,
         "direction": "higher_is_better",
-        "unit_or_scale": "Jaccard similarity [0, 1] of IBD+dysbiosis hits (q<=0.25) between CLR (M11) and TSS+LOG (M1)",
+        "unit_or_scale": "Jaccard similarity [0, 1] of diagnosis+dysbiosis feature-term hits (q<=0.25) between CLR (M11) and TSS+LOG (M1)",
         "paper_reported_value": null,
         "direction_check": {
           "operator": "<",
           "threshold": 0.5,
-          "rationale": "CLR normalization retains less than half of M1 IBD+dysbiosis discoveries (Jaccard=0.436214)."
+          "rationale": "CLR normalization retains less than half of M1 diagnosis+dysbiosis feature-term discoveries (Jaccard=0.423868)."
         }
       },
       "denominator": {
@@ -501,24 +501,24 @@
         "eligible_n": 1576,
         "evaluated_n": 1576,
         "events": null,
-        "exclusions_or_missing": "Multiverse compares M1, M1_subjonly, M4, M6, M8, M11 on N=1,576 (BH-FDR excludes nonfinite p-values from the family denominator, e.g., 4 age rows in M1 -> denom 605/609) and SubjMean OLS on N=124 subjects; median ICC=0.6513, DEFF=8.63."
+        "exclusions_or_missing": "Multiverse compares M1, M1_subjonly, M4, M6, M8, M11 on N=1,576 (BH-FDR excludes nonfinite p-values from the family denominator, e.g., 4 age rows in M1 -> denom 605/609, 4 rows in M11 -> denom 605/609) and SubjMean OLS on N=124 subjects; median ICC=0.6513, DEFF=8.63."
       },
       "uncertainty": {
-        "estimand": "Jaccard overlap of IBD+dysbiosis discoveries (q<=0.25) under CLR (M11) vs default TSS+LOG (M1)",
+        "estimand": "Jaccard overlap of diagnosis+dysbiosis feature-term discoveries (q<=0.25) under CLR (M11) vs default TSS+LOG (M1)",
         "estimate_type": "multiverse_and_permutation_sensitivity",
         "interval_type": "deterministic_specification_comparison",
         "ci_lower": null,
         "ci_upper": null,
         "p_value": null,
         "p_test": "Deterministic multiverse overlap across N=1,576 samples and 600 seeded permutation tests per scheme (no single p-value applies).",
-        "paired_split_summary": "M1 diag hits: 40 pooled -> 9 unpooled (subject-only M1: 51 -> 28, Jaccard 0.9062); M6 site FE+collection: 22 pooled -> 6 unpooled (Jaccard 0.8418); M8 global PC: Jaccard 0.9274; subject-block perm RI-LMM 0.0367 vs OLS 0.5217; row-perm OLS 0.0450.",
+        "paired_split_summary": "M1 diag hits: 40 pooled -> 9 unpooled (subject-only M1: 51 -> 28, Jaccard 0.9063); M6 site FE+collection: 22 pooled -> 6 unpooled (Jaccard 0.8418); M8 global PC: 39 pooled -> 10 unpooled (Jaccard 0.9176); M11 CLR: 37 pooled -> 11 unpooled (Jaccard 0.4239); subject-block perm RI-LMM 22/600 (0.0367) vs OLS 313/600 (0.5217); row-perm OLS 0.0450.",
         "notes": "Within-subject dysbiosis permutation yields 0.2033 RI-LMM rejection rate because uncentered time-varying dysbiosis retains between-subject mean differences."
       },
-      "limitations": "Permutation negative controls evaluate 20 permutations across 15 prevalence-stratified species (600 diagnosis tests per scheme) using exact-REML RI-LMM; M1 has 4 nonfinite-p age rows excluded from the pooled BH family (denom=605/609).",
+      "limitations": "Permutation negative controls evaluate 15 prevalence-stratified species x 20 permutations x 2 diagnosis contrasts (600 dependent tests per scheme; a limited comparative check, not a general calibration guarantee) using exact-REML RI-LMM; M1 and M11 each have 1 retained nonconverged fit and 4 nonfinite-p rows excluded from the pooled BH family (denom=605/609).",
       "verdict": "FRAGILE",
-      "verdict_rationale": "RI-LMM genuinely controls Type I error under subject-block permutation (0.0367 vs OLS 0.5217), but S13 unrestricted row permutation is non-diagnostic (OLS passes at 0.0450) and HMP2 discoveries are strongly sensitive to pooled BH (40->9), site FE, and CLR normalization (Jaccard 0.4362).",
+      "verdict_rationale": "RI-LMM controls Type I error in the subject-block permutation check (22/600 = 0.0367 vs OLS 313/600 = 0.5217), but S13 unrestricted row permutation is non-diagnostic (OLS passes at 0.0450) and HMP2 discoveries are strongly sensitive to pooled BH (40->9), site FE (22->6), and CLR normalization (diagnosis+dysbiosis Jaccard 0.4239).",
       "brief_anchors": [
-        "0.436",
+        "0.424",
         "0.842",
         "0.0367",
         "0.5217",

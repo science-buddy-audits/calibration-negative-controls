@@ -3,20 +3,20 @@
     "layer": 1,
     "filename": "fig1_layer1_plain_english.png",
     "title": "Figure 1 \u00b7 Plain-English Summary: Date-Only Repair Preserves Author Null; log10 Scale Drives Reversal",
-    "caption": "Repairing the 48/148 mixed-format dates alone preserves the authors' raw-scale LME null (p = 0.705 -> 0.715). Switching RNA from raw to log10 scale\u2014even on the authors' unfixed dates (p = 9.0e-6)\u2014is what drives statistical significance, exposing a multi-change error in the Rev. 1 automated verifier.",
+    "caption": "Repairing the 48/148 mixed-format dates alone (209 -> 191 dorm-weeks) preserves the authors' raw-scale profiled REML null (p = 0.7046 -> 0.7147). Switching RNA from raw to log10 scale\u2014even on the authors' unfixed dates (p = 0.000009; repaired-log p = 0.000002)\u2014is what drives statistical significance, exposing a multi-change error in the Rev. 1 automated verifier.",
     "func": "plot_layer1_plain_english",
-    "sha256": "2a5357f91deef2b2a932a257f57f7db03cdc54cf9d6e13baf950bdfdd24e6acd",
-    "width": 2434,
-    "height": 1054
+    "sha256": "718b899366fedad58ebc3db4a39e30a0f5fa0960006b87e75413fe8ee446daeb",
+    "width": 2220,
+    "height": 1110
   },
   {
     "layer": 2,
     "filename": "fig2_layer2_factorial_and_seasons.png",
     "title": "Figure 2 \u00b7 32-Specification Factorial Sensitivity Matrix & Manuscript-Aligned Seasonal Shift",
-    "caption": "Left: Across all 32 combinations of date parsing, week binning, aggregation, NA handling, and RNA scale, every raw-scale LME is null (p > 0.09) while every log10-scale LME is significant (p < 0.008). Right: On repaired dates (Jan\u2013Apr Spring, May\u2013Jul Summer), Spring 2022 is +2.330 log10 (214x) higher than Spring 2021, contradicting the manuscript's prose claim.",
+    "caption": "Left: Across all 32 combinations of date parsing, week binning, aggregation, NA handling, and RNA scale, every raw-scale LME is non-significant (p > 0.09) while every log10-scale LME is significant (p < 0.008). Right: Across sampling methods on repaired dates (Jan\u2013Apr Spring, May\u2013Jul Summer), Spring 2022 geometric-mean positive readings (6,718,326.18, N = 183) are +2.3304 log10 (214x) higher than Spring 2021 (31,391.45, N = 91), conflicting with a prose sentence and coinciding with the CFX Connect to CFX96 Touch instrument switch.",
     "func": "plot_layer2_factorial_and_seasons",
-    "sha256": "b04055cb756bfd630d42bb3e29c55f505d03be07457073acbbe064cb1cf8362d",
-    "width": 2854,
-    "height": 1174
+    "sha256": "69ff21793fb5f051852f9be556929578bb2e0be4dc29149de9782d71ef12326d",
+    "width": 2280,
+    "height": 1200
   }
 ]

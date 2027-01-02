@@ -16,10 +16,10 @@
       "estimator": "Wilcoxon rank-sum vs Welch raw t-test under NB(mu=100, size=5.0 [disp=0.2] vs size=0.5 [disp=2.0], exact tie-adjusted rank prob 0.657953) and exchangeable NB(mu=100, size=1.0) control",
       "reference_group": "Welch raw t-test on same stress test (1.5% at n=50/group, 0.0% at n=200/group) and exchangeable-null Wilcoxon family empirical FDR (0.0% across 20 families)",
       "executed_metric_key": "het_nb_n50_wilc_bh05",
-      "uncertainty": "Exchangeable null (20 fam x 1,000 genes): Wilcoxon 0.0% per-gene rej / 0.0% family FDR; equal-mean unequal-dispersion stress test (rank prob 0.657953): Wilcoxon rejects 73.1% (n=50) and 100.0% (n=200) vs Welch raw 1.5% / 0.0%; exploratory TCGA Welch-nonsig log2-CPM >2x var ratios: LIHC 75.5%, LUAD 58.1%",
-      "limitation": "Headline GSE91061 immunotherapy and GTEx matrices are unstaged locally; parametric NB checks use a Python method-of-moments proxy rather than R Bioconductor DESeq2/edgeR; exploratory log2-CPM variance ratios do not prove the raw-count NB model.",
+      "uncertainty": "Matched-distribution null (20 independent families x 1,000 genes, n=50/group): 0 discoveries (0/20 families; empirical finite-run result, not universal FDR proof); equal-mean unequal-dispersion stress test (1 family x 1,000 genes/size, rank prob 0.657953): Wilcoxon rejects 73.1% vs Welch 1.5% at n=50/group and 100.0% vs Welch 0.0% at n=200/group; exploratory TCGA Welch-nonsig log2-CPM >2x var ratios: LIHC 75.5%, LUAD 58.1%",
+      "limitation": "Headline GSE91061 immunotherapy and GTEx matrices are unstaged locally; parametric NB checks use an approximate Python method-of-moments count proxy rather than R Bioconductor DESeq2/edgeR; finite simulation and shuffle discovery counts do not prove universal population FDR control; exploratory log2-CPM variance ratios do not prove the raw-count NB model.",
       "verdict": "FRAGILE",
-      "rationale": "Wilcoxon controls FDR under balanced TCGA permutations (0.0 FP) and exchangeable NB nulls (0.0% family FDR across 20 families), but because it tests stochastic equality (rank prob 0.657953) rather than mean equality, it rejects 73.1%\u2013100.0% of equal-mean heteroskedastic NB genes, qualifying its broad recommendation as a drop-in parametric replacement."
+      "rationale": "Wilcoxon produced 0 discoveries on balanced TCGA shuffles and 20 identical-distribution NB families (n=50/group), but because it tests stochastic equality (rank prob 0.657953) rather than mean equality, it rejects 73.1% (vs 1.5% Welch at n=50) and 100.0% (vs 0.0% Welch at n=200) of equal-mean heteroskedastic NB genes, qualifying its broad recommendation as a drop-in parametric replacement."
     },
     {
       "claim_id": "C2_TCGA_PAIRING_AND_PERMUTATIONS",
@@ -35,10 +35,10 @@
       "estimator": "Donor-ID pairing audit across all 6 TCGA cohorts + permutation stratum analysis on TCGA-LIHC/LUAD",
       "reference_group": "Paired donor design matching the 401 tumor-normal donor pairs explicitly described in Methods",
       "executed_metric_key": "tcga_6cohort_prop_paired",
-      "uncertainty": "802/802 samples (401 tumor + 401 matched normal from 401/401 exact donor pairs, 100%) analyzed unpaired; extreme-overlap LUAD Wilcoxon leaks 9.6 mean FP; paired sign-flip Python NB-Log proxy gives 2.1 mean FP vs 0.0 balanced",
-      "limitation": "GSE91061 and GTEx matrices are unstaged locally, and R Bioconductor DESeq2/edgeR were not re-executed directly (Python MOM NB-Log proxy used).",
+      "uncertainty": "802/802 samples (401 tumor + 401 matched normal from 401/401 exact donor pairs, 100%) analyzed unpaired; 15 extreme-overlap LUAD shuffles yielded 14 zeros and one 144 (mean 9.6, median 0; rejections under residual signal, not verified false positives); 10 within-pair sign-flips averaged 2.1 discoveries under the approximate Python NB-Log count proxy vs 0.0 balanced",
+      "limitation": "GSE91061 and GTEx matrices are unstaged locally, and R Bioconductor DESeq2/edgeR were not re-executed directly (approximate Python MOM NB-Log count proxy used).",
       "verdict": "FRAGILE",
-      "rationale": "Although the manuscript explicitly notes paired normal tissues in Methods, all 6 staged TCGA cohorts (802 samples, 401 pairs) are analyzed unpaired with unrestricted permutations, and extreme-overlap LUAD permutations leak true signal into Wilcoxon."
+      "rationale": "Although the manuscript explicitly notes paired normal tissues in Methods, all 6 staged TCGA cohorts (802 samples, 401 pairs) are analyzed unpaired with unrestricted shuffles, and extreme-overlap LUAD shuffles produce rejections under residual tumor-normal signal (14 zeros and one 144; mean 9.6, median 0)."
     },
     {
       "claim_id": "C3_PIPELINE_SCRIPT_FIDELITY",
