@@ -1,0 +1,24 @@
+{
+  "figures": [
+    {
+      "layer": 1,
+      "section_id": "layer-1",
+      "filename": "fig1_brca_survival_batch_calibration.png",
+      "title": "Figure 1 \u00b7 Breast Cancer Fibroblast Nuclear Area Survival Under Hospital-Site Control and Lymphocyte Calibration",
+      "caption": "Multivariable Cox proportional hazards ratios (with 95% confidence intervals) in TCGA breast cancer (N = 869 patients; 161 progression-free survival [PFS] events, 119 overall survival [OS] events). Circles show exact replications of the published unstratified models; red squares show attenuation to non-significance when stratified by TCGA Tissue Source Site (TSS); green diamonds show recovery of a significant TSS-stratified association after calibrating fibroblast area against internal slide lymphocyte nuclear area or adjusting jointly for lymphocyte area, PAM50 subtype, resolution, and stain PCs.",
+      "sha256": "1a82f9dcc9b200dbacdfbb4c088babaf9952d7efdda6686def469a6b983a39ca",
+      "width": 2250,
+      "height": 1230
+    },
+    {
+      "layer": 2,
+      "section_id": "layer-2",
+      "filename": "fig2_ablations_and_confounding.png",
+      "title": "Figure 2 \u00b7 Feature-Tail, Stain, and Mean-Area Sensitivity Ablations Across Cancer Cohorts",
+      "caption": "Panel A: Cross-validated AUROC (0 to 1 scale; dashed line = 0.50 chance; hatched bars = ablated sensitivity tests; dotted bar = stain-only features) comparing inter-cancer BRCA vs. PRAD lymphocyte classification with vs. without STD tail features (N = 1,272 MPP-matched / N = 1,278 full), BRCA WGD (N = 770, 335 WGD+), and PRAD WGD (N = 366, 29 WGD+, 5x5 repeated CV). Panel B: Spearman and partial Spearman correlations between cancer nuclear area STD and genomic instability scores (aneuploidy solid, HRD hatched), showing attenuation to non-significance (ns, p >= 0.05) in LUAD once mean cancer nuclear area is controlled.",
+      "sha256": "5ce8f4098c27faf08181ffb261466f58aec3c71f3a93f5b71d6a9e96a7804211",
+      "width": 2250,
+      "height": 1260
+    }
+  ]
+}

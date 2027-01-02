@@ -1,0 +1,24 @@
+{
+  "figures": [
+    {
+      "layer": 1,
+      "section_id": "layer-1",
+      "filename": "fig1_survival_fdr_and_hr_sensitivity.png",
+      "title": "Figure 1 \u00b7 Pan-Cancer Survival FDR Counts and BRCA/SKCM Hazard Ratio Sensitivity",
+      "caption": "Panel A: Count of Benjamini-Hochberg FDR < 0.05 overall-survival Cox associations out of 52 (4 clustering indices across 13 TCGA tumor types), comparing the published count with age/sex (5/52, dotted), Table S1 baseline without age/sex (1/52, solid), 1%-99% winsorized indices (2/52, hatched), and within-cancer log_til + log_area residualized indices (0/52, cross-hatched). Panel B: Overall survival hazard ratios per 1-SD (with 95% confidence intervals) for BRCA Ball_Hall (N = 919, 130 events; TSS-stratified N = 873) and SKCM Banfeld_Raftery (N = 368, 177 events; TSS-stratified N = 357) compared against a matched simple log_til density baseline (BRCA N = 942; SKCM N = 370).",
+      "sha256": "025545cc98431a49ac726643e20db6267bf35d63b79ff7bba9085d33bcb0c741",
+      "width": 2250,
+      "height": 1230
+    },
+    {
+      "layer": 2,
+      "section_id": "layer-2",
+      "filename": "fig2_forensics_and_descriptive_replication.png",
+      "title": "Figure 2 \u00b7 Residualization Forensics and Replicated Pan-Cancer Descriptive Metrics",
+      "caption": "Panel A: Residualization and hospital-site forensics on Table S1 (N = 4,612 participants), showing Spearman correlations of published adjusted clustering indices with slide tissue area (total_patches) and nonlinear TIL density (til_percentage) in SKCM (N = 382) and BRCA (N = 921), alongside TCGA Tissue Source Site variance explained in BRCA log_area (R^2 = 0.687, N = 924) and pooled linear ANCOVA reverse-engineering fit for Ball_Hall adjustment (R^2 = 0.993, N = 4,507). Panel B: Exact replications of pan-cancer mean spatial TIL percentage across representative tumor types (top, including UVM negative control hatched at 0.16%) and global histopathological structural pattern counts across all N = 5,202 slides in TIL-Pattern-Labels.csv (bottom).",
+      "sha256": "e0add44c908e6cf3284482c2ffcf2152bb906a2f324169ce889780ffb6ad7bbf",
+      "width": 2250,
+      "height": 1230
+    }
+  ]
+}

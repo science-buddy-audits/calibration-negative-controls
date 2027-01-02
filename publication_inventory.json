@@ -2,17 +2,17 @@
   "cluster_id": "negative_controls_v1",
   "expected_abstention_cases": {},
   "expected_scorecard_counts": {
-    "FRAGILE": 9,
+    "FRAGILE": 13,
     "HOLDS": 8,
     "INVALIDATED": 2,
     "UNDERSPECIFIED_CANNOT_DECIDE": 2,
-    "UNVERIFIED": 4,
-    "abstained_or_unverified": 6,
-    "abstention_total": 6,
-    "completed_dossier_total": 19,
+    "UNVERIFIED": 5,
+    "abstained_or_unverified": 7,
+    "abstention_total": 7,
+    "completed_dossier_total": 23,
     "pending_dossier_total": 0,
-    "registered_total": 25,
-    "substantive_total": 19
+    "registered_total": 30,
+    "substantive_total": 23
   },
   "expected_substantive_cases": {
     "case_01": {
@@ -1151,6 +1151,106 @@
         "make_figures.py"
       ],
       "traceable": false
+    },
+    "case_26": {
+      "expected_claim_bindings": {},
+      "expected_figure_hashes": {
+        "fig1_brca_survival_batch_calibration.png": "1a82f9dcc9b200dbacdfbb4c088babaf9952d7efdda6686def469a6b983a39ca",
+        "fig2_ablations_and_confounding.png": "5ce8f4098c27faf08181ffb261466f58aec3c71f3a93f5b71d6a9e96a7804211"
+      },
+      "expected_figures": [
+        "fig1_brca_survival_batch_calibration.png",
+        "fig2_ablations_and_confounding.png"
+      ],
+      "expected_paired_trial_blocks": {},
+      "expected_pdf": "case_26_audit_brief.pdf",
+      "expected_sensitivity_check_bindings": {},
+      "expected_sensitivity_check_ids": [],
+      "export_slug": "case_26",
+      "required_files": [
+        "README.md",
+        "case_26_audit_brief.pdf",
+        "reproduce_audit.py",
+        "audit_metrics.json",
+        "explore.ipynb",
+        "make_figures.py"
+      ],
+      "traceable": false
+    },
+    "case_27": {
+      "expected_claim_bindings": {},
+      "expected_figure_hashes": {
+        "fig1_survival_hr_reversal.png": "b0d50e094f2f73b0bb2312db0da91f8463d87a9b8a3375a7694d81eceb8e304d",
+        "fig2_validation_and_missingness.png": "9030b4368eadde4852e0aa1160944decaa545c1d2dd7ee0692486e837c1d857c"
+      },
+      "expected_figures": [
+        "fig1_survival_hr_reversal.png",
+        "fig2_validation_and_missingness.png"
+      ],
+      "expected_paired_trial_blocks": {},
+      "expected_pdf": "case_27_audit_brief.pdf",
+      "expected_sensitivity_check_bindings": {},
+      "expected_sensitivity_check_ids": [],
+      "export_slug": "case_27",
+      "required_files": [
+        "README.md",
+        "case_27_audit_brief.pdf",
+        "reproduce_audit.py",
+        "audit_metrics.json",
+        "explore.ipynb",
+        "make_figures.py"
+      ],
+      "traceable": false
+    },
+    "case_28": {
+      "expected_claim_bindings": {},
+      "expected_figure_hashes": {
+        "fig1_model_auc_comparison.png": "ceaeea53fc52dec164eed9f4b444cf36f9477bed0bc1059f9efabc353425b919",
+        "fig2_missingness_and_discrepancies.png": "585263826ccaee02109b27cce5db7a8eef153672a8dc952306f0a98610f90a0b"
+      },
+      "expected_figures": [
+        "fig1_model_auc_comparison.png",
+        "fig2_missingness_and_discrepancies.png"
+      ],
+      "expected_paired_trial_blocks": {},
+      "expected_pdf": "case_28_audit_brief.pdf",
+      "expected_sensitivity_check_bindings": {},
+      "expected_sensitivity_check_ids": [],
+      "export_slug": "case_28",
+      "required_files": [
+        "README.md",
+        "case_28_audit_brief.pdf",
+        "reproduce_audit.py",
+        "audit_metrics.json",
+        "explore.ipynb",
+        "make_figures.py"
+      ],
+      "traceable": false
+    },
+    "case_29": {
+      "expected_claim_bindings": {},
+      "expected_figure_hashes": {
+        "fig1_survival_fdr_and_hr_sensitivity.png": "025545cc98431a49ac726643e20db6267bf35d63b79ff7bba9085d33bcb0c741",
+        "fig2_forensics_and_descriptive_replication.png": "e0add44c908e6cf3284482c2ffcf2152bb906a2f324169ce889780ffb6ad7bbf"
+      },
+      "expected_figures": [
+        "fig1_survival_fdr_and_hr_sensitivity.png",
+        "fig2_forensics_and_descriptive_replication.png"
+      ],
+      "expected_paired_trial_blocks": {},
+      "expected_pdf": "case_29_audit_brief.pdf",
+      "expected_sensitivity_check_bindings": {},
+      "expected_sensitivity_check_ids": [],
+      "export_slug": "case_29",
+      "required_files": [
+        "README.md",
+        "case_29_audit_brief.pdf",
+        "reproduce_audit.py",
+        "audit_metrics.json",
+        "explore.ipynb",
+        "make_figures.py"
+      ],
+      "traceable": false
     }
   },
   "is_filtered_pilot": false,
@@ -1260,8 +1360,29 @@
     "case_25": {
       "disposition": "substantive",
       "verdict": "HOLDS"
+    },
+    "case_26": {
+      "disposition": "substantive",
+      "verdict": "FRAGILE"
+    },
+    "case_27": {
+      "disposition": "substantive",
+      "verdict": "FRAGILE"
+    },
+    "case_28": {
+      "disposition": "substantive",
+      "verdict": "FRAGILE"
+    },
+    "case_29": {
+      "disposition": "substantive",
+      "verdict": "FRAGILE"
+    },
+    "case_30": {
+      "disposition": "abstention",
+      "reason": "Core empirical claims reproduced cleanly (40/58 clinical outcomes varying across sites, zero site/patient leaks across 57 splits, baseline preserved-site AUROC drop 0.0690 vs 0.069), but the automated comparator gate quarantined F1 (0.6897) against an unrelated prose 'rate=10' regex match.",
+      "verdict": "UNVERIFIED"
     }
   },
   "schema_version": "public_inventory_v1",
-  "total_registered_slate": 25
+  "total_registered_slate": 30
 }

@@ -1,0 +1,207 @@
+{
+  "n_brca": 886,
+  "n_luad": 426,
+  "n_prad": 392,
+  "n_total_patients": 1704,
+  "table1_deployment_overlap_count": 4,
+  "table1_deployment_overlap_by_cohort": {
+    "brca": 2,
+    "luad": 1,
+    "prad": 1
+  },
+  "cross_cohort_shared_tss": 0,
+  "n_brca_survival": 869,
+  "brca_pfs_events": 161,
+  "brca_os_events": 119,
+  "r_fib_lymph_area": 0.707,
+  "tss_anova_r2_fib_area": 0.2698,
+  "unstrat_stage_ph_p": 0.0013105801035075495,
+  "fdr30_pfs_unstrat": 10,
+  "fdr30_pfs_tss_strat": 1,
+  "fdr30_os_unstrat": 5,
+  "fdr30_os_tss_strat": 2,
+  "c5_survival": {
+    "author_median_split_pfs": {
+      "hr": 1.810573,
+      "ci_lo": 1.319488,
+      "ci_hi": 2.48443,
+      "p": 0.00023564939497926562,
+      "n": 869
+    },
+    "author_cont_rz_pfs": {
+      "hr": 1.250341,
+      "ci_lo": 1.081278,
+      "ci_hi": 1.445839,
+      "p": 0.002576220575130767,
+      "n": 869
+    },
+    "tss_strata_cont_rz_pfs": {
+      "hr": 1.090759,
+      "ci_lo": 0.917026,
+      "ci_hi": 1.297407,
+      "p": 0.32638586903160594,
+      "n": 869
+    },
+    "tss_strata_median_split_pfs": {
+      "hr": 1.48722,
+      "ci_lo": 1.0368,
+      "ci_hi": 2.133317,
+      "p": 0.03106022163191195,
+      "n": 869
+    },
+    "tss_strata_fib_lymph_ratio_pfs": {
+      "hr": 1.269797,
+      "ci_lo": 1.085262,
+      "ci_hi": 1.485709,
+      "p": 0.0028714443671284924,
+      "n": 869
+    },
+    "tss_strata_fl_cluster_se_pfs": {
+      "hr": 1.269797,
+      "ci_lo": 1.120695,
+      "ci_hi": 1.438735,
+      "p": 0.00017826923001671823,
+      "n": 869
+    },
+    "tss_all_adj_lymph_pam50_stain_pfs": {
+      "hr": 1.472234,
+      "ci_lo": 1.12318,
+      "ci_hi": 1.929765,
+      "p": 0.005089843412897267,
+      "n": 869
+    },
+    "author_median_split_os": {
+      "hr": 1.772909,
+      "ci_lo": 1.227058,
+      "ci_hi": 2.561581,
+      "p": 0.002290272763029895,
+      "n": 869
+    },
+    "author_cont_rz_os": {
+      "hr": 1.257979,
+      "ci_lo": 1.071465,
+      "ci_hi": 1.47696,
+      "p": 0.005062899847575287,
+      "n": 869
+    },
+    "tss_strata_cont_rz_os": {
+      "hr": 1.094933,
+      "ci_lo": 0.895571,
+      "ci_hi": 1.338675,
+      "p": 0.3764716438674899,
+      "n": 869
+    },
+    "tss_strata_median_split_os": {
+      "hr": 1.326477,
+      "ci_lo": 0.865975,
+      "ci_hi": 2.03186,
+      "p": 0.1940925978670246,
+      "n": 869
+    },
+    "tss_strata_fib_lymph_ratio_os": {
+      "hr": 1.273382,
+      "ci_lo": 1.055607,
+      "ci_hi": 1.536084,
+      "p": 0.011554591138082793,
+      "n": 869
+    },
+    "tss_strata_fl_cluster_se_os": {
+      "hr": 1.273382,
+      "ci_lo": 1.129393,
+      "ci_hi": 1.435728,
+      "p": 7.899423954965773e-05,
+      "n": 869
+    },
+    "tss_all_adj_lymph_pam50_stain_os": {
+      "hr": 1.675455,
+      "ci_lo": 1.199444,
+      "ci_hi": 2.340374,
+      "p": 0.0024747292888639937,
+      "n": 869
+    }
+  },
+  "c5_within_pam50": {
+    "basal_pfs": {
+      "hr": 1.645006,
+      "ci_lo": 1.147189,
+      "ci_hi": 2.358848,
+      "p": 0.0067963419432069735,
+      "n": 143
+    },
+    "basal_os": {
+      "hr": 1.729969,
+      "ci_lo": 1.040142,
+      "ci_hi": 2.877291,
+      "p": 0.0347216369289071,
+      "n": 143
+    },
+    "luma_pfs": {
+      "hr": 1.077183,
+      "ci_lo": 0.815311,
+      "ci_hi": 1.423165,
+      "p": 0.6008547543887028,
+      "n": 393
+    },
+    "luma_os": {
+      "hr": 1.083953,
+      "ci_lo": 0.773904,
+      "ci_hi": 1.518216,
+      "p": 0.6391014074401906,
+      "n": 393
+    }
+  },
+  "c1_bp_lymph_morph14_auc": 0.973265,
+  "c1_bp_lymph_std_solidity_auc": 0.862735,
+  "c1_bp_fib_morph14_auc": 0.999612,
+  "c1_bp_lymph_mean7_auc": 0.711003,
+  "c1_bp_lymph_drop": 0.262262,
+  "c1_n_bp_matched": 1272,
+  "c1_n_bp_all": 1278,
+  "c1_bl_cancer_morph14_auc": 0.737885,
+  "c1_bl_cancer_mean7_auc": 0.603354,
+  "c1_bl_fib_mean7_auc": 0.939522,
+  "c1_n_bl_all": 1311,
+  "c1_lymph_median_solidity": {
+    "brca": 0.9673,
+    "luad": 0.9671,
+    "prad": 0.9667
+  },
+  "c1_lymph_std_solidity": {
+    "brca": 0.0186,
+    "luad": 0.0183,
+    "prad": 0.0233
+  },
+  "c2_n_pancancer": 1536,
+  "c2_pan_aneu_r": 0.46168,
+  "c2_pan_aneu_p": 6.213862636140509e-82,
+  "c2_pan_hrd_r": 0.41989,
+  "c2_pan_hrd_p": 1.1920327267768798e-66,
+  "c2_pan_aneu_adj_r": 0.154189,
+  "c2_pan_aneu_adj_p": 1.2444973758601944e-09,
+  "c2_pan_hrd_adj_r": 0.237393,
+  "c2_pan_hrd_adj_p": 4.045024406559739e-21,
+  "c2_n_luad": 400,
+  "c2_luad_aneu_meanadj_r": 0.030602,
+  "c2_luad_aneu_meanadj_p": 0.5416793617821695,
+  "c2_luad_hrd_meanadj_r": 0.079397,
+  "c2_luad_hrd_meanadj_p": 0.11285861586987234,
+  "c2_n_brca_pam50": 769,
+  "c2_brca_hrd_pam50_adj_r": 0.149656,
+  "c2_brca_hrd_pam50_adj_p": 3.088830753955091e-05,
+  "c3_n_brca_wgd": 770,
+  "c3_brca_wgd_pos": 335,
+  "c3_brca_wgd_all30_auc": 0.785984,
+  "c3_brca_wgd_tss_auc": 0.789738,
+  "c3_brca_wgd_morph14_auc": 0.782107,
+  "c3_brca_wgd_stain16_auc": 0.576686,
+  "c3_n_prad_wgd": 366,
+  "c3_prad_wgd_pos": 29,
+  "c3_prad_wgd_all30_auc": 0.644025,
+  "c3_prad_wgd_morph14_auc": 0.567203,
+  "c3_prad_wgd_stain16_auc": 0.682503,
+  "c3_prad_wgd_lymph_stain16_auc": 0.604139,
+  "c4_n_brca_pam50": 789,
+  "c4_pam50_basal_all3_auc": 0.840207,
+  "c4_pam50_luma_all3_auc": 0.793218,
+  "c4_pam50_basal_lymph_shape6_auc": 0.777387
+}

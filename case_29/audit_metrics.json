@@ -1,0 +1,190 @@
+{
+  "n_table_s1": 4612,
+  "n_studies": 13,
+  "n_pattern_labels": 5202,
+  "n_adjusted_tsv": 4509,
+  "max_adj_diff": 0.0,
+  "stad_til_mean": 14.6656,
+  "read_til_mean": 13.0024,
+  "lusc_til_mean": 11.7103,
+  "uvm_til_mean": 0.1571,
+  "study_til_means": {
+    "STAD": 14.6656,
+    "READ": 13.0024,
+    "LUSC": 11.7103,
+    "CESC": 11.0767,
+    "COAD": 8.7677,
+    "SKCM": 8.0611,
+    "PAAD": 7.7909,
+    "BLCA": 7.0739,
+    "UCEC": 6.6961,
+    "LUAD": 6.4335,
+    "BRCA": 3.6604,
+    "PRAD": 2.5255,
+    "UVM": 0.1571
+  },
+  "blca_mol_rho": 0.4535,
+  "blca_mol_p": 5.161239323186016e-16,
+  "blca_mol_n": 288,
+  "uvm_mol_rho": 0.1027,
+  "uvm_mol_p": 0.42331963668150197,
+  "uvm_mol_n": 63,
+  "bh_ce_rho": 0.9455,
+  "bh_ce_p": 0.0,
+  "bh_ce_n": 4506,
+  "br_ncl_rho": 0.9552,
+  "br_ncl_p": 0.0,
+  "br_ncl_n": 4507,
+  "ancova_r2_bh": 0.993367,
+  "ancova_n": 4507,
+  "brca_bh_adj_til_rho": -0.4558,
+  "brca_bh_adj_til_p": 1.9010326374821296e-48,
+  "brca_bh_adj_til_n": 921,
+  "brca_bh_adj_area_rho": 0.5151,
+  "brca_bh_adj_area_p": 1.4750950306390547e-63,
+  "skcm_br_adj_area_rho": 0.8352,
+  "skcm_br_adj_area_p": 1.0480394489348246e-100,
+  "skcm_br_adj_area_n": 382,
+  "skcm_br_adj_til_rho": 0.434,
+  "skcm_br_adj_til_p": 5.576142204568539e-19,
+  "brca_tss_log_area_r2": 0.6868,
+  "brca_tss_log_area_n": 924,
+  "paper_reported_bh_sig_count": 5,
+  "base_bh_sig_count": 1,
+  "winsor_bh_sig_count": 2,
+  "nl_area_bh_sig_count": 0,
+  "brca_base": {
+    "hr": 1.17673,
+    "ci_lo": 1.055899,
+    "ci_hi": 1.311389,
+    "p": 0.0032410013132972318,
+    "p_bh": 0.084266,
+    "n": 919,
+    "ev": 130
+  },
+  "skcm_base": {
+    "hr": 0.767708,
+    "ci_lo": 0.658322,
+    "ci_hi": 0.895269,
+    "p": 0.0007501209986421952,
+    "p_bh": 0.039006,
+    "n": 368,
+    "ev": 177
+  },
+  "brca_winsor": {
+    "hr": 1.241119,
+    "ci_lo": 1.094113,
+    "ci_hi": 1.407876,
+    "p": 0.0007842200843303196,
+    "p_bh": 0.026173,
+    "n": 919,
+    "ev": 130
+  },
+  "skcm_winsor": {
+    "hr": 0.765681,
+    "ci_lo": 0.653045,
+    "ci_hi": 0.897744,
+    "p": 0.0010066709715285977,
+    "p_bh": 0.026173,
+    "n": 368,
+    "ev": 177
+  },
+  "brca_nl": {
+    "hr": 1.097555,
+    "ci_lo": 0.968251,
+    "ci_hi": 1.244128,
+    "p": 0.14553611131537683,
+    "p_bh": 0.822593,
+    "n": 919,
+    "ev": 130
+  },
+  "skcm_nl": {
+    "hr": 0.757929,
+    "ci_lo": 0.637409,
+    "ci_hi": 0.901237,
+    "p": 0.0017077474414570872,
+    "p_bh": 0.088803,
+    "n": 368,
+    "ev": 177
+  },
+  "brca_tss": {
+    "hr": 1.097488,
+    "ci_lo": 0.95756,
+    "ci_hi": 1.257863,
+    "p": 0.1812973406309643,
+    "n": 873,
+    "ev": 130
+  },
+  "skcm_tss": {
+    "hr": 0.6981,
+    "ci_lo": 0.570594,
+    "ci_hi": 0.854098,
+    "p": 0.00047836333909047145,
+    "n": 357,
+    "ev": 177
+  },
+  "skcm_imm_unstrat": {
+    "hr": 1.006001,
+    "ci_lo": 0.729301,
+    "ci_hi": 1.387682,
+    "p": 0.9709178661074775,
+    "n": 79,
+    "ev": 28
+  },
+  "skcm_imm_strat": {
+    "hr": 0.990734,
+    "ci_lo": 0.688541,
+    "ci_hi": 1.425556,
+    "p": 0.9600074291164439,
+    "n": 79,
+    "ev": 28
+  },
+  "brca_log_til": {
+    "hr": 0.783466,
+    "ci_lo": 0.663801,
+    "ci_hi": 0.924703,
+    "p": 0.0039058325006470647,
+    "n": 942,
+    "ev": 134
+  },
+  "skcm_log_til": {
+    "hr": 0.73809,
+    "ci_lo": 0.645803,
+    "ci_hi": 0.843566,
+    "p": 8.343526995857817e-06,
+    "n": 370,
+    "ev": 179
+  },
+  "pattern_counts_5202": {
+    "Brisk Diffuse": 1856,
+    "Brisk Band-like": 1185,
+    "Non-Brisk Multifocal": 1083,
+    "Non-Brisk Focal": 874,
+    "None": 143,
+    "Indeterminate": 61
+  },
+  "c5_brca_non_brisk_focal": {
+    "obs": 386,
+    "exp": 167.16,
+    "p": 6.449684905677563e-84,
+    "p_bh": 2.096147594345208e-82,
+    "n": 4580
+  },
+  "c5_skcm_brisk_band_like": {
+    "obs": 134,
+    "exp": 84.64,
+    "p": 1.4419549901397254e-09,
+    "p_bh": 7.209774950698627e-09,
+    "n": 4580
+  },
+  "c5_immune_c3_brisk_band_like": {
+    "obs": 59,
+    "exp": 162.85,
+    "p": 1.776009803065688e-28,
+    "p_bh": 5.328029409197064e-27,
+    "n": 4082
+  },
+  "c6_ols_lymph_beta": 0.02443,
+  "c6_ols_lymph_p": 4.944285453541691e-06,
+  "c6_ols_lymph_n": 4263
+}

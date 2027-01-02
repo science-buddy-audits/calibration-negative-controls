@@ -1,0 +1,24 @@
+{
+  "figures": [
+    {
+      "layer": 1,
+      "section_id": "layer-1",
+      "filename": "fig1_model_auc_comparison.png",
+      "title": "Figure 1 \u00b7 Pooled 10-Fold Cross-Validated ROC-AUC Comparison Against Clinical, Bimodal, and Tabular Baselines",
+      "caption": "Pooled out-of-fold ROC-AUC with 95% DeLong confidence intervals recomputed from Nature Cancer Source Data (MOESM17 and MOESM3; N = 247 NSCLC patients total, N = 201 with recorded PD-L1 TPS, N = 187 with segmented CT lesions). Vertical dashed line = 0.50 chance; dotted line = 0.798 primary DyAM reference. Brackets report two-sided paired DeLong p-values versus DyAM Rad+IHC-A+Gen+PDL1 on matched patient denominators (ns = p >= 0.05), except the binary IHC missingness mask alone, which reports its two-sided Fisher exact p-value against response.",
+      "sha256": "ceaeea53fc52dec164eed9f4b444cf36f9477bed0bc1059f9efabc353425b919",
+      "width": 2250,
+      "height": 1230
+    },
+    {
+      "layer": 2,
+      "section_id": "layer-2",
+      "filename": "fig2_missingness_and_discrepancies.png",
+      "title": "Figure 2 \u00b7 Informative IHC Missingness Confounding and Manuscript-Versus-Source-Data Discrepancies",
+      "caption": "Panel A: ROC-AUC (truthful 0 to 1 scale with 95% DeLong CIs) for the binary IHC presence mask alone (cross-hatched red; 40% vs. 14% responder rate across IHC-present vs. IHC-missing patients, N = 247) and subgroup comparisons of automated DyAM Rad+IHC-G+Gen (hatched orange) versus bimodal DyAM Rad+Gen (solid navy) inside IHC-missing (N = 142, paired DeLong p = 0.049) and IHC-present (N = 105, all 105/105 with PD-L1 > 0, p = 0.239) patients. Panel B: Direct comparison of manuscript prose values (solid blue) against released Nature Cancer Source Data (hatched red) for Fig. 4a multivariable Cox adjusted hazard ratios (MOESM6 4A, N = 247) and the Fig. 6b 4-month PFS progression risk ratio (Q4 vs. Q1, N = 62 per quartile; whiskers show reported 95% CI [3.7, 4.0] versus recomputed binomial 95% CI [2.00, 4.83] from MOESM8 6B-DyAM).",
+      "sha256": "585263826ccaee02109b27cce5db7a8eef153672a8dc952306f0a98610f90a0b",
+      "width": 2250,
+      "height": 1230
+    }
+  ]
+}

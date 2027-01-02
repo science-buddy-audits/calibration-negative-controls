@@ -1,0 +1,24 @@
+{
+  "figures": [
+    {
+      "layer": 1,
+      "section_id": "layer-1",
+      "filename": "fig1_survival_hr_reversal.png",
+      "title": "Figure 1 \u00b7 TRACERx vs. LATTICe-A Survival Hazard Ratios Across Unadjusted, Adjusted, and Joint Models",
+      "caption": "Cox proportional hazards ratios (with 95% confidence intervals) for immune cold region/sample count (per cold region/sample) and mean lymphocyte percentage (per 1% increase). Panel A (TRACERx disease-free survival, Table S4; N = 85 regional patients [39 events] unadjusted, N = 78 LUAD+LUSC complete cases [34 events] adjusted): n_cold_regions remains statistically significant across unadjusted (TX-1), single-feature adjusted (TX-4), and joint adjusted (TX-6) models while mean lymphocyte percentage is non-significant. Panel B (LATTICe-A relapse-free survival, Table S5; N = 970 [512 events] unadjusted, N = 827 complete-stage [427 events] adjusted): while unadjusted (LA-1) and single-feature adjusted (LA-4) n_cold_samples are significant, single-feature adjusted mean lymphocyte percentage (LA-5) yields a smaller p-value, and in joint adjusted models (LA-6, LA-9) n_cold_samples attenuates to non-significance (red squares) whereas mean lymphocyte percentage remains significant in LA-6 (green diamond).",
+      "sha256": "b0d50e094f2f73b0bb2312db0da91f8463d87a9b8a3375a7694d81eceb8e304d",
+      "width": 2250,
+      "height": 1230
+    },
+    {
+      "layer": 2,
+      "section_id": "layer-2",
+      "filename": "fig2_validation_and_missingness.png",
+      "title": "Figure 2 \u00b7 Single-Cell Classification Replication and LATTICe-A Informative Covariate Missingness",
+      "caption": "Panel A: Recomputed overall accuracy and macro balanced accuracy (0 to 1 scale) from the published 4-class confusion matrices in TRACERx Table S2 (N = 5,951 annotated cells; solid blue) and LATTICe-A Table S3 (N = 5,082 annotated cells; hatched teal), confirming exact agreement with paper-reported balanced accuracy (0.932 and 0.913) while distinguishing overall accuracy (0.907 and 0.898). Panel B: Median relapse-free survival (days) in LATTICe-A (Table S5, N = 970; 512 events) comparing patients with observed (solid blue) versus missing (hatched red) smoking pack-years (N = 758 vs. 212; log-rank p = 1.2e-4) and pathological stage (N = 827 vs. 143; log-rank p = 0.019), demonstrating informative covariate missingness.",
+      "sha256": "9030b4368eadde4852e0aa1160944decaa545c1d2dd7ee0692486e837c1d857c",
+      "width": 2250,
+      "height": 1230
+    }
+  ]
+}
