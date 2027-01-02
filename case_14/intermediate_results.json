@@ -1,0 +1,118 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_14",
+  "regeneration_command": "uv run --frozen python case_14/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "analytic_cohort": {
+      "eligible_n": 489,
+      "evaluated_n": 469,
+      "note": "UK online survey cohort filtered from 489 raw responses to 469 analytic participants (232 younger 18-35, 237 older >=65; 95.91% retention)."
+    },
+    "dospert_beta_subset": {
+      "eligible_n": 469,
+      "evaluated_n": 441,
+      "note": "Participants with non-missing within-person DOSPERT risk-benefit slope dospert_beta (441/469 = 94.0%)."
+    }
+  },
+  "model_settings_and_seeds": {
+    "seed": 42,
+    "n_bootstrap": 5000,
+    "alpha": 0.05,
+    "estimator": "Exact OLS regressions and seeded 5,000-rep percentile bootstrap mediation (2,000-rep seeded per-item numeracy checks)",
+    "notes": "Authors' R script used unseeded psych::mediate(n.iter=500); OLS point estimates a, b, c', and ab are exact and deterministic."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_H1A_UNADJ_VS_SEI_ADJ",
+      "label": "H1a Age -> COVID-19 risk-taking B: unadjusted vs sex/education/income (SEI) adjusted",
+      "assumption_changed": "Adjust age-group regression for numeracy3, sex, education level, and household income",
+      "baseline_value": -0.169677,
+      "perturbed_value": -0.146202,
+      "delta": 0.023475,
+      "baseline_metric_key": "h1a_age_b",
+      "perturbed_metric_key": "h1a_sei_adjusted_b",
+      "p_value": 0.0014102813650241788,
+      "p_value_metric_key": "h1a_sei_adjusted_p",
+      "n_evaluated": 469,
+      "direction_preserved": true,
+      "note": "Older adults still report significantly lower risk-taking after SEI adjustment (B=-0.146202, p=0.00141, VIF=1.12)."
+    },
+    {
+      "check_id": "S2_H2C_NUM3_VS_11ITEM_TOTAL",
+      "label": "H2c Numeracy mediation ab: single-item numeracy3 vs full 11-item total (disclosed by authors)",
+      "assumption_changed": "Replace single-item numeracy3 with full 11-item numeracy_total score in parallel mediation",
+      "baseline_value": -0.023593,
+      "perturbed_value": -0.013571,
+      "delta": 0.010022,
+      "baseline_metric_key": "med_h2c_numeracy3_ab",
+      "perturbed_metric_key": "med_h2c_numeracy_total_11item_ab",
+      "p_value": 0.0936,
+      "p_value_metric_key": "med_h2c_numeracy_total_11item_p_boot",
+      "n_evaluated": 469,
+      "direction_preserved": true,
+      "note": "11-item total mediation crosses zero (ab=-0.013571, 95% CI [-0.030114, +0.002631]); already disclosed by the authors."
+    },
+    {
+      "check_id": "S3_H2C_NUM3_VS_SEI_ADJUSTED",
+      "label": "H2c Single-item numeracy3 mediation ab: unadjusted vs SEI-adjusted",
+      "assumption_changed": "Adjust numeracy3 mediation for sex, education level, and household income",
+      "baseline_value": -0.023593,
+      "perturbed_value": -0.007852,
+      "delta": 0.015741,
+      "baseline_metric_key": "med_h2c_numeracy3_ab",
+      "perturbed_metric_key": "med_h2c_numeracy3_sei_ab",
+      "p_value": 0.2572,
+      "p_value_metric_key": "med_h2c_numeracy3_sei_p_boot",
+      "n_evaluated": 469,
+      "direction_preserved": true,
+      "note": "SEI adjustment attenuates numeracy3 mediation to non-significance (ab=-0.007852, p_boot=0.2572)."
+    },
+    {
+      "check_id": "S4_H1B_AGE_PTS_VS_NONAGE_PTS",
+      "label": "H1b Objective risk decomposition: embedded age points vs non-age points",
+      "assumption_changed": "Separate embedded age points (>50/+1..>80/+6) from non-age sex/ethnicity/comorbidity points",
+      "baseline_value": -0.055357,
+      "perturbed_value": 0.014788,
+      "delta": 0.070145,
+      "baseline_metric_key": "h1b_embedded_age_pts_b",
+      "perturbed_metric_key": "h1b_nonage_pts_b",
+      "p_value": 0.4481754981011469,
+      "p_value_metric_key": "h1b_nonage_pts_p",
+      "n_evaluated": 469,
+      "direction_preserved": false,
+      "note": "Embedded age points associate strongly (B=-0.055357, p=0.000186) while non-age points are null (B=+0.014788, p=0.448)."
+    },
+    {
+      "check_id": "S5_H1C_DOSPERT_BETA_VS_LIKELIHOOD",
+      "label": "H1c DOSPERT risk attitude B: per-person slope dospert_beta vs standard likelihood subscale",
+      "assumption_changed": "Use standard DOSPERT health/safety likelihood subscale mean instead of per-person slope dospert_beta",
+      "baseline_value": -0.005685,
+      "perturbed_value": 0.198767,
+      "delta": 0.204452,
+      "baseline_metric_key": "h1c_dospert_beta_b",
+      "perturbed_metric_key": "dospert_likelihood_biv_b",
+      "p_value": 1.362439663632069e-20,
+      "p_value_metric_key": "dospert_likelihood_biv_p",
+      "n_evaluated": 469,
+      "direction_preserved": false,
+      "note": "While dospert_beta is null (p=0.8636), standard DOSPERT likelihood strongly predicts risk-taking (B=+0.198767, p=1.36e-20)."
+    },
+    {
+      "check_id": "S6_H1D_NUM3_UNADJ_VS_FULL_ADJ",
+      "label": "H1d Numeracy3 -> COVID-19 risk-taking B: bivariate vs full demographic & attitude adjustment",
+      "assumption_changed": "Adjust H1d regression for age, sex, education, income, DOSPERT subscales, and COVID-19 risk perception",
+      "baseline_value": 0.216023,
+      "perturbed_value": 0.124933,
+      "delta": -0.09109,
+      "baseline_metric_key": "h1d_numeracy3_b",
+      "perturbed_metric_key": "h1d_numeracy3_full_b",
+      "p_value": 0.0025811994198341797,
+      "p_value_metric_key": "h1d_numeracy3_full_p",
+      "n_evaluated": 469,
+      "direction_preserved": true,
+      "note": "Unexpected positive numeracy3 -> risk-taking association survives full adjustment (B=+0.124933, p=0.002581)."
+    }
+  ],
+  "paired_trials": {}
+}

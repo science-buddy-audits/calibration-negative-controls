@@ -3,7 +3,11 @@
 Abel, Kirkup et al., npj Precision Oncology (2024) — PMC11187064.
 
 Reads public nuclear-morphology feature tables and metadata from DATA_DIR
-(defaulting to the staged data/case_26/ archive) and writes audit_metrics.json.
+(defaulting to ../data/case_26) and writes flat deterministic metrics to
+`audit_metrics.json` and aggregate summaries to `intermediate_results.json`.
+
+All core analytical stages are exposed as modular, callable functions so
+`analysis.ipynb` and `reproduce_audit.py` execute the exact same code paths.
 """
 from __future__ import annotations
 
@@ -28,8 +32,10 @@ from statsmodels.stats.multitest import multipletests
 
 warnings.filterwarnings("ignore")
 
+CASE_ID = "case_26"
 HERE = Path(__file__).resolve().parent
 OUT_JSON = HERE / "audit_metrics.json"
+OUT_INTER = HERE / "intermediate_results.json"
 
 MORPH = [
     "AREA",
@@ -101,17 +107,18 @@ def resolve_data_dir(data_dir: Path | None = None) -> Path:
     """Resolve the local data/case_26/ directory without leaking host paths in signatures."""
     if data_dir is not None:
         return Path(data_dir)
-    if os.environ.get("DATA_DIR"):
-        return Path(os.environ["DATA_DIR"])
-    repo_root = HERE.parent.parent
+    for env_key in ("SCIENCE_BUDDY_DATA_DIR", "DATA_DIR"):
+        if os.environ.get(env_key):
+            return Path(os.environ[env_key])
     candidates = [
+        HERE.parent / "data" / CASE_ID,
         HERE / "data",
-        repo_root / "data" / "case_26",
+        HERE.parent.parent / "data" / CASE_ID,
     ]
     for cand in candidates:
         if (cand / "nuclear-features" / "data" / "features").is_dir():
             return cand
-    raise FileNotFoundError("Could not locate nuclear-features/data/features; set DATA_DIR.")
+    return candidates[0]
 
 
 def load_cohorts(data_dir: Path | None = None) -> dict[str, pd.DataFrame]:
@@ -187,8 +194,13 @@ def _rf_cv_auc(X: pd.DataFrame, y: np.ndarray, groups: np.ndarray | None = None,
     return float(np.mean(seed_means))
 
 
-def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
-    cohorts = load_cohorts(data_dir)
+def audit_cohort_and_brca_survival(
+    data_dir: Path | None = None,
+    _cohorts: dict[str, pd.DataFrame] | None = None,
+) -> dict[str, Any]:
+    """Audit cohort integrity and BRCA fibroblast nuclear area Cox survival & TSS-stratified controls."""
+    cohorts = _cohorts if _cohorts is not None else load_cohorts(data_dir)
+
     def _h16(val: str) -> str:
         return hashlib.sha256(str(val).encode("utf-8")).hexdigest()[:16]
 
@@ -202,7 +214,6 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
         + len(set(cohorts["luad"]["tss"]) & set(cohorts["prad"]["tss"]))
     )
 
-    # 1. BRCA fibroblast nuclear area survival
     brca = cohorts["brca"].copy()
     brca["ordinal_stage"] = brca["ajcc_pathologic_tumor_stage"].map(STAGE_MAP)
     surv = brca.dropna(
@@ -244,38 +255,49 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
             None,
         ),
     ]
-    c5: dict[str, dict[str, Any]] = {}
+    out: dict[str, Any] = {
+        "n_brca": int(len(cohorts["brca"])),
+        "n_luad": int(len(cohorts["luad"])),
+        "n_prad": int(len(cohorts["prad"])),
+        "n_total_patients": int(len(cohorts["brca"]) + len(cohorts["luad"]) + len(cohorts["prad"])),
+        "table1_deployment_overlap_count": int(sum(len(v) for v in ov_tab1.values())),
+        "table1_overlap_brca": int(len(ov_tab1["brca"])),
+        "table1_overlap_luad": int(len(ov_tab1["luad"])),
+        "table1_overlap_prad": int(len(ov_tab1["prad"])),
+        "cross_cohort_shared_tss": int(shared_tss),
+        "n_brca_survival": int(len(surv)),
+        "brca_pfs_events": int(surv["pfs"].sum()),
+        "brca_os_events": int(surv["os"].sum()),
+        "r_fib_lymph_area": round(r_fib_lym, 4),
+        "tss_anova_r2_fib_area": round(tss_r2, 4),
+    }
     for ep, tc, ec in (("pfs", "pfs_time", "pfs"), ("os", "os_time", "os")):
         for nm, exp, covs, st, cl in c5_specs:
             cols = list(dict.fromkeys([exp] + covs + [tc, ec] + (st or []) + ([cl] if cl else [])))
             d = surv[cols].dropna()
             cph = _fit_cox(d, tc, ec, strata=st, cluster_col=cl)
             s = cph.summary.loc[exp]
-            c5[f"{nm}_{ep}"] = {
-                "hr": round(float(s["exp(coef)"]), 6),
-                "ci_lo": round(float(s["exp(coef) lower 95%"]), 6),
-                "ci_hi": round(float(s["exp(coef) upper 95%"]), 6),
-                "p": float(s["p"]),
-                "n": int(len(d)),
-            }
+            prefix = f"c5_{nm}_{ep}"
+            out[f"{prefix}_hr"] = round(float(s["exp(coef)"]), 6)
+            out[f"{prefix}_ci_lo"] = round(float(s["exp(coef) lower 95%"]), 6)
+            out[f"{prefix}_ci_hi"] = round(float(s["exp(coef) upper 95%"]), 6)
+            out[f"{prefix}_p"] = float(s["p"])
+            out[f"{prefix}_n"] = int(len(d))
 
-    pam50_surv: dict[str, dict[str, Any]] = {}
     for stn, tag in (("BRCA_Basal", "basal"), ("BRCA_LumA", "luma")):
         ds = surv[surv["subtype"] == stn]
         for ep, tc, ec in (("pfs", "pfs_time", "pfs"), ("os", "os_time", "os")):
             s = _fit_cox(ds[["fl_rz", "age", "ordinal_stage", "tss", tc, ec]], tc, ec, strata=["tss"]).summary.loc[
                 "fl_rz"
             ]
-            pam50_surv[f"{tag}_{ep}"] = {
-                "hr": round(float(s["exp(coef)"]), 6),
-                "ci_lo": round(float(s["exp(coef) lower 95%"]), 6),
-                "ci_hi": round(float(s["exp(coef) upper 95%"]), 6),
-                "p": float(s["p"]),
-                "n": int(len(ds)),
-            }
+            prefix = f"c5_pam50_{tag}_{ep}"
+            out[f"{prefix}_hr"] = round(float(s["exp(coef)"]), 6)
+            out[f"{prefix}_ci_lo"] = round(float(s["exp(coef) lower 95%"]), 6)
+            out[f"{prefix}_ci_hi"] = round(float(s["exp(coef) upper 95%"]), 6)
+            out[f"{prefix}_p"] = float(s["p"])
+            out[f"{prefix}_n"] = int(len(ds))
 
     x30_fib = _get_feats(surv, "brca", "fibroblast", ["MEAN", "STD"], ALL15)
-    fdr_counts: dict[str, dict[str, int]] = {}
     for ep, tc, ec in (("pfs", "pfs_time", "pfs"), ("os", "os_time", "os")):
         p0, p1 = [], []
         for col in x30_fib.columns:
@@ -284,17 +306,23 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
             )
             p0.append(_fit_cox(dd.drop(columns=["tss"]), "t", "e").summary.loc["x", "p"])
             p1.append(_fit_cox(dd, "t", "e", strata=["tss"]).summary.loc["x", "p"])
-        fdr_counts[ep] = {
-            "unstrat": int((multipletests(p0, method="fdr_bh")[1] < 0.05).sum()),
-            "tss_strat": int((multipletests(p1, method="fdr_bh")[1] < 0.05).sum()),
-        }
-    d_ph = surv[["fib_rz", "age", "ordinal_stage", "pfs_time", "pfs"]].dropna()
-    ph_p_stage = float(proportional_hazard_test(_fit_cox(d_ph, "pfs_time", "pfs"), d_ph, time_transform="rank").summary.loc["ordinal_stage", "p"])
+        out[f"fdr30_{ep}_unstrat"] = int((multipletests(p0, method="fdr_bh")[1] < 0.05).sum())
+        out[f"fdr30_{ep}_tss_strat"] = int((multipletests(p1, method="fdr_bh")[1] < 0.05).sum())
 
-    # 2. Inter-cancer classification & STD_SOLIDITY tail ablation
+    d_ph = surv[["fib_rz", "age", "ordinal_stage", "pfs_time", "pfs"]].dropna()
+    out["unstrat_stage_ph_p"] = float(
+        proportional_hazard_test(_fit_cox(d_ph, "pfs_time", "pfs"), d_ph, time_transform="rank").summary.loc["ordinal_stage", "p"]
+    )
+    return out
+
+
+def audit_intercancer_classification(
+    data_dir: Path | None = None,
+    _cohorts: dict[str, pd.DataFrame] | None = None,
+) -> dict[str, Any]:
+    """Audit inter-cancer classification and STD_SOLIDITY tail-feature ablation."""
+    cohorts = _cohorts if _cohorts is not None else load_cohorts(data_dir)
     matched = {c: cohorts[c].dropna(subset=["MEAN[FIBROBLAST_NUCLEUS_AREA]_H & E"]).query("0.245 <= mpp <= 0.255") for c in ("brca", "luad", "prad")}
-    med_sol = {c: round(float(matched[c]["MEDIAN[LYMPHOCYTE_NUCLEUS_SOLIDITY]_H & E"].mean()), 4) for c in ("brca", "luad", "prad")}
-    std_sol = {c: round(float(matched[c]["STD[LYMPHOCYTE_NUCLEUS_SOLIDITY]_H & E"].mean()), 4) for c in ("brca", "luad", "prad")}
 
     def _pair_auc(d1: pd.DataFrame, c1: str, d2: pd.DataFrame, c2: str, role: str, slist: list[str]) -> tuple[float, int, pd.DataFrame, np.ndarray]:
         xmat = pd.concat([_get_feats(d1, c1, role, slist, MORPH), _get_feats(d2, c2, role, slist, MORPH)], ignore_index=True)
@@ -312,7 +340,33 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
     bl_can_mean7, _, _, _ = _pair_auc(brca_nn, "brca", luad_nn, "luad", "cancer", ["MEAN"])
     bl_fib_mean7, _, _, _ = _pair_auc(brca_nn, "brca", luad_nn, "luad", "fibroblast", ["MEAN"])
 
-    # 3. Genomic instability (cancer nuclear area STD vs aneuploidy & HRD)
+    return {
+        "c1_bp_lymph_morph14_auc": round(bp_lym_m14, 6),
+        "c1_bp_lymph_std_solidity_auc": round(bp_lym_std_sol_auc, 6),
+        "c1_bp_fib_morph14_auc": round(bp_fib_m14, 6),
+        "c1_bp_lymph_mean7_auc": round(bp_lym_mean7, 6),
+        "c1_bp_lymph_drop": round(bp_lym_m14 - bp_lym_mean7, 6),
+        "c1_n_bp_matched": int(n_bp_matched),
+        "c1_n_bp_all": int(n_bp_all),
+        "c1_bl_cancer_morph14_auc": round(bl_can_m14, 6),
+        "c1_bl_cancer_mean7_auc": round(bl_can_mean7, 6),
+        "c1_bl_fib_mean7_auc": round(bl_fib_mean7, 6),
+        "c1_n_bl_all": int(n_bl_all),
+        "c1_lymph_median_solidity_brca": round(float(matched["brca"]["MEDIAN[LYMPHOCYTE_NUCLEUS_SOLIDITY]_H & E"].mean()), 4),
+        "c1_lymph_median_solidity_luad": round(float(matched["luad"]["MEDIAN[LYMPHOCYTE_NUCLEUS_SOLIDITY]_H & E"].mean()), 4),
+        "c1_lymph_median_solidity_prad": round(float(matched["prad"]["MEDIAN[LYMPHOCYTE_NUCLEUS_SOLIDITY]_H & E"].mean()), 4),
+        "c1_lymph_std_solidity_brca": round(float(matched["brca"]["STD[LYMPHOCYTE_NUCLEUS_SOLIDITY]_H & E"].mean()), 4),
+        "c1_lymph_std_solidity_luad": round(float(matched["luad"]["STD[LYMPHOCYTE_NUCLEUS_SOLIDITY]_H & E"].mean()), 4),
+        "c1_lymph_std_solidity_prad": round(float(matched["prad"]["STD[LYMPHOCYTE_NUCLEUS_SOLIDITY]_H & E"].mean()), 4),
+    }
+
+
+def audit_genomic_instability(
+    data_dir: Path | None = None,
+    _cohorts: dict[str, pd.DataFrame] | None = None,
+) -> dict[str, Any]:
+    """Audit cancer nuclear area STD correlations with aneuploidy and HRD across cohorts."""
+    cohorts = _cohorts if _cohorts is not None else load_cohorts(data_dir)
     pan_parts = []
     for c in ("brca", "luad", "prad"):
         d = cohorts[c]
@@ -349,8 +403,34 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
         "hrd_score",
         pd.get_dummies(brca_pam_df["subtype"], drop_first=True, dtype=float),
     )
+    return {
+        "c2_n_pancancer": int(n_pan),
+        "c2_pan_aneu_r": round(float(pan_aneu_r), 6),
+        "c2_pan_aneu_p": float(pan_aneu_p),
+        "c2_pan_hrd_r": round(float(pan_hrd_r), 6),
+        "c2_pan_hrd_p": float(pan_hrd_p),
+        "c2_pan_aneu_adj_r": round(pan_aneu_pr, 6),
+        "c2_pan_aneu_adj_p": float(pan_aneu_pp),
+        "c2_pan_hrd_adj_r": round(pan_hrd_pr, 6),
+        "c2_pan_hrd_adj_p": float(pan_hrd_pp),
+        "c2_n_luad": int(n_luad_c2),
+        "c2_luad_aneu_meanadj_r": round(luad_aneu_pr, 6),
+        "c2_luad_aneu_meanadj_p": float(luad_aneu_pp),
+        "c2_luad_hrd_meanadj_r": round(luad_hrd_pr, 6),
+        "c2_luad_hrd_meanadj_p": float(luad_hrd_pp),
+        "c2_n_brca_pam50": int(n_brca_pam),
+        "c2_brca_hrd_pam50_adj_r": round(brca_hrd_pam_r, 6),
+        "c2_brca_hrd_pam50_adj_p": float(brca_hrd_pam_p),
+    }
 
-    # 4. WGD & BRCA PAM50
+
+def audit_wgd_and_pam50(
+    data_dir: Path | None = None,
+    _cohorts: dict[str, pd.DataFrame] | None = None,
+) -> dict[str, Any]:
+    """Audit BRCA and PRAD whole-genome doubling stain ablations and BRCA PAM50 subtype classification."""
+    cohorts = _cohorts if _cohorts is not None else load_cohorts(data_dir)
+
     bw = cohorts["brca"].dropna(subset=["genome_doublings", "MEAN[CANCER_NUCLEUS_AREA]_H & E"])
     y_bw = (bw["genome_doublings"] > 0).astype(int).values
     brca_wgd_all = _rf_cv_auc(_get_feats(bw, "brca", "cancer", ["MEAN", "STD"], ALL15), y_bw)
@@ -379,56 +459,7 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
         (bp["subtype"] == "BRCA_Basal").astype(int).values,
     )
 
-    metrics = {
-        "n_brca": int(len(cohorts["brca"])),
-        "n_luad": int(len(cohorts["luad"])),
-        "n_prad": int(len(cohorts["prad"])),
-        "n_total_patients": int(len(cohorts["brca"]) + len(cohorts["luad"]) + len(cohorts["prad"])),
-        "table1_deployment_overlap_count": int(sum(len(v) for v in ov_tab1.values())),
-        "table1_deployment_overlap_by_cohort": {c: int(len(v)) for c, v in ov_tab1.items()},
-        "cross_cohort_shared_tss": int(shared_tss),
-        "n_brca_survival": int(len(surv)),
-        "brca_pfs_events": int(surv["pfs"].sum()),
-        "brca_os_events": int(surv["os"].sum()),
-        "r_fib_lymph_area": round(r_fib_lym, 4),
-        "tss_anova_r2_fib_area": round(tss_r2, 4),
-        "unstrat_stage_ph_p": ph_p_stage,
-        "fdr30_pfs_unstrat": fdr_counts["pfs"]["unstrat"],
-        "fdr30_pfs_tss_strat": fdr_counts["pfs"]["tss_strat"],
-        "fdr30_os_unstrat": fdr_counts["os"]["unstrat"],
-        "fdr30_os_tss_strat": fdr_counts["os"]["tss_strat"],
-        "c5_survival": c5,
-        "c5_within_pam50": pam50_surv,
-        "c1_bp_lymph_morph14_auc": round(bp_lym_m14, 6),
-        "c1_bp_lymph_std_solidity_auc": round(bp_lym_std_sol_auc, 6),
-        "c1_bp_fib_morph14_auc": round(bp_fib_m14, 6),
-        "c1_bp_lymph_mean7_auc": round(bp_lym_mean7, 6),
-        "c1_bp_lymph_drop": round(bp_lym_m14 - bp_lym_mean7, 6),
-        "c1_n_bp_matched": int(n_bp_matched),
-        "c1_n_bp_all": int(n_bp_all),
-        "c1_bl_cancer_morph14_auc": round(bl_can_m14, 6),
-        "c1_bl_cancer_mean7_auc": round(bl_can_mean7, 6),
-        "c1_bl_fib_mean7_auc": round(bl_fib_mean7, 6),
-        "c1_n_bl_all": int(n_bl_all),
-        "c1_lymph_median_solidity": med_sol,
-        "c1_lymph_std_solidity": std_sol,
-        "c2_n_pancancer": int(n_pan),
-        "c2_pan_aneu_r": round(float(pan_aneu_r), 6),
-        "c2_pan_aneu_p": float(pan_aneu_p),
-        "c2_pan_hrd_r": round(float(pan_hrd_r), 6),
-        "c2_pan_hrd_p": float(pan_hrd_p),
-        "c2_pan_aneu_adj_r": round(pan_aneu_pr, 6),
-        "c2_pan_aneu_adj_p": float(pan_aneu_pp),
-        "c2_pan_hrd_adj_r": round(pan_hrd_pr, 6),
-        "c2_pan_hrd_adj_p": float(pan_hrd_pp),
-        "c2_n_luad": int(n_luad_c2),
-        "c2_luad_aneu_meanadj_r": round(luad_aneu_pr, 6),
-        "c2_luad_aneu_meanadj_p": float(luad_aneu_pp),
-        "c2_luad_hrd_meanadj_r": round(luad_hrd_pr, 6),
-        "c2_luad_hrd_meanadj_p": float(luad_hrd_pp),
-        "c2_n_brca_pam50": int(n_brca_pam),
-        "c2_brca_hrd_pam50_adj_r": round(brca_hrd_pam_r, 6),
-        "c2_brca_hrd_pam50_adj_p": float(brca_hrd_pam_p),
+    return {
         "c3_n_brca_wgd": int(len(bw)),
         "c3_brca_wgd_pos": int(y_bw.sum()),
         "c3_brca_wgd_all30_auc": round(brca_wgd_all, 6),
@@ -446,14 +477,163 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
         "c4_pam50_luma_all3_auc": round(pam_luma_auc, 6),
         "c4_pam50_basal_lymph_shape6_auc": round(pam_lym_shape, 6),
     }
+
+
+def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Run all modular audit functions and return (flat_audit_metrics, intermediate_results)."""
+    cohorts = load_cohorts(data_dir)
+    c5 = audit_cohort_and_brca_survival(_cohorts=cohorts)
+    c1 = audit_intercancer_classification(_cohorts=cohorts)
+    c2 = audit_genomic_instability(_cohorts=cohorts)
+    c34 = audit_wgd_and_pam50(_cohorts=cohorts)
+
+    metrics: dict[str, Any] = {}
+    for block in (c5, c1, c2, c34):
+        metrics.update(block)
+
+    intermediates: dict[str, Any] = {
+        "schema_version": "public_intermediates_v1",
+        "case_id": CASE_ID,
+        "regeneration_command": f"uv run --frozen python {CASE_ID}/reproduce_audit.py",
+        "redistribution_policy": "aggregate_only_no_patient_level_records",
+        "cohort_accounting": {
+            "brca_survival": {
+                "eligible_n": c5["n_brca"],
+                "evaluated_n": c5["n_brca_survival"],
+                "events": c5["brca_pfs_events"],
+                "non_events": c5["n_brca_survival"] - c5["brca_pfs_events"],
+                "note": "TCGA BRCA patients with complete stage, age, PFS (161 events), and OS (119 events).",
+            },
+            "intercancer_bp_matched": {
+                "eligible_n": c1["c1_n_bp_all"],
+                "evaluated_n": c1["c1_n_bp_matched"],
+                "note": "MPP-matched 40x (0.245-0.255) BRCA vs PRAD slides; 0 shared TCGA Tissue Source Sites across cohorts.",
+            },
+            "pancancer_instability": {
+                "eligible_n": c5["n_total_patients"],
+                "evaluated_n": c2["c2_n_pancancer"],
+                "note": "Pooled BRCA+LUAD+PRAD patients with complete cancer nuclear area STD, aneuploidy, and HRD scores.",
+            },
+            "luad_instability": {
+                "eligible_n": c5["n_luad"],
+                "evaluated_n": c2["c2_n_luad"],
+                "note": "LUAD patients with complete cancer nuclear area STD, mean area, aneuploidy, and HRD scores.",
+            },
+            "brca_wgd": {
+                "eligible_n": c5["n_brca"],
+                "evaluated_n": c34["c3_n_brca_wgd"],
+                "events": c34["c3_brca_wgd_pos"],
+                "non_events": c34["c3_n_brca_wgd"] - c34["c3_brca_wgd_pos"],
+                "note": "BRCA patients with non-missing whole-genome doubling status (335 WGD+).",
+            },
+            "prad_wgd": {
+                "eligible_n": c5["n_prad"],
+                "evaluated_n": c34["c3_n_prad_wgd"],
+                "events": c34["c3_prad_wgd_pos"],
+                "non_events": c34["c3_n_prad_wgd"] - c34["c3_prad_wgd_pos"],
+                "note": "PRAD patients with non-missing whole-genome doubling status (29 WGD+).",
+            },
+            "brca_pam50": {
+                "eligible_n": c5["n_brca"],
+                "evaluated_n": c34["c4_n_brca_pam50"],
+                "note": "BRCA patients with PAM50 subtype and complete nuclear features across cancer, fibroblast, and lymphocyte cells.",
+            },
+        },
+        "model_settings_and_seeds": {
+            "seed": 42,
+            "n_splits": 5,
+            "alpha": 0.05,
+            "estimator": "lifelines.CoxPHFitter (penalizer ladder 0.0/0.01/0.1), RandomForestClassifier (n_estimators=100, class_weight=balanced, random_state=42), partial Spearman",
+            "notes": "5-fold StratifiedKFold (random_state=42), 5-fold GroupKFold(groups=tss), and 5x5 repeated StratifiedKFold (seeds=0..4) for PRAD WGD.",
+        },
+        "sensitivity_checks": [
+            {
+                "check_id": "S1_BRCA_PFS_TSS_STRATIFICATION",
+                "label": "BRCA continuous fibroblast nuclear area PFS HR: unstratified vs TSS-stratified",
+                "assumption_changed": "Stratify Cox baseline hazard by TCGA Tissue Source Site (TSS)",
+                "baseline_value": c5["c5_author_cont_rz_pfs_hr"],
+                "perturbed_value": c5["c5_tss_strata_cont_rz_pfs_hr"],
+                "delta": round(c5["c5_tss_strata_cont_rz_pfs_hr"] - c5["c5_author_cont_rz_pfs_hr"], 6),
+                "baseline_metric_key": "c5_author_cont_rz_pfs_hr",
+                "perturbed_metric_key": "c5_tss_strata_cont_rz_pfs_hr",
+                "p_value": c5["c5_tss_strata_cont_rz_pfs_p"],
+                "p_value_metric_key": "c5_tss_strata_cont_rz_pfs_p",
+                "n_evaluated": c5["n_brca_survival"],
+                "direction_preserved": True,
+                "note": "Continuous uncalibrated fibroblast area attenuates from HR=1.250 (p=0.0026) to HR=1.091 (p=0.326) under TSS stratification.",
+            },
+            {
+                "check_id": "S2_BRCA_PFS_LYMPH_RATIO_RECOVERY",
+                "label": "BRCA TSS-stratified PFS HR: uncalibrated fibroblast area vs fibroblast/lymphocyte ratio",
+                "assumption_changed": "Normalize fibroblast nuclear area by internal slide lymphocyte nuclear area",
+                "baseline_value": c5["c5_tss_strata_cont_rz_pfs_hr"],
+                "perturbed_value": c5["c5_tss_strata_fib_lymph_ratio_pfs_hr"],
+                "delta": round(c5["c5_tss_strata_fib_lymph_ratio_pfs_hr"] - c5["c5_tss_strata_cont_rz_pfs_hr"], 6),
+                "baseline_metric_key": "c5_tss_strata_cont_rz_pfs_hr",
+                "perturbed_metric_key": "c5_tss_strata_fib_lymph_ratio_pfs_hr",
+                "p_value": c5["c5_tss_strata_fib_lymph_ratio_pfs_p"],
+                "p_value_metric_key": "c5_tss_strata_fib_lymph_ratio_pfs_p",
+                "n_evaluated": c5["n_brca_survival"],
+                "direction_preserved": True,
+                "note": "Same-slide lymphocyte ratio calibration restores a significant TSS-stratified PFS signal (HR=1.270, p=0.00287).",
+            },
+            {
+                "check_id": "S3_BP_LYMPH_STD_TAIL_ABLATION",
+                "label": "BRCA vs PRAD lymphocyte AUROC: Morph14 (MEAN+STD) vs MEAN7 (no STD tail features)",
+                "assumption_changed": "Drop STD morphometric tail features (including STD_SOLIDITY) leaving only MEAN7 features",
+                "baseline_value": c1["c1_bp_lymph_morph14_auc"],
+                "perturbed_value": c1["c1_bp_lymph_mean7_auc"],
+                "delta": round(c1["c1_bp_lymph_mean7_auc"] - c1["c1_bp_lymph_morph14_auc"], 6),
+                "baseline_metric_key": "c1_bp_lymph_morph14_auc",
+                "perturbed_metric_key": "c1_bp_lymph_mean7_auc",
+                "p_value": None,
+                "n_evaluated": c1["c1_n_bp_all"],
+                "direction_preserved": True,
+                "note": "Removing STD tail features drops BRCA-PRAD lymphocyte AUROC sharply from 0.973 to 0.711.",
+            },
+            {
+                "check_id": "S4_PANCANCER_ANEUPLOIDY_FULL_ADJ",
+                "label": "Pan-cancer cancer area STD vs aneuploidy Spearman r: pooled vs full covariate adjustment",
+                "assumption_changed": "Control for cancer type, TSS, mean cancer nuclear area, and mean lymphocyte nuclear area",
+                "baseline_value": c2["c2_pan_aneu_r"],
+                "perturbed_value": c2["c2_pan_aneu_adj_r"],
+                "delta": round(c2["c2_pan_aneu_adj_r"] - c2["c2_pan_aneu_r"], 6),
+                "baseline_metric_key": "c2_pan_aneu_r",
+                "perturbed_metric_key": "c2_pan_aneu_adj_r",
+                "p_value": c2["c2_pan_aneu_adj_p"],
+                "p_value_metric_key": "c2_pan_aneu_adj_p",
+                "n_evaluated": c2["c2_n_pancancer"],
+                "direction_preserved": True,
+                "note": "Pan-cancer correlation attenuates from 0.462 to 0.154 but remains significant (p=1.24e-9); LUAD mean-area adjusted r drops to 0.031 (p=0.542).",
+            },
+            {
+                "check_id": "S5_PRAD_WGD_STAIN_VS_MORPH",
+                "label": "PRAD WGD 5x5 CV AUROC: Stain16 color features vs Morph14 pure shape/size features",
+                "assumption_changed": "Restrict PRAD WGD classifier to pure nuclear morphometry (Morph14) without slide stain/color features",
+                "baseline_value": c34["c3_prad_wgd_stain16_auc"],
+                "perturbed_value": c34["c3_prad_wgd_morph14_auc"],
+                "delta": round(c34["c3_prad_wgd_morph14_auc"] - c34["c3_prad_wgd_stain16_auc"], 6),
+                "baseline_metric_key": "c3_prad_wgd_stain16_auc",
+                "perturbed_metric_key": "c3_prad_wgd_morph14_auc",
+                "p_value": None,
+                "n_evaluated": c34["c3_n_prad_wgd"],
+                "direction_preserved": True,
+                "note": "PRAD WGD discrimination relies on stain/color features (0.683) rather than pure morphometry (0.567).",
+            },
+        ],
+        "paired_trials": {},
+    }
+    return metrics, intermediates
+
+
+def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
+    """Run the full offline audit and write audit_metrics.json and intermediate_results.json."""
+    metrics, intermediates = build_outputs(data_dir)
+    OUT_JSON.write_text(json.dumps(metrics, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    OUT_INTER.write_text(json.dumps(intermediates, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {OUT_JSON.name} ({len(metrics)} flat keys) and {OUT_INTER.name}", flush=True)
     return metrics
 
 
-def main() -> None:
-    metrics = run_audit()
-    OUT_JSON.write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {OUT_JSON} ({len(metrics)} top-level keys)")
-
-
 if __name__ == "__main__":
-    main()
+    run_audit()

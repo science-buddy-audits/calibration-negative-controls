@@ -1,0 +1,129 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_21",
+  "regeneration_command": "uv run --frozen python case_21/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "osf_analytic_3arm": {
+      "eligible_n": 9723,
+      "evaluated_n": 9566,
+      "events": 528,
+      "non_events": 9038,
+      "note": "9,566 intervention-received employees in OSF microdata out of 9,723 randomized (3,241/arm; 1-person control discrepancy vs 3,179 in manuscript)."
+    },
+    "osf_social_norms_vs_delay": {
+      "eligible_n": 6482,
+      "evaluated_n": 6376,
+      "events": 308,
+      "non_events": 6068,
+      "note": "Social Norms A1 (n=3,198; 207 events) vs Delayed Control C1 (n=3,178; 101 events)."
+    },
+    "osf_reframing_vs_delay": {
+      "eligible_n": 6482,
+      "evaluated_n": 6368,
+      "events": 321,
+      "non_events": 6047,
+      "note": "Reframing Risks B1 (n=3,190; 220 events) vs Delayed Control C1 (n=3,178; 101 events)."
+    },
+    "osf_head_to_head_ab": {
+      "eligible_n": 6482,
+      "evaluated_n": 6388,
+      "events": 427,
+      "non_events": 5961,
+      "note": "Head-to-head Phase 1 framing comparison: Reframing Risks B1 (3,190) vs Social Norms A1 (3,198)."
+    },
+    "randomized_full_itt_a_vs_delay": {
+      "eligible_n": 6482,
+      "evaluated_n": 6482,
+      "note": "Full randomized Manski worst-case ITT comparison for A1 (3,241) vs Delayed Control (3,241), imputing all 63 missing controls as registered."
+    },
+    "phase2_crossover_eligible": {
+      "eligible_n": 3178,
+      "evaluated_n": 3077,
+      "note": "Delayed Control employees not registered during Phase 1 who were randomized to A2 (1,542) vs B2 (1,535) in Phase 2."
+    }
+  },
+  "model_settings_and_seeds": {
+    "estimator": "Binomial GLM (unadjusted & Jobfamilygroup-adjusted), HC3 Poisson GLM (RR), HC3 OLS LPM (RD), two-sided Fisher exact test (exact 72h & Manski ITT bounds)",
+    "alpha": 0.05,
+    "notes": "Fully analytical deterministic estimators on participant-level microdata; no stochastic resampling."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_JFG_ADJ_A_VS_DELAY",
+      "label": "Social Norms (A1) vs Delay OR: Unadjusted vs Jobfamilygroup-adjusted",
+      "assumption_changed": "Adjust Binomial GLM for baseline Jobfamilygroup strata",
+      "baseline_value": 2.1084,
+      "perturbed_value": 2.1126,
+      "delta": 0.0042,
+      "baseline_metric_key": "pub_cutoff_or_A_vs_delay",
+      "perturbed_metric_key": "jfg_adj_or_A_vs_delay",
+      "p_value": 1.759676e-09,
+      "p_value_metric_key": "jfg_adj_p_A_vs_delay",
+      "n_evaluated": 9566,
+      "direction_preserved": true,
+      "note": "Job-family adjustment leaves A1 OR virtually identical (2.1084 -> 2.1126, p=1.76e-9)."
+    },
+    {
+      "check_id": "S2_EXACT72H_A_VS_DELAY",
+      "label": "Social Norms (A1) vs Delay OR: Published 16:40 cutoff vs exact 72h (16:55)",
+      "assumption_changed": "Shift 3-day analysis window end by 15 minutes from 16:40 to exact 72h post-send (16:55)",
+      "baseline_value": 2.1084,
+      "perturbed_value": 1.9063,
+      "delta": -0.2021,
+      "baseline_metric_key": "pub_cutoff_or_A_vs_delay",
+      "perturbed_metric_key": "exact72h_or_A_vs_delay",
+      "p_value": 3.556366e-08,
+      "p_value_metric_key": "exact72h_p_A_vs_delay",
+      "n_evaluated": 6376,
+      "direction_preserved": true,
+      "note": "Exact 72-hour window preserves A1 advantage at reduced magnitude (OR 2.1084 -> 1.9063, p=3.56e-8)."
+    },
+    {
+      "check_id": "S3_EXACT72H_B_VS_DELAY",
+      "label": "Reframing Risks (B1) vs Delay OR: Published 16:40 cutoff vs exact 72h (16:55)",
+      "assumption_changed": "Shift 3-day analysis window end by 15 minutes from 16:40 to exact 72h post-send (16:55)",
+      "baseline_value": 2.2567,
+      "perturbed_value": 2.0092,
+      "delta": -0.2475,
+      "baseline_metric_key": "pub_cutoff_or_B_vs_delay",
+      "perturbed_metric_key": "exact72h_or_B_vs_delay",
+      "p_value": 1.839055e-09,
+      "p_value_metric_key": "exact72h_p_B_vs_delay",
+      "n_evaluated": 6368,
+      "direction_preserved": true,
+      "note": "Exact 72-hour window preserves B1 advantage at reduced magnitude (OR 2.2567 -> 2.0092, p=1.84e-9)."
+    },
+    {
+      "check_id": "S4_MANSKI_WORSTCASE_A",
+      "label": "Social Norms (A1) vs Delay OR: Analytic cohort vs Manski worst-case ITT",
+      "assumption_changed": "Impute all 63 missing Delay controls as registered and all 43 missing A1 employees as non-registered (N=3,241/arm)",
+      "baseline_value": 2.1084,
+      "perturbed_value": 1.2801,
+      "delta": -0.8283,
+      "baseline_metric_key": "pub_cutoff_or_A_vs_delay",
+      "perturbed_metric_key": "itt_manski_or_A_vs_delay",
+      "p_value": 0.0246,
+      "p_value_metric_key": "itt_manski_p_A_vs_delay",
+      "n_evaluated": 6482,
+      "direction_preserved": true,
+      "note": "Worst-case Manski ITT bound remains significant (OR=1.2801, p=0.0246)."
+    },
+    {
+      "check_id": "S5_MANSKI_WORSTCASE_B",
+      "label": "Reframing Risks (B1) vs Delay OR: Analytic cohort vs Manski worst-case ITT",
+      "assumption_changed": "Impute all 63 missing Delay controls as registered and all 51 missing B1 employees as non-registered (N=3,241/arm)",
+      "baseline_value": 2.2567,
+      "perturbed_value": 1.3663,
+      "delta": -0.8904,
+      "baseline_metric_key": "pub_cutoff_or_B_vs_delay",
+      "perturbed_metric_key": "itt_manski_or_B_vs_delay",
+      "p_value": 0.0038,
+      "p_value_metric_key": "itt_manski_p_B_vs_delay",
+      "n_evaluated": 6482,
+      "direction_preserved": true,
+      "note": "Worst-case Manski ITT bound remains significant (OR=1.3663, p=0.0038)."
+    }
+  ],
+  "paired_trials": {}
+}

@@ -2,11 +2,12 @@
 """Independent offline audit reproduction script for Wave 2 case_19.
 
 Audits Geady et al., Scientific Reports (2025) (PMC12311145, bhklab/MIRV).
-Preserves separate LMS MaxCos log-rank runs (original author, index-fix, and
-index+|rho|<=0.1 fix) with FDRs, uses exact n-3 df for partial Spearman correlations,
-uses (exceedances+1)/(B+1) for Monte Carlo permutation p-values, and explicitly
-labels GridSearchCV.best_score_ ROC-AUCs as tuning-CV (not held-out validation).
-Writes deterministic flat metrics to `audit_metrics.json`.
+Reads staged public SARC021 radiomics tables from DATA_DIR (default: `../data/case_19`)
+and writes deterministic flat metrics to `audit_metrics.json` and safe aggregate
+summaries to `intermediate_results.json`.
+
+All core analytical stages are exposed as modular, callable functions so
+`analysis.ipynb` and `reproduce_audit.py` execute the exact same code paths.
 """
 from __future__ import annotations
 
@@ -45,7 +46,6 @@ def resolve_data_dir(data_dir: Path | None = None) -> Path:
         return Path(env_override)
     candidates = [
         CASE_DIR.parent / "data" / CASE_ID,
-        CASE_DIR.parents[1].joinpath("benchmarks", "nc_v2_pack", "cases", CASE_ID, "data"),
     ]
     for cand in candidates:
         if cand.is_dir():
@@ -79,7 +79,9 @@ def _fit_cox(df: pd.DataFrame, dur: str, ev: str) -> CoxPHFitter:
     raise RuntimeError("CoxPHFitter failed across all penalizers")
 
 
-def _pcorr_spearman_df_n3(x: pd.Series | np.ndarray, y: pd.Series | np.ndarray, z: pd.Series | np.ndarray) -> tuple[float, float]:
+def _pcorr_spearman_df_n3(
+    x: pd.Series | np.ndarray, y: pd.Series | np.ndarray, z: pd.Series | np.ndarray
+) -> tuple[float, float]:
     """Partial Spearman correlation controlling for 1 covariate z with exact df = n - 3."""
     xa, ya, za = np.asarray(x, dtype=float), np.asarray(y, dtype=float), np.asarray(z, dtype=float)
     n = len(xa)
@@ -147,9 +149,7 @@ def _eval_tuning_cv_roc(df: pd.DataFrame, y_col: str) -> dict[str, tuple[float, 
     return res
 
 
-def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
-    """Run the deterministic offline audit for case_19 and write audit_metrics.json."""
-    warnings.filterwarnings("ignore")
+def _init_mirv_context(data_dir: Path | None = None) -> dict[str, Any]:
     d = resolve_data_dir(data_dir)
     mirv_dir = d / "MIRV"
 
@@ -171,44 +171,6 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
 
     from functionals import DataProcessing
 
-    def _run_dp(
-        rad_path: Path, col_label: str, ctdna_ids: pd.Series | None = None, feat_mode: str = "author"
-    ) -> tuple[pd.DataFrame, pd.DataFrame, int, float]:
-        dp = DataProcessing(
-            patient_id="USUBJID", labels={"col": col_label, "pre": "baseline", "post": "cycle2"}, resp_thresh=33
-        )
-        with redirect_stdout(io.StringIO()):
-            rv = dp.loadRadiomics(str(rad_path))
-            rad0 = rv[0].copy()
-            rad0["USUBJID"] = rad0["USUBJID"].astype(str)
-            if ctdna_ids is not None:
-                rad0 = rad0[rad0["USUBJID"].isin(ctdna_ids)]
-            if feat_mode == "author":
-                rad_red = dp.radiomicsFeatureReduction(rad0)
-            else:
-                var = rad0.var(numeric_only=True)
-                cor_v = rad0.corr(method="spearman", numeric_only=True)["original_shape_VoxelVolume"]
-                vt = np.percentile(var, 50)
-                mask = (var >= vt) & (cor_v <= 0.1 if feat_mode == "unshifted_signed" else cor_v.abs() <= 0.1)
-                sub = rad0[var.index[mask]].select_dtypes(include=[np.number])
-                c2 = sub.corr()
-                keep = ~(c2.mask(np.eye(len(c2), dtype=bool)).abs() > 0.7).any()
-                kept = [c for c in keep.index[keep.values] if c != "original_shape_VoxelVolume"]
-                rad_red = pd.DataFrame(
-                    StandardScaler().fit_transform(sub[kept].values), index=rad0["USUBJID"], columns=kept
-                )
-            resp = dp.calcResponseOutcomes(rv[1], rv[2]) if len(rv) == 3 else dp.calcResponseOutcomes(rv[1])
-            resp["USUBJID"] = resp["USUBJID"].astype(str)
-            out = dp.calcMIRVMetrics(rad_red, resp, sensitivity_analysis=True)
-            out["USUBJID"] = out["USUBJID"].astype(str)
-        vrhos = [
-            float(stats.spearmanr(rad0[c], rad0["original_shape_VoxelVolume"], nan_policy="omit")[0])
-            for c in rad_red.columns
-            if c in rad0.columns
-        ]
-        out["K"] = out["USUBJID"].map(rad_red.index.astype(str).value_counts())
-        return out, rad_red, len(vrhos), float(np.max(np.abs(vrhos))) if vrhos else 0.0
-
     base_df = pd.read_csv(mirv_dir / "rawdata/SARC021/baseline-all.csv")
     surv_df = pd.read_csv(mirv_dir / "rawdata/SARC021/survival-all.csv")
     recist_df = pd.read_csv(mirv_dir / "rawdata/SARC021/recist-all.csv")
@@ -216,11 +178,75 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
     for _d in (base_df, surv_df, recist_df, ctdna_df):
         _d["USUBJID"] = _d["USUBJID"].astype(str)
 
-    metrics: dict[str, Any] = {"perm_b": 200}
+    return {
+        "mirv_dir": mirv_dir,
+        "DataProcessing": DataProcessing,
+        "base_df": base_df,
+        "surv_df": surv_df,
+        "recist_df": recist_df,
+        "ctdna_df": ctdna_df,
+    }
 
-    # 1. Full & LMS survival cohort (3 separate runs: author, unshifted_signed, unshifted_abs)
+
+def _run_dp(
+    ctx: dict[str, Any],
+    rad_path: Path,
+    col_label: str,
+    ctdna_ids: pd.Series | None = None,
+    feat_mode: str = "author",
+) -> tuple[pd.DataFrame, pd.DataFrame, int, float]:
+    DataProcessing = ctx["DataProcessing"]
+    dp = DataProcessing(
+        patient_id="USUBJID", labels={"col": col_label, "pre": "baseline", "post": "cycle2"}, resp_thresh=33
+    )
+    with redirect_stdout(io.StringIO()):
+        rv = dp.loadRadiomics(str(rad_path))
+        rad0 = rv[0].copy()
+        rad0["USUBJID"] = rad0["USUBJID"].astype(str)
+        if ctdna_ids is not None:
+            rad0 = rad0[rad0["USUBJID"].isin(ctdna_ids)]
+        if feat_mode == "author":
+            rad_red = dp.radiomicsFeatureReduction(rad0)
+        else:
+            var = rad0.var(numeric_only=True)
+            cor_v = rad0.corr(method="spearman", numeric_only=True)["original_shape_VoxelVolume"]
+            vt = np.percentile(var, 50)
+            mask = (var >= vt) & (cor_v <= 0.1 if feat_mode == "unshifted_signed" else cor_v.abs() <= 0.1)
+            sub = rad0[var.index[mask]].select_dtypes(include=[np.number])
+            c2 = sub.corr()
+            keep = ~(c2.mask(np.eye(len(c2), dtype=bool)).abs() > 0.7).any()
+            kept = [c for c in keep.index[keep.values] if c != "original_shape_VoxelVolume"]
+            rad_red = pd.DataFrame(
+                StandardScaler().fit_transform(sub[kept].values), index=rad0["USUBJID"], columns=kept
+            )
+        resp = dp.calcResponseOutcomes(rv[1], rv[2]) if len(rv) == 3 else dp.calcResponseOutcomes(rv[1])
+        resp["USUBJID"] = resp["USUBJID"].astype(str)
+        out = dp.calcMIRVMetrics(rad_red, resp, sensitivity_analysis=True)
+        out["USUBJID"] = out["USUBJID"].astype(str)
+    import matplotlib.pyplot as plt
+    plt.close("all")
+    vrhos = [
+        float(stats.spearmanr(rad0[c], rad0["original_shape_VoxelVolume"], nan_policy="omit")[0])
+        for c in rad_red.columns
+        if c in rad0.columns
+    ]
+    out["K"] = out["USUBJID"].map(rad_red.index.astype(str).value_counts())
+    return out, rad_red, len(vrhos), float(np.max(np.abs(vrhos))) if vrhos else 0.0
+
+
+def audit_survival_and_feature_filter(
+    data_dir: Path | None = None,
+    _ctx: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit volume-filter bugs and 3-stage LMS overall survival (author, index-fix, full |rho|<=0.1 fix)."""
+    warnings.filterwarnings("ignore")
+    ctx = _ctx if _ctx is not None else _init_mirv_context(data_dir)
+    mirv_dir, base_df, surv_df, recist_df = ctx["mirv_dir"], ctx["base_df"], ctx["surv_df"], ctx["recist_df"]
+    metrics: dict[str, Any] = {}
+
     for mode in ("author", "unshifted_signed", "unshifted_abs"):
         out, _, nf, max_vr = _run_dp(
+            ctx,
             mirv_dir / "procdata/SARC021/radiomics-all.csv",
             "diagnostics_Versions_PyRadiomics",
             feat_mode=mode,
@@ -301,14 +327,25 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
             lrt = 2.0 * (_fit_cox(doh, "T_OS", "E_OS").log_likelihood_ - _fit_cox(doh.drop(columns=ixc), "T_OS", "E_OS").log_likelihood_)
             metrics["surv_author_onehot_ix_lrt_p"] = round(float(1.0 - stats.chi2.cdf(lrt, 3)), 4)
 
-    # 2. Lung TSRC & volumetric response cohort (n=85)
+    return metrics
+
+
+def audit_lung_response_and_tuning_cv(
+    data_dir: Path | None = None,
+    _ctx: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit lung volumetric response (TSRC & Vrange, n=85), partial |K, permutations, and 5-fold tuning-CV."""
+    warnings.filterwarnings("ignore")
+    ctx = _ctx if _ctx is not None else _init_mirv_context(data_dir)
+    mirv_dir, base_df, recist_df = ctx["mirv_dir"], ctx["base_df"], ctx["recist_df"]
+    metrics: dict[str, Any] = {"perm_b": 200}
+
     for mode in ("author", "unshifted_abs"):
-        out, rred, nf, max_vr = _run_dp(mirv_dir / "procdata/SARC021/radiomics-lung.csv", "STUDY", feat_mode=mode)
+        out, rred, nf, max_vr = _run_dp(ctx, mirv_dir / "procdata/SARC021/radiomics-lung.csv", "STUDY", feat_mode=mode)
         ct, p_ct = stats.spearmanr(out["MaxTumorSim"], out["Mixed Response"])
         ctk, p_ctk = _pcorr_spearman_df_n3(out["MaxTumorSim"], out["Mixed Response"], out["K"])
         cv, p_cv = stats.spearmanr(out["MaxTumorSim"], out["Vrange"])
         cvk, p_cvk = _pcorr_spearman_df_n3(out["MaxTumorSim"], out["Vrange"], out["K"])
-        et, p_et = stats.spearmanr(out["MaxEuclDist"], out["Mixed Response"])
         etk, p_etk = _pcorr_spearman_df_n3(out["MaxEuclDist"], out["Mixed Response"], out["K"])
         at, p_at = _pcorr_spearman_df_n3(out["AvgTumorSim"], out["Mixed Response"], out["K"])
         kt, p_kt = stats.spearmanr(out["K"], out["Mixed Response"])
@@ -335,7 +372,7 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
         metrics[f"lung_{mode}_k_vrange_p"] = float(f"{float(p_kv):.4e}")
 
         if mode == "author":
-            re_t, rc_t = _perm_null_sp(rred, out["USUBJID"].values, out["Mixed Response"].values, n_perm=200)
+            _, rc_t = _perm_null_sp(rred, out["USUBJID"].values, out["Mixed Response"].values, n_perm=200)
             re_v, rc_v = _perm_null_sp(rred, out["USUBJID"].values, out["Vrange"].values, n_perm=200)
             ev_obs, _ = stats.spearmanr(out["MaxEuclDist"], out["Vrange"])
             metrics["lung_author_perm_vrange_cos_p_plus1"] = round(_mc_perm_p(rc_v, float(cv)), 4)
@@ -356,10 +393,26 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
                 metrics[f"lung_author_tuning_cv_auc_{k}"] = round(sc, 4)
                 metrics[f"lung_author_tuning_cv_auc_sd_{k}"] = round(sd, 4)
 
-    # 3. Liquid biopsy ctDNA cohort (n=53; 13 positive at Pre-cycle 3)
+    return metrics
+
+
+def audit_ctdna_liquid_biopsy(
+    data_dir: Path | None = None,
+    _ctx: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit pre-cycle-3 ctDNA liquid biopsy cohort (n=53, 13 positive), partial |K, permutations, and tuning-CV."""
+    warnings.filterwarnings("ignore")
+    ctx = _ctx if _ctx is not None else _init_mirv_context(data_dir)
+    mirv_dir, base_df, recist_df, ctdna_df = ctx["mirv_dir"], ctx["base_df"], ctx["recist_df"], ctx["ctdna_df"]
+    metrics: dict[str, Any] = {}
+
     for mode in ("author", "unshifted_abs"):
         out, rred, nf, max_vr = _run_dp(
-            mirv_dir / "procdata/SARC021/radiomics-liqb.csv", "STUDY", ctdna_ids=ctdna_df["USUBJID"], feat_mode=mode
+            ctx,
+            mirv_dir / "procdata/SARC021/radiomics-liqb.csv",
+            "STUDY",
+            ctdna_ids=ctdna_df["USUBJID"],
+            feat_mode=mode,
         )
         m = out.merge(ctdna_df[["USUBJID", "Pretreatment_bin", "Pre-cycle3_bin"]], on="USUBJID")
         sub = m.dropna(subset=["Pre-cycle3_bin"])
@@ -403,10 +456,148 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
                 metrics[f"liqb_author_tuning_cv_auc_{k}"] = round(sc, 4)
                 metrics[f"liqb_author_tuning_cv_auc_sd_{k}"] = round(sd, 4)
 
+    return metrics
+
+
+def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Run all modular audit functions and return (flat_audit_metrics, intermediate_results)."""
+    ctx = _init_mirv_context(data_dir)
+    c1 = audit_survival_and_feature_filter(_ctx=ctx)
+    c2 = audit_lung_response_and_tuning_cv(_ctx=ctx)
+    c3 = audit_ctdna_liquid_biopsy(_ctx=ctx)
+
+    metrics: dict[str, Any] = {}
+    for block in (c1, c2, c3):
+        metrics.update(block)
+
+    intermediates: dict[str, Any] = {
+        "schema_version": "public_intermediates_v1",
+        "case_id": CASE_ID,
+        "regeneration_command": f"uv run --frozen python {CASE_ID}/reproduce_audit.py",
+        "redistribution_policy": "aggregate_only_no_patient_level_records",
+        "cohort_accounting": {
+            "sarc021_survival_full": {
+                "eligible_n": c1["surv_author_n_full"],
+                "evaluated_n": c1["surv_author_n_full"],
+                "note": "397 SARC021 multi-metastatic soft-tissue sarcoma patients with complete survival, clinical, RECIST, and MIRV data.",
+            },
+            "sarc021_lms_survival": {
+                "eligible_n": c1["surv_author_n_lms"],
+                "evaluated_n": c1["surv_author_n_lms"],
+                "note": "165 leiomyosarcoma (LMS) patients evaluated across 3 feature-selection regimes (author, unshifted_signed, unshifted_abs).",
+            },
+            "sarc021_lung_response": {
+                "eligible_n": c2["lung_author_n"],
+                "evaluated_n": c2["lung_author_n"],
+                "note": "85 SARC021 patients with lung metastases evaluated for TSRC and Vrange (marginal df=83; partial |K df=82).",
+            },
+            "sarc021_ctdna_liqb": {
+                "eligible_n": c3["liqb_author_n"],
+                "evaluated_n": c3["liqb_author_n"],
+                "events": c3["liqb_author_pos_n"],
+                "non_events": c3["liqb_author_n"] - c3["liqb_author_pos_n"],
+                "note": "53 SARC021 LMS liquid-biopsy patients with Pre-cycle 3 ctDNA status (13 positive, 40 negative; marginal df=51, partial |K df=50).",
+            },
+        },
+        "model_settings_and_seeds": {
+            "seed": 42,
+            "n_permutations": 200,
+            "cv_folds": 5,
+            "alpha": 0.05,
+            "estimator": "Log-rank + BH-FDR8, multivariable Cox PH, exact partial Spearman |K (df=n-3), lesion-count-preserving permutation (B=200, (ex+1)/(B+1)), and 5-fold GridSearchCV LogisticRegression (tuning-CV)",
+            "notes": "Three feature-selection regimes compared: author (shifted + signed<=0.1), unshifted_signed (index-fix + signed<=0.1), and unshifted_abs (index-fix + |rho|<=0.1).",
+        },
+        "sensitivity_checks": [
+            {
+                "check_id": "S1_SURV_MAX_VOL_RHO_FIX",
+                "label": "Survival feature filter max |rho_vol|: Author code vs full |rho|<=0.1 fix",
+                "assumption_changed": "Align numeric column indices and enforce symmetric |rho| <= 0.10 against VoxelVolume",
+                "baseline_value": c1["surv_author_max_vol_rho"],
+                "perturbed_value": c1["surv_unshifted_abs_max_vol_rho"],
+                "delta": round(c1["surv_unshifted_abs_max_vol_rho"] - c1["surv_author_max_vol_rho"], 6),
+                "baseline_metric_key": "surv_author_max_vol_rho",
+                "perturbed_metric_key": "surv_unshifted_abs_max_vol_rho",
+                "p_value": None,
+                "n_evaluated": c1["surv_author_n_full"],
+                "direction_preserved": False,
+                "note": "Fixing both bugs drops max |rho_vol| from 0.6609 (13 features) to 0.0920 (5 features), restoring compliance with the stated <=0.10 cap.",
+            },
+            {
+                "check_id": "S2_LMS_MAXCOS_ADJ_HR_FIX",
+                "label": "LMS MaxCos adjusted Cox HR: Author code vs full |rho|<=0.1 fix",
+                "assumption_changed": "Re-evaluate multivariable LMS Cox PH (AGE+BECOG+logB+ARM+K) using volume-decorrelated features",
+                "baseline_value": c1["surv_author_lms_maxcos_adj_hr"],
+                "perturbed_value": c1["surv_unshifted_abs_lms_maxcos_adj_hr"],
+                "delta": round(c1["surv_unshifted_abs_lms_maxcos_adj_hr"] - c1["surv_author_lms_maxcos_adj_hr"], 6),
+                "baseline_metric_key": "surv_author_lms_maxcos_adj_hr",
+                "perturbed_metric_key": "surv_unshifted_abs_lms_maxcos_adj_hr",
+                "p_value": c1["surv_unshifted_abs_lms_maxcos_adj_p"],
+                "p_value_metric_key": "surv_unshifted_abs_lms_maxcos_adj_p",
+                "n_evaluated": c1["surv_author_n_lms"],
+                "direction_preserved": False,
+                "note": "Adjusted LMS MaxCos HR drops from 1.7232 (p=0.0363) to 0.8799 (p=0.4647), and log-rank p weakens from 0.0072 to 0.1682.",
+            },
+            {
+                "check_id": "S3_LUNG_MAXCOS_TSRC_PARTIAL_K_FIX",
+                "label": "Lung MaxCos vs TSRC partial |K rho (df=82): Author vs full |rho|<=0.1 fix",
+                "assumption_changed": "Apply full volume-decorrelation bug fix while controlling for lesion count K",
+                "baseline_value": c2["lung_author_maxcos_tsrc_partial_k_rho"],
+                "perturbed_value": c2["lung_unshifted_abs_maxcos_tsrc_partial_k_rho"],
+                "delta": round(c2["lung_unshifted_abs_maxcos_tsrc_partial_k_rho"] - c2["lung_author_maxcos_tsrc_partial_k_rho"], 6),
+                "baseline_metric_key": "lung_author_maxcos_tsrc_partial_k_rho",
+                "perturbed_metric_key": "lung_unshifted_abs_maxcos_tsrc_partial_k_rho",
+                "p_value": c2["lung_unshifted_abs_maxcos_tsrc_partial_k_p_dfn3"],
+                "p_value_metric_key": "lung_unshifted_abs_maxcos_tsrc_partial_k_p_dfn3",
+                "n_evaluated": c2["lung_author_n"],
+                "direction_preserved": True,
+                "note": "Partial |K correlation strengthens from -0.2069 (p=0.05896) to -0.3618 (p=0.000720) after bug fixes.",
+            },
+            {
+                "check_id": "S4_LUNG_MAXCOS_VRANGE_PARTIAL_K_FIX",
+                "label": "Lung MaxCos vs Vrange partial |K rho (df=82): Author vs full |rho|<=0.1 fix",
+                "assumption_changed": "Apply full volume-decorrelation bug fix while controlling for lesion count K",
+                "baseline_value": c2["lung_author_maxcos_vrange_partial_k_rho"],
+                "perturbed_value": c2["lung_unshifted_abs_maxcos_vrange_partial_k_rho"],
+                "delta": round(c2["lung_unshifted_abs_maxcos_vrange_partial_k_rho"] - c2["lung_author_maxcos_vrange_partial_k_rho"], 6),
+                "baseline_metric_key": "lung_author_maxcos_vrange_partial_k_rho",
+                "perturbed_metric_key": "lung_unshifted_abs_maxcos_vrange_partial_k_rho",
+                "p_value": c2["lung_unshifted_abs_maxcos_vrange_partial_k_p_dfn3"],
+                "p_value_metric_key": "lung_unshifted_abs_maxcos_vrange_partial_k_p_dfn3",
+                "n_evaluated": c2["lung_author_n"],
+                "direction_preserved": True,
+                "note": "Partial |K Vrange correlation remains nominally significant after bug fixes (+0.3109, p=0.003994).",
+            },
+            {
+                "check_id": "S5_LIQB_MAXCOS_CTDNA_PARTIAL_K_FIX",
+                "label": "ctDNA MaxCos partial |K rho (df=50): Author vs full |rho|<=0.1 fix",
+                "assumption_changed": "Apply full volume-decorrelation bug fix while controlling for lesion count K",
+                "baseline_value": c3["liqb_author_maxcos_ctdna_partial_k_rho"],
+                "perturbed_value": c3["liqb_unshifted_abs_maxcos_ctdna_partial_k_rho"],
+                "delta": round(c3["liqb_unshifted_abs_maxcos_ctdna_partial_k_rho"] - c3["liqb_author_maxcos_ctdna_partial_k_rho"], 6),
+                "baseline_metric_key": "liqb_author_maxcos_ctdna_partial_k_rho",
+                "perturbed_metric_key": "liqb_unshifted_abs_maxcos_ctdna_partial_k_rho",
+                "p_value": c3["liqb_unshifted_abs_maxcos_ctdna_partial_k_p_dfn3"],
+                "p_value_metric_key": "liqb_unshifted_abs_maxcos_ctdna_partial_k_p_dfn3",
+                "n_evaluated": c3["liqb_author_n"],
+                "direction_preserved": False,
+                "note": "Partial |K ctDNA MaxCos is non-significant in both pipelines (+0.2020 p=0.1510 -> -0.0734 p=0.6049).",
+            },
+        ],
+        "paired_trials": {},
+    }
+    return metrics, intermediates
+
+
+def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
+    """Run the deterministic offline audit for case_19 and write audit_metrics.json and intermediate_results.json."""
+    metrics, intermediates = build_outputs(data_dir)
     (CASE_DIR / "audit_metrics.json").write_text(
         json.dumps(metrics, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
-    print(f"Wrote audit_metrics.json ({len(metrics)} keys) for {CASE_ID}", flush=True)
+    (CASE_DIR / "intermediate_results.json").write_text(
+        json.dumps(intermediates, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"Wrote audit_metrics.json ({len(metrics)} flat keys) and intermediate_results.json for {CASE_ID}", flush=True)
     return metrics
 
 

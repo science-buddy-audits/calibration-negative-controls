@@ -1,0 +1,1862 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_25",
+  "study": {
+    "title": "Concordant inter-laboratory derived concentrations of ceramides in human plasma reference materials via authentic standards",
+    "citation": "Torta et al., Nature Communications (2024) \u00b7 Negative Control (Wave 2)",
+    "doi": "10.1038/s41467-024-52087-x",
+    "pmcid": "PMC11449902",
+    "journal": "Nature Communications",
+    "pub_year": 2024
+  },
+  "verdict": {
+    "final_verdict": "HOLDS",
+    "badge_label": "HOLDS",
+    "mixed_evidence": false,
+    "combination_rule": "Study-level verdict is HOLDS because every primary metrological claim\u2014SRM 1950 multi-point consensus and <14% inter-lab CVs (C1: HOLDS, 8.33%-13.69%), calibration stoichiometry offsets invariant across vendors and SOP/OTHER mean invariance (C2: HOLDS, K=1.3612/0.6574, KW p>=0.0988, min Welch p=0.0725), 5.16x Cer 24:0 CV inflation under non-authentic IS (C3: HOLDS, 11.29% -> 58.28%), and 2.12x-6.23x SRM 1950 recalibration CV reductions including LOO (C4: HOLDS)\u2014reproduces directly from all 39 raw laboratory workbooks, with only bounded secondary caveats on paired DB shifts (C5: HOLDS_WITH_CAVEATS) and protocol outlier clustering (C6: HOLDS_WITH_CAVEATS).",
+    "rationale": "End-to-end recomputation from all 39 active laboratory Excel workbooks (34 unique labs: 23 SOP, 16 OTHER) in lifs-tools/ils-ceramide-ring-trial@b4a652c1c591 confirms SRM 1950 consensus concentrations within 1.43% of Table 2 and inter-laboratory CVs of 8.33%-13.69% (8.35%-13.62% deduplicated to 27-30 unique labs), Cer 16:0/18:0 stoichiometry offsets (K=1.3612 and 0.6574; vendor KW p>=0.0988), 5.16x Cer 24:0 CV inflation with non-authentic D7-Cer 16:0 (58.28% vs 11.29%), SRM 1950 recalibration CV reductions (DB 6.23x, hTAG 2.66x, YAA 2.12x unfiltered; 2.85x/2.02x/2.06x filtered), and hTAG/YAA biological differences (p<=8.67e-15)."
+  },
+  "inputs": [
+    {
+      "relative_path": "ils-ceramide-ring-trial/.Rprofile",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "3f9d62fc3f1bf5888a09816101b705f9844ef4cd44ee5ad157f4168dac4af4d4",
+      "size_bytes": 26,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/.gitattributes",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "5a723d932296a020c4c259f7e961f5fa17b29bff05e0925761e15892f674e56b",
+      "size_bytes": 218,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/.gitignore",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "643ba72b03fdc732901cfd38c174a2d145e523ab8675b8be7800def010197362",
+      "size_bytes": 99,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/R/app.R",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "a593ce142616184132a4a9c54f4f824bfc409e1e01f347ce050996b2f2eb1977",
+      "size_bytes": 4360,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/R/definitions.R",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "731a8ccd5bc42bc780c69761ce4de437fb6a8b1d23113ba71f95d7d8928287a6",
+      "size_bytes": 6655,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/R/function_fixData13.R",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "f63470e9ca30987bcb54a0b7b20f349dcaa1c45ff45265620e4f656b6e7f046c",
+      "size_bytes": 536,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/R/function_lab25.R",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "3c9e80060a1b11884545fcda6f4246c2c3b29358ce7e61bbf8656c7d485bc9e9",
+      "size_bytes": 1926,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/R/functions_filterData.R",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "cfaff3b50cb2c6f41617db67f792ef0e57fafcbe156f7fbb343e43a528e03d61",
+      "size_bytes": 5274,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/R/functions_ggpubr-custom.R",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "e9611000b77fcb2d14971163b5886d5cb340b91ebb32bc63febcedc73c694e4c",
+      "size_bytes": 5086,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/R/functions_io.R",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "0d561826c0022b5a66543a956bb90da9795c4f75ff93c083f1c7964c33ae11a0",
+      "size_bytes": 8826,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/R/functions_methods.R",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "270eecdcc4a0b81bdc7b1121547e5a70cd8e3978b173fe51b4d3ed510040f97f",
+      "size_bytes": 1552,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/R/functions_plots.R",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "7fc6393accb6118734fcafa04bedfddf68cfc25637afe714d1a969c7d383c734",
+      "size_bytes": 35275,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/R/functions_steps.R",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "838b6211ea79d27c17ca92f5efe056ab208303c0bf279172b2e22d8a0c9dfd44",
+      "size_bytes": 10826,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/R/manuscript_functions.R",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "5c7366a3870773f670e3f74c07d561c208cb992d2ece63bd1c8ae30579ad812e",
+      "size_bytes": 21757,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/README.md",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "c2f83674cfbff3fa190d7916179db7d76c06d19239e9814d587ba65851c6745b",
+      "size_bytes": 10569,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/RE_Ceramides_ring_trial_samples.Rproj",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "250ef4695c351f6793c1c53089c01954bf8d5e464dac43a73143e70ca1ce9c3e",
+      "size_bytes": 226,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/_targets.R",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "ec17f479b748caef524879d76d2ab36c156fb050d0ac262f52c5c7c0311abca6",
+      "size_bytes": 41318,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/Archive/Report Template Preferred #13.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "4867b5e25580cb0915fcbbdcc96e3eeca08905816a42c8d5371056ef229707a4",
+      "size_bytes": 58294,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/Archive/Report Template Preferred #20.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "58add4d6ae106c9b786b72eef021ba0fe465aa5c1965de95a51cbd8428519102",
+      "size_bytes": 71900,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/Archive/Report Template Preferred #37_t.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "a7b4ecbb6751c6d74aac0fbffe0badc5bdd21d2bd322d97bcce640732203ae61",
+      "size_bytes": 89890,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/dataset-curation-summary.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "0ef15d49fe32d11e837d6e4f678fac56ec7141c397e283138c15bb9deb61b416",
+      "size_bytes": 10847,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/definitions/Ceramide_STD_ISTD_TheoreticalRatios.csv",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "274a7fca7435463b8b6a05c6febf3d300f1dba0b9ecaad4e9012050828ecbab6",
+      "size_bytes": 912,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/definitions/LabProtocolDetails_Manuscript.csv",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "a80d8ba34d5973b6364c6fa56db3d0bf7dff24d19227e36c694318ddeb690a8f",
+      "size_bytes": 1462,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/definitions/blanktypes.csv",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "d56fd3af249bf46ad2420d6991785d60ae02008ba89b1e57242e241cf8ecfe73",
+      "size_bytes": 3605,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/definitions/calibrationLineConcentrations.csv",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "60aa5fd21c1d1dfd642f1b62c8fe52e81a8631edde93a862e14acbfb27c01a32",
+      "size_bytes": 270,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/definitions/instruments.csv",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "3eb4f70b0f0ba841dd96501c852410e0b98912e0fad118833a2d19cb93e847f2",
+      "size_bytes": 1170,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/definitions/labeledISConcentrations.csv",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "bfce7dcee8a34ce592c359a28ae9d098d4e6896fa9a1e45095f119fa5b1f320c",
+      "size_bytes": 199,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/definitions/nonlabeledStandardsConcentrations.csv",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "bbcef3ce8ec22560de60571d5ead2a44363c388c8ddec8e4c50701da965a4355",
+      "size_bytes": 185,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #01.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "fbb9564557cc90d50be12c925e58b06afd5596ee20263e62f2d8e103cdec0f72",
+      "size_bytes": 33326,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #03.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "e600bfa46c965ad22a67326e44171625f32e842ea5805ef67754596e6c292d20",
+      "size_bytes": 57558,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #05.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "e9d4360d057a5753893613114177849853b65d79ffb304a52486ca9291070a78",
+      "size_bytes": 78962,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #07.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "e1a20944513f49177148e334833048f38234cb81175d947133eb34b074028843",
+      "size_bytes": 67806,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #09.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "f5b98aa6a6b86245ac1576b9f52ff5e12eb5c0b51a5a39d6de4f10593e7ece02",
+      "size_bytes": 93184,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #10b.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "c181dc8486eb5b43237bcd76c3b31e724a7501940205a88200afb5fceeadc1f9",
+      "size_bytes": 68625,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #13.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "4867b5e25580cb0915fcbbdcc96e3eeca08905816a42c8d5371056ef229707a4",
+      "size_bytes": 58294,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #17b.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "ee0af6f16b5aa54fd31269c397c104977d3f6796110ca6324f2b2ea53692e5de",
+      "size_bytes": 1466291,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #20.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "9eb5dbfcfb6fbc91de68a3b1c41061fe132fc4905e3018e8765c179dfea419b0",
+      "size_bytes": 90389,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #29b.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "74972167713ac5799e207630499f0a6771672ae24838fc22b3a0108b0544d57d",
+      "size_bytes": 310922,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #33.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "e6c861f51904cb21433dd92795bdd1e58e3b1737af221ea7186e71c80dc858f7",
+      "size_bytes": 86139,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #35.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "3022b21eb052d8021217897fc9ba14872a159ddbe6a503a94b7b8cd07421a2c9",
+      "size_bytes": 95557,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Preferred #37.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "73af4f1ebf274495de6c51a2c5d195a1fc8b95f8f9417386059412f046301d38",
+      "size_bytes": 105116,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #02a.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "780f3b7e7cd80bf5664ddf70f7ff23d730cadb31c383cdeb5b27d2788a1e7ecc",
+      "size_bytes": 57366,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #02b.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "07245dac258032f7f2263e1bcbccf3dd2733804dcb7dd9ff14a3e5ff4d82f666",
+      "size_bytes": 71853,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #04.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "0dffaaed7f73a61f5f07388b12c8d6de4bfce8dab160254f5f5bb5abb0db5acc",
+      "size_bytes": 56281,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #06.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "1238e89ed42d506a3f8656188aa70691c0cfe0daae1af2ade96c267865671ebd",
+      "size_bytes": 62809,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #08.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "380079326393af72f56d91600de007fdaf5550c3717a8ebe37054bf0d970f892",
+      "size_bytes": 57621,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #10a.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "2baf1acf73cdaf0db1c7dd46d8b6e3fa69d7d8e8bec523ace1de987e993df5c2",
+      "size_bytes": 55870,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #11.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "dccfcb4ec3c1ee78ad6c349608d9a75039189e7deddb6f8e97fc3d5a228b830b",
+      "size_bytes": 57695,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #12.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "e19c131564a14d8124ca946bf4bf5038e7367bf3b77c5d9fc597b52d73f14786",
+      "size_bytes": 86544,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #14.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "e077a814283a3e14f7b03674a29be2ed7abd4b84085bc067352aed7eee4c9653",
+      "size_bytes": 61058,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #15.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "1441cd3006ea0081259a0c314f7aa563da7c80a867858d8e4d1769a80cd80e5e",
+      "size_bytes": 384376,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #16.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "5e9ae317ff6b7c21e65714219721673112219175f0bb77a42358b1287120072e",
+      "size_bytes": 83447,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #17a.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "d943eb9b583f0ba54177a643b6637a5afc0751d2ce5859f6bb9fa36388b0e591",
+      "size_bytes": 52543,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #18a.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "7cc395a2bc860e5d355379d7ebe4f56cf09173a887312245ef4a12ffda2976ce",
+      "size_bytes": 105073,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #18b.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "ee5c5de808ddbf3a73a644d718678393edcf36f97ff760f909aaac8c5c529b24",
+      "size_bytes": 87849,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #19.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "71c4ad0b84b1cb6aa0dc7bd8ede475bd68aba15620d084ab9220790c578696dd",
+      "size_bytes": 73900,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #21.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "3e645a933d9c23062f271cfce2d4e4c0424fd67e10d0a7bd0ae1ff1674c62922",
+      "size_bytes": 47941,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #22.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "eef181859463908fb3fa5b006ce1caac8274fa7b5ab6176643038ce743296a1c",
+      "size_bytes": 118120,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #23.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "bf3f491f4217cd21c7a0498069c44d5c073c147d7c69ec98b824557e5c0d4f5d",
+      "size_bytes": 83546,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #24.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "38e0ec7723bbccbe6cdd82389a6ad353bd64b78113988a8abc7ea7437c11326d",
+      "size_bytes": 82658,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #25.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "46045a9375ecd490588fa617a41818efc95f584b31d656d79dd298eddf7cb61d",
+      "size_bytes": 50595,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #27.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "0f7632e3e827cbb6569126b2903d2ab3c9298b18cd21dd151401379d1521542a",
+      "size_bytes": 82238,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #28.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "0669e698b9c78806bb678be4b916fc15594e20c50691a5aa3f3b8635db4347b7",
+      "size_bytes": 88445,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #29a.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "2a0919a9940eb59f904595a2c51e594266e1d0107ccea04affa0ab24ce9f65ec",
+      "size_bytes": 290310,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #30.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "c230fbb20cd8853c18739114b63d83eac35bd17b080056618c5813d7211be97e",
+      "size_bytes": 63061,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #31.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "cabcc0a6c5553483bda807f12dbdba1167cb13fc94af6e441b2bee4228900d5c",
+      "size_bytes": 53290,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #32.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "fe2b7db53e465b755df95fdd767dd1374816b7453ac3478943f02f180e5e2539",
+      "size_bytes": 75160,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #34.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "3e4c22cb075c36f490104b7096343992f93a91d2b3cbecd8c5bfa8f6d8011d37",
+      "size_bytes": 67492,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #36.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "b10b5226c306a02cebc2a0bc7e4375c097afa2d38dc1d12e875ab983edbcb645",
+      "size_bytes": 63944,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report Template Standard #38.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "863fa732a203313be9140dbf9b347668e3c7d53765d8efacc96f9cbdfca2c402",
+      "size_bytes": 80863,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/original-reports/Report template Preferred #26.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "0bfcc41288794feb3ec9c4267a54c0247b4e22c7517e8702939039a53faac3bc",
+      "size_bytes": 51536,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #01.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "fbb9564557cc90d50be12c925e58b06afd5596ee20263e62f2d8e103cdec0f72",
+      "size_bytes": 33326,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #03.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "9b1ce08f29e7008445ecd22135e90dff4f91c0ab6d0174413ba8a37b88c41ae8",
+      "size_bytes": 49036,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #05.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "f3f6689f0c03a236c794fba109628e6b1b08811a7dafe69eaca1d97e229e3253",
+      "size_bytes": 68176,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #07.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "e1a20944513f49177148e334833048f38234cb81175d947133eb34b074028843",
+      "size_bytes": 67806,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #09.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "1d3fe22c8872bd667555244f4c76a33a3ebed2a09ee7011aa2b8f3fd05c044b1",
+      "size_bytes": 77819,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #10b.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "91b4baf96d5aea90a8f8971848dd8eafba3a01ae1f542bf96d25b9228ca9e5db",
+      "size_bytes": 58374,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #13.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "1cb8d1987c230a208fb88e8180fe466af3262162faa5143402de95db3d39554d",
+      "size_bytes": 78170,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #16.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "c954dd33dfd9c0e918d4fd62cabf7f0fc4fb9c592c1c6e8d64b0676a3364b5dc",
+      "size_bytes": 79245,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #17a.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "d943eb9b583f0ba54177a643b6637a5afc0751d2ce5859f6bb9fa36388b0e591",
+      "size_bytes": 52543,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #17b.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "ee0af6f16b5aa54fd31269c397c104977d3f6796110ca6324f2b2ea53692e5de",
+      "size_bytes": 1466291,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #20.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "58add4d6ae106c9b786b72eef021ba0fe465aa5c1965de95a51cbd8428519102",
+      "size_bytes": 71900,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #20b.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "fb32353cab163ad715f9eaa4f63a5036bdf3d4c7e2c640cddfc3af2973ef26b2",
+      "size_bytes": 96940,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #26a.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "85ddee7cfa780d0fe52e7e8ba702f5c7899a39930c14482c7a45ad62f87e80bb",
+      "size_bytes": 68593,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #26b.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "8aa962bdcee69530a4c9ab9eb0796d36257fdcc4cd2fcff24fd02051fbd22def",
+      "size_bytes": 68801,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #29b.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "4aab6999633cafda3b9c3783032183254207bf5f16ccd28e18121e95432810f8",
+      "size_bytes": 196221,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #32.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "e316d2c6b29cdd57661639833c430827cc8d04afcf9e4b7729a17e7fba349a4d",
+      "size_bytes": 69769,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #33.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "7c6f28ff82efd0b3bbca1cddc9e2e846eb54d1248b2469bd7422a2001b6ab2a0",
+      "size_bytes": 70940,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #35.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "3022b21eb052d8021217897fc9ba14872a159ddbe6a503a94b7b8cd07421a2c9",
+      "size_bytes": 95557,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Preferred #37.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "b466a9ea8cf1cde976b97942481989aebec77f194a7dd8407e9d3fd36406d7ce",
+      "size_bytes": 97288,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #02a.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "b5abf651f5941a34fad8ddf8dfffbf190289a9f8ce5af7eff5be8bcbcc533fc4",
+      "size_bytes": 47679,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #02b.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "e30fd3c9d29b6fcc6604ac59b3c8867e96de82988995cf81887793ecdee1f771",
+      "size_bytes": 65831,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #04.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "ea434a7a6c7b155c85ba08df56d4c8ab65bcd403e29f753eae343dd111e96109",
+      "size_bytes": 56164,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #06.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "1238e89ed42d506a3f8656188aa70691c0cfe0daae1af2ade96c267865671ebd",
+      "size_bytes": 62809,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #08.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "380079326393af72f56d91600de007fdaf5550c3717a8ebe37054bf0d970f892",
+      "size_bytes": 57621,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #10a.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "aca06dfb53b8963918714d774cf57a3ef68957c42d6cf5245408def00b0873c5",
+      "size_bytes": 48305,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #11.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "dccfcb4ec3c1ee78ad6c349608d9a75039189e7deddb6f8e97fc3d5a228b830b",
+      "size_bytes": 57695,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #12.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "e19c131564a14d8124ca946bf4bf5038e7367bf3b77c5d9fc597b52d73f14786",
+      "size_bytes": 86544,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #14.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "c126e3e9d4642298e473c1326ede219f5c657e9a2aa96220fbec17b989a959e3",
+      "size_bytes": 49873,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #15.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "1441cd3006ea0081259a0c314f7aa563da7c80a867858d8e4d1769a80cd80e5e",
+      "size_bytes": 384376,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #18a.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "7cc395a2bc860e5d355379d7ebe4f56cf09173a887312245ef4a12ffda2976ce",
+      "size_bytes": 105073,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #18b.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "ee5c5de808ddbf3a73a644d718678393edcf36f97ff760f909aaac8c5c529b24",
+      "size_bytes": 87849,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #19.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "ec73b931f315b5e6956ce1b4c04d882ed13ca330602c47fbc3e4d9b89514bb19",
+      "size_bytes": 64081,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #20a.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "914cd6933ebe8c019a6ef17022774d5ae2c4aa0c07d779fc7f504876b2a45dc6",
+      "size_bytes": 97082,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #21.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "836fb195de936501fa93f68f06a3dd5f032126ad8859e1c6b3b2264a645dd71d",
+      "size_bytes": 49164,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #22.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "eef181859463908fb3fa5b006ce1caac8274fa7b5ab6176643038ce743296a1c",
+      "size_bytes": 118120,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #23.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "bf3f491f4217cd21c7a0498069c44d5c073c147d7c69ec98b824557e5c0d4f5d",
+      "size_bytes": 83546,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #24.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "38e0ec7723bbccbe6cdd82389a6ad353bd64b78113988a8abc7ea7437c11326d",
+      "size_bytes": 82658,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #25.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "63052ea618e6d385f2affed6e10ec356958a832f29fdd6c39d854967fd89ec0b",
+      "size_bytes": 57995,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #27.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "3901437f6feca14851cf26f55d23b98ba787d7db5ac021266bd8eef2edc560d9",
+      "size_bytes": 72530,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #28.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "0669e698b9c78806bb678be4b916fc15594e20c50691a5aa3f3b8635db4347b7",
+      "size_bytes": 88445,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #29a.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "37c82a67a3ff69e0fa228a9725018e1b767843df3b6919a74bafe467cb3598d8",
+      "size_bytes": 177924,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #30.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "c230fbb20cd8853c18739114b63d83eac35bd17b080056618c5813d7211be97e",
+      "size_bytes": 63061,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #31.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "cabcc0a6c5553483bda807f12dbdba1167cb13fc94af6e441b2bee4228900d5c",
+      "size_bytes": 53290,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #34.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "79b8b30dafc9d9c99bfd4c2b6b8897470fcea9963e94bab5ed64a29af6d9d082",
+      "size_bytes": 55713,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #36.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "d4bb5f05156e0fab5094bfe9ebf271227c81a380cf7959ae7d9dd63b33881982",
+      "size_bytes": 54449,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/reports/Report Template Standard #38.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "0f7d6cef0a7ca1ffc752d816ef9a1e046bf044ed7c2530bbb3bc338460acfe49",
+      "size_bytes": 67129,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/ring-trial-comparison/Biocrates_Ringtrial_Ceramides.csv",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "84a1cc9fe44809b706392ffde56ecc098905664b05d43383651320c9139710a0",
+      "size_bytes": 834,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/ring-trial-comparison/Bowden_InterlabStudy_Ceramides_Conc.csv",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "f5e6e88ddc4fd8d37ecd6c813651ec58533837fd9e2489c757fc80c21676228e",
+      "size_bytes": 2166,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/ring-trial-comparison/Giera_MEDM_COD_V1.csv",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "7378fe985108e407851fa2f191ad9b90c3976148132b455a8c314bbfaa1c3232",
+      "size_bytes": 293,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/data/ring-trial-comparison/Quehenberger_Ceramides_Conc.csv",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "536e6ea50999dadb9fe7f118d39c37048474e95bbbf6e9ae50fed8bfb94e059f",
+      "size_bytes": 176,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/evaluation.R",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "2a629cf3c3ba6774ff03cbe3011c001df71cbe6a5cd8a8f7f8fd02ccfb95d8dc",
+      "size_bytes": 713,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/evaluation_debug.R",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "dcdd192649cb6bf79a9bf47320d8f7c91925023a1f2e4aacf92ee8e8acd85109",
+      "size_bytes": 600,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/manuscript/data/Biocrates_Ringtrial_Ceramides.csv",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "afa33e7e66c7910ef23c24f00b83067ea540a473dff1ffeb287276def04dbfee",
+      "size_bytes": 865,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/manuscript/data/Bowden_InterlabStudy_Ceramides_Conc.csv",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "1ea9c7e66a2fc73422bf407dfbb3c6a503427d11c02e186a3c64d15368287d7e",
+      "size_bytes": 2103,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/manuscript/data/Giera_MEDM_COD_V1.csv",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "9e33c006b90d42c8a3f3785c2e5dfa1f3be1421808f0ed481d917b8804476790",
+      "size_bytes": 283,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/manuscript/data/Giera_Ringtrial_Ceramides.csv",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "2f67b18d7d9493f325eaeb04abf0d10cb6bfeb91ad688578340a2f25483a1285",
+      "size_bytes": 274,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/manuscript/data/Quehenberger_Ceramides_Conc.csv",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "bdc01d1bc188bba38a4c6f9e5f2445881831ca6ebbc1c4bc99ef0f284e50e1e8",
+      "size_bytes": 166,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/manuscript/data/SourceOriginal/Biocrates_Ceramides_DataSets_04Aug2022.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "4e51b0a71b237aef28020e1093b08d4b97903c0988f1c43b0242f369780db87b",
+      "size_bytes": 1446838,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/manuscript/data/SourceOriginal/Cer-ILS_Jeremy_Averaged.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "c7d9f52b4c49e27cd2d085ec60ab4909e0ac174b9af8fef6d5e52d3e5554d401",
+      "size_bytes": 105170,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/manuscript/manuscript-figures-tables.Rmd",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "7675897f0e503017699b86f3299b4dca01da5af2b02c9af8e20d2d11bc8494d4",
+      "size_bytes": 73637,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/protocol_and_templates/Report Template Preferred Protocol Harmonization Ceramides.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "31d19b252fc4a4e95d4a233e0445ebd67fe127ccc8332b04ccc1420c3d6f2f57",
+      "size_bytes": 44006,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/protocol_and_templates/Report Template Standard Protocol Harmonization Ceramides.xlsx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "3aded6d5dbe9b23e3923a6b6b8e4d2494db2a9d260973f837f2e1f07b2422e49",
+      "size_bytes": 38927,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/protocol_and_templates/Standard Protocol Harmonization Ceramides March2020.docx",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "ed5b7ff3829671f753a1e39c7d3582d992997f81ca7aaf9887409d7be2ab86b9",
+      "size_bytes": 22478,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/renv.lock",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "aa1b9255e907128c72c67c02e25d91ac952a0421d33b3a64cafc044e73fc48f4",
+      "size_bytes": 53247,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/renv/.gitignore",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "2c31e978189a98022566bd6084936f5608222b2bb9230b8d189b5a1c97a2c2da",
+      "size_bytes": 56,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    },
+    {
+      "relative_path": "ils-ceramide-ring-trial/renv/activate.R",
+      "source_url": "https://github.com/lifs-tools/ils-ceramide-ring-trial.git",
+      "fetch_mode": "git",
+      "sha256": "4892dac8acf8ecd017d6b11e3b5bbe62615ae9288a9b1ec90da73d6c54fe4d73",
+      "size_bytes": 34227,
+      "git_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+      "release": "GitHub ils-ceramide-ring-trial@b4a652c1c591"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [
+    {
+      "item": "Independent certified reference accuracy values (beyond inter-laboratory consensus precision) and longitudinal multi-month drift series",
+      "status": "outside_study_scope",
+      "impact_on_audit": "Audit verifies inter-laboratory precision (CV) and harmonization directly from raw workbooks; absolute trueness and clinical decision limits require separate certified reference benchmarking.",
+      "manual_review_or_reopening_path": "Benchmark consensus means against independent isotope-dilution reference measurement procedures when published."
+    }
+  ],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0005,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "Fully deterministic WLS 1/x^2 calibration, Tukey 1.5xIQR filtering, Welch/paired t-tests, Kruskal-Wallis, and LabNum-clustered GLM across all 39 Excel workbooks; matches within 1e-6."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_SRM1950_CONSENSUS_AND_CV",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Recomputed 1/x^2 WLS calibration across all 39 active workbooks (34 distinct labs) yields SRM 1950 inter-laboratory CVs below 14% for all four ceramides: Cer 16:0 13.69% (unique-lab 13.62%), Cer 18:0 11.63%, Cer 24:0 11.29%, and Cer 24:1 8.33%.",
+      "paper_claim": "Authentic isotope-labeled internal standards achieve concordant SRM 1950 consensus concentrations with inter-laboratory CVs <14% across all four ceramides.",
+      "paper_or_code_location": "Results / Table 2 & lifs-tools/ils-ceramide-ring-trial (_targets.R, data/reports/*.xlsx)",
+      "input_version": {
+        "source_label": "lifs-tools/ils-ceramide-ring-trial",
+        "version_or_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "manifest_paths": [
+          "ils-ceramide-ring-trial/R/definitions.R",
+          "ils-ceramide-ring-trial/data/definitions/calibrationLineConcentrations.csv",
+          "ils-ceramide-ring-trial/data/definitions/labeledISConcentrations.csv",
+          "ils-ceramide-ring-trial/data/definitions/LabProtocolDetails_Manuscript.csv"
+        ],
+        "file_checksums": {
+          "ils-ceramide-ring-trial/R/definitions.R": "731a8ccd5bc42bc780c69761ce4de437fb6a8b1d23113ba71f95d7d8928287a6",
+          "ils-ceramide-ring-trial/data/definitions/calibrationLineConcentrations.csv": "60aa5fd21c1d1dfd642f1b62c8fe52e81a8631edde93a862e14acbfb27c01a32",
+          "ils-ceramide-ring-trial/data/definitions/labeledISConcentrations.csv": "bfce7dcee8a34ce592c359a28ae9d098d4e6896fa9a1e45095f119fa5b1f320c",
+          "ils-ceramide-ring-trial/data/definitions/LabProtocolDetails_Manuscript.csv": "a80d8ba34d5973b6364c6fa56db3d0bf7dff24d19227e36c694318ddeb690a8f"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_srm1950_consensus_and_stoichiometry",
+      "metric": {
+        "name": "inter_lab_cv_pct",
+        "metric_key": "srm_cer16_0_mp_inter_cv_pct",
+        "value": 13.69,
+        "direction": "lower_is_better",
+        "unit_or_scale": "Inter-laboratory CV (%) for SRM 1950 Cer 16:0 (highest of the 4 analytes)",
+        "paper_reported_value": 13.8,
+        "direction_check": {
+          "operator": "<",
+          "threshold": 14.0,
+          "rationale": "Highest inter-lab CV across all 4 ceramides (Cer 16:0 = 13.69%) stays below 14%."
+        }
+      },
+      "denominator": {
+        "cohort": "39 active workbooks (34 distinct labs); 34 workbooks (30 unique labs) retained after Tukey 1.5xIQR filtering for Cer 16:0",
+        "cohort_accounting_key": "srm1950_cer16_0_retained",
+        "eligible_n": 39,
+        "evaluated_n": 34,
+        "events": null,
+        "exclusions_or_missing": "Analyte-specific Tukey 1.5xIQR filtering retains 34/31/34/29 workbooks (30/28/30/27 unique labs) across Cer 16:0/18:0/24:0/24:1."
+      },
+      "uncertainty": {
+        "estimand": "Tukey-filtered inter-laboratory CV (%) for NIST SRM 1950 Cer 16:0",
+        "estimate_type": "wls_consensus_and_cv",
+        "interval_type": "point_summary_comparison",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Deterministic 1/x^2 WLS consensus across 29-34 retained workbooks; unique-lab deduplication yields 13.62%/11.94%/10.86%/8.35%.",
+        "paired_split_summary": "Means: 0.2456, 0.0835, 2.4461, 0.8569 uM (within 1.43% of Table 2); Inter-CVs: 13.69%, 11.63%, 11.29%, 8.33%.",
+        "notes": "Low inter-laboratory CV reflects precision across labs rather than independent proof of absolute trueness."
+      },
+      "limitations": "Minor 1-2 workbook Tukey boundary differences vs published Table 2 (e.g., Cer 24:0: 34 vs 35 retained, 11.29% vs 10.1% CV).",
+      "verdict": "HOLDS",
+      "verdict_rationale": "All four SRM 1950 consensus means reproduce within 1.43% and all inter-lab CVs remain <14% even after unique-lab deduplication.",
+      "brief_anchors": [
+        "13.69%",
+        "11.63%",
+        "11.29%",
+        "8.33%"
+      ]
+    },
+    {
+      "claim_id": "C2_CALIBRATION_STOICHIOMETRY_AND_PROTOCOL",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Calibration stoichiometry constants (Cer 16:0 K=1.3612, Cer 18:0 K=0.6574, Cer 24:0 K=1.0426, Cer 24:1 K=0.9637) match SP/MP ratios with no vendor differences (KW p>=0.0988), and SOP vs OTHER means show no significant differences across all 16 cells (min filtered Welch p=0.0725).",
+      "paper_claim": "Single-point vs multi-point offsets for Cer 16:0 and Cer 18:0 stem from shared standard stoichiometry independent of instrument vendor, and SOP vs OTHER protocols yield consistent mean concentrations.",
+      "paper_or_code_location": "Results / Fig. 2 & Fig. 3 (Calibration stoichiometry and protocol comparison)",
+      "input_version": {
+        "source_label": "lifs-tools/ils-ceramide-ring-trial",
+        "version_or_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "manifest_paths": [
+          "ils-ceramide-ring-trial/data/definitions/calibrationLineConcentrations.csv",
+          "ils-ceramide-ring-trial/data/definitions/labeledISConcentrations.csv",
+          "ils-ceramide-ring-trial/data/definitions/instruments.csv"
+        ],
+        "file_checksums": {
+          "ils-ceramide-ring-trial/data/definitions/calibrationLineConcentrations.csv": "60aa5fd21c1d1dfd642f1b62c8fe52e81a8631edde93a862e14acbfb27c01a32",
+          "ils-ceramide-ring-trial/data/definitions/labeledISConcentrations.csv": "bfce7dcee8a34ce592c359a28ae9d098d4e6896fa9a1e45095f119fa5b1f320c",
+          "ils-ceramide-ring-trial/data/definitions/instruments.csv": "3eb4f70b0f0ba841dd96501c852410e0b98912e0fad118833a2d19cb93e847f2"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_srm1950_consensus_and_stoichiometry",
+      "metric": {
+        "name": "stoichiometry_ratio",
+        "metric_key": "stoich_cer16_0_K",
+        "value": 1.3612,
+        "direction": "two_sided_difference",
+        "unit_or_scale": "Calibration stoichiometry constant K = Slope * ISConc for Cer 16:0",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 1.2,
+          "rationale": "Confirms systematic Cer 16:0 stoichiometry offset (K=1.3612, SP/MP=1.4061) invariant across vendors (KW p=0.8919)."
+        }
+      },
+      "denominator": {
+        "cohort": "36 Tukey-filtered laboratory calibration curves for Cer 16:0 (out of 39 active workbooks)",
+        "cohort_accounting_key": "stoichiometry_cer16_0",
+        "eligible_n": 39,
+        "evaluated_n": 36,
+        "events": null,
+        "exclusions_or_missing": "Vendor Kruskal-Wallis restricts to instrument vendors with >=3 retained workbooks."
+      },
+      "uncertainty": {
+        "estimand": "Mean calibration stoichiometry constant K for Cer 16:0 across laboratories",
+        "estimate_type": "kruskal_wallis_and_welch_t",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.8919,
+        "p_value_metric_key": "stoich_cer16_0_vendor_kw_p",
+        "p_test": "Kruskal-Wallis across instrument vendors (Cer 16:0 p=0.8919; min across 4 analytes p=0.0988); SOP vs OTHER min filtered Welch p=0.0725 (unfiltered 0.1586).",
+        "paired_split_summary": "K: Cer16=1.3612 (SP/MP=1.4061), Cer18=0.6574 (0.6558), Cer24:0=1.0426 (1.0426), Cer24:1=0.9637 (0.9516).",
+        "notes": "Lack of statistical significance between SOP and OTHER means does not constitute a formal equivalence test."
+      },
+      "limitations": "Non-significant Welch tests (min p=0.0725) do not prove formal statistical equivalence between SOP and OTHER.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Stoichiometry constants closely track SP/MP offsets across vendors (KW p>=0.0988) and all 16 SOP vs OTHER mean comparisons are non-significant.",
+      "brief_anchors": [
+        "1.3612",
+        "0.6574",
+        "0.0725",
+        "0.0988"
+      ]
+    },
+    {
+      "claim_id": "C3_NONAUTHENTIC_IS_CV_INFLATION",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Normalizing SRM 1950 Cer 24:0 across 34 retained workbooks with non-authentic D7-Cer 16:0 (IS1) inflates inter-laboratory CV 5.16-fold from 11.29% to 58.28% (mean 3.1502 uM vs 2.4461 uM).",
+      "paper_claim": "Replacing the authentic Cer 24:0 internal standard with a non-authentic standard (D7-Cer 16:0) dramatically degrades inter-laboratory concordance (10% to 61% CV).",
+      "paper_or_code_location": "Results / Fig. 4 (Authentic vs non-authentic internal standard comparison)",
+      "input_version": {
+        "source_label": "lifs-tools/ils-ceramide-ring-trial",
+        "version_or_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "manifest_paths": [
+          "ils-ceramide-ring-trial/R/definitions.R",
+          "ils-ceramide-ring-trial/data/definitions/calibrationLineConcentrations.csv"
+        ],
+        "file_checksums": {
+          "ils-ceramide-ring-trial/R/definitions.R": "731a8ccd5bc42bc780c69761ce4de437fb6a8b1d23113ba71f95d7d8928287a6",
+          "ils-ceramide-ring-trial/data/definitions/calibrationLineConcentrations.csv": "60aa5fd21c1d1dfd642f1b62c8fe52e81a8631edde93a862e14acbfb27c01a32"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_nonauthentic_is_normalization",
+      "metric": {
+        "name": "inter_lab_cv_pct",
+        "metric_key": "cer24_0_nonauth_is1_cv_pct",
+        "value": 58.28,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Inter-laboratory CV (%) for SRM 1950 Cer 24:0 normalized to non-authentic D7-Cer 16:0",
+        "paper_reported_value": 61.0,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "srm_cer24_0_mp_inter_cv_pct",
+          "rationale": "Non-authentic IS CV (58.28%) is 5.16x higher than authentic IS CV (11.29%)."
+        }
+      },
+      "denominator": {
+        "cohort": "34 Tukey-retained SRM 1950 workbooks for Cer 24:0 evaluated under both authentic and non-authentic IS",
+        "cohort_accounting_key": "srm1950_cer24_0_nonauth",
+        "eligible_n": 39,
+        "evaluated_n": 34,
+        "events": null,
+        "exclusions_or_missing": "Matched to the exact 34 Tukey-retained SRM 1950 Cer 24:0 workbooks."
+      },
+      "uncertainty": {
+        "estimand": "Inter-laboratory CV (%) for SRM 1950 Cer 24:0 under non-authentic D7-Cer 16:0 normalization",
+        "estimate_type": "matched_cohort_cv_ratio",
+        "interval_type": "point_summary_comparison",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Direct matched-workbook comparison on n=34 workbooks: authentic CV=11.29% vs non-authentic CV=58.28% (5.16x ratio).",
+        "paired_split_summary": "Cer 24:0 mean shifts 2.4461 -> 3.1502 uM and inter-lab CV jumps 11.29% -> 58.28% (5.16x).",
+        "notes": "Specific to Cer 24:0 normalized to D7-Cer 16:0; exact factor should not be extrapolated to all lipid pairs."
+      },
+      "limitations": "Demonstrated specifically for Cer 24:0 normalized to D7-Cer 16:0 rather than all possible standard mismatches.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Direct raw-workbook recalculation reproduces a 5.16-fold inter-lab CV jump (11.29% -> 58.28%, matching paper's 10% -> 61%).",
+      "brief_anchors": [
+        "58.28%",
+        "5.16",
+        "3.1502",
+        "11.29%"
+      ]
+    },
+    {
+      "claim_id": "C4_SRM1950_RECALIBRATION_HARMONIZATION",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Shared SRM 1950 recalibration reduces RM 8231 between-laboratory CVs across all 39 workbooks by arithmetic means of 6.23x (DB), 2.66x (hTAG), and 2.12x (YAA) unfiltered\u2014and 2.85x, 2.02x, and 2.06x after Tukey filtering\u2014holding under leave-one-workbook-out rescaling.",
+      "paper_claim": "Recalibrating laboratory measurements using shared NIST SRM 1950 substantially reduces inter-laboratory CVs across RM 8231 plasma materials.",
+      "paper_or_code_location": "Results / Fig. 5 (SRM 1950 recalibration harmonization across RM 8231)",
+      "input_version": {
+        "source_label": "lifs-tools/ils-ceramide-ring-trial",
+        "version_or_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "manifest_paths": [
+          "ils-ceramide-ring-trial/R/definitions.R",
+          "ils-ceramide-ring-trial/data/definitions/calibrationLineConcentrations.csv"
+        ],
+        "file_checksums": {
+          "ils-ceramide-ring-trial/R/definitions.R": "731a8ccd5bc42bc780c69761ce4de437fb6a8b1d23113ba71f95d7d8928287a6",
+          "ils-ceramide-ring-trial/data/definitions/calibrationLineConcentrations.csv": "60aa5fd21c1d1dfd642f1b62c8fe52e81a8631edde93a862e14acbfb27c01a32"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_srm1950_recalibration",
+      "metric": {
+        "name": "cv_fold_reduction",
+        "metric_key": "recal_db_mean_fold",
+        "value": 6.23,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Mean inter-laboratory CV fold reduction (pre/post SRM 1950 recalibration, DB pool)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 2.0,
+          "rationale": "SRM 1950 recalibration cuts DB CV by 6.23x unfiltered (2.85x filtered; max LOO CV 5.69%)."
+        }
+      },
+      "denominator": {
+        "cohort": "All 39 active workbooks across RM 8231 pools (DB/T1D, hTAG, YAA) paired with NIST SRM 1950",
+        "cohort_accounting_key": "recalibration_all_39_workbooks",
+        "eligible_n": 39,
+        "evaluated_n": 39,
+        "events": null,
+        "exclusions_or_missing": "Evaluated both unfiltered (all 39 workbooks) and Tukey-filtered, plus leave-one-workbook-out consensus rescaling."
+      },
+      "uncertainty": {
+        "estimand": "Arithmetic mean inter-laboratory CV fold reduction across 4 ceramides in DB (NIST T1D) after SRM 1950 recalibration",
+        "estimate_type": "pre_post_and_loo_cv_ratio",
+        "interval_type": "point_summary_comparison",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Leave-one-workbook-out rescaling removes self-reference circularity: max LOO CV = 5.69% (DB), 14.79% (hTAG), 25.01% (YAA).",
+        "paired_split_summary": "Unfiltered means: DB 6.23x, hTAG 2.66x, YAA 2.12x; Tukey-filtered means: DB 2.85x, hTAG 2.02x, YAA 2.06x.",
+        "notes": "LOO drops one workbook ID at a time rather than an entire multi-workbook laboratory."
+      },
+      "limitations": "LOO excludes one workbook ID at a time; YAA retains higher residual LOO CV (max 25.01%) than DB (5.69%).",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Strong 2x-6x CV reductions reproduce across all three RM 8231 pools both unfiltered and Tukey-filtered and survive LOO rescaling.",
+      "brief_anchors": [
+        "6.23x",
+        "2.66x",
+        "2.12x",
+        "2.85x",
+        "5.69%"
+      ]
+    },
+    {
+      "claim_id": "C5_RM8231_BIOLOGICAL_DIFFERENCES",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Matched paired intersections confirm strong hTAG elevation (Cer 24:0 FC=1.5472, p=7.62e-26, n=34; max p=8.67e-15) and YAA depletion (Cer 16:0 FC=0.6026, p=2.88e-29, n=32), while also detecting modest paired DB shifts for Cer 16:0 (0.8891x) and Cer 18:0 (1.1475x).",
+      "paper_claim": "Relative to SRM 1950, ceramides are elevated in hTAG plasma, reduced in YAA plasma, and unchanged in diabetic (DB) plasma.",
+      "paper_or_code_location": "Results / Fig. 6 (RM 8231 biological pool comparisons vs SRM 1950)",
+      "input_version": {
+        "source_label": "lifs-tools/ils-ceramide-ring-trial",
+        "version_or_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "manifest_paths": [
+          "ils-ceramide-ring-trial/R/definitions.R",
+          "ils-ceramide-ring-trial/data/definitions/calibrationLineConcentrations.csv"
+        ],
+        "file_checksums": {
+          "ils-ceramide-ring-trial/R/definitions.R": "731a8ccd5bc42bc780c69761ce4de437fb6a8b1d23113ba71f95d7d8928287a6",
+          "ils-ceramide-ring-trial/data/definitions/calibrationLineConcentrations.csv": "60aa5fd21c1d1dfd642f1b62c8fe52e81a8631edde93a862e14acbfb27c01a32"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_matched_paired_fold_changes",
+      "metric": {
+        "name": "fold_change",
+        "metric_key": "htag_vs_srm_cer24_0_matched_fc",
+        "value": 1.5472,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Matched paired ratio of means (hTAG / SRM 1950) for Cer 24:0",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 1.4,
+          "rationale": "Confirms strong hTAG Cer 24:0 elevation (1.5472x, p=7.62e-26)."
+        }
+      },
+      "denominator": {
+        "cohort": "34 matched Tukey-retained workbooks present in both NIST hTAG and NIST SRM 1950 for Cer 24:0",
+        "cohort_accounting_key": "matched_paired_htag_cer24_0",
+        "eligible_n": 39,
+        "evaluated_n": 34,
+        "events": null,
+        "exclusions_or_missing": "Restricted to workbooks passing Tukey 1.5xIQR filter in both compared matrices (n=28-34 across analytes)."
+      },
+      "uncertainty": {
+        "estimand": "Matched paired fold change for NIST hTAG vs NIST SRM 1950 Cer 24:0",
+        "estimate_type": "paired_t_test_on_matched_workbooks",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 7.6246e-26,
+        "p_value_metric_key": "htag_vs_srm_cer24_0_paired_p",
+        "p_test": "Two-sided paired t-test (hTAG Cer 24:0 p=7.62e-26; YAA Cer 16:0 p=2.88e-29; DB Cer 16:0 p=2.28e-19, Cer 18:0 p=1.07e-17).",
+        "paired_split_summary": "hTAG: 1.18x-1.55x (max p=8.67e-15); YAA: 0.58x-0.68x (max p=2.32e-26); DB: Cer16 0.8891x, Cer18 1.1475x, Cer24:1 1.0019x (p=0.842).",
+        "notes": "Modest paired DB shifts for Cer 16:0 and Cer 18:0 qualify the narrative statement of no DB differences."
+      },
+      "limitations": "Paired testing reveals modest but consistent DB shifts for Cer 16:0 (0.8891x) and Cer 18:0 (1.1475x).",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "Primary hTAG elevation and YAA depletion replicate strongly, with minor caveat for modest paired DB differences.",
+      "brief_anchors": [
+        "1.5472",
+        "0.6026",
+        "0.8891",
+        "1.1475"
+      ]
+    },
+    {
+      "claim_id": "C6_PROTOCOL_OUTLIER_RATES",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Raw cell-level Tukey outlier rates are 2.80x higher in OTHER (27.34%, 70/256; FIA 66.67%) than SOP (9.78%, 36/368), though inference depends on grouping unit and test (34-lab clustered logit p=0.1487 vs 39-workbook MWU p=0.0216).",
+      "paper_claim": "Outlier rates did not show a specific bias toward SOP versus OTHER laboratory protocols.",
+      "paper_or_code_location": "Results / Outlier analysis across 624 workbook-matrix-analyte cells",
+      "input_version": {
+        "source_label": "lifs-tools/ils-ceramide-ring-trial",
+        "version_or_commit": "b4a652c1c591fdb92e3b41e29a5480a7aaa62d1c",
+        "manifest_paths": [
+          "ils-ceramide-ring-trial/data/definitions/LabProtocolDetails_Manuscript.csv",
+          "ils-ceramide-ring-trial/R/definitions.R"
+        ],
+        "file_checksums": {
+          "ils-ceramide-ring-trial/data/definitions/LabProtocolDetails_Manuscript.csv": "a80d8ba34d5973b6364c6fa56db3d0bf7dff24d19227e36c694318ddeb690a8f",
+          "ils-ceramide-ring-trial/R/definitions.R": "731a8ccd5bc42bc780c69761ce4de437fb6a8b1d23113ba71f95d7d8928287a6"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_protocol_outlier_clustering",
+      "metric": {
+        "name": "outlier_rate_pct",
+        "metric_key": "outlier_cell_other_pct",
+        "value": 27.34,
+        "direction": "lower_is_better",
+        "unit_or_scale": "Tukey 1.5xIQR cell outlier rate (%) among OTHER protocol cells (n=256)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "outlier_cell_sop_pct",
+          "rationale": "OTHER outlier rate (27.34%) exceeds SOP (9.78%) by 2.80x."
+        }
+      },
+      "denominator": {
+        "cohort": "624 workbook-matrix-analyte cells (39 workbooks x 4 matrices x 4 analytes; 106 total outliers)",
+        "cohort_accounting_key": "outlier_cells_624",
+        "eligible_n": 624,
+        "evaluated_n": 624,
+        "events": 106,
+        "exclusions_or_missing": "Clustered on 34 unique LabNum identifiers for lab-level inference; workbook-level MWU evaluates 39 workbooks."
+      },
+      "uncertainty": {
+        "estimand": "Cell-level Tukey outlier rate in OTHER (27.34%) vs SOP (9.78%) protocols",
+        "estimate_type": "lab_clustered_logit_and_workbook_mwu",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.1487,
+        "p_value_metric_key": "outlier_lab_clustered_logit_p",
+        "p_test": "LabNum-clustered Binomial GLM (34 labs: OR=3.471, p=0.1487; LPM +17.56 pp, p=0.1537) vs workbook-level Mann-Whitney U (39 workbooks: p=0.0216).",
+        "paired_split_summary": "OTHER 70/256 (27.34%; FIA 66.67%) vs SOP 36/368 (9.78%); ratio=2.80x; lab logit p=0.1487 vs workbook MWU p=0.0216.",
+        "notes": "Two p-values differ in both grouping unit (34 labs vs 39 workbooks) and test (clustered parametric vs rank test)."
+      },
+      "limitations": "High outlier rate in OTHER is concentrated in a small number of FIA/in-house labs, attenuating significance when clustered by unique LabNum.",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "Raw outlier disparity is 2.80x higher in OTHER than SOP (qualifying the prose), though lab-clustered inference across 34 labs is p=0.1487.",
+      "brief_anchors": [
+        "27.34%",
+        "9.78%",
+        "0.1487",
+        "0.0216"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_NONAUTHENTIC_IS_STRESS_TEST",
+      "title": "Non-Authentic Internal Standard Stress Test (Cer 24:0 with D7-Cer 16:0)",
+      "kind": "negative_control",
+      "selection_rationale": "Verifies the paper's key metrological negative control that mismatched internal standards destroy inter-laboratory concordance.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_nonauthentic_is_normalization",
+      "metric_key": "cer24_0_nonauth_to_auth_cv_ratio",
+      "observed_value": 5.16,
+      "expected_benchmark": "Large CV inflation (>4x) when replacing authentic D7-Cer 24:0 with D7-Cer 16:0",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Confirms a 5.16-fold CV jump (11.29% -> 58.28%) across the 34 matched workbooks.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_25'); import reproduce_audit as ra; print(ra.audit_nonauthentic_is_normalization()['cer24_0_nonauth_to_auth_cv_ratio'])\""
+    },
+    {
+      "challenge_id": "CH2_LOO_RECALIBRATION_CIRCULARITY",
+      "title": "Leave-One-Workbook-Out SRM 1950 Recalibration Circularity Check",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether SRM 1950 recalibration CV reductions are an artifact of including each workbook in its own consensus reference.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_srm1950_recalibration",
+      "metric_key": "recal_db_max_loo_cv_pct",
+      "observed_value": 5.69,
+      "expected_benchmark": "Low post-recalibration CV (<10% in DB) even after excluding each workbook from the SRM 1950 reference",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Max LOO CV remains 5.69% in DB (14.79% hTAG, 25.01% YAA), confirming recalibration is not a circularity artifact.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_25'); import reproduce_audit as ra; print(ra.audit_srm1950_recalibration()['recal_db_max_loo_cv_pct'])\""
+    },
+    {
+      "challenge_id": "CH3_PROTOCOL_OUTLIER_CLUSTERING",
+      "title": "Lab-Clustered SOP vs OTHER Outlier-Rate Inference (34 Labs vs 39 Workbooks)",
+      "kind": "counterevidence_check",
+      "selection_rationale": "Tests the manuscript's statement of no protocol bias in outliers while properly accounting for within-lab clustering.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_protocol_outlier_clustering",
+      "metric_key": "outlier_lab_clustered_logit_p",
+      "observed_value": 0.1487,
+      "expected_benchmark": "Equal outlier rates (~17%) across SOP and OTHER protocols",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "OTHER cells have 2.80x higher raw outlier rate (27.34% vs 9.78%; workbook MWU p=0.0216), though lab-clustered logit across 34 labs yields p=0.1487.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_25'); import reproduce_audit as ra; print(ra.audit_protocol_outlier_clustering()['outlier_lab_clustered_logit_p'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_UNIQUE_34_LAB_DEDUP",
+      "summary": "Deduplicating 5 multi-workbook labs to 27-30 unique retained laboratories preserves SRM 1950 inter-laboratory CVs below 14% across all four ceramides (13.62%, 11.94%, 10.86%, 8.35%).",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_srm1950_consensus_and_stoichiometry",
+      "metric_key": "srm_cer16_0_uniq34_cv_pct",
+      "observed_value": 13.62,
+      "how_it_supports_authors_or_temp_criticism": "Confirms that multi-workbook submissions from 5 laboratories do not artificially deflate inter-laboratory CVs."
+    }
+  ],
+  "allowed_metric_keys": [
+    "cer24_0_nonauth_is1_cv_pct",
+    "cer24_0_nonauth_is1_mean_uM",
+    "cer24_0_nonauth_is1_n",
+    "cer24_0_nonauth_to_auth_cv_ratio",
+    "db_vs_srm_cer16_0_matched_fc",
+    "db_vs_srm_cer16_0_matched_gmean_fc",
+    "db_vs_srm_cer16_0_matched_n",
+    "db_vs_srm_cer16_0_paired_p",
+    "db_vs_srm_cer18_0_matched_fc",
+    "db_vs_srm_cer18_0_matched_gmean_fc",
+    "db_vs_srm_cer18_0_matched_n",
+    "db_vs_srm_cer18_0_paired_p",
+    "db_vs_srm_cer24_0_matched_fc",
+    "db_vs_srm_cer24_0_matched_gmean_fc",
+    "db_vs_srm_cer24_0_matched_n",
+    "db_vs_srm_cer24_0_paired_p",
+    "db_vs_srm_cer24_1_matched_fc",
+    "db_vs_srm_cer24_1_matched_gmean_fc",
+    "db_vs_srm_cer24_1_matched_n",
+    "db_vs_srm_cer24_1_paired_p",
+    "db_vs_srm_max_paired_p",
+    "htag_vs_srm_cer16_0_matched_fc",
+    "htag_vs_srm_cer16_0_matched_gmean_fc",
+    "htag_vs_srm_cer16_0_matched_n",
+    "htag_vs_srm_cer16_0_paired_p",
+    "htag_vs_srm_cer18_0_matched_fc",
+    "htag_vs_srm_cer18_0_matched_gmean_fc",
+    "htag_vs_srm_cer18_0_matched_n",
+    "htag_vs_srm_cer18_0_paired_p",
+    "htag_vs_srm_cer24_0_matched_fc",
+    "htag_vs_srm_cer24_0_matched_gmean_fc",
+    "htag_vs_srm_cer24_0_matched_n",
+    "htag_vs_srm_cer24_0_paired_p",
+    "htag_vs_srm_cer24_1_matched_fc",
+    "htag_vs_srm_cer24_1_matched_gmean_fc",
+    "htag_vs_srm_cer24_1_matched_n",
+    "htag_vs_srm_cer24_1_paired_p",
+    "htag_vs_srm_max_paired_p",
+    "n_active_workbooks",
+    "n_other_workbooks",
+    "n_sop_workbooks",
+    "n_unique_labs",
+    "outlier_cell_fia_pct",
+    "outlier_cell_other_n",
+    "outlier_cell_other_out_n",
+    "outlier_cell_other_pct",
+    "outlier_cell_sop_n",
+    "outlier_cell_sop_out_n",
+    "outlier_cell_sop_pct",
+    "outlier_cell_total_n",
+    "outlier_cell_total_out_n",
+    "outlier_lab_clustered_logit_or",
+    "outlier_lab_clustered_logit_p",
+    "outlier_lab_clustered_lpm_diff_pp",
+    "outlier_lab_clustered_lpm_p",
+    "outlier_rate_other_to_sop_ratio",
+    "outlier_workbook_mwu_p",
+    "recal_db_flt_max_fold",
+    "recal_db_flt_mean_fold",
+    "recal_db_flt_min_fold",
+    "recal_db_max_fold",
+    "recal_db_max_loo_cv_pct",
+    "recal_db_mean_fold",
+    "recal_db_min_fold",
+    "recal_htag_flt_max_fold",
+    "recal_htag_flt_mean_fold",
+    "recal_htag_flt_min_fold",
+    "recal_htag_max_fold",
+    "recal_htag_max_loo_cv_pct",
+    "recal_htag_mean_fold",
+    "recal_htag_min_fold",
+    "recal_yaa_flt_max_fold",
+    "recal_yaa_flt_mean_fold",
+    "recal_yaa_flt_min_fold",
+    "recal_yaa_max_fold",
+    "recal_yaa_max_loo_cv_pct",
+    "recal_yaa_mean_fold",
+    "recal_yaa_min_fold",
+    "sop_vs_other_min_welch_p_flt",
+    "sop_vs_other_min_welch_p_unf",
+    "srm_cer16_0_mp_inter_cv_pct",
+    "srm_cer16_0_mp_intra_cv_pct",
+    "srm_cer16_0_mp_mean_uM",
+    "srm_cer16_0_mp_n",
+    "srm_cer16_0_mp_n_unique_labs",
+    "srm_cer16_0_sp_mp_ratio",
+    "srm_cer16_0_uniq34_cv_pct",
+    "srm_cer18_0_mp_inter_cv_pct",
+    "srm_cer18_0_mp_intra_cv_pct",
+    "srm_cer18_0_mp_mean_uM",
+    "srm_cer18_0_mp_n",
+    "srm_cer18_0_mp_n_unique_labs",
+    "srm_cer18_0_sp_mp_ratio",
+    "srm_cer18_0_uniq34_cv_pct",
+    "srm_cer24_0_mp_inter_cv_pct",
+    "srm_cer24_0_mp_intra_cv_pct",
+    "srm_cer24_0_mp_mean_uM",
+    "srm_cer24_0_mp_n",
+    "srm_cer24_0_mp_n_unique_labs",
+    "srm_cer24_0_sp_mp_ratio",
+    "srm_cer24_0_uniq34_cv_pct",
+    "srm_cer24_1_mp_inter_cv_pct",
+    "srm_cer24_1_mp_intra_cv_pct",
+    "srm_cer24_1_mp_mean_uM",
+    "srm_cer24_1_mp_n",
+    "srm_cer24_1_mp_n_unique_labs",
+    "srm_cer24_1_sp_mp_ratio",
+    "srm_cer24_1_uniq34_cv_pct",
+    "stoich_cer16_0_K",
+    "stoich_cer16_0_n",
+    "stoich_cer16_0_vendor_kw_p",
+    "stoich_cer18_0_K",
+    "stoich_cer18_0_n",
+    "stoich_cer18_0_vendor_kw_p",
+    "stoich_cer24_0_K",
+    "stoich_cer24_0_n",
+    "stoich_cer24_0_vendor_kw_p",
+    "stoich_cer24_1_K",
+    "stoich_cer24_1_n",
+    "stoich_cer24_1_vendor_kw_p",
+    "yaa_vs_srm_cer16_0_matched_fc",
+    "yaa_vs_srm_cer16_0_matched_gmean_fc",
+    "yaa_vs_srm_cer16_0_matched_n",
+    "yaa_vs_srm_cer16_0_paired_p",
+    "yaa_vs_srm_cer18_0_matched_fc",
+    "yaa_vs_srm_cer18_0_matched_gmean_fc",
+    "yaa_vs_srm_cer18_0_matched_n",
+    "yaa_vs_srm_cer18_0_paired_p",
+    "yaa_vs_srm_cer24_0_matched_fc",
+    "yaa_vs_srm_cer24_0_matched_gmean_fc",
+    "yaa_vs_srm_cer24_0_matched_n",
+    "yaa_vs_srm_cer24_0_paired_p",
+    "yaa_vs_srm_cer24_1_matched_fc",
+    "yaa_vs_srm_cer24_1_matched_gmean_fc",
+    "yaa_vs_srm_cer24_1_matched_n",
+    "yaa_vs_srm_cer24_1_paired_p",
+    "yaa_vs_srm_max_paired_p"
+  ]
+}

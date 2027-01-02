@@ -1,0 +1,63 @@
+{
+  "case_id": "case_17",
+  "schema_version": "2.0",
+  "claims": [
+    {
+      "claim_id": "C1_UNIVARIATE_MODULATORS_AND_FDR",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "paper_location": "Results / Fig. 2 & Figure2_and_sup_figure_2.Rmd",
+      "exact_claim": "M1 macrophages (rho = 0.61, P = 0.02) and resting dendritic cells (rho = -0.38, P = 0.21) are significant immune modulators of TMB predictive power across cancer types, with FDR-corrected P values reported throughout.",
+      "analysis_type": "original_model_reexecution",
+      "dataset": "MSK-IMPACT ICI cohort (2,277 patients, 13 OS-analyzable cancer types) & immune_factors_response_joo_v2.csv (31 valid features)",
+      "eligible_n": 14,
+      "events": null,
+      "endpoint": "Univariate Spearman correlation between M1 macrophage abundance and OS TMB power (1/HR)",
+      "estimator": "Cox PH TMB power (1/HR), Spearman rank correlation, and Benjamini-Hochberg FDR across 31 valid features",
+      "reference_group": "13 OS-analyzable cancer types (KIRC excluded for complete separation)",
+      "executed_metric_key": "m1_os_spearman_rho",
+      "uncertainty": "M1 OS rho=0.6052 (unadjusted p=0.0284, BH-FDR q=0.4401); 0/31 OS features pass q<0.1 (min q=0.1891); 0/31 PFS; 2/31 ORR",
+      "limitation": "Screening 31 immune features across 13 cancer types yields 0/31 OS and 0/31 PFS features passing BH-FDR < 0.1.",
+      "verdict": "FRAGILE",
+      "rationale": "Unadjusted M1 correlation reproduces (+0.6052, p=0.0284), but fails multiple-testing correction across the 31 immune features (q=0.4401; 0/31 OS features pass q<0.1)."
+    },
+    {
+      "claim_id": "C2_NESTED_LOOCV_AND_PERMUTATION_NULL",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "paper_location": "Results / Fig. 3A-B & Figure_3_mulivariate_model.Rmd",
+      "exact_claim": "A two-feature immune model (M1 macrophage + resting dendritic cells) predicts cross-cancer OS TMB power with LOOCV Spearman rho = 0.76 (P = 0.0036).",
+      "analysis_type": "alternative_specification",
+      "dataset": "MSK-IMPACT ICI cohort (13 OS / 12 PFS / 11 finite ORR cancer types) & 31 valid immune features",
+      "eligible_n": 14,
+      "events": null,
+      "endpoint": "Genuinely nested multi-endpoint LOOCV Spearman correlation predicting OS TMB power (1/HR)",
+      "estimator": "12-analysis signed-rank aggregation -> top-2+bottom-2 -> exhaustive 15-subset OLS LOOCV executed strictly inside each nested fold, plus B=2,000 joint-outcome permutations",
+      "reference_group": "Genuinely nested LOOCV (+0.3681, R2=-0.1827) vs non-nested LOOCV (+0.7637, R2=+0.6817)",
+      "executed_metric_key": "faithful_nested_loocv_rho",
+      "uncertainty": "Nested rho=+0.3681 (p=0.2159, R2=-0.1827, 7/13 exact recovery); B=2,000 matched non-nested perm rho p=0.0655, R2 p=0.0080",
+      "limitation": "Figure 3C's separate 5-cancer literature validation is absent from the staged repository and is neither verified nor refuted by this 13-cancer nested CV.",
+      "verdict": "FRAGILE",
+      "rationale": "Excluding each held-out cancer during feature selection halves Spearman rho (+0.7637 -> +0.3681, p=0.2159) and yields negative R2 (-0.1827), while non-nested permutation rho is non-significant (p=0.0655)."
+    },
+    {
+      "claim_id": "C3_TMB_CUTOFF_AND_PANIMMUNE_SENSITIVITY",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "paper_location": "Results / Fig. 3 & TCGA PanImmune 1-s2.0-S1074761318301213-mmc2.xlsx",
+      "exact_claim": "The M1 macrophage and resting dendritic cell immune determinants robustly explain cross-cancer TMB predictive power across TMB definitions and TCGA PanImmune profiles.",
+      "analysis_type": "alternative_specification",
+      "dataset": "MSK-IMPACT ICI cohort (13 OS cancer types; 7 well-powered n_hi>=10) & TCGA PanImmune mmc2.xlsx",
+      "eligible_n": 14,
+      "events": null,
+      "endpoint": "Fixed M1+RDC LOOCV Spearman correlation under within-cancer top-20% TMB cutoff",
+      "estimator": "Per-cancer Cox PH TMB power under top-20% and continuous log1p(TMB) + OLS LOOCV; recomputed TCGA PanImmune means and leukocyte-scaled abundances",
+      "reference_group": "Within-cancer top-20% TMB (-0.7253) vs fixed TMB >= 10 (+0.7637)",
+      "executed_metric_key": "top20_incancer_loocv_rho",
+      "uncertainty": "Top-20% rho=-0.7253 (p=0.0050, R2=-0.7799); continuous log1p(TMB) rho=-0.0220 (p=0.9432); TCGA means rho=+0.4560 (p=0.1173); absolute rho=+0.1319 (p=0.6676)",
+      "limitation": "Alternative TMB cutoffs and TCGA PanImmune recalculations test fixed M1+RDC generalizability across standard alternative definitions.",
+      "verdict": "FRAGILE",
+      "rationale": "The M1+RDC signal reverses under within-cancer top-20% TMB (-0.7253), vanishes under continuous log1p(TMB) (-0.0220), and loses significance under recomputed TCGA PanImmune means (+0.4560, p=0.1173) and absolute abundance (+0.1319)."
+    }
+  ]
+}

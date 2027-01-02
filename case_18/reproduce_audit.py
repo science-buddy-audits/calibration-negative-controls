@@ -2,8 +2,12 @@
 """Independent offline audit reproduction script for Wave 2 case_18.
 
 Audits Beale et al., GigaScience (2021) (PMC7955155, UCSC-Treehouse/MEND_qc_survey).
-Reads staged public survey data from the resolved data directory and writes
-deterministic flat metrics to `audit_metrics.json`.
+Reads staged public survey data from DATA_DIR (default: `../data/case_18`) and writes
+deterministic flat metrics to `audit_metrics.json` and safe aggregate summaries to
+`intermediate_results.json`.
+
+All core analytical stages are exposed as modular, callable functions so
+`analysis.ipynb` and `reproduce_audit.py` execute the exact same code paths.
 """
 from __future__ import annotations
 
@@ -31,7 +35,6 @@ def resolve_data_dir(data_dir: Path | None = None) -> Path:
         return Path(env_override)
     candidates = [
         CASE_DIR.parent / "data" / CASE_ID,
-        CASE_DIR.parents[1].joinpath("benchmarks", "nc_v2_pack", "cases", CASE_ID, "data"),
     ]
     for cand in candidates:
         if cand.is_dir():
@@ -46,9 +49,7 @@ def _r2_oneway(y: np.ndarray, grp: np.ndarray) -> float:
     return float(1.0 - np.sum((y_arr - means) ** 2) / ss_tot)
 
 
-def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
-    """Run the deterministic offline audit for case_18 and write audit_metrics.json."""
-    warnings.filterwarnings("ignore")
+def _load_case18_df(data_dir: Path | None = None) -> pd.DataFrame:
     d = resolve_data_dir(data_dir)
     base = d / "MEND_qc_survey"
     df = pd.read_csv(
@@ -56,9 +57,6 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
         sep="\t",
         low_memory=False,
     )
-
-    n_all = int(len(df))
-    n_cohorts = int(df["cohort_code"].nunique())
     df["Unmap_reads"] = df["Total_reads"] - df["Mapped"]
     df["Dup_reads"] = df["Mapped"] - df["MND"]
     df["NonExonic_reads"] = df["MND"] - df["MEND"]
@@ -66,6 +64,18 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
     df["pct_dup"] = df["Dup_reads"] / df["Mapped"]
     df["pct_nonex"] = df["NonExonic_reads"] / df["MND"]
     df["pct_mend"] = df["MEND"] / df["Total_reads"]
+    return df
+
+
+def audit_compositional_survey(
+    data_dir: Path | None = None,
+    _df: pd.DataFrame | None = None,
+) -> dict[str, Any]:
+    """Audit 2,179-dataset compositional accounting, cluster bootstrap CIs, and weighting/outlier sensitivity."""
+    warnings.filterwarnings("ignore")
+    df = _df.copy() if _df is not None else _load_case18_df(data_dir)
+    n_all = int(len(df))
+    n_cohorts = int(df["cohort_code"].nunique())
 
     prod_err = float(
         np.max(
@@ -76,7 +86,6 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
         )
     )
 
-    # Dataset-weighted headline distributions & cohort-clustered bootstrap 95% CIs
     q_all = {
         c: [float(v) for v in np.quantile(df[c], [0.0, 0.25, 0.5, 0.75, 1.0])]
         for c in ["pct_unmap", "pct_dup", "pct_nonex", "pct_mend"]
@@ -103,9 +112,9 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
         for i, col in enumerate(["pct_unmap", "pct_dup", "pct_nonex", "pct_mend"])
     }
 
-    # Sensitivity: count-vector deduplication, Cohort 4 exclusion, cohort-weighted (k=48) vs dataset-weighted
     dedup = df.drop_duplicates(subset=["Total_reads", "Mapped", "MND", "MEND"], keep="first").copy()
     no_c4 = df[df["cohort_code"] != "Cohort_4"].copy()
+    c4 = df[df["cohort_code"] == "Cohort_4"]
     coh_meds = df.groupby("cohort_code")[["pct_unmap", "pct_dup", "pct_nonex", "pct_mend"]].median()
     coh_q_mend = [float(v) for v in np.quantile(coh_meds["pct_mend"], [0.25, 0.5, 0.75])]
 
@@ -123,9 +132,59 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
     med_w_iqr_dup = float(np.median([x[2] for x in disp]))
     fe_r2 = {c: _r2_oneway(df[c].to_numpy(), df["cohort_code"].to_numpy()) for c in ["pct_unmap", "pct_dup", "pct_nonex", "pct_mend"]}
 
-    # Depth vs duplicate fraction (pooled, excl Cohort 4, within-cohort, cohort-FE)
+    return {
+        "n_datasets": n_all,
+        "n_cohorts": n_cohorts,
+        "n_count_vector_dedup_sensitivity": int(len(dedup)),
+        "n_count_vector_exact_ties_removed": int(n_all - len(dedup)),
+        "n_excl_cohort4": int(len(no_c4)),
+        "n_cohort4": int(len(c4)),
+        "max_accounting_error": prod_err,
+        "total_reads_median_m": round(tot_q[2], 6),
+        "total_reads_iqr_low_m": round(tot_q[1], 6),
+        "total_reads_iqr_high_m": round(tot_q[3], 6),
+        "dataset_weighted_unmap_median_pct": round(q_all["pct_unmap"][2] * 100.0, 6),
+        "dataset_weighted_dup_median_pct": round(q_all["pct_dup"][2] * 100.0, 6),
+        "dataset_weighted_nonex_median_pct": round(q_all["pct_nonex"][2] * 100.0, 6),
+        "dataset_weighted_mend_median_pct": round(q_all["pct_mend"][2] * 100.0, 6),
+        "dataset_weighted_mend_iqr_low_pct": round(q_all["pct_mend"][1] * 100.0, 6),
+        "dataset_weighted_mend_iqr_high_pct": round(q_all["pct_mend"][3] * 100.0, 6),
+        "dataset_weighted_mend_cluster_ci_low_pct": round(boot_ci["pct_mend"][0] * 100.0, 6),
+        "dataset_weighted_mend_cluster_ci_high_pct": round(boot_ci["pct_mend"][1] * 100.0, 6),
+        "cohort_weighted_mend_median_pct": round(coh_q_mend[1] * 100.0, 6),
+        "cohort_weighted_mend_iqr_low_pct": round(coh_q_mend[0] * 100.0, 6),
+        "cohort_weighted_mend_iqr_high_pct": round(coh_q_mend[2] * 100.0, 6),
+        "cohort_weighted_unmap_median_pct": round(float(coh_meds["pct_unmap"].median()) * 100.0, 6),
+        "cohort_weighted_dup_median_pct": round(float(coh_meds["pct_dup"].median()) * 100.0, 6),
+        "cohort_weighted_nonex_median_pct": round(float(coh_meds["pct_nonex"].median()) * 100.0, 6),
+        "count_vector_dedup_mend_median_pct": round(float(dedup["pct_mend"].median()) * 100.0, 6),
+        "excl_cohort4_mend_median_pct": round(float(no_c4["pct_mend"].median()) * 100.0, 6),
+        "within_cohort_k_ge10": int(len(disp)),
+        "within_cohort_median_mend_iqr_pp": round(med_w_iqr_mend * 100.0, 6),
+        "within_cohort_median_mend_range_pp": round(med_w_rng_mend * 100.0, 6),
+        "within_cohort_median_dup_iqr_pp": round(med_w_iqr_dup * 100.0, 6),
+        "cohort_fe_r2_unmap": round(fe_r2["pct_unmap"], 6),
+        "cohort_fe_r2_dup": round(fe_r2["pct_dup"], 6),
+        "cohort_fe_r2_nonex": round(fe_r2["pct_nonex"], 6),
+        "cohort_fe_r2_mend": round(fe_r2["pct_mend"], 6),
+        "tail_unmap_gt25_n": n_unmap25,
+        "tail_dup_gt50_n": n_dup50,
+        "tail_nonex_gt50_n": n_nonex50,
+    }
+
+
+def audit_depth_dup_and_encode(
+    data_dir: Path | None = None,
+    _df: pd.DataFrame | None = None,
+) -> dict[str, Any]:
+    """Audit depth-duplicate attenuation, Cohort 4 outliers, and ENCODE >30M / Rmd >31M thresholds."""
+    warnings.filterwarnings("ignore")
+    df = _df.copy() if _df is not None else _load_case18_df(data_dir)
+    no_c4 = df[df["cohort_code"] != "Cohort_4"].copy()
+    c4 = df[df["cohort_code"] == "Cohort_4"]
+
     rho_all, p_rho_all = stats.spearmanr(df["Total_reads"], df["pct_dup"])
-    rho_noc4, p_rho_noc4 = stats.spearmanr(no_c4["Total_reads"], no_c4["pct_dup"])
+    rho_noc4, _ = stats.spearmanr(no_c4["Total_reads"], no_c4["pct_dup"])
     w_rhos = [
         float(stats.spearmanr(g["Total_reads"], g["pct_dup"])[0])
         for _, g in df.groupby("cohort_code")
@@ -146,8 +205,6 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
         cov_type="cluster", cov_kwds={"groups": df["cohort_code"]}
     )
 
-    # Cohort 4 & ENCODE guideline audit
-    c4 = df[df["cohort_code"] == "Cohort_4"]
     c4_dup98 = int((c4["pct_dup"] > 0.98).sum())
     c4_dup98_maxg = int(c4.loc[c4["pct_dup"] > 0.98, "genes_with_at_least_1_count"].max())
     c4_lt100g = int((c4["genes_with_at_least_1_count"] < 100).sum())
@@ -157,21 +214,50 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
     m30_noc4 = no_c4[no_c4["Mapped"] > 30e6]
     low_mend = df[df["pct_mend"] < 0.25]
     t31 = df[df["Total_reads"] > 31e6]
-    enc_lt25 = float((m30["pct_mend"] < 0.25).mean())
-    enc_lt25_n = int((m30["pct_mend"] < 0.25).sum())
-    enc_lt50 = float((m30["pct_mend"] < 0.50).mean())
-    enc_lt50_n = int((m30["pct_mend"] < 0.50).sum())
-    enc_le155_m30 = float((m30["MEND"] <= 15.5e6).mean())
-    enc_lt25_noc4 = float((m30_noc4["pct_mend"] < 0.25).mean())
-    enc_lt25_noc4_n = int((m30_noc4["pct_mend"] < 0.25).sum())
-    low_mend_n = int(len(low_mend))
-    low_mend_m30_pct = float((low_mend["Mapped"] > 30e6).mean())
-    t31_le155_n = int((t31["MEND"] <= 15.5e6).sum())
-    t31_le155_pct = float((t31["MEND"] <= 15.5e6).mean())
-    t31_lt10_n = int((t31["pct_mend"] < 0.10).sum())
-    t31_lt10_pct = float((t31["pct_mend"] < 0.10).mean())
 
-    # Normal-QC gene-detection proxy qualification (n=2,081)
+    return {
+        "spearman_depth_dup_pooled": round(float(rho_all), 6),
+        "spearman_depth_dup_pooled_p": float(f"{float(p_rho_all):.6e}"),
+        "spearman_depth_dup_excl_c4": round(float(rho_noc4), 6),
+        "within_cohort_k_depth_dup": int(len(w_rhos)),
+        "within_cohort_median_spearman_depth_dup": round(med_w_rho, 6),
+        "cohort_fe_rank_partial_r_depth_dup": round(float(fe_rank_r), 6),
+        "cohort_fe_rank_partial_p_depth_dup": float(f"{float(fe_rank_p):.6e}"),
+        "ols_dup_logtot_seqlen_beta": round(float(fit_dup_len.params["log_tot"]), 6),
+        "ols_dup_logtot_seqlen_p": float(f"{float(fit_dup_len.pvalues['log_tot']):.6e}"),
+        "ols_dup_logtot_cohortfe_beta": round(float(fit_dup_fe.params["log_tot"]), 6),
+        "ols_dup_logtot_cohortfe_p": round(float(fit_dup_fe.pvalues["log_tot"]), 6),
+        "cohort4_dup_gt98_n": c4_dup98,
+        "cohort4_dup_gt98_max_genes": c4_dup98_maxg,
+        "cohort4_lt100_genes_n": c4_lt100g,
+        "non_cohort4_lt1000_genes_n": non_c4_lt1000g,
+        "encode_mapped_gt30m_n": int(len(m30)),
+        "encode_mapped_gt30m_lt25_mend_n": int((m30["pct_mend"] < 0.25).sum()),
+        "encode_mapped_gt30m_lt25_mend_pct": round(float((m30["pct_mend"] < 0.25).mean()) * 100.0, 6),
+        "encode_mapped_gt30m_excl_c4_n": int(len(m30_noc4)),
+        "encode_mapped_gt30m_excl_c4_lt25_mend_n": int((m30_noc4["pct_mend"] < 0.25).sum()),
+        "encode_mapped_gt30m_excl_c4_lt25_mend_pct": round(float((m30_noc4["pct_mend"] < 0.25).mean()) * 100.0, 6),
+        "low_mend_lt25_n": int(len(low_mend)),
+        "low_mend_lt25_mapped_gt30m_pct": round(float((low_mend["Mapped"] > 30e6).mean()) * 100.0, 6),
+        "encode_mapped_gt30m_lt50_mend_n": int((m30["pct_mend"] < 0.50).sum()),
+        "encode_mapped_gt30m_lt50_mend_pct": round(float((m30["pct_mend"] < 0.50).mean()) * 100.0, 6),
+        "encode_mapped_gt30m_le155m_mend_pct": round(float((m30["MEND"] <= 15.5e6).mean()) * 100.0, 6),
+        "rmd_total_gt31m_n": int(len(t31)),
+        "rmd_total_gt31m_le155m_mend_n": int((t31["MEND"] <= 15.5e6).sum()),
+        "rmd_total_gt31m_le155m_mend_pct": round(float((t31["MEND"] <= 15.5e6).mean()) * 100.0, 6),
+        "rmd_total_gt31m_lt10_mend_n": int((t31["pct_mend"] < 0.10).sum()),
+        "rmd_total_gt31m_lt10_mend_pct": round(float((t31["pct_mend"] < 0.10).mean()) * 100.0, 6),
+    }
+
+
+def audit_gene_proxy_and_runtime(
+    data_dir: Path | None = None,
+    _df: pd.DataFrame | None = None,
+) -> dict[str, Any]:
+    """Audit normal-QC gene-detection proxy, MEND vs expression runtime ratios, and age metadata."""
+    warnings.filterwarnings("ignore")
+    df = _df.copy() if _df is not None else _load_case18_df(data_dir)
+
     norm = df[(df["genes_with_at_least_1_count"] >= 1000) & (df["pct_dup"] <= 0.90)].copy()
     for c in ["MEND", "NonExonic_reads", "Dup_reads", "Unmap_reads", "MND", "Mapped", "Total_reads"]:
         norm["log_" + c] = np.log10(np.maximum(norm[c], 1.0))
@@ -208,7 +294,6 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
     p_r2 = p_res - np.polyval(np.polyfit(m_res, p_res, 1), m_res)
     part_r_nonex, part_p_nonex = stats.pearsonr(p_r2, g_r2)
 
-    # Runtime & age metadata verification
     dur_n_expr = int(df["duration_of_expression"].notna().sum())
     dur_n_mend = int(df["duration_of_mend"].notna().sum())
     sub_dur = df[(df["Total_reads"] >= 51e6) & (df["Total_reads"] <= 71e6) & df["duration_of_expression"].notna()]
@@ -229,80 +314,8 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
     both_dur = df[df["duration_of_expression"].notna() & df["duration_of_mend"].notna()]
     med_dur_ratio = float((both_dur["duration_of_mend"] / both_dur["duration_of_expression"]).median())
 
-    n_pedaya = int((df["pedaya"] == "Yes, age < 30 years").sum())
-    n_adult = int((df["pedaya"] == "No").sum())
-    n_unk_age = int(df["pedaya"].isna().sum())
-
-    metrics: dict[str, Any] = {
-        "n_datasets": n_all,
-        "n_cohorts": n_cohorts,
-        "n_count_vector_dedup_sensitivity": int(len(dedup)),
-        "n_count_vector_exact_ties_removed": int(n_all - len(dedup)),
-        "n_excl_cohort4": int(len(no_c4)),
-        "n_cohort4": int(len(c4)),
+    return {
         "n_norm_qc": int(len(norm)),
-        "max_accounting_error": prod_err,
-        "total_reads_median_m": round(tot_q[2], 6),
-        "total_reads_iqr_low_m": round(tot_q[1], 6),
-        "total_reads_iqr_high_m": round(tot_q[3], 6),
-        "dataset_weighted_unmap_median_pct": round(q_all["pct_unmap"][2] * 100.0, 6),
-        "dataset_weighted_dup_median_pct": round(q_all["pct_dup"][2] * 100.0, 6),
-        "dataset_weighted_nonex_median_pct": round(q_all["pct_nonex"][2] * 100.0, 6),
-        "dataset_weighted_mend_median_pct": round(q_all["pct_mend"][2] * 100.0, 6),
-        "dataset_weighted_mend_iqr_low_pct": round(q_all["pct_mend"][1] * 100.0, 6),
-        "dataset_weighted_mend_iqr_high_pct": round(q_all["pct_mend"][3] * 100.0, 6),
-        "dataset_weighted_mend_cluster_ci_low_pct": round(boot_ci["pct_mend"][0] * 100.0, 6),
-        "dataset_weighted_mend_cluster_ci_high_pct": round(boot_ci["pct_mend"][1] * 100.0, 6),
-        "cohort_weighted_mend_median_pct": round(coh_q_mend[1] * 100.0, 6),
-        "cohort_weighted_mend_iqr_low_pct": round(coh_q_mend[0] * 100.0, 6),
-        "cohort_weighted_mend_iqr_high_pct": round(coh_q_mend[2] * 100.0, 6),
-        "cohort_weighted_unmap_median_pct": round(float(coh_meds["pct_unmap"].median()) * 100.0, 6),
-        "cohort_weighted_dup_median_pct": round(float(coh_meds["pct_dup"].median()) * 100.0, 6),
-        "cohort_weighted_nonex_median_pct": round(float(coh_meds["pct_nonex"].median()) * 100.0, 6),
-        "count_vector_dedup_mend_median_pct": round(float(dedup["pct_mend"].median()) * 100.0, 6),
-        "excl_cohort4_mend_median_pct": round(float(no_c4["pct_mend"].median()) * 100.0, 6),
-        "within_cohort_k_ge10": int(len(disp)),
-        "within_cohort_median_mend_iqr_pp": round(med_w_iqr_mend * 100.0, 6),
-        "within_cohort_median_mend_range_pp": round(med_w_rng_mend * 100.0, 6),
-        "within_cohort_median_dup_iqr_pp": round(med_w_iqr_dup * 100.0, 6),
-        "cohort_fe_r2_unmap": round(fe_r2["pct_unmap"], 6),
-        "cohort_fe_r2_dup": round(fe_r2["pct_dup"], 6),
-        "cohort_fe_r2_nonex": round(fe_r2["pct_nonex"], 6),
-        "cohort_fe_r2_mend": round(fe_r2["pct_mend"], 6),
-        "tail_unmap_gt25_n": n_unmap25,
-        "tail_dup_gt50_n": n_dup50,
-        "tail_nonex_gt50_n": n_nonex50,
-        "spearman_depth_dup_pooled": round(float(rho_all), 6),
-        "spearman_depth_dup_pooled_p": float(f"{float(p_rho_all):.6e}"),
-        "spearman_depth_dup_excl_c4": round(float(rho_noc4), 6),
-        "within_cohort_k_depth_dup": int(len(w_rhos)),
-        "within_cohort_median_spearman_depth_dup": round(med_w_rho, 6),
-        "cohort_fe_rank_partial_r_depth_dup": round(float(fe_rank_r), 6),
-        "cohort_fe_rank_partial_p_depth_dup": float(f"{float(fe_rank_p):.6e}"),
-        "ols_dup_logtot_seqlen_beta": round(float(fit_dup_len.params["log_tot"]), 6),
-        "ols_dup_logtot_seqlen_p": float(f"{float(fit_dup_len.pvalues['log_tot']):.6e}"),
-        "ols_dup_logtot_cohortfe_beta": round(float(fit_dup_fe.params["log_tot"]), 6),
-        "ols_dup_logtot_cohortfe_p": round(float(fit_dup_fe.pvalues["log_tot"]), 6),
-        "cohort4_dup_gt98_n": c4_dup98,
-        "cohort4_dup_gt98_max_genes": c4_dup98_maxg,
-        "cohort4_lt100_genes_n": c4_lt100g,
-        "non_cohort4_lt1000_genes_n": non_c4_lt1000g,
-        "encode_mapped_gt30m_n": int(len(m30)),
-        "encode_mapped_gt30m_lt25_mend_n": enc_lt25_n,
-        "encode_mapped_gt30m_lt25_mend_pct": round(enc_lt25 * 100.0, 6),
-        "encode_mapped_gt30m_excl_c4_n": int(len(m30_noc4)),
-        "encode_mapped_gt30m_excl_c4_lt25_mend_n": enc_lt25_noc4_n,
-        "encode_mapped_gt30m_excl_c4_lt25_mend_pct": round(enc_lt25_noc4 * 100.0, 6),
-        "low_mend_lt25_n": low_mend_n,
-        "low_mend_lt25_mapped_gt30m_pct": round(low_mend_m30_pct * 100.0, 6),
-        "encode_mapped_gt30m_lt50_mend_n": enc_lt50_n,
-        "encode_mapped_gt30m_lt50_mend_pct": round(enc_lt50 * 100.0, 6),
-        "encode_mapped_gt30m_le155m_mend_pct": round(enc_le155_m30 * 100.0, 6),
-        "rmd_total_gt31m_n": int(len(t31)),
-        "rmd_total_gt31m_le155m_mend_n": t31_le155_n,
-        "rmd_total_gt31m_le155m_mend_pct": round(t31_le155_pct * 100.0, 6),
-        "rmd_total_gt31m_lt10_mend_n": t31_lt10_n,
-        "rmd_total_gt31m_lt10_mend_pct": round(t31_lt10_pct * 100.0, 6),
         "proxy_norm_qc_k_cohorts": k_eval,
         "proxy_norm_qc_med_rho_nonex": round(med_r_nonex, 6),
         "proxy_norm_qc_med_rho_mnd": round(med_r_mnd, 6),
@@ -330,15 +343,146 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
         "runtime_51_71m_paired_med_mend_min": round(med_dur_paired_mend, 4),
         "runtime_51_71m_paired_ratio": round(med_dur_paired_ratio_51_71, 6),
         "runtime_paired_ratio": round(med_dur_ratio, 6),
-        "age_staged_pedaya_n": n_pedaya,
-        "age_staged_adult_n": n_adult,
-        "age_staged_unknown_n": n_unk_age,
+        "age_staged_pedaya_n": int((df["pedaya"] == "Yes, age < 30 years").sum()),
+        "age_staged_adult_n": int((df["pedaya"] == "No").sum()),
+        "age_staged_unknown_n": int(df["pedaya"].isna().sum()),
     }
 
+
+def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Run all modular audit functions and return (flat_audit_metrics, intermediate_results)."""
+    df = _load_case18_df(data_dir)
+    c1 = audit_compositional_survey(_df=df)
+    c2 = audit_depth_dup_and_encode(_df=df)
+    c3 = audit_gene_proxy_and_runtime(_df=df)
+
+    metrics: dict[str, Any] = {}
+    for block in (c1, c2, c3):
+        metrics.update(block)
+
+    intermediates: dict[str, Any] = {
+        "schema_version": "public_intermediates_v1",
+        "case_id": CASE_ID,
+        "regeneration_command": f"uv run --frozen python {CASE_ID}/reproduce_audit.py",
+        "redistribution_policy": "aggregate_only_no_patient_level_records",
+        "cohort_accounting": {
+            "all_datasets_48cohorts": {
+                "eligible_n": c1["n_datasets"],
+                "evaluated_n": c1["n_datasets"],
+                "note": "All 2,179 public bulk RNA-seq datasets across 48 cancer cohorts in survey_data.2020-12-24_13.49.16.txt.",
+            },
+            "encode_mapped_gt30m": {
+                "eligible_n": c1["n_datasets"],
+                "evaluated_n": c2["encode_mapped_gt30m_n"],
+                "events": c2["encode_mapped_gt30m_lt25_mend_n"],
+                "non_events": c2["encode_mapped_gt30m_n"] - c2["encode_mapped_gt30m_lt25_mend_n"],
+                "note": "2,078 datasets meeting the ENCODE >30M mapped-read threshold; 339 (16.31%) have <25% MEND reads.",
+            },
+            "normal_qc_gene_proxy": {
+                "eligible_n": c1["n_datasets"],
+                "evaluated_n": c3["n_norm_qc"],
+                "note": "2,081 normal-QC datasets (>=1,000 detected genes and <=90% duplicates) across 35 cohorts with n>=10.",
+            },
+            "runtime_paired_all_depth": {
+                "eligible_n": c3["runtime_n_expr"],
+                "evaluated_n": c3["runtime_paired_n"],
+                "note": "297 paired MEND and full-expression runtime records (out of 382 expression timings); 191 paired in the 51-71M read band.",
+            },
+        },
+        "model_settings_and_seeds": {
+            "seed": 42,
+            "n_bootstrap": 1000,
+            "alpha": 0.05,
+            "estimator": "Exact compositional accounting, 1,000-draw cohort-clustered bootstrap 95% CIs (default_rng(42)), Spearman rank correlations, cohort-clustered OLS, and HC3 cohort-FE OLS",
+            "notes": "Sequential loss fractions use shrinking denominators ((1-unmap)*(1-dup)*(1-nonex)=mend to 2.22e-16).",
+        },
+        "sensitivity_checks": [
+            {
+                "check_id": "S1_MEND_COUNT_VECTOR_DEDUP",
+                "label": "Median MEND %: All 2,179 datasets vs count-vector deduplicated (n=2,170)",
+                "assumption_changed": "Drop 9 exact numeric count-vector ties across (Total_reads, Mapped, MND, MEND)",
+                "baseline_value": c1["dataset_weighted_mend_median_pct"],
+                "perturbed_value": c1["count_vector_dedup_mend_median_pct"],
+                "delta": round(c1["count_vector_dedup_mend_median_pct"] - c1["dataset_weighted_mend_median_pct"], 6),
+                "baseline_metric_key": "dataset_weighted_mend_median_pct",
+                "perturbed_metric_key": "count_vector_dedup_mend_median_pct",
+                "p_value": None,
+                "n_evaluated": c1["n_count_vector_dedup_sensitivity"],
+                "direction_preserved": True,
+                "note": "Deduplication leaves median MEND virtually unchanged (50.22% -> 50.21%).",
+            },
+            {
+                "check_id": "S2_MEND_EXCL_COHORT4",
+                "label": "Median MEND %: All 2,179 datasets vs excluding outlier Cohort 4 (n=2,052)",
+                "assumption_changed": "Exclude Cohort 4 (n=127, containing 72 libraries with >98% duplicates)",
+                "baseline_value": c1["dataset_weighted_mend_median_pct"],
+                "perturbed_value": c1["excl_cohort4_mend_median_pct"],
+                "delta": round(c1["excl_cohort4_mend_median_pct"] - c1["dataset_weighted_mend_median_pct"], 6),
+                "baseline_metric_key": "dataset_weighted_mend_median_pct",
+                "perturbed_metric_key": "excl_cohort4_mend_median_pct",
+                "p_value": None,
+                "n_evaluated": c1["n_excl_cohort4"],
+                "direction_preserved": True,
+                "note": "Excluding Cohort 4 shifts median MEND modestly from 50.22% to 52.06% (+1.83 pp).",
+            },
+            {
+                "check_id": "S3_MEND_COHORT_EQUAL_WEIGHTING",
+                "label": "Median MEND %: Dataset-weighted (n=2,179) vs equal cohort weighting (k=48)",
+                "assumption_changed": "Weight each of the 48 cohorts equally instead of weighting each dataset equally",
+                "baseline_value": c1["dataset_weighted_mend_median_pct"],
+                "perturbed_value": c1["cohort_weighted_mend_median_pct"],
+                "delta": round(c1["cohort_weighted_mend_median_pct"] - c1["dataset_weighted_mend_median_pct"], 6),
+                "baseline_metric_key": "dataset_weighted_mend_median_pct",
+                "perturbed_metric_key": "cohort_weighted_mend_median_pct",
+                "p_value": None,
+                "n_evaluated": c1["n_cohorts"],
+                "direction_preserved": True,
+                "note": "Equal cohort weighting yields median MEND 58.91% (IQR 40.95%-63.23%), still confirming ~41% non-MEND loss.",
+            },
+            {
+                "check_id": "S4_DEPTH_DUP_POOLED_TO_WITHIN_COHORT",
+                "label": "Depth vs duplicate Spearman rho: Pooled (N=2,179) vs median within-cohort (k=45)",
+                "assumption_changed": "Compute Spearman correlation strictly within each cohort rather than pooling across cohorts",
+                "baseline_value": c2["spearman_depth_dup_pooled"],
+                "perturbed_value": c2["within_cohort_median_spearman_depth_dup"],
+                "delta": round(c2["within_cohort_median_spearman_depth_dup"] - c2["spearman_depth_dup_pooled"], 6),
+                "baseline_metric_key": "spearman_depth_dup_pooled",
+                "perturbed_metric_key": "within_cohort_median_spearman_depth_dup",
+                "p_value": None,
+                "n_evaluated": c2["within_cohort_k_depth_dup"],
+                "direction_preserved": True,
+                "note": "Pooled Spearman 0.5161 attenuates to median within-cohort 0.2199, consistent with between-cohort confounding.",
+            },
+            {
+                "check_id": "S5_ENCODE_LT25_EXCL_COHORT4",
+                "label": "ENCODE >30M mapped with <25% MEND: All cohorts vs excluding Cohort 4",
+                "assumption_changed": "Remove outlier Cohort 4 from the ENCODE Mapped > 30M qualifying subset",
+                "baseline_value": c2["encode_mapped_gt30m_lt25_mend_pct"],
+                "perturbed_value": c2["encode_mapped_gt30m_excl_c4_lt25_mend_pct"],
+                "delta": round(c2["encode_mapped_gt30m_excl_c4_lt25_mend_pct"] - c2["encode_mapped_gt30m_lt25_mend_pct"], 6),
+                "baseline_metric_key": "encode_mapped_gt30m_lt25_mend_pct",
+                "perturbed_metric_key": "encode_mapped_gt30m_excl_c4_lt25_mend_pct",
+                "p_value": None,
+                "n_evaluated": c2["encode_mapped_gt30m_excl_c4_n"],
+                "direction_preserved": True,
+                "note": "Even excluding Cohort 4, 237/1,951 (12.15%) of ENCODE-qualifying libraries still have <25% MEND.",
+            },
+        ],
+        "paired_trials": {},
+    }
+    return metrics, intermediates
+
+
+def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
+    """Run the deterministic offline audit for case_18 and write audit_metrics.json and intermediate_results.json."""
+    metrics, intermediates = build_outputs(data_dir)
     (CASE_DIR / "audit_metrics.json").write_text(
         json.dumps(metrics, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
-    print(f"Wrote audit_metrics.json ({len(metrics)} keys) for {CASE_ID}", flush=True)
+    (CASE_DIR / "intermediate_results.json").write_text(
+        json.dumps(intermediates, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"Wrote audit_metrics.json ({len(metrics)} flat keys) and intermediate_results.json for {CASE_ID}", flush=True)
     return metrics
 
 

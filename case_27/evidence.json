@@ -1,0 +1,542 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_27",
+  "study": {
+    "title": "Geospatial immune variability illuminates differential evolution of lung adenocarcinoma",
+    "citation": "AbdulJabbar et al., Nature Medicine (2020)",
+    "doi": "10.1038/s41591-020-0900-x",
+    "pmcid": "PMC7610840",
+    "journal": "Nature Medicine",
+    "pub_year": 2020
+  },
+  "verdict": {
+    "final_verdict": "FRAGILE",
+    "badge_label": "FRAGILE",
+    "mixed_evidence": true,
+    "combination_rule": "Study-level verdict is FRAGILE because single-cell 4-class classification reproduces verbatim (C1: HOLDS) and unadjusted survival links replicate in both TRACERx (C2: HOLDS_WITH_CAVEATS) and LATTICe-A (C3: HOLDS_WITH_CAVEATS), yet in the primary 970-patient LATTICe-A validation cohort, clinical covariate adjustment reverses the headline superiority of immune-cold sample count over mean lymphocyte percentage (C4: FRAGILE), alongside strongly informative missingness and an unreleased local R workspace (data_10.RData).",
+    "rationale": "Offline reanalysis of Supplementary Tables S2-S7 and tx100Lung_compath_final.R confirms exact single-cell macro balanced accuracy in TRACERx (0.9320 vs 0.932, N=5,951) and LATTICe-A (0.9129 vs 0.913, N=5,082), unadjusted TRACERx DFS (TX-1 HR=1.3907, p=0.00201, N=85) and available-covariate joint persistence (TX-6 HR=1.5186, p=0.0292, N=78), and unadjusted LATTICe-A RFS (LA-1 HR=1.1216, p=4.831e-7, N=970). However, on matched stage-complete LATTICe-A (N=827), adjusted mean_lymphocyte_per (LA-5 p=6.518e-6) beats n_cold_samples (LA-4 p=1.093e-5), and in joint adjusted models n_cold_samples attenuates to null (LA-6 HR=1.0465, p=0.2534; LA-8 cold>1 p=0.4532) while mean_lymphocyte_per remains significant (p=0.0448 / 0.0338). Missingness in pack-years (log-rank p=0.000122) and stage (p=0.0191) is strongly prognostic, and data_10.RData is unreleased."
+  },
+  "inputs": [
+    {
+      "relative_path": "nature_source_data/41591_2020_900_MOESM3_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-020-0900-x/MediaObjects/41591_2020_900_MOESM3_ESM.xlsx",
+      "fetch_mode": "http",
+      "sha256": "b24a8c8248bb23d9d2951bb58269a13c4e7c4a9713b6c799b0749de0a7fb03dc",
+      "size_bytes": 95103,
+      "release": "AbdulJabbar et al. (2020) Nature Medicine Supplementary Tables S1-S7 (TRACERx N=100 & LATTICe-A N=970)"
+    },
+    {
+      "relative_path": "tx100_compath/LICENSE",
+      "source_url": "https://github.com/qalid7/tx100_compath.git",
+      "fetch_mode": "git",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size_bytes": 35149,
+      "git_commit": "b26401a014d53baf67ac3d27db5fa9419952d90d",
+      "release": "GitHub tx100_compath (HEAD)"
+    },
+    {
+      "relative_path": "tx100_compath/README.md",
+      "source_url": "https://github.com/qalid7/tx100_compath.git",
+      "fetch_mode": "git",
+      "sha256": "799f20587cbdf8e07edd375c49e929c758140c81195f63127fc8070ffe409186",
+      "size_bytes": 284,
+      "git_commit": "b26401a014d53baf67ac3d27db5fa9419952d90d",
+      "release": "GitHub tx100_compath (HEAD)"
+    },
+    {
+      "relative_path": "tx100_compath/tx100Lung_compath_final.R",
+      "source_url": "https://github.com/qalid7/tx100_compath.git",
+      "fetch_mode": "git",
+      "sha256": "d5173e1ef45d0d2f2523892a2bf0a78803254ce29d0e63ab719b2012ca3ccc4c",
+      "size_bytes": 82601,
+      "git_commit": "b26401a014d53baf67ac3d27db5fa9419952d90d",
+      "release": "GitHub tx100_compath (HEAD)"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [
+    {
+      "item": "Unreleased local R workspace data_10.RData referenced by tx100Lung_compath_final.R (containing nTotalRegions, tumor size, ClonalNeoUQ, genomic distance, HLA LOH, fractal dimension, and RNA-seq tables)",
+      "status": "unreleased_upstream_workspace",
+      "impact_on_audit": "Blocks independent verification of models adjusting for total regions sampled, tumor size, and clonal neoantigen burden as well as genomic, phylogenetic, HLA LOH, fractal dimension, and RNA-seq claims.",
+      "manual_review_or_reopening_path": "Release de-identified patient/region tables from data_10.RData to directly verify total-region/tumor-size survival adjustment and genomic-evolution claims."
+    }
+  ],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0005,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "Deterministic analytical confusion-matrix and Cox PH estimation (all models converge at penalizer=0.0) matches within 1e-6 on locked Python 3.11."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_SINGLE_CELL_VALIDATION",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Recomputing 4-class single-cell confusion matrices from Supplementary Tables S2 and S3 reproduces published macro balanced accuracy verbatim in TRACERx (0.9320 vs 0.932, N=5,951 cells) and LATTICe-A (0.9129 vs 0.913, N=5,082 cells).",
+      "paper_claim": "Automated deep-learning single-cell classification achieves 0.932 balanced accuracy in TRACERx (5,951 cells) and 0.913 in LATTICe-A (5,082 cells).",
+      "paper_or_code_location": "Results / Supplementary Tables S2 & S3 (41591_2020_900_MOESM3_ESM.xlsx)",
+      "input_version": {
+        "source_label": "AbdulJabbar et al. (2020) Nature Medicine Supplementary Tables",
+        "version_or_commit": "41591_2020_900_MOESM3_ESM.xlsx",
+        "manifest_paths": [
+          "nature_source_data/41591_2020_900_MOESM3_ESM.xlsx"
+        ],
+        "file_checksums": {
+          "nature_source_data/41591_2020_900_MOESM3_ESM.xlsx": "b24a8c8248bb23d9d2951bb58269a13c4e7c4a9713b6c799b0749de0a7fb03dc"
+        }
+      },
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_single_cell_validation_and_s7",
+      "metric": {
+        "name": "accuracy",
+        "metric_key": "s2_macro_ba",
+        "value": 0.932028,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Macro balanced accuracy [0, 1] across 4 cell classes",
+        "paper_reported_value": 0.932,
+        "direction_check": {
+          "operator": ">=",
+          "threshold": 0.9,
+          "rationale": "Exact match to published TRACERx balanced accuracy (0.9320 vs 0.932) and LATTICe-A (0.9129 vs 0.913)."
+        }
+      },
+      "denominator": {
+        "cohort": "Pathologist-annotated single cells in TRACERx Table S2 (N=5,951) and LATTICe-A Table S3 (N=5,082)",
+        "cohort_accounting_key": "tracerx_s2_cells",
+        "eligible_n": 5951,
+        "evaluated_n": 5951,
+        "events": null,
+        "exclusions_or_missing": "All 5,951 TRACERx and 5,082 LATTICe-A annotated cells evaluated."
+      },
+      "uncertainty": {
+        "estimand": "4-class macro balanced accuracy (mean of per-class 0.5*(sensitivity+specificity))",
+        "estimate_type": "confusion_matrix_recalculation",
+        "interval_type": "exact_summary_recalculation",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Exact algebraic recalculation from 4x4 confusion matrices; overall accuracy is 0.9074 (S2) and 0.8977 (S3).",
+        "paired_split_summary": "TRACERx per-class BA: Lymphocyte 0.9420, Cancer 0.9331, Other 0.9171, Stromal 0.9359; LATTICe-A macro BA=0.9129.",
+        "notes": "Table S7 separately contains a 3,580,428-cell sum discrepancy in TRACERx multi-region counts."
+      },
+      "limitations": "Evaluated from published aggregate 4x4 confusion matrices rather than raw whole-slide inference.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Both TRACERx (0.9320 vs 0.932) and LATTICe-A (0.9129 vs 0.913) balanced accuracies reproduce exactly from Tables S2 and S3.",
+      "brief_anchors": [
+        "0.9320",
+        "0.9129",
+        "5,951",
+        "5,082"
+      ]
+    },
+    {
+      "claim_id": "C2_TRACERX_DFS_SURVIVAL",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "In TRACERx (Table S4), immune-cold region count reproduces unadjusted DFS HR=1.391 (95% CI 1.128-1.714, p=0.00201, N=85) and persists in available-covariate multivariate (TX-4 HR=1.402, p=0.0193) and joint models (TX-6 HR=1.519, p=0.0292, N=78).",
+      "paper_claim": "Higher number of immune-cold tumor regions predicts shorter disease-free survival in TRACERx 100.",
+      "paper_or_code_location": "Results / Fig. 5 & Supplementary Table S4",
+      "input_version": {
+        "source_label": "AbdulJabbar et al. (2020) Nature Medicine Supplementary Tables",
+        "version_or_commit": "41591_2020_900_MOESM3_ESM.xlsx",
+        "manifest_paths": [
+          "nature_source_data/41591_2020_900_MOESM3_ESM.xlsx"
+        ],
+        "file_checksums": {
+          "nature_source_data/41591_2020_900_MOESM3_ESM.xlsx": "b24a8c8248bb23d9d2951bb58269a13c4e7c4a9713b6c799b0749de0a7fb03dc"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_tracerx_survival",
+      "metric": {
+        "name": "hazard_ratio",
+        "metric_key": "tx1_hr",
+        "value": 1.390658,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Cox DFS hazard ratio per additional immune-cold region",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 1.0,
+          "rationale": "Higher n_cold_regions is associated with worse DFS in TRACERx unadjusted (HR=1.391) and available-covariate adjusted models (HR=1.402, joint HR=1.519)."
+        }
+      },
+      "denominator": {
+        "cohort": "TRACERx 100 multi-region histology patients (N=85 of 100; 39 DFS events; LUAD+LUSC MV N=78, 34 events)",
+        "cohort_accounting_key": "tracerx_regional",
+        "eligible_n": 100,
+        "evaluated_n": 85,
+        "events": 39,
+        "exclusions_or_missing": "15 of 100 TRACERx patients lack multi-region n_cold_regions; 7 more excluded in LUAD+LUSC MV model."
+      },
+      "uncertainty": {
+        "estimand": "Unadjusted Cox DFS hazard ratio per immune-cold region in TRACERx regional cohort",
+        "estimate_type": "cox_ph_wald_ci",
+        "interval_type": "95pct_wald_ci",
+        "ci_lower": 1.128051,
+        "ci_upper": 1.714399,
+        "ci_lower_metric_key": "tx1_ci_lo",
+        "ci_upper_metric_key": "tx1_ci_hi",
+        "p_value": 0.002012580581470208,
+        "p_value_metric_key": "tx1_p",
+        "p_test": "Two-sided Wald test (p=0.00201); available-covariate MV TX-4 HR=1.4018 (p=0.0193); joint TX-6 n_cold HR=1.5186 (p=0.0292) vs mean_lym HR=1.0153 (p=0.529).",
+        "paired_split_summary": "Binary >1 cold region yields TX-2 HR=2.6776 (p=0.00249, KM p=0.00170) and MV TX-5 HR=2.8159 (p=0.00743).",
+        "notes": "Because data_10.RData is unreleased, MV models cannot adjust for nTotalRegions, tumor size, or ClonalNeoUQ."
+      },
+      "limitations": "Unreleased data_10.RData prevents verifying adjustment for total regions sampled, tumor size, and clonal neoantigen burden.",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "TRACERx DFS survival reproduces cleanly in unadjusted and available-covariate models, bounded by the unreleased data_10.RData covariates.",
+      "brief_anchors": [
+        "1.391",
+        "1.402",
+        "1.519"
+      ]
+    },
+    {
+      "claim_id": "C3_LATTICEA_UNADJ_RFS",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "In LATTICe-A (Table S5, N=970, 512 events), unadjusted continuous n_cold_samples reproduces HR=1.122 (95% CI 1.073-1.173, p=4.83e-07), matching the author R script's hardcoded p-value, though covariate missingness is strongly informative.",
+      "paper_claim": "Higher number of immune-cold tumor samples predicts shorter relapse-free survival in LATTICe-A (N=970).",
+      "paper_or_code_location": "Results / Fig. 5, Supplementary Table S5, and tx100Lung_compath_final.R",
+      "input_version": {
+        "source_label": "AbdulJabbar et al. (2020) Supplementary Table S5 & tx100_compath",
+        "version_or_commit": "41591_2020_900_MOESM3_ESM.xlsx, GitHub tx100_compath (HEAD)",
+        "manifest_paths": [
+          "nature_source_data/41591_2020_900_MOESM3_ESM.xlsx",
+          "tx100_compath/tx100Lung_compath_final.R"
+        ],
+        "file_checksums": {
+          "nature_source_data/41591_2020_900_MOESM3_ESM.xlsx": "b24a8c8248bb23d9d2951bb58269a13c4e7c4a9713b6c799b0749de0a7fb03dc",
+          "tx100_compath/tx100Lung_compath_final.R": "d5173e1ef45d0d2f2523892a2bf0a78803254ce29d0e63ab719b2012ca3ccc4c"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_latticea_survival_and_missingness",
+      "metric": {
+        "name": "hazard_ratio",
+        "metric_key": "la1_hr",
+        "value": 1.121629,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Cox RFS hazard ratio per additional immune-cold sample",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 1.0,
+          "rationale": "Exact unadjusted replication yields HR=1.1216 (p=4.831e-7 vs script's 4.83e-7)."
+        }
+      },
+      "denominator": {
+        "cohort": "Full LATTICe-A LUAD cohort (Table S5, N=970; 512 RFS events)",
+        "cohort_accounting_key": "latticea_all",
+        "eligible_n": 970,
+        "evaluated_n": 970,
+        "events": 512,
+        "exclusions_or_missing": "All 970 patients evaluated in unadjusted LA-1; 143 missing stage and 212 missing pack-years in MV models."
+      },
+      "uncertainty": {
+        "estimand": "Unadjusted Cox RFS hazard ratio per immune-cold sample in LATTICe-A",
+        "estimate_type": "cox_ph_wald_ci",
+        "interval_type": "95pct_wald_ci",
+        "ci_lower": 1.072597,
+        "ci_upper": 1.172903,
+        "ci_lower_metric_key": "la1_ci_lo",
+        "ci_upper_metric_key": "la1_ci_hi",
+        "p_value": 4.83085319697184e-07,
+        "p_value_metric_key": "la1_p",
+        "p_test": "Two-sided Wald test (p=4.831e-7, rank-time PH p=0.0579); binary cold>1 yields LA-2 HR=1.4594 (p=2.184e-5).",
+        "paired_split_summary": "Missing pack-years (N=212) median RFS 370.5 vs 779.0 days (log-rank p=0.000122); missing stage (N=143) 571.0 vs 714.0 days (p=0.0191).",
+        "notes": "Single-feature adjusted LA-4 (N=827) remains significant (HR=1.1134, p=1.09e-5) but is weaker than mean_lymphocyte_per (LA-5 p=6.52e-6)."
+      },
+      "limitations": "Clinical covariate missingness is strongly associated with RFS, and single-feature adjusted n_cold_samples does not outperform mean_lymphocyte_per.",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "Unadjusted and single-feature adjusted RFS associations replicate, but informative missingness and reversal in joint models bound interpretation.",
+      "brief_anchors": [
+        "1.122",
+        "4.83e-07",
+        "970"
+      ]
+    },
+    {
+      "claim_id": "C4_LATTICEA_JOINT_REVERSAL",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "In covariate-adjusted joint LATTICe-A models (N=827, 427 events), n_cold_samples attenuates to non-significance (LA-6 HR=1.047, 95% CI 0.968-1.131, p=0.253) while mean_lymphocyte_per remains significant (HR=0.975, p=0.0448), reversing the headline superiority claim.",
+      "paper_claim": "Immune-cold sample count correlates with relapse more significantly than any other deep-learning immune feature, including average lymphocyte percentage.",
+      "paper_or_code_location": "Results / Fig. 5 & tx100Lung_compath_final.R",
+      "input_version": {
+        "source_label": "AbdulJabbar et al. (2020) Supplementary Table S5 & tx100_compath",
+        "version_or_commit": "41591_2020_900_MOESM3_ESM.xlsx, GitHub tx100_compath (HEAD)",
+        "manifest_paths": [
+          "nature_source_data/41591_2020_900_MOESM3_ESM.xlsx",
+          "tx100_compath/tx100Lung_compath_final.R"
+        ],
+        "file_checksums": {
+          "nature_source_data/41591_2020_900_MOESM3_ESM.xlsx": "b24a8c8248bb23d9d2951bb58269a13c4e7c4a9713b6c799b0749de0a7fb03dc",
+          "tx100_compath/tx100Lung_compath_final.R": "d5173e1ef45d0d2f2523892a2bf0a78803254ce29d0e63ab719b2012ca3ccc4c"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_latticea_survival_and_missingness",
+      "metric": {
+        "name": "hazard_ratio",
+        "metric_key": "la6_cold_hr",
+        "value": 1.046508,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Multivariate joint Cox RFS hazard ratio for n_cold_samples adjusted for mean_lymphocyte_per and clinical covariates",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": "<",
+          "comparator_metric_key": "la4_hr",
+          "rationale": "Joint n_cold_samples HR (1.0465, p=0.2534) attenuates relative to single-feature LA-4 (1.1134, ratio 0.9399) and loses significance."
+        }
+      },
+      "denominator": {
+        "cohort": "LATTICe-A stage-complete cohort (N=827 of 970; 427 RFS events)",
+        "cohort_accounting_key": "latticea_stage_complete",
+        "eligible_n": 970,
+        "evaluated_n": 827,
+        "events": 427,
+        "exclusions_or_missing": "143 patients missing pathological stage excluded in LA-6; LA-8 evaluates complete-case N=651; LA-9 retains all N=970 with missingness indicators."
+      },
+      "uncertainty": {
+        "estimand": "Joint covariate-adjusted Cox RFS hazard ratio for n_cold_samples alongside mean_lymphocyte_per",
+        "estimate_type": "cox_ph_wald_ci",
+        "interval_type": "95pct_wald_ci",
+        "ci_lower": 0.96797,
+        "ci_upper": 1.131417,
+        "ci_lower_metric_key": "la6_cold_ci_lo",
+        "ci_upper_metric_key": "la6_cold_ci_hi",
+        "p_value": 0.25341970373266826,
+        "p_value_metric_key": "la6_cold_p",
+        "p_test": "Two-sided Wald test (n_cold p=0.2534 vs mean_lym HR=0.9748, p=0.0448); binary LA-7 (N=827) cold>1 p=0.2288 vs mean_lym p=0.0291; complete-case LA-8 (N=651) cold>1 p=0.4532 vs mean_lym p=0.0338.",
+        "paired_split_summary": "Spearman rho=-0.8581, Pearson r=-0.7440, VIF=2.240; missingness-indicator LA-9 (N=970) leaves both non-significant (p=0.144 / 0.107).",
+        "notes": "Direct reversal of the unadjusted feature ranking reported in tx100Lung_compath_final.R."
+      },
+      "limitations": "Unreleased nTotalRegions and tumor size cannot be added to Table S5 models, though available clinical covariates already reverse the unadjusted ranking.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Across single-feature adjusted, continuous joint, and binary complete-case joint models in LATTICe-A, mean lymphocyte percentage outperforms immune-cold count.",
+      "brief_anchors": [
+        "1.047",
+        "0.253",
+        "0.975",
+        "0.0448"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_LATTICEA_JOINT_MV_REVERSAL",
+      "title": "LATTICe-A Multivariate Joint Model Comparing n_cold_samples vs mean_lymphocyte_per (N=827)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether the author R script's unadjusted superiority of n_cold_samples holds when adjusted for age, sex, stage, and adjuvant therapy.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_latticea_survival_and_missingness",
+      "metric_key": "la6_cold_p",
+      "observed_value": 0.25341970373266826,
+      "expected_benchmark": "p < 0.05 for n_cold_samples and p >= 0.05 for mean_lymphocyte_per if cold-spot count dominates average infiltration",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "n_cold_samples becomes non-significant (p=0.2534) while mean_lymphocyte_per remains significant (p=0.0448), reversing the unadjusted ranking.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_27'); import reproduce_audit as ra; print(ra.audit_latticea_survival_and_missingness()['la6_cold_p'])\""
+    },
+    {
+      "challenge_id": "CH2_INFORMATIVE_PACKYEARS_MISSINGNESS",
+      "title": "LATTICe-A Informative Missingness Log-Rank Test for Smoking Pack-Years (N=970)",
+      "kind": "negative_control",
+      "selection_rationale": "Tests whether missing clinical covariates in LATTICe-A are missing at random with respect to relapse-free survival.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_latticea_survival_and_missingness",
+      "metric_key": "missing_pack_years_lr_p",
+      "observed_value": 0.00012160566727013586,
+      "expected_benchmark": "Log-rank p > 0.05 if missingness is non-informative for RFS",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Patients missing pack-years relapse much faster (median 370.5 vs 779.0 days, p=0.000122), biasing complete-case analyses.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_27'); import reproduce_audit as ra; print(ra.audit_latticea_survival_and_missingness()['missing_pack_years_lr_p'])\""
+    },
+    {
+      "challenge_id": "CH3_TABLE_S7_ARITHMETIC_PROVENANCE",
+      "title": "Supplementary Table S7 Multi-Region Cell-Count Sum Verification",
+      "kind": "provenance_check",
+      "selection_rationale": "Checks whether the four reported cell-class counts in Table S7 sum to the reported TRACERx multi-region total.",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_single_cell_validation_and_s7",
+      "metric_key": "s7_mr_diff",
+      "observed_value": 3580428,
+      "expected_benchmark": "0-cell difference between component sum and reported total",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Component cell counts sum to 21,808,759 vs reported 18,228,331 (3,580,428-cell discrepancy), alongside an impossible diagnostic median exceeding its upper range.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_27'); import reproduce_audit as ra; print(ra.audit_single_cell_validation_and_s7()['s7_mr_diff'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_SINGLE_CELL_ACCURACY_EXACT",
+      "summary": "4-class single-cell macro balanced accuracy reproduces verbatim from Tables S2 (0.9320 vs 0.932, N=5,951) and S3 (0.9129 vs 0.913, N=5,082).",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_single_cell_validation_and_s7",
+      "metric_key": "s3_macro_ba",
+      "observed_value": 0.912941,
+      "how_it_supports_authors_or_temp_criticism": "Confirms high, transparently computed cell-classification accuracy in both lung-cancer cohorts."
+    },
+    {
+      "counterevidence_id": "CE2_TRACERX_JOINT_PERSISTENCE",
+      "summary": "In TRACERx LUAD+LUSC (N=78, 34 events), n_cold_regions remains significant (HR=1.5186, p=0.0292) when entered jointly with mean_regional_lymphocyte_per (HR=1.0153, p=0.529).",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_tracerx_survival",
+      "metric_key": "tx6_cold_hr",
+      "observed_value": 1.518629,
+      "how_it_supports_authors_or_temp_criticism": "Supports the paper's TRACERx discovery finding within the available Table S4 covariate set, showing the reversal is specific to the larger LATTICe-A validation cohort."
+    }
+  ],
+  "allowed_metric_keys": [
+    "la1_ci_hi",
+    "la1_ci_lo",
+    "la1_hr",
+    "la1_p",
+    "la1_ph_p",
+    "la2_ci_hi",
+    "la2_ci_lo",
+    "la2_hr",
+    "la2_km_p",
+    "la2_p",
+    "la3_cold_ci_hi",
+    "la3_cold_ci_lo",
+    "la3_cold_hr",
+    "la3_cold_p",
+    "la3_lym_ci_hi",
+    "la3_lym_ci_lo",
+    "la3_lym_hr",
+    "la3_lym_p",
+    "la4_ci_hi",
+    "la4_ci_lo",
+    "la4_hr",
+    "la4_p",
+    "la5_ci_hi",
+    "la5_ci_lo",
+    "la5_hr",
+    "la5_p",
+    "la6_cold_ci_hi",
+    "la6_cold_ci_lo",
+    "la6_cold_hr",
+    "la6_cold_p",
+    "la6_lym_ci_hi",
+    "la6_lym_ci_lo",
+    "la6_lym_hr",
+    "la6_lym_p",
+    "la7_cold_ci_hi",
+    "la7_cold_ci_lo",
+    "la7_cold_hr",
+    "la7_cold_p",
+    "la7_lym_ci_hi",
+    "la7_lym_ci_lo",
+    "la7_lym_hr",
+    "la7_lym_p",
+    "la8_cold_ci_hi",
+    "la8_cold_ci_lo",
+    "la8_cold_hr",
+    "la8_cold_p",
+    "la8_lym_ci_hi",
+    "la8_lym_ci_lo",
+    "la8_lym_hr",
+    "la8_lym_p",
+    "la9_cold_ci_hi",
+    "la9_cold_ci_lo",
+    "la9_cold_hr",
+    "la9_cold_p",
+    "la9_lym_ci_hi",
+    "la9_lym_ci_lo",
+    "la9_lym_hr",
+    "la9_lym_p",
+    "la_events_all",
+    "la_events_complete_case",
+    "la_events_pack_years_missing",
+    "la_events_pack_years_nonna",
+    "la_events_stage_complete",
+    "la_events_stage_missing",
+    "la_med_rfs_all",
+    "la_n_all",
+    "la_n_complete_case",
+    "la_n_pack_years_missing",
+    "la_n_pack_years_nonna",
+    "la_n_stage_complete",
+    "la_n_stage_missing",
+    "la_ncold_hr_attenuation_ratio",
+    "la_pearson_r",
+    "la_pk_miss_med_rfs",
+    "la_pk_obs_med_rfs",
+    "la_spearman_rho",
+    "la_stage_miss_med_rfs",
+    "la_stage_obs_med_rfs",
+    "la_vif",
+    "missing_pack_years_lr_p",
+    "missing_stage_lr_p",
+    "r_loads_rdata",
+    "rdata_missing",
+    "s2_ba_cancer",
+    "s2_ba_lymphocyte",
+    "s2_ba_other",
+    "s2_ba_stromal",
+    "s2_macro_ba",
+    "s2_n",
+    "s2_overall_acc",
+    "s2_reported_ba",
+    "s3_ba_cancer",
+    "s3_ba_lymphocyte",
+    "s3_ba_other",
+    "s3_ba_stromal",
+    "s3_macro_ba",
+    "s3_n",
+    "s3_overall_acc",
+    "s3_reported_ba",
+    "s7_diag_reported_median",
+    "s7_diag_reported_range_hi",
+    "s7_mr_computed_sum",
+    "s7_mr_diff",
+    "s7_mr_reported_total",
+    "tx1_ci_hi",
+    "tx1_ci_lo",
+    "tx1_hr",
+    "tx1_p",
+    "tx2_ci_hi",
+    "tx2_ci_lo",
+    "tx2_hr",
+    "tx2_km_p",
+    "tx2_p",
+    "tx4_ci_hi",
+    "tx4_ci_lo",
+    "tx4_hr",
+    "tx4_p",
+    "tx5_ci_hi",
+    "tx5_ci_lo",
+    "tx5_hr",
+    "tx5_p",
+    "tx6_cold_ci_hi",
+    "tx6_cold_ci_lo",
+    "tx6_cold_hr",
+    "tx6_cold_p",
+    "tx6_lym_ci_hi",
+    "tx6_lym_ci_lo",
+    "tx6_lym_hr",
+    "tx6_lym_p",
+    "tx_events_all",
+    "tx_events_luad_lusc_mv",
+    "tx_events_regional",
+    "tx_med_dfs_all100",
+    "tx_med_dfs_reg85",
+    "tx_n_all",
+    "tx_n_luad_lusc_mv",
+    "tx_n_regional",
+    "tx_reg_hist_luad",
+    "tx_reg_hist_lusc",
+    "tx_reg_hist_other"
+  ]
+}

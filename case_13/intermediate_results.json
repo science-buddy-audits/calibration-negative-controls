@@ -1,0 +1,122 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_13",
+  "regeneration_command": "uv run --frozen python case_13/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "behavioral_mri": {
+      "eligible_n": 18,
+      "evaluated_n": 18,
+      "note": "MRI behavioral cohort (N=18, excluding R016 and R021 per protocol); HVF subset evaluates N=16 (excluding R002 and R014)."
+    },
+    "distal_trained": {
+      "eligible_n": 16,
+      "evaluated_n": 16,
+      "note": "Complete V2->V3 distal dLGN-hMT+ tractometry cohort (N=16 across 26 contiguous nodes 60-85; 14 overlapping with HVF)."
+    },
+    "distal_untrained": {
+      "eligible_n": 8,
+      "evaluated_n": 8,
+      "note": "Untrained waiting-period V1->V2 distal tractometry control cohort (N=8; N=7 excluding R012 28.547-unit shift)."
+    }
+  },
+  "model_settings_and_seeds": {
+    "n_permutations": 65536,
+    "alpha": 0.05,
+    "estimator": "REML random-intercept MixedLM, participant-level paired t & Wilcoxon tests, exact 2^16 sign-flip permutation, OLS regressions",
+    "notes": "Exact exhaustive bitmask enumeration of all 2^16 = 65,536 participant sign flips across 26 distal FA nodes (zero Monte Carlo variance)."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_FA_LMM_VS_PAIRED_SE",
+      "label": "Distal FA (N=16): paper random-intercept LMM SE vs participant-level paired SE",
+      "assumption_changed": "Collapse 26 autocorrelated nodes (lag-1 AC=0.948) to participant-level paired differences",
+      "baseline_value": 0.003066,
+      "perturbed_value": 0.010146,
+      "delta": 0.00708,
+      "baseline_metric_key": "distal_fa_lmm_se",
+      "perturbed_metric_key": "distal_fa_paired_se",
+      "p_value": 0.080618,
+      "p_value_metric_key": "distal_fa_paired_p",
+      "n_evaluated": 16,
+      "direction_preserved": false,
+      "note": "Participant-level SE is 3.309x larger than LMM SE, shifting p from 5.68e-10 to 0.080618."
+    },
+    {
+      "check_id": "S2_NDI_LMM_VS_PAIRED_P",
+      "label": "Distal NDI (N=16): paper random-intercept LMM p vs participant-level paired t p",
+      "assumption_changed": "Account for within-scan node autocorrelation (lag-1 AC=0.9626) via participant-level paired t-test",
+      "baseline_value": 0.0011438106733290942,
+      "perturbed_value": 0.317493,
+      "delta": 0.316349,
+      "baseline_metric_key": "distal_ndi_lmm_p",
+      "perturbed_metric_key": "distal_ndi_paired_p",
+      "p_value": 0.317493,
+      "p_value_metric_key": "distal_ndi_paired_p",
+      "n_evaluated": 16,
+      "direction_preserved": false,
+      "note": "SE expands 3.145x and p shifts from 0.001144 to 0.317493."
+    },
+    {
+      "check_id": "S3_ODI_LMM_VS_PAIRED_P",
+      "label": "Distal ODI (N=16): paper random-intercept LMM p vs participant-level paired t p",
+      "assumption_changed": "Account for within-scan node autocorrelation (lag-1 AC=0.9334) via participant-level paired t-test",
+      "baseline_value": 1.1715928649637133e-06,
+      "perturbed_value": 0.219315,
+      "delta": 0.219314,
+      "baseline_metric_key": "distal_odi_lmm_p",
+      "perturbed_metric_key": "distal_odi_paired_p",
+      "p_value": 0.219315,
+      "p_value_metric_key": "distal_odi_paired_p",
+      "n_evaluated": 16,
+      "direction_preserved": false,
+      "note": "SE expands 3.791x and p shifts from 1.17e-6 to 0.219315."
+    },
+    {
+      "check_id": "S4_FA_FULL_N16_VS_LT10_N13",
+      "label": "Distal FA mean change: full N=16 vs excluding 3 participants with >=10 coord-unit shift (N=13)",
+      "assumption_changed": "Exclude 3 participants (R013, R017, R023) with >=10 supplied CSV coordinate-unit centroid shifts",
+      "baseline_value": 0.019008,
+      "perturbed_value": 0.003881,
+      "delta": -0.015127,
+      "baseline_metric_key": "distal_fa_mean_change",
+      "perturbed_metric_key": "disp_lt10_mean_fa_change",
+      "p_value": 0.510527,
+      "p_value_metric_key": "disp_lt10_fa_paired_p",
+      "n_evaluated": 13,
+      "direction_preserved": false,
+      "note": "Mean FA change drops from +0.019008 to +0.003881 (LMM p=0.157062, paired p=0.510527, DiD p=0.084377)."
+    },
+    {
+      "check_id": "S5_UNTRAINED_MD_N8_VS_NO_R012",
+      "label": "Untrained V1->V2 distal MD change: N=8 vs excluding R012 (28.547 coord-unit shift, N=7)",
+      "assumption_changed": "Exclude single extreme-shift participant R012 from untrained control period",
+      "baseline_value": 0.015238,
+      "perturbed_value": -0.013886,
+      "delta": -0.029124,
+      "baseline_metric_key": "untrained_md_mean_n8",
+      "perturbed_metric_key": "untrained_md_mean_no_r012",
+      "p_value": 0.104459,
+      "p_value_metric_key": "untrained_md_paired_p_no_r012",
+      "n_evaluated": 7,
+      "direction_preserved": false,
+      "note": "Excluding R012 reverses mean untrained MD change from +0.015238 to -0.013886 (paired p=0.104459)."
+    },
+    {
+      "check_id": "S6_HVF_NDR_OLS_EXCL_R011",
+      "label": "Behavioral HVF-vs-NDR OLS adj R^2: full N=16 vs excluding high-leverage R011 (N=15)",
+      "assumption_changed": "Drop single high-leverage behavioral participant R011 from HVF ~ NDR regression",
+      "baseline_value": 0.22603,
+      "perturbed_value": 0.124696,
+      "delta": -0.101334,
+      "baseline_metric_key": "c2_hvf_ndr_adj_r2",
+      "perturbed_metric_key": "c2_hvf_ndr_no_r011_adj_r2",
+      "p_value": 0.10720158,
+      "p_value_metric_key": "c2_hvf_ndr_no_r011_p",
+      "n_evaluated": 15,
+      "direction_preserved": false,
+      "note": "HVF vs NDR correlation attenuates from p=0.035986 to p=0.107202 when excluding R011."
+    }
+  ],
+  "paired_trials": {}
+}

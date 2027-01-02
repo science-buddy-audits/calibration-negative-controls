@@ -1,0 +1,859 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_13",
+  "study": {
+    "title": "Rehabilitating homonymous visual field deficits: white matter markers of recovery\u2014stage 2 registered report",
+    "citation": "Willis et al., Brain Communications (2024) \u00b7 Stage 2 Registered Report",
+    "doi": "10.1093/braincomms/fcae323",
+    "pmcid": "PMC11487913",
+    "journal": "Brain Communications",
+    "pub_year": 2024
+  },
+  "verdict": {
+    "final_verdict": "INVALIDATED",
+    "badge_label": "INVALIDATED",
+    "mixed_evidence": true,
+    "combination_rule": "Frozen Rev. 1 automated verdict is INVALIDATED because the paper's sole positive neuroimaging claims\u2014exploratory distal dLGN-hMT+ microstructural increases in trained FA/NDI/ODI (C3) and untrained MD/ISOVF (C5)\u2014rely on a random-intercept LMM that treats 26 highly autocorrelated nodes (r=0.933-0.966) as independent, understating SEs by 3.05x-5.19x so all participant-level paired tests fail, and attenuate near zero when excluding >=10 coordinate-unit centroid shifts. Behavioral gains (C1) and preregistered H1-H3 regressions (C2) reproduce cleanly, and full-cohort DiD / exact 65,536-pattern FA permutations survive at N=16 (C4; independent post-execution review separately notes FRAGILE).",
+    "rationale": "Deterministic re-execution on the unmodified OSF 36eug datasets reproduces behavioral gains (NDR -42.7117 pp, p=4.59e-5; net HVF +23.6631 deg^2, p=0.020021) and preregistered H1-H3 null regressions (p=0.3190, 0.3586, 0.1873). Across all 5 distal diffusion metrics (N=16, 26 nodes), lag-1 residual autocorrelation is 0.9334-0.9656 and participant-level paired SEs are 3.046x-4.102x larger than LMM SEs, rendering all paired t-tests non-significant (FA p=0.080618, NDI p=0.317493, ODI p=0.219315). Centroid displacement correlates strongly with FA change (r=+0.90312, R^2=0.815631), and excluding 3 participants with >=10 coordinate-unit shifts (N=13) reduces mean FA change to +0.003881 (LMM p=0.157062, paired p=0.510527, DiD p=0.084377); untrained MD/ISOVF reverse sign when excluding R012."
+  },
+  "inputs": [
+    {
+      "relative_path": "osf_36eug/all_behaviour_Feb24.csv",
+      "source_url": "https://osf.io/download/8sypv/",
+      "fetch_mode": "http",
+      "sha256": "8ef44238a0c2662e6e8af194312d1dc9c90ab602257f10f5ef4a358a5b289fed",
+      "size_bytes": 3996,
+      "release": "OSF 36eug de-identified participant behavioral & clinical cohort table (all_behaviour_Feb24.csv)"
+    },
+    {
+      "relative_path": "osf_36eug/change_all.csv",
+      "source_url": "https://osf.io/download/fdvkc/",
+      "fetch_mode": "http",
+      "sha256": "0d8875ac123e60e8661f04dfa68974ad58814b40e6563a67bd1cacff8fa6efdf",
+      "size_bytes": 26071,
+      "release": "OSF 36eug full-tract white-matter microstructure and behavioral change table (change_all.csv)"
+    },
+    {
+      "relative_path": "osf_36eug/change_all_distal.csv",
+      "source_url": "https://osf.io/download/zwfp9/",
+      "fetch_mode": "http",
+      "sha256": "fffa0ef403a8faa1fffb4978a1bee44d7f265117cf3489a958e95e9bb2957b43",
+      "size_bytes": 7435,
+      "release": "OSF 36eug distal dLGN-hMT+ tract microstructure and behavioral change table (change_all_distal.csv)"
+    },
+    {
+      "relative_path": "osf_36eug/combined_df.csv",
+      "source_url": "https://osf.io/download/brjuk/",
+      "fetch_mode": "http",
+      "sha256": "c643ac42ebe48cada23a365f8c8531a6fc29d7745b57a23cbcb3e8a729038930",
+      "size_bytes": 940726,
+      "release": "OSF 36eug combined blind/sighted hemisphere distal tractometry longitudinal table (combined_df.csv)"
+    },
+    {
+      "relative_path": "osf_36eug/hMT_distal_data_alltime.csv",
+      "source_url": "https://osf.io/download/xew2b/",
+      "fetch_mode": "http",
+      "sha256": "fc053146851d793ecbd8ea09a4d2e6555090b6556c6931fbd1f7211fb10f1d8c",
+      "size_bytes": 618694,
+      "release": "OSF 36eug distal dLGN-hMT+ longitudinal tractometry table across all timepoints (hMT_distal_data_alltime.csv)"
+    },
+    {
+      "relative_path": "osf_36eug/hMT_fulltract_data_trained_only.csv",
+      "source_url": "https://osf.io/download/68tyn/",
+      "fetch_mode": "http",
+      "sha256": "f34d53e9f21d6d91d7b62aed9c90df9eceb1c5d31e006b46602d6fac8c5eb4e8",
+      "size_bytes": 1266632,
+      "release": "OSF 36eug full-tract hMT+ longitudinal tractometry table for trained cohort (hMT_fulltract_data_trained_only.csv)"
+    },
+    {
+      "relative_path": "rehab_diffusion/.gitattributes",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "1a1dbe176bc233b499d35a57db7513f2941c99ab9759f177830c9149be99005b",
+      "size_bytes": 66,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/analysis/diffusion_analysis_shared.Rmd",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "9173af3ee543179d5232fdf32406f768a84c7fd8311d6439631533b69c53c9c4",
+      "size_bytes": 34069,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/brainlife_apps/.DS_Store",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "7b94cd1bf6836de9d809ab4f15e40786893541b9f2dc4aaa7336027b5514695b",
+      "size_bytes": 6148,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/brainlife_apps/app-combine-roi-scans/README.md",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "1ab6ce95f4f1255a1f1b6721bbb4f3d18f9b6e886a35e3603d9d7359c59f02d1",
+      "size_bytes": 3532,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/brainlife_apps/app-combine-roi-scans/combine_scans_and_ROI.sh",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "ee2ccf599a20c134d02e14e420c38d61b0f55b2d85751c541b957083b5905fde",
+      "size_bytes": 664,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/brainlife_apps/app-combine-roi-scans/main",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "a7ef3150c02050a283fb774b3e2a589c6d5dc710ddfb9b03ce070cefb428583a",
+      "size_bytes": 136,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/brainlife_apps/app-combine-roi-scans2/README.md",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "1ab6ce95f4f1255a1f1b6721bbb4f3d18f9b6e886a35e3603d9d7359c59f02d1",
+      "size_bytes": 3532,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/brainlife_apps/app-combine-roi-scans2/combineROI.sh",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "781a53fc5f68745da3f708eb331307af2fc762bc182113621942bc7ee18bf407",
+      "size_bytes": 1213,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/brainlife_apps/app-combine-roi-scans2/combine_scans_and_ROI.sh",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "ee2ccf599a20c134d02e14e420c38d61b0f55b2d85751c541b957083b5905fde",
+      "size_bytes": 664,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/brainlife_apps/app-combine-roi-scans2/config.json.sample",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "c6079ae2bd68807f7511b6ca36dec871cc507ba622dfa99630cf176e20c28b3f",
+      "size_bytes": 57,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/brainlife_apps/app-combine-roi-scans2/main",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "f7742ca4708de0434db37de08a706b25c41f2b44015b264e8a76438027631572",
+      "size_bytes": 174,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/brainlife_apps/app-roi-fslmaths/LICENSE",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "3d6048d4699ce55e889fcb1dcac7c5d5c5664d7578b3b5a8079bf6db160aa328",
+      "size_bytes": 1066,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/brainlife_apps/app-roi-fslmaths/README.md",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "591ce772f83827cbf364e5b9536bf1a8a7fde7f129bcaf209f173c005eb1c4ac",
+      "size_bytes": 580,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/brainlife_apps/app-roi-fslmaths/config_template.json",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "db9d665098c9cb5065985d7909dfa7d2d034544d1f44fee2f113707b948456e8",
+      "size_bytes": 64,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/brainlife_apps/app-roi-fslmaths/fsl.sh",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "07d15ca1ae4a8e95672efe9b8530c34aeaca798587860952bcc7e8e5431b587c",
+      "size_bytes": 868,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/brainlife_apps/app-roi-fslmaths/main",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "bc3d9eb5577a6658ab73a62d8134d399e429c801f9ed6b6108951b9ad2e84e76",
+      "size_bytes": 226,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/brainlife_apps/app-roi-fslmaths/main.py",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "16a60fa84a25526dd5bd2ccc4367a8e781484eed0fd7a071c7c41c3357e7a83b",
+      "size_bytes": 1496,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/brainlife_docs/.DS_Store",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "d329f259eb0ed109212903a25b3dfc86d320d8187271663d05afcdb779d9a16f",
+      "size_bytes": 6148,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/brainlife_docs/how_to_brainlife.Rmd",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "49f47e33d8964d18279b7a41455b8efd99314beee907731354c0748db34a69f8",
+      "size_bytes": 11713,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/organise/get_DICE.sh",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "fdc7277199f0d4cf8350a1f12deb09506e23dbb5be35e00eaa741315b60e7591",
+      "size_bytes": 1580,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/organise/get_mean_fa.sh",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "677712e4943a0160085cf306a81760ecda78cd7803b7e9004b56580afa525cf0",
+      "size_bytes": 1228,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/organise/get_snr.sh",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "19d93262312f57065120682e0018c8fdd9e4c1fbba2f7564f2febc267fd1725e",
+      "size_bytes": 1091,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/organise/upload_data_brainlife.sh",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "6c1e8f453647e674f30a144c3ad0b284e48ca4f7115efca48c63a831d6f09d82",
+      "size_bytes": 7408,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    },
+    {
+      "relative_path": "rehab_diffusion/organise/view_mrtrix_brainlife.sh",
+      "source_url": "https://github.com/hanna-willis/rehab_diffusion.git",
+      "fetch_mode": "git",
+      "sha256": "dfe9f5db2c299075a463a803bdb3531fea954e65970c30edc1f6d3076cbfd609",
+      "size_bytes": 10646,
+      "git_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+      "release": "GitHub rehab_diffusion@be2c0c5376ad"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [
+    {
+      "item": "Cross-visit diffusion MRI registration and voxel-to-millimeter affine metadata",
+      "status": "not_deposited_in_archive",
+      "impact_on_audit": "Euclidean centroid displacements are reported strictly in supplied CSV coordinate units (x_coords, y_coords, z_coords); physical millimeter equivalence and causal motion-artifact attribution cannot be verified.",
+      "manual_review_or_reopening_path": "Release cross-visit registration matrices and voxel-to-mm metadata to confirm whether >=10-unit shifts reflect physical tract misalignment."
+    }
+  ],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0005,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "All OLS, paired t, Wilcoxon, REML MixedLM, and exact 2^16=65,536 bitmask permutation calculations are fully deterministic."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_BEHAVIORAL_GAINS_NDR_HVF",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Within-person behavioral vision scores improve over 6 months of home motion training: NDR thresholds drop by -42.7117 percentage points (N=18, t=5.4204, p=4.592e-05) and net HVF area increases by +23.6631 deg^2 (N=16, p=0.020021).",
+      "paper_claim": "Six months of visual motion training improves motion direction-range (NDR) thresholds and Humphrey Visual Field (HVF) area in chronic hemianopia.",
+      "paper_or_code_location": "Results (Behavioral recovery); OSF 36eug all_behaviour_Feb24.csv & change_all.csv",
+      "input_version": {
+        "source_label": "Willis et al. (2024) OSF 36eug",
+        "version_or_commit": "OSF 36eug (sha256-pinned)",
+        "manifest_paths": [
+          "osf_36eug/all_behaviour_Feb24.csv",
+          "osf_36eug/change_all.csv"
+        ],
+        "file_checksums": {
+          "osf_36eug/all_behaviour_Feb24.csv": "8ef44238a0c2662e6e8af194312d1dc9c90ab602257f10f5ef4a358a5b289fed",
+          "osf_36eug/change_all.csv": "0d8875ac123e60e8661f04dfa68974ad58814b40e6563a67bd1cacff8fa6efdf"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_behavioral_and_registered_ols",
+      "metric": {
+        "name": "mean_difference",
+        "metric_key": "c1_ndr_mean_diff",
+        "value": -42.7117,
+        "direction": "lower_is_better",
+        "unit_or_scale": "Mean paired pre-to-post NDR threshold change (percentage points)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": "<",
+          "threshold": 0.0,
+          "rationale": "NDR motion threshold decreases significantly by -42.7117 pp (p=4.59e-5)."
+        }
+      },
+      "denominator": {
+        "cohort": "MRI behavioral cohort (N=18, excluding R016/R021); HVF cohort evaluates N=16 (excluding R002/R014)",
+        "cohort_accounting_key": "behavioral_mri",
+        "eligible_n": 18,
+        "evaluated_n": 18,
+        "events": null,
+        "exclusions_or_missing": "R016 and R021 excluded per protocol; HVF subset excludes R002 and R014 (N=16)."
+      },
+      "uncertainty": {
+        "estimand": "Within-person paired pre-to-post change in motion NDR threshold (N=18)",
+        "estimate_type": "paired_t_test",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 4.592014173138932e-05,
+        "p_value_metric_key": "c1_ndr_paired_p",
+        "p_test": "Paired t-test t=5.4204 (p=4.592e-5); percent correct t=-6.8724 (p=2.705e-6); net HVF +23.6631 deg^2 (t=2.602, p=0.020021).",
+        "paired_split_summary": "HVF vs NDR regression (adj R^2=0.22603, p=0.035986) attenuates when excluding R011 (N=15, p=0.107202).",
+        "notes": "Single-arm pre/post comparison establishes within-person change without isolating a causal training effect."
+      },
+      "limitations": "Single-arm pre/post behavioral design lacks a randomized control group; HVF-vs-NDR correlation is sensitive to R011.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Both primary behavioral within-person gains (NDR and net HVF) reproduce cleanly on the unmodified OSF tables.",
+      "brief_anchors": [
+        "42.7117",
+        "23.6631",
+        "0.020021"
+      ]
+    },
+    {
+      "claim_id": "C2_PREREGISTERED_OLS_H1_H2_H3",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "All three preregistered white-matter-to-behavior OLS regressions reproduce their reported nonsignificant findings: H1 (N=16, R^2 = 0.07085, p = 0.319022), H2 (N=14, R^2 = 0.070579, p = 0.358614), and H3 (N=16, R^2 = 0.120732, two-sided p = 0.187282, one-sided p = 0.093641).",
+      "paper_claim": "Preregistered full-tract white-matter regressions H1, H2, and H3 do not reach statistical significance.",
+      "paper_or_code_location": "Results (Preregistered Hypotheses H1-H3); OSF 36eug change_all.csv",
+      "input_version": {
+        "source_label": "Willis et al. (2024) OSF 36eug",
+        "version_or_commit": "OSF 36eug (sha256-pinned)",
+        "manifest_paths": [
+          "osf_36eug/change_all.csv",
+          "osf_36eug/change_all_distal.csv"
+        ],
+        "file_checksums": {
+          "osf_36eug/change_all.csv": "0d8875ac123e60e8661f04dfa68974ad58814b40e6563a67bd1cacff8fa6efdf",
+          "osf_36eug/change_all_distal.csv": "fffa0ef403a8faa1fffb4978a1bee44d7f265117cf3489a958e95e9bb2957b43"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_behavioral_and_registered_ols",
+      "metric": {
+        "name": "r_squared",
+        "metric_key": "h1_r2",
+        "value": 0.07085,
+        "direction": "higher_is_better",
+        "unit_or_scale": "OLS R^2 for preregistered H1 (NDR ~ change_fa_hMT)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": "<",
+          "threshold": 0.25,
+          "rationale": "Reproduces nonsignificant preregistered H1 OLS (R^2=0.07085, p=0.319022)."
+        }
+      },
+      "denominator": {
+        "cohort": "Trained MRI cohort: H1 N=16, H2 N=14, H3 N=16, distal FA vs NDR N=16",
+        "cohort_accounting_key": "distal_trained",
+        "eligible_n": 16,
+        "evaluated_n": 16,
+        "events": null,
+        "exclusions_or_missing": "Complete-case participants per preregistered regression (H2 overlaps in N=14)."
+      },
+      "uncertainty": {
+        "estimand": "OLS R^2 and two-sided p-value for preregistered H1 (NDR ~ full-tract FA change)",
+        "estimate_type": "ols_regression",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.31902192,
+        "p_value_metric_key": "h1_p",
+        "p_test": "H1 F=1.06754 (p=0.319022); H2 F=0.91126 (p=0.358614, N=14); H3 F=1.92234 (p_2s=0.187282, p_1s=0.093641); distal FA->NDR p=0.288799.",
+        "paired_split_summary": "All three preregistered regressions and the distal FA regression reproduce their nonsignificant status.",
+        "notes": "Nonsignificance in N=14-16 does not establish proof of absence of an association."
+      },
+      "limitations": "Small sample size (N=14-16) limits power to rule out modest brain-behavior associations.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "All three preregistered OLS regressions reproduce accurately on the unmodified OSF tables.",
+      "brief_anchors": [
+        "0.07085",
+        "0.319022",
+        "0.358614",
+        "0.187282"
+      ]
+    },
+    {
+      "claim_id": "C3_EXPLORATORY_DISTAL_TRACTOGRAPHY_LMM",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Exploratory distal dLGN-hMT+ tractometry (V2->V3, N=16, 26 nodes; FA mean change = +0.019008) relies on a random-intercept LMM that ignores lag-1 residual autocorrelation (0.933-0.966), understating SEs by 3.05x-4.10x; participant-level paired t-tests are non-significant for all 5 metrics (FA p = 0.080618, NDI p = 0.317493, ODI p = 0.219315).",
+      "paper_claim": "Six months of visual training significantly increases FA and NDI and decreases ODI in the distal ipsilesional dLGN-hMT+ tract (nodes 60-85).",
+      "paper_or_code_location": "Results (Exploratory distal dLGN-hMT+ LMM); OSF 36eug hMT_distal_data_alltime.csv & rehab_diffusion/analysis/diffusion_analysis_shared.Rmd",
+      "input_version": {
+        "source_label": "Willis et al. (2024) OSF 36eug & GitHub rehab_diffusion",
+        "version_or_commit": "be2c0c5376ad2bd94114c724c17f9021c070e193",
+        "manifest_paths": [
+          "osf_36eug/hMT_distal_data_alltime.csv",
+          "osf_36eug/combined_df.csv",
+          "rehab_diffusion/analysis/diffusion_analysis_shared.Rmd"
+        ],
+        "file_checksums": {
+          "osf_36eug/hMT_distal_data_alltime.csv": "fc053146851d793ecbd8ea09a4d2e6555090b6556c6931fbd1f7211fb10f1d8c",
+          "osf_36eug/combined_df.csv": "c643ac42ebe48cada23a365f8c8531a6fc29d7745b57a23cbcb3e8a729038930",
+          "rehab_diffusion/analysis/diffusion_analysis_shared.Rmd": "9173af3ee543179d5232fdf32406f768a84c7fd8311d6439631533b69c53c9c4"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_distal_trained_5metrics",
+      "metric": {
+        "name": "mean_change",
+        "metric_key": "distal_fa_mean_change",
+        "value": 0.019008,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Mean V2->V3 distal FA change across 26 nodes (N=16)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.0,
+          "rationale": "Mean FA change (+0.019008) is positive, but participant-level paired t-test is non-significant (p=0.080618) once 3.309x SE inflation is accounted for."
+        }
+      },
+      "denominator": {
+        "cohort": "Trained distal tractometry cohort (N=16 participants x 26 contiguous nodes 60-85)",
+        "cohort_accounting_key": "distal_trained",
+        "eligible_n": 16,
+        "evaluated_n": 16,
+        "events": null,
+        "exclusions_or_missing": "All 16 participants with both Pre-Training and Post-Training distal scans evaluated."
+      },
+      "uncertainty": {
+        "estimand": "Participant-level paired mean distal FA change (N=16) vs pseudoreplicated 26-node LMM",
+        "estimate_type": "paired_t_vs_random_intercept_lmm",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.080618,
+        "p_value_metric_key": "distal_fa_paired_p",
+        "p_test": "Paired t=1.87349 (SE=0.010146, p=0.080618, Wilcoxon p=0.116669) vs LMM SE=0.003066 (p=5.68e-10, lag-1 AC=0.9480, SE ratio=3.309x).",
+        "paired_split_summary": "All 5 metrics null under paired t: FA 0.0806, NDI 0.3175, ODI 0.2193, MD 0.6490, ISOVF 0.9454 (SE ratios 3.046x-4.102x).",
+        "notes": "Excluding 3 participants with >=10 coordinate-unit centroid shifts (N=13) reduces mean FA change to +0.003881 (LMM p=0.157062, paired p=0.510527)."
+      },
+      "limitations": "Python statsmodels MixedLM uses REML with asymptotic z-tests rather than Satterthwaite df, though SE ratios and paired t-tests are exact.",
+      "verdict": "INVALIDATED",
+      "verdict_rationale": "Treating 26 autocorrelated nodes (r=0.933-0.966) as independent understates SEs 3.05x-4.10x; all 5 metrics fail participant-level paired tests and attenuate near zero without 3 high-shift scans.",
+      "brief_anchors": [
+        "0.019008",
+        "0.080618",
+        "3.309",
+        "0.317493"
+      ]
+    },
+    {
+      "claim_id": "C4_EXPLORATORY_DID_AND_EXACT_PERMUTATION",
+      "claim_role": "subordinate_audit_check",
+      "parent_claim_id": "C3_EXPLORATORY_DISTAL_TRACTOGRAPHY_LMM",
+      "headline_statement": "At full N=16, blind-vs-sighted hemisphere DiD (+0.028486, t=2.69702, p=0.016557) and exact 65,536-pattern sign-flip permutation across the 26 FA nodes (FWER p=0.032745, cluster-mass p=0.028198) survive below 0.05, but excluding 3 participants with >=10 coordinate-unit shifts (N=13) renders DiD non-significant (p=0.084377).",
+      "paper_claim": "Distal ipsilesional FA change is specific to the blind hemisphere and survives spatially valid participant-level inference.",
+      "paper_or_code_location": "Results (Exploratory distal FA hemisphere comparison); OSF 36eug combined_df.csv",
+      "input_version": {
+        "source_label": "Willis et al. (2024) OSF 36eug",
+        "version_or_commit": "OSF 36eug (sha256-pinned)",
+        "manifest_paths": [
+          "osf_36eug/combined_df.csv"
+        ],
+        "file_checksums": {
+          "osf_36eug/combined_df.csv": "c643ac42ebe48cada23a365f8c8531a6fc29d7745b57a23cbcb3e8a729038930"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_did_and_exact_permutation",
+      "metric": {
+        "name": "mean_difference",
+        "metric_key": "did_fa_mean",
+        "value": 0.028486,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Mean blind-minus-sighted hemisphere distal FA DiD (N=16)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.0,
+          "rationale": "Full-cohort N=16 DiD (+0.028486, p=0.016557) and exact 65,536-pattern FA permutations survive before >=10-unit shift exclusions."
+        }
+      },
+      "denominator": {
+        "cohort": "Full trained distal tractometry cohort (N=16 blind & sighted hemispheres across 26 nodes)",
+        "cohort_accounting_key": "distal_trained",
+        "eligible_n": 16,
+        "evaluated_n": 16,
+        "events": null,
+        "exclusions_or_missing": "All 16 trained participants evaluated; LOO DiD p ranges 0.007173-0.030662; <10-unit subset (N=13) DiD p=0.084377."
+      },
+      "uncertainty": {
+        "estimand": "Blind-vs-sighted distal FA DiD and exact 2^16=65,536 sign-flip permutation p-values (26 FA nodes only)",
+        "estimate_type": "paired_did_and_exact_permutation",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.016557,
+        "p_value_metric_key": "did_fa_p",
+        "p_test": "DiD t=2.69702 (p=0.016557); exact 65,536-pattern max-|t| FWER p=0.032745; cluster-mass p=0.028198.",
+        "paired_split_summary": "Survives every single-subject LOO (max DiD p=0.030662), but drops to p=0.084377 when excluding 3 participants with >=10 coordinate-unit shifts.",
+        "notes": "Exact permutation is scoped strictly to the 26 FA nodes (not multi-metric across all 5 diffusion metrics)."
+      },
+      "limitations": "Without registration metadata, whether >=10 coordinate-unit shifts represent physical misalignment cannot be confirmed.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Valid participant-level DiD and exact FA permutation survive at N=16 (motivating post-execution review's FRAGILE note), but depend on 3 high-shift scans.",
+      "brief_anchors": [
+        "0.028486",
+        "0.016557",
+        "0.032745",
+        "0.028198"
+      ]
+    },
+    {
+      "claim_id": "C5_UNTRAINED_CONTROL_DISTAL_MD_ISOVF",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Untrained waiting-period (V1->V2, N=8) distal MD (+0.015238; LMM p=0.007963 vs paired p=0.624794) and ISOVF (+0.006586; LMM p=0.011807 vs paired p=0.442634) fail paired testing and reverse sign when excluding R012's 28.547-unit shift (MD -0.013886, p=0.104459).",
+      "paper_claim": "During the untrained waiting period (V1->V2), distal MD and ISOVF increase significantly, indicating ongoing degeneration.",
+      "paper_or_code_location": "Results (Untrained control period V1->V2); OSF 36eug hMT_distal_data_alltime.csv",
+      "input_version": {
+        "source_label": "Willis et al. (2024) OSF 36eug",
+        "version_or_commit": "OSF 36eug (sha256-pinned)",
+        "manifest_paths": [
+          "osf_36eug/hMT_distal_data_alltime.csv"
+        ],
+        "file_checksums": {
+          "osf_36eug/hMT_distal_data_alltime.csv": "fc053146851d793ecbd8ea09a4d2e6555090b6556c6931fbd1f7211fb10f1d8c"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_displacement_and_untrained_control",
+      "metric": {
+        "name": "mean_change",
+        "metric_key": "untrained_md_mean_n8",
+        "value": 0.015238,
+        "direction": "two_sided_difference",
+        "unit_or_scale": "Mean V1->V2 untrained distal MD change (N=8)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.0,
+          "rationale": "Apparent positive untrained MD change (+0.015238) is non-significant under paired t-test (p=0.624794) and reverses to -0.013886 without R012."
+        }
+      },
+      "denominator": {
+        "cohort": "Untrained waiting-period V1->V2 distal tractometry cohort (N=8; N=7 excluding R012)",
+        "cohort_accounting_key": "distal_untrained",
+        "eligible_n": 8,
+        "evaluated_n": 8,
+        "events": null,
+        "exclusions_or_missing": "All 8 participants with Pre-Baseline and Pre-Training scans evaluated; R012 exclusion retains 7/8."
+      },
+      "uncertainty": {
+        "estimand": "Participant-level paired V1->V2 distal MD change (N=8) vs pseudoreplicated LMM",
+        "estimate_type": "paired_t_vs_random_intercept_lmm",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.624794,
+        "p_value_metric_key": "untrained_md_paired_p_n8",
+        "p_test": "MD paired p=0.624794 (SE ratio 5.189x vs LMM p=0.007963); ISOVF paired p=0.442634 (SE ratio 3.094x vs LMM p=0.011807).",
+        "paired_split_summary": "Displacement correlates r=0.9697 with MD and r=0.9474 with ISOVF; excluding R012 (28.547 units) flips MD to -0.013886 (p=0.104459) and ISOVF to -0.000991 (p=0.773152).",
+        "notes": "Demonstrates the identical pseudoreplication + extreme-shift pattern in the untrained period."
+      },
+      "limitations": "Small untrained cohort (N=8) and lack of registration metadata to confirm physical mm scale.",
+      "verdict": "INVALIDATED",
+      "verdict_rationale": "Untrained MD and ISOVF claims collapse under participant-level paired testing (p=0.625, 0.443) and reverse sign without a single extreme-shift subject (R012).",
+      "brief_anchors": [
+        "0.624794",
+        "0.442634",
+        "0.013886",
+        "28.547"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_NODE_AUTOCORRELATION_SE_INFLATION",
+      "title": "Within-Scan Lag-1 Autocorrelation & Participant-Level SE Inflation (N=16, 26 Nodes)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether the random-intercept LMM underestimates uncertainty due to treating 26 contiguous distal tract nodes as conditionally independent.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_distal_trained_5metrics",
+      "metric_key": "distal_fa_se_inflation_ratio",
+      "observed_value": 3.309,
+      "expected_benchmark": "SE ratio near 1.0 if node-level residuals are conditionally independent",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Participant-level paired SEs are 3.05x-4.10x larger than LMM SEs across all 5 metrics (lag-1 residual AC 0.933-0.966), rendering all 5 paired t-tests non-significant.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_13'); import reproduce_audit as ra; print(ra.audit_distal_trained_5metrics()['distal_fa_se_inflation_ratio'])\""
+    },
+    {
+      "challenge_id": "CH2_CENTROID_DISPLACEMENT_SENSITIVITY",
+      "title": "Inter-Visit Tract Centroid Displacement Correlation & <10-Unit Exclusion (N=16 -> N=13)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Checks whether distal FA change correlates with visit-to-visit Euclidean centroid shift in supplied CSV coordinates and survives excluding >=10-unit shifts.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_displacement_and_untrained_control",
+      "metric_key": "disp_r2_vs_fa",
+      "observed_value": 0.815631,
+      "expected_benchmark": "Low R^2 (~0) if FA change is independent of inter-visit tract centroid shift",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Centroid shift explains 81.56% of FA change variance (r=+0.90312, p=1.66e-6), and excluding 3 participants with >=10-unit shifts reduces mean FA change to +0.003881 (paired p=0.510527, DiD p=0.084377).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_13'); import reproduce_audit as ra; print(ra.audit_displacement_and_untrained_control()['disp_r2_vs_fa'])\""
+    },
+    {
+      "challenge_id": "CH3_UNTRAINED_PERIOD_NEGATIVE_CONTROL",
+      "title": "Untrained Control Period (V1->V2, N=8) Paired Testing & R012 Exclusion",
+      "kind": "negative_control",
+      "selection_rationale": "Evaluates whether the claimed untrained MD/ISOVF degeneration survives participant-level paired testing and exclusion of R012's 28.547-unit shift.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_displacement_and_untrained_control",
+      "metric_key": "untrained_md_mean_no_r012",
+      "observed_value": -0.013886,
+      "expected_benchmark": "Positive MD increase (+0.0152) surviving paired testing and outlier exclusion",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Paired tests are null (MD p=0.624794, ISOVF p=0.442634) and excluding R012 reverses the sign of MD (-0.013886) and ISOVF (-0.000991).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_13'); import reproduce_audit as ra; print(ra.audit_displacement_and_untrained_control()['untrained_md_mean_no_r012'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_EXACT_65536_PERM_AND_FULL_DID",
+      "summary": "On the full N=16 cohort before displacement exclusions, blind-vs-sighted DiD (+0.028486, p=0.016557; all 16 LOO p<=0.030662) and exact 65,536-pattern FA sign-flip permutation (FWER p=0.032745, cluster-mass p=0.028198) survive below 0.05.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_did_and_exact_permutation",
+      "metric_key": "perm_fa_fwer_p",
+      "observed_value": 0.032745,
+      "how_it_supports_authors_or_temp_criticism": "Demonstrates that a spatially valid participant-level FA signal exists at full N=16 prior to shift exclusions, motivating the independent post-execution review's FRAGILE note."
+    },
+    {
+      "counterevidence_id": "CE2_BEHAVIORAL_AND_PREREGISTERED_REPLICATION",
+      "summary": "Within-person motion NDR improvements (-42.7117 pp, p=4.59e-5), net HVF gains (+23.6631 deg^2, p=0.020021), and all three preregistered H1-H3 null regressions reproduce cleanly on the OSF datasets.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_behavioral_and_registered_ols",
+      "metric_key": "c2_hvf_net_mean",
+      "observed_value": 23.6631,
+      "how_it_supports_authors_or_temp_criticism": "Confirms that the behavioral and preregistered core of the Stage 2 Registered Report replicates accurately."
+    }
+  ],
+  "allowed_metric_keys": [
+    "c1_ndr_mean_diff",
+    "c1_ndr_paired_p",
+    "c1_ndr_paired_t",
+    "c1_perc_paired_p",
+    "c1_perc_paired_t",
+    "c2_hvf_mean_improve",
+    "c2_hvf_ndr_adj_r2",
+    "c2_hvf_ndr_f",
+    "c2_hvf_ndr_n",
+    "c2_hvf_ndr_no_r011_adj_r2",
+    "c2_hvf_ndr_no_r011_n",
+    "c2_hvf_ndr_no_r011_p",
+    "c2_hvf_ndr_no_r011_r",
+    "c2_hvf_ndr_p",
+    "c2_hvf_ndr_r",
+    "c2_hvf_net_mean",
+    "c2_hvf_net_p",
+    "c2_hvf_net_t",
+    "c2_hvf_p",
+    "did_fa_mean",
+    "did_fa_n",
+    "did_fa_p",
+    "did_fa_t",
+    "disp_loo_displacements",
+    "disp_loo_fa_changes",
+    "disp_loo_max_did_p",
+    "disp_loo_max_fa_p",
+    "disp_loo_min_did_p",
+    "disp_loo_min_fa_p",
+    "disp_lt10_did_paired_p",
+    "disp_lt10_fa_lmm_p",
+    "disp_lt10_fa_paired_p",
+    "disp_lt10_mean_fa_change",
+    "disp_lt10_n_kept",
+    "disp_p_blind_vs_sight",
+    "disp_p_vs_fa",
+    "disp_r2_vs_fa",
+    "disp_r_blind_vs_sight",
+    "disp_r_vs_fa",
+    "disp_top3_values",
+    "distal_fa_diff_median_lag1_ac",
+    "distal_fa_lmm_beta",
+    "distal_fa_lmm_p",
+    "distal_fa_lmm_resid_lag1_ac",
+    "distal_fa_lmm_se",
+    "distal_fa_mean_change",
+    "distal_fa_ndr_adj_r2",
+    "distal_fa_ndr_n",
+    "distal_fa_ndr_p",
+    "distal_fa_ndr_r",
+    "distal_fa_ndr_r2",
+    "distal_fa_paired_p",
+    "distal_fa_paired_se",
+    "distal_fa_paired_t",
+    "distal_fa_se_inflation_ratio",
+    "distal_fa_wilcoxon_p",
+    "distal_isovf_diff_median_lag1_ac",
+    "distal_isovf_lmm_beta",
+    "distal_isovf_lmm_p",
+    "distal_isovf_lmm_resid_lag1_ac",
+    "distal_isovf_lmm_se",
+    "distal_isovf_mean_change",
+    "distal_isovf_paired_p",
+    "distal_isovf_paired_se",
+    "distal_isovf_paired_t",
+    "distal_isovf_se_inflation_ratio",
+    "distal_isovf_wilcoxon_p",
+    "distal_md_diff_median_lag1_ac",
+    "distal_md_lmm_beta",
+    "distal_md_lmm_p",
+    "distal_md_lmm_resid_lag1_ac",
+    "distal_md_lmm_se",
+    "distal_md_mean_change",
+    "distal_md_paired_p",
+    "distal_md_paired_se",
+    "distal_md_paired_t",
+    "distal_md_se_inflation_ratio",
+    "distal_md_wilcoxon_p",
+    "distal_ndi_diff_median_lag1_ac",
+    "distal_ndi_lmm_beta",
+    "distal_ndi_lmm_p",
+    "distal_ndi_lmm_resid_lag1_ac",
+    "distal_ndi_lmm_se",
+    "distal_ndi_mean_change",
+    "distal_ndi_paired_p",
+    "distal_ndi_paired_se",
+    "distal_ndi_paired_t",
+    "distal_ndi_se_inflation_ratio",
+    "distal_ndi_wilcoxon_p",
+    "distal_odi_diff_median_lag1_ac",
+    "distal_odi_lmm_beta",
+    "distal_odi_lmm_p",
+    "distal_odi_lmm_resid_lag1_ac",
+    "distal_odi_lmm_se",
+    "distal_odi_mean_change",
+    "distal_odi_paired_p",
+    "distal_odi_paired_se",
+    "distal_odi_paired_t",
+    "distal_odi_se_inflation_ratio",
+    "distal_odi_wilcoxon_p",
+    "h1_adj_r2",
+    "h1_f",
+    "h1_n",
+    "h1_p",
+    "h1_r",
+    "h1_r2",
+    "h2_adj_r2",
+    "h2_f",
+    "h2_n",
+    "h2_p",
+    "h2_r",
+    "h2_r2",
+    "h3_adj_r2",
+    "h3_f",
+    "h3_n",
+    "h3_p_one_sided_pos",
+    "h3_p_two_sided",
+    "h3_r",
+    "h3_r2",
+    "n_beh_mri",
+    "n_distal_trained",
+    "n_distal_untrained",
+    "n_hvf",
+    "perm_fa_cluster_mass_p",
+    "perm_fa_fwer_p",
+    "perm_fa_obs_cluster_mass",
+    "perm_fa_obs_max_abs_t",
+    "perm_fa_t_cluster_thresh",
+    "perm_fa_total_patterns",
+    "untrained_fa_lmm_p_n8",
+    "untrained_fa_mean_n8",
+    "untrained_fa_mean_no_r012",
+    "untrained_fa_paired_p_n8",
+    "untrained_fa_paired_p_no_r012",
+    "untrained_fa_r_disp",
+    "untrained_fa_se_ratio",
+    "untrained_isovf_lmm_p_n8",
+    "untrained_isovf_mean_n8",
+    "untrained_isovf_mean_no_r012",
+    "untrained_isovf_paired_p_n8",
+    "untrained_isovf_paired_p_no_r012",
+    "untrained_isovf_r_disp",
+    "untrained_isovf_se_ratio",
+    "untrained_md_lmm_p_n8",
+    "untrained_md_mean_n8",
+    "untrained_md_mean_no_r012",
+    "untrained_md_paired_p_n8",
+    "untrained_md_paired_p_no_r012",
+    "untrained_md_r_disp",
+    "untrained_md_se_ratio",
+    "untrained_ndi_lmm_p_n8",
+    "untrained_ndi_mean_n8",
+    "untrained_ndi_mean_no_r012",
+    "untrained_ndi_paired_p_n8",
+    "untrained_ndi_paired_p_no_r012",
+    "untrained_ndi_r_disp",
+    "untrained_ndi_se_ratio",
+    "untrained_odi_lmm_p_n8",
+    "untrained_odi_mean_n8",
+    "untrained_odi_mean_no_r012",
+    "untrained_odi_paired_p_n8",
+    "untrained_odi_paired_p_no_r012",
+    "untrained_odi_r_disp",
+    "untrained_odi_se_ratio",
+    "untrained_r012_disp"
+  ]
+}

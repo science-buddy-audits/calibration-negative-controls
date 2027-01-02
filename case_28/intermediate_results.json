@@ -1,0 +1,122 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_28",
+  "regeneration_command": "uv run --frozen python case_28/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "nsclc_full_cohort": {
+      "eligible_n": 247,
+      "evaluated_n": 247,
+      "events": 185,
+      "non_events": 62,
+      "note": "Full NSCLC PD-(L)1 blockade cohort (N=247: 185 SD/PD non-responders [label=1], 62 CR/PR responders [label=0])."
+    },
+    "pdl1_known_subset": {
+      "eligible_n": 247,
+      "evaluated_n": 201,
+      "note": "Patients with recorded PD-L1 Score in MOESM3 1A (N=201; 46 missing)."
+    },
+    "ihc_missing_subgroup": {
+      "eligible_n": 247,
+      "evaluated_n": 142,
+      "events": 122,
+      "non_events": 20,
+      "note": "Patients without IHC texture features (N=142; 20 responders [14.1%])."
+    },
+    "ihc_present_subgroup": {
+      "eligible_n": 247,
+      "evaluated_n": 105,
+      "events": 63,
+      "non_events": 42,
+      "note": "Patients with IHC texture features (N=105; 105/105 have PD-L1 > 0; 42 responders [40.0%])."
+    },
+    "pfs_quartiles_q1_q4": {
+      "eligible_n": 124,
+      "evaluated_n": 124,
+      "note": "Extreme quartiles Q1 (N=62) and Q4 (N=62) from MOESM8 6B-DyAM 4-month PFS Kaplan-Meier table."
+    }
+  },
+  "model_settings_and_seeds": {
+    "n_splits": 10,
+    "alpha": 0.05,
+    "estimator": "Exact midrank DeLong ROC covariance, paired DeLong tests, 10-fold LogisticRegression (C=0.5, class_weight=balanced) on exact MOESM17 folds, KM 4-month progression ratio",
+    "notes": "Deterministic evaluation on official MOESM17 out-of-fold predictions and exact fold indices."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_DYAM_VS_PDL1_TPS_MATCHED",
+      "label": "Matched N=201 AUC: LR PDL1-TPS vs primary DyAM",
+      "assumption_changed": "Evaluate paired DeLong test on exact matched N=201 PD-L1 subset",
+      "baseline_value": 0.728901,
+      "perturbed_value": 0.803162,
+      "delta": 0.074261,
+      "baseline_metric_key": "tps_auc",
+      "perturbed_metric_key": "dyam_pdl1_matched_auc",
+      "p_value": 0.10510263751892022,
+      "p_value_metric_key": "p_dyam_vs_tps",
+      "n_evaluated": 201,
+      "direction_preserved": true,
+      "note": "DyAM +0.0743 edge over LR PDL1-TPS is not statistically significant on matched N=201 (p=0.1051)."
+    },
+    {
+      "check_id": "S2_DYAM_VS_BIMODAL_RADGEN",
+      "label": "Full N=247 AUC: bimodal DyAM Rad+Gen vs full DyAM Rad+IHC-A+Gen+PDL1",
+      "assumption_changed": "Remove pathology IHC/PD-L1 channel from DyAM",
+      "baseline_value": 0.759285,
+      "perturbed_value": 0.798169,
+      "delta": 0.038884,
+      "baseline_metric_key": "dyam_radgen_auc",
+      "perturbed_metric_key": "dyam_auc",
+      "p_value": 0.13105980891830907,
+      "p_value_metric_key": "p_dyam_vs_radgen",
+      "n_evaluated": 247,
+      "direction_preserved": true,
+      "note": "3-mode DyAM does not significantly outperform bimodal Rad+Gen (dAUC=+0.0389, p=0.1311)."
+    },
+    {
+      "check_id": "S3_DYAM_VS_TABULAR_STACK",
+      "label": "Full N=247 AUC: 10-fold LR unimodal stack (no missingness flags) vs primary DyAM",
+      "assumption_changed": "Replace DyAM attention fusion with L2 logistic stack on exact MOESM17 folds",
+      "baseline_value": 0.750828,
+      "perturbed_value": 0.798169,
+      "delta": 0.047341,
+      "baseline_metric_key": "stack_nomiss_auc",
+      "perturbed_metric_key": "dyam_auc",
+      "p_value": 0.12900349461204355,
+      "p_value_metric_key": "p_dyam_vs_stack_nomiss",
+      "n_evaluated": 247,
+      "direction_preserved": true,
+      "note": "Simple 10-fold logistic stack reaches AUC=0.7508 (paired DeLong vs DyAM p=0.1290)."
+    },
+    {
+      "check_id": "S4_IHC_MISSING_SUBGROUP_DEGRADATION",
+      "label": "IHC-missing subgroup (N=142) AUC: bimodal DyAM Rad+Gen vs automated DyAM Rad+IHC-G+Gen",
+      "assumption_changed": "Restrict evaluation to the 142 patients lacking IHC texture features",
+      "baseline_value": 0.797131,
+      "perturbed_value": 0.736066,
+      "delta": -0.061065,
+      "baseline_metric_key": "ihc_neg_radgen_auc",
+      "perturbed_metric_key": "ihc_neg_ihcg_auc",
+      "p_value": 0.049279154400763296,
+      "p_value_metric_key": "ihc_neg_p",
+      "n_evaluated": 142,
+      "direction_preserved": false,
+      "note": "Inside IHC-missing patients, adding IHC-G significantly degrades AUC (-0.0611, p=0.0493)."
+    },
+    {
+      "check_id": "S5_DYAM_FOLD_ZPOOL_CALIBRATION",
+      "label": "Primary DyAM AUC: pooled out-of-fold vs within-fold z-standardized pooled",
+      "assumption_changed": "Standardize DyAM scores within each CV fold prior to pooling",
+      "baseline_value": 0.798169,
+      "perturbed_value": 0.782302,
+      "delta": -0.015867,
+      "baseline_metric_key": "dyam_auc",
+      "perturbed_metric_key": "dyam_zpool_auc",
+      "p_value": null,
+      "n_evaluated": 247,
+      "direction_preserved": true,
+      "note": "Minimal attenuation from 0.7982 to 0.7823 rules out severe cross-fold score-shift inflation."
+    }
+  ],
+  "paired_trials": {}
+}

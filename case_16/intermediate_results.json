@@ -1,0 +1,107 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_16",
+  "regeneration_command": "uv run --frozen python case_16/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "ottawa_trajectory_3days": {
+      "eligible_n": 63,
+      "evaluated_n": 63,
+      "events": 18,
+      "non_events": 45,
+      "note": "63 calibrated Ottawa-CA Trajectory spectroradiometric measurements across 3 days (June 14, 16, 19, 2023): 18 outdoor, 45 indoor (including 2 Indoor (car) rows and 26 wildfire-smoke-flagged rows)."
+    },
+    "resampled_profiles_per_rule": {
+      "eligible_n": 100000,
+      "evaluated_n": 100000,
+      "note": "100,000 simulated 22-slot (08:00-18:30, dt=0.5 h) daily melanopic dose profiles per rule (6 original + 2 corrected rules = 800,000 generated profiles via successive default_rng(42) draws)."
+    },
+    "metadata_full_catalog": {
+      "eligible_n": 737,
+      "evaluated_n": 737,
+      "events": 2,
+      "non_events": 735,
+      "note": "All 737 rows in metadata_jeti_scenes.csv audited for Indoor (car) provenance (only 2/737 car rows vs 3 stated in Methods)."
+    }
+  },
+  "model_settings_and_seeds": {
+    "seed": 42,
+    "n_trials": 100000,
+    "estimator": "Slot-wise i.i.d. empirical resampling (np.random.default_rng(42), 22 half-hour slots, dt=0.5 h) for 6 original + 2 bug-fixed assignment rules",
+    "metric_scale": "Daily integrated melanopic dose (lx*h), instantaneous MEDI (lx), and median time above threshold (h)",
+    "notes": "Single default_rng(42) stream across 6 original rules then 2 corrected rules (broad_context, activity_block); p25 denotes the 2.5th percentile."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_BROAD_CONTEXT_CAR_POOL_FIX",
+      "label": "Broad-context median daily dose: Author Cell 34 vs Car-to-Commute fix",
+      "assumption_changed": "Reassign the two Indoor (car) commute readings (7474.6 & 6155.2 lx) from Home (H) to Commute (C)",
+      "baseline_value": 48444.1,
+      "perturbed_value": 44940.9,
+      "delta": -3503.2,
+      "baseline_metric_key": "orig_broad_context_med_lxh",
+      "perturbed_metric_key": "fix_broad_context_med_lxh",
+      "p_value": null,
+      "n_evaluated": 100000,
+      "direction_preserved": true,
+      "note": "Drops broad-context median by 3503.2 lx*h (48444.1 -> 44940.9 lx*h) and lowers median TAT > 1000 lx from 5.5 h to 5.0 h."
+    },
+    {
+      "check_id": "S2_ACTIVITY_BLOCK_CAR_POOL_FIX",
+      "label": "Activity-block median daily dose: Author Cell 34 vs Car-to-MC fix",
+      "assumption_changed": "Reassign the two Indoor (car) commute readings from Morning Home (MH) to Morning Commute (MC)",
+      "baseline_value": 47176.7,
+      "perturbed_value": 43898.8,
+      "delta": -3277.9,
+      "baseline_metric_key": "orig_activity_block_med_lxh",
+      "perturbed_metric_key": "fix_activity_block_med_lxh",
+      "p_value": null,
+      "n_evaluated": 100000,
+      "direction_preserved": true,
+      "note": "Drops activity-block median by 3277.9 lx*h (47176.7 -> 43898.8 lx*h) and lowers median TAT > 1000 lx from 5.5 h to 5.0 h."
+    },
+    {
+      "check_id": "S3_MH_POOL_MEAN_INFLATION",
+      "label": "Morning Home (MH) pool mean illuminance: Author Cell 34 vs Car-to-MC fix",
+      "assumption_changed": "Remove two Indoor (car) rows from the Morning Home (MH) illuminance pool",
+      "baseline_value": 1742.01,
+      "perturbed_value": 51.05,
+      "delta": -1690.96,
+      "baseline_metric_key": "mh_orig_mean_lx",
+      "perturbed_metric_key": "mh_fix_mean_lx",
+      "p_value": null,
+      "n_evaluated": 63,
+      "direction_preserved": false,
+      "note": "Cell 34 car leakage inflated Morning Home mean illuminance 34.12-fold (51.05 -> 1742.01 lx)."
+    },
+    {
+      "check_id": "S4_BROAD_H_POOL_MEAN_INFLATION",
+      "label": "Broad Home (H) pool mean illuminance: Author Cell 34 vs Car-to-Commute fix",
+      "assumption_changed": "Remove two Indoor (car) rows from the Broad Home (H = MH + AH) illuminance pool",
+      "baseline_value": 942.41,
+      "perturbed_value": 38.95,
+      "delta": -903.46,
+      "baseline_metric_key": "h_orig_mean_lx",
+      "perturbed_metric_key": "h_fix_mean_lx",
+      "p_value": null,
+      "n_evaluated": 63,
+      "direction_preserved": false,
+      "note": "Cell 34 car leakage inflated Broad Home mean illuminance 24.20-fold (38.95 -> 942.41 lx)."
+    },
+    {
+      "check_id": "S5_TABLE3_PROVENANCE_FIX",
+      "label": "Table 3 combined commute+lunch median delta: Author Excel vs Provenance-fixed Excel",
+      "assumption_changed": "Replace hardcoded car mean (6813.4 -> 6814.9 lx) and unmatched Day 19 value (1184.9 -> 1185.9 lx)",
+      "baseline_value": 28600.2,
+      "perturbed_value": 28595.7,
+      "delta": -4.5,
+      "baseline_metric_key": "t3_orig_comb_med_lxh",
+      "perturbed_metric_key": "t3_fix_comb_med_lxh",
+      "p_value": null,
+      "n_evaluated": 3,
+      "direction_preserved": true,
+      "note": "Workbook provenance corrections alter Table 3 combined median delta by only -4.5 lx*h (28600.2 -> 28595.7 lx*h)."
+    }
+  ],
+  "paired_trials": {}
+}

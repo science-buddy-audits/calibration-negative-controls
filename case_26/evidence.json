@@ -1,0 +1,837 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_26",
+  "study": {
+    "title": "AI powered quantification of nuclear morphology in cancers enables prediction of genome instability and prognosis",
+    "citation": "Abel, Kirkup et al., npj Precision Oncology (2024)",
+    "doi": "10.1038/s41698-024-00623-9",
+    "pmcid": "PMC11187064",
+    "journal": "npj Precision Oncology",
+    "pub_year": 2024
+  },
+  "verdict": {
+    "final_verdict": "FRAGILE",
+    "badge_label": "FRAGILE",
+    "mixed_evidence": true,
+    "combination_rule": "Study-level verdict is FRAGILE because downstream published estimates replicate closely and BRCA WGD/PAM50 morphometry holds (C4: HOLDS), yet uncalibrated BRCA fibroblast survival fails TCGA Tissue Source Site (TSS) stratification (C1: FRAGILE; restored only via same-slide lymphocyte-ratio calibration), inter-cancer classification has zero shared TSS and drops sharply without STD tail features (C2: FRAGILE), LUAD STD genomic instability vanishes after mean-area adjustment (C3: FRAGILE), and PRAD WGD relies on stain/color features rather than pure morphometry (C5: FRAGILE).",
+    "rationale": "Offline reanalysis of Path-AI/nuclear-features (N=1,704: 886 BRCA, 426 LUAD, 392 PRAD) reproduces BRCA median-split fibroblast area PFS HR=1.8106 (p=0.000236) and OS HR=1.7729 (p=0.00229), pan-cancer aneuploidy r=0.4617 and HRD r=0.4199, BRCA WGD AUROC=0.7860 (TSS-grouped 0.7897, Morph14 0.7821), and PAM50 Basal AUROC=0.8402. However, TSS stratification attenuates uncalibrated continuous BRCA fibroblast area to null (PFS HR=1.0908, p=0.3264; OS HR=1.0949, p=0.3765; 30-feature FDR<0.05 drops 10->1 PFS, 5->2 OS) until recalibrated by internal lymphocyte area (PFS HR=1.2698, p=0.00287); inter-cancer cohorts share 0 TSS and BRCA-PRAD lymphocyte AUROC drops 0.9733->0.7110 without STD tail features; LUAD mean-area adjusted instability is null (r=0.0306, p=0.5417); and PRAD WGD pure morphometry drops to 0.5672 vs Stain16 0.6825."
+  },
+  "inputs": [
+    {
+      "relative_path": "nuclear-features/README.md",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "50c2b34da9c58108ad7614fbbdc799f608b4cea280ee336f22cd17ea29b7dcc2",
+      "size_bytes": 2992,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/code/analysis/abstractions.py",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "7b659b2ea651152f2b73ca6324f1ec5d5292b34f083e0c3337b211d8636b6061",
+      "size_bytes": 3636,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/code/analysis/cluster.py",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "38c9374914befb03244f257e73772746849e741b3fb6586c07904b7c9e9d053b",
+      "size_bytes": 5093,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/code/analysis/cox.py",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "ff68afb80ba37d1c65a328ffb3d824470b1332ce37cfa1e3fc6207e1b2b2ed7e",
+      "size_bytes": 7924,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/code/analysis/dataset_utils.py",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "49e8fbe3369ba439604015384d7f34d5fdf09db4296ebee2ced114d2a42c5250",
+      "size_bytes": 3765,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/code/analysis/utils.py",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "916e68df11c82d01a10a5fbe93847c721cbfdd695c7c4b998df1ac93edd93ec9",
+      "size_bytes": 8742,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/code/analysis/visualizations.py",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "c401b9a617f4a71a63ff498f513f278a59ef2921cfe2393846148fc6265112fd",
+      "size_bytes": 8548,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/code/read_frames.ipynb",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "710382b7d16a5b4f632a554fc29621b4a415ab0de75dfada93b51eb201b8717c",
+      "size_bytes": 2014774,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/code/result-1-umap.ipynb",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "adad03d64ab2b09a9aa14f6bd5e44e571e71be5a8e8d9c7e88938fb5c85376b9",
+      "size_bytes": 939000,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/code/result-2-cancer-type-classification.ipynb",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "7b0b06e49c5c632bad96a57ae1c35bcafa2fc2418171e633920b7de9c9285056",
+      "size_bytes": 129028,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/code/result-2supp-distribution-comparisons.ipynb",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "3f373e6d880904369c991bc936b0470c443973b99970b71268231136db4b2483",
+      "size_bytes": 438453,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/code/result-3-instability.ipynb",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "b4f4f2244c048f29a6cc56d11fb0bac568420b61af4ef21c27067de9ff08081d",
+      "size_bytes": 242310,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/code/result-4-wgd.ipynb",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "750afe7aaf9a65fdeaef4a09f1892ea72c0fc23a77b78b24aeb625d32f21bd65",
+      "size_bytes": 123711,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/code/result-5-survival.ipynb",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "ffea2aaf437c81a2084fc54ce3b007e6b33a39898cb54dadeaa17c4a3df5065f",
+      "size_bytes": 167645,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/code/result-5b-fib-brca-rna-modelfree.ipynb",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "bbbc77f0a2df918109d73986328705f2a4e2463f2b0b6e1f7ba5cb566f90b13e",
+      "size_bytes": 87253,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/code/result-7-brca-subtype.ipynb",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "52a07343d8d56c9c88e6903f2e3ff2f2ffdfbd10a940869ea83410cd17b788c8",
+      "size_bytes": 227228,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/code/tab-2-patient-characteristics.ipynb",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "2330b59537f5d9a6f82cdfb6907569de9b773329301aea0b0784e3c355e65e5b",
+      "size_bytes": 7509,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/data/annotations/nuclei_annotations.xlsx",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "2072b75fffd60f6fa40c4f36798d2f7f457a74e92dc7f4e12c3e8f9ee1291eae",
+      "size_bytes": 12352,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/data/features/brca_metadata.xlsx",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "9f6072f70ef51c8fa575acc95d64863ac277c6c5143941e9334ba9091c50f307",
+      "size_bytes": 65956,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/data/features/brca_nuhifs.xlsx",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "e929a1e86404499117c228e81e5d4c9b3f147f1f2adc4ffaabcda538f3182449",
+      "size_bytes": 7355621,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/data/features/luad_metadata.xlsx",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "aa45ac96f81c56017607f90526d8ef6c36cdc980dce82d48938f8b96eb5196e1",
+      "size_bytes": 34281,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/data/features/luad_nuhifs.xlsx",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "e228fbb01a0c4fd681e65cc00e6e0af19ce75500f7182cb7a8adbd066aac771c",
+      "size_bytes": 4066896,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/data/features/prad_metadata.xlsx",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "b223703760cbb14ca768887b7ce2190b0f6404aa78cbbfd9e1ed253f29881bb9",
+      "size_bytes": 30767,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/data/features/prad_nuhifs.xlsx",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "c73d9a1397ea8c2b1d161e0c4f403740af10bb35d967b3aa6949cf7dc7c56b07",
+      "size_bytes": 4731112,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/environment.yml",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "9b2e047883063bed3c54f57a335234efccbbff6842a4b8a350351f29c61dd0bc",
+      "size_bytes": 5852,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    },
+    {
+      "relative_path": "nuclear-features/license.txt",
+      "source_url": "https://github.com/Path-AI/nuclear-features.git",
+      "fetch_mode": "git",
+      "sha256": "3711f963c05d0be80d53e5923308a6dee31b203da23435c9cfb7c7b6e4dd5e19",
+      "size_bytes": 19346,
+      "git_commit": "18b2d64cf8ce4e0e159a4d52538eb36ba2b8511f",
+      "release": "GitHub nuclear-features (HEAD)"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [
+    {
+      "item": "Proprietary PathAI WSI nucleus-segmentation weights/inference engine and BRCA bulk RNA-seq matrix for GSEA",
+      "status": "proprietary_or_unstaged",
+      "impact_on_audit": "Audit evaluates the complete downstream extracted nuclear-morphology feature tables (N=1,704) used for all classification, genomic-instability, and survival claims, without re-running raw WSI segmentation or RNA-seq GSEA.",
+      "manual_review_or_reopening_path": "Release raw WSI segmentation model weights and BRCA bulk RNA-seq expression tables to verify upstream extraction and GSEA claims."
+    }
+  ],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0005,
+    "brief_display_rounding_tol": 0.005,
+    "notes": "Deterministic Cox PH and partial Spearman match within 1e-6 on locked Python 3.11; Random Forest 5-fold CV matches within 5e-4 across platforms."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_BRCA_FIBROBLAST_SURVIVAL",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Author median-split BRCA fibroblast nuclear area Cox PFS HR reproduces at 1.811 (95% CI 1.319-2.484, p=0.000236; OS HR=1.773), but TCGA Tissue Source Site (TSS) stratification attenuates continuous uncalibrated fibroblast area to non-significance (PFS HR=1.091, p=0.326; OS HR=1.095, p=0.376), rescued only by same-slide lymphocyte-ratio calibration (PFS HR=1.270, p=0.00287).",
+      "paper_claim": "Larger mean fibroblast nuclear area independently predicts worse progression-free survival (HR=1.81, p=0.0002) and overall survival (HR=1.77, p=0.002) in BRCA.",
+      "paper_or_code_location": "Results / Fig. 7 and nuclear-features/code/result-5-survival.ipynb",
+      "input_version": {
+        "source_label": "Path-AI/nuclear-features GitHub repository",
+        "version_or_commit": "GitHub nuclear-features (HEAD)",
+        "manifest_paths": [
+          "nuclear-features/data/features/brca_metadata.xlsx",
+          "nuclear-features/data/features/brca_nuhifs.xlsx"
+        ],
+        "file_checksums": {
+          "nuclear-features/data/features/brca_metadata.xlsx": "9f6072f70ef51c8fa575acc95d64863ac277c6c5143941e9334ba9091c50f307",
+          "nuclear-features/data/features/brca_nuhifs.xlsx": "e929a1e86404499117c228e81e5d4c9b3f147f1f2adc4ffaabcda538f3182449"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_cohort_and_brca_survival",
+      "metric": {
+        "name": "hazard_ratio",
+        "metric_key": "c5_author_median_split_pfs_hr",
+        "value": 1.810573,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Cox proportional hazards ratio (above vs below median fibroblast nuclear area)",
+        "paper_reported_value": 1.81,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 1.0,
+          "rationale": "Exact unstratified replication reproduces PFS HR=1.811 (vs reported 1.81), though TSS-stratified continuous HR attenuates to 1.091 (p=0.326)."
+        }
+      },
+      "denominator": {
+        "cohort": "TCGA BRCA survival-complete cohort (N=869 of 886; 161 PFS events, 119 OS events)",
+        "cohort_accounting_key": "brca_survival",
+        "eligible_n": 886,
+        "evaluated_n": 869,
+        "events": 161,
+        "exclusions_or_missing": "17 of 886 BRCA patients lack complete ordinal stage, age, or PFS/OS follow-up."
+      },
+      "uncertainty": {
+        "estimand": "Age- and ordinal-stage-adjusted Cox PFS hazard ratio for median-split mean fibroblast nuclear area",
+        "estimate_type": "cox_ph_wald_ci",
+        "interval_type": "95pct_wald_ci",
+        "ci_lower": 1.319488,
+        "ci_upper": 2.48443,
+        "ci_lower_metric_key": "c5_author_median_split_pfs_ci_lo",
+        "ci_upper_metric_key": "c5_author_median_split_pfs_ci_hi",
+        "p_value": 0.00023564939497926562,
+        "p_value_metric_key": "c5_author_median_split_pfs_p",
+        "p_test": "Two-sided Wald test in multivariable Cox PH model; TSS-stratified continuous robust-z gives HR=1.0908 (p=0.3264) while calibrated fibroblast/lymphocyte ratio gives HR=1.2698 (p=0.00287).",
+        "paired_split_summary": "30-feature fibroblast FDR<0.05 drops 10->1 (PFS) and 5->2 (OS) under TSS stratification; fibroblast-lymphocyte area Pearson r=0.707, TSS ANOVA R2=0.2698.",
+        "notes": "Ordinal stage violates proportional hazards in the unstratified model (p=0.00131)."
+      },
+      "limitations": "Uncalibrated raw fibroblast nuclear area absorbs strong hospital-site scale variation (TSS R2=0.270) and attenuates to null under TSS stratification; calibrated ratio signal is concentrated in Basal-like BRCA.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Published unstratified HRs replicate exactly, but the uncalibrated continuous biomarker fails TSS stratification until recalibrated by same-slide lymphocyte area.",
+      "brief_anchors": [
+        "1.81",
+        "1.77",
+        "1.09",
+        "1.27"
+      ]
+    },
+    {
+      "claim_id": "C2_INTERCANCER_CLASSIFICATION",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "MPP-matched BRCA vs PRAD lymphocyte Morph14 5-fold CV AUROC reproduces at 0.9733 (N=1,272), but BRCA/LUAD/PRAD share 0 TCGA Tissue Source Sites and removing STD tail features (MEAN7) drops AUROC to 0.7110 (-0.2623).",
+      "paper_claim": "Nuclear morphometry of tumor-microenvironment cells (lymphocytes and fibroblasts) distinguishes cancer types with high accuracy.",
+      "paper_or_code_location": "Results / Fig. 2 and nuclear-features/code/result-2-cancer-type-classification.ipynb",
+      "input_version": {
+        "source_label": "Path-AI/nuclear-features GitHub repository",
+        "version_or_commit": "GitHub nuclear-features (HEAD)",
+        "manifest_paths": [
+          "nuclear-features/data/features/brca_metadata.xlsx",
+          "nuclear-features/data/features/brca_nuhifs.xlsx",
+          "nuclear-features/data/features/luad_metadata.xlsx",
+          "nuclear-features/data/features/luad_nuhifs.xlsx",
+          "nuclear-features/data/features/prad_metadata.xlsx",
+          "nuclear-features/data/features/prad_nuhifs.xlsx"
+        ],
+        "file_checksums": {
+          "nuclear-features/data/features/brca_metadata.xlsx": "9f6072f70ef51c8fa575acc95d64863ac277c6c5143941e9334ba9091c50f307",
+          "nuclear-features/data/features/brca_nuhifs.xlsx": "e929a1e86404499117c228e81e5d4c9b3f147f1f2adc4ffaabcda538f3182449",
+          "nuclear-features/data/features/luad_metadata.xlsx": "aa45ac96f81c56017607f90526d8ef6c36cdc980dce82d48938f8b96eb5196e1",
+          "nuclear-features/data/features/luad_nuhifs.xlsx": "e228fbb01a0c4fd681e65cc00e6e0af19ce75500f7182cb7a8adbd066aac771c",
+          "nuclear-features/data/features/prad_metadata.xlsx": "b223703760cbb14ca768887b7ce2190b0f6404aa78cbbfd9e1ed253f29881bb9",
+          "nuclear-features/data/features/prad_nuhifs.xlsx": "c73d9a1397ea8c2b1d161e0c4f403740af10bb35d967b3aa6949cf7dc7c56b07"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_intercancer_classification",
+      "metric": {
+        "name": "auroc",
+        "metric_key": "c1_bp_lymph_morph14_auc",
+        "value": 0.973265,
+        "direction": "higher_is_better",
+        "unit_or_scale": "5-fold CV ROC AUROC [0, 1]",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "c1_bp_lymph_mean7_auc",
+          "rationale": "Morph14 (0.9733) strongly exceeds STD-ablated MEAN7 (0.7110), confirming heavy dependence on STD tail features."
+        }
+      },
+      "denominator": {
+        "cohort": "MPP-matched 40x BRCA vs PRAD slides (N=1,272 of 1,278 non-missing)",
+        "cohort_accounting_key": "intercancer_bp_matched",
+        "eligible_n": 1278,
+        "evaluated_n": 1272,
+        "events": null,
+        "exclusions_or_missing": "6 slides outside 0.245-0.255 MPP excluded for resolution-matched comparison; 0 shared TSS across cohorts."
+      },
+      "uncertainty": {
+        "estimand": "5-fold StratifiedKFold Random Forest ROC AUROC separating BRCA from PRAD using lymphocyte Morph14 features",
+        "estimate_type": "cross_validated_auroc",
+        "interval_type": "deterministic_cv_point_estimate",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Deterministic 5-fold CV (random_state=42); univariate STD_SOLIDITY alone achieves AUROC=0.8627 while median solidity is nearly identical (0.9673 vs 0.9667).",
+        "paired_split_summary": "BRCA-PRAD lymphocyte AUROC drops from 0.9733 (Morph14) to 0.7110 (MEAN7) upon removing STD tail features (-0.2623).",
+        "notes": "Zero shared TCGA Tissue Source Sites across BRCA, LUAD, and PRAD makes institutional batch confounding inseparable from tissue identity."
+      },
+      "limitations": "Zero cross-cohort TSS overlap prevents distinguishing true tissue-of-origin morphometry from institutional slide-processing artifacts, and separation relies heavily on a PRAD STD_SOLIDITY tail.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "High CV AUROC replicates, but zero shared hospital sites and a -0.262 drop upon removing STD tail features render the biological interpretation fragile.",
+      "brief_anchors": [
+        "97%",
+        "71%",
+        "0.863"
+      ]
+    },
+    {
+      "claim_id": "C3_GENOMIC_INSTABILITY",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Pooled pan-cancer Spearman correlation between cancer nuclear area STD and aneuploidy reproduces at 0.4617 (p=6.21e-82; HRD r=0.4199, N=1,536) and attenuates to partial r=0.1542 under full adjustment, while LUAD mean-area adjusted correlations become null (aneuploidy r=0.0306, p=0.542; HRD r=0.0794, p=0.113).",
+      "paper_claim": "Cancer nuclear area variability (STD) correlates with chromosomal instability (aneuploidy and HRD) across and within cancer types.",
+      "paper_or_code_location": "Results / Fig. 3 and nuclear-features/code/result-3-instability.ipynb",
+      "input_version": {
+        "source_label": "Path-AI/nuclear-features GitHub repository",
+        "version_or_commit": "GitHub nuclear-features (HEAD)",
+        "manifest_paths": [
+          "nuclear-features/data/features/brca_metadata.xlsx",
+          "nuclear-features/data/features/brca_nuhifs.xlsx",
+          "nuclear-features/data/features/luad_metadata.xlsx",
+          "nuclear-features/data/features/luad_nuhifs.xlsx",
+          "nuclear-features/data/features/prad_metadata.xlsx",
+          "nuclear-features/data/features/prad_nuhifs.xlsx"
+        ],
+        "file_checksums": {
+          "nuclear-features/data/features/brca_metadata.xlsx": "9f6072f70ef51c8fa575acc95d64863ac277c6c5143941e9334ba9091c50f307",
+          "nuclear-features/data/features/brca_nuhifs.xlsx": "e929a1e86404499117c228e81e5d4c9b3f147f1f2adc4ffaabcda538f3182449",
+          "nuclear-features/data/features/luad_metadata.xlsx": "aa45ac96f81c56017607f90526d8ef6c36cdc980dce82d48938f8b96eb5196e1",
+          "nuclear-features/data/features/luad_nuhifs.xlsx": "e228fbb01a0c4fd681e65cc00e6e0af19ce75500f7182cb7a8adbd066aac771c",
+          "nuclear-features/data/features/prad_metadata.xlsx": "b223703760cbb14ca768887b7ce2190b0f6404aa78cbbfd9e1ed253f29881bb9",
+          "nuclear-features/data/features/prad_nuhifs.xlsx": "c73d9a1397ea8c2b1d161e0c4f403740af10bb35d967b3aa6949cf7dc7c56b07"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_genomic_instability",
+      "metric": {
+        "name": "spearman_r",
+        "metric_key": "c2_pan_aneu_r",
+        "value": 0.46168,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Spearman rank correlation [-1, 1]",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "c2_pan_aneu_adj_r",
+          "rationale": "Pooled pan-cancer r (0.4617) attenuates markedly under full adjustment (0.1542) and vanishes in LUAD after mean-area adjustment (0.0306)."
+        }
+      },
+      "denominator": {
+        "cohort": "Pooled BRCA+LUAD+PRAD patients with complete instability scores (N=1,536 of 1,704); LUAD subset N=400",
+        "cohort_accounting_key": "pancancer_instability",
+        "eligible_n": 1704,
+        "evaluated_n": 1536,
+        "events": null,
+        "exclusions_or_missing": "168 of 1,704 patients lack aneuploidy, HRD, or nuclear area features."
+      },
+      "uncertainty": {
+        "estimand": "Pan-cancer Spearman rank correlation between cancer nuclear area STD and aneuploidy score",
+        "estimate_type": "spearman_and_partial_spearman",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 6.213862636140509e-82,
+        "p_value_metric_key": "c2_pan_aneu_p",
+        "p_test": "Two-sided Spearman test (p=6.21e-82); full partial Spearman adjusted for cancer type, TSS, mean cancer area, and lymphocyte area gives r=0.1542 (p=1.24e-9) for aneuploidy and r=0.2374 (p=4.05e-21) for HRD.",
+        "paired_split_summary": "Within LUAD (N=400), controlling for mean cancer nuclear area yields null partial r=0.0306 (p=0.5417) for aneuploidy and r=0.0794 (p=0.1129) for HRD.",
+        "notes": "BRCA HRD adjusted for PAM50 subtype retains partial r=0.1497 (p=3.09e-5, N=769)."
+      },
+      "limitations": "Within LUAD, nuclear area STD adds no significant correlation with aneuploidy or HRD beyond mean cancer nuclear area.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Pan-cancer adjusted correlations remain significant but strongly attenuated, and LUAD STD instability correlations vanish once mean cancer nuclear area is controlled.",
+      "brief_anchors": [
+        "0.462",
+        "0.154",
+        "0.031"
+      ]
+    },
+    {
+      "claim_id": "C4_BRCA_WGD_AND_PAM50",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "BRCA whole-genome doubling (WGD) prediction reproduces at All30 AUROC=0.7860 (N=770, 335 WGD+), remaining invariant under TSS-grouped CV (0.7897) and pure Morph14 (0.7821 vs Stain16 0.5767), alongside BRCA PAM50 Basal AUROC=0.8402 and LumA=0.7932 (N=789).",
+      "paper_claim": "Cancer nuclear morphometry predicts whole-genome doubling and PAM50 molecular subtypes in breast cancer.",
+      "paper_or_code_location": "Results / Figs. 4 & 6 and nuclear-features/code/result-4-wgd.ipynb, result-7-brca-subtype.ipynb",
+      "input_version": {
+        "source_label": "Path-AI/nuclear-features GitHub repository",
+        "version_or_commit": "GitHub nuclear-features (HEAD)",
+        "manifest_paths": [
+          "nuclear-features/data/features/brca_metadata.xlsx",
+          "nuclear-features/data/features/brca_nuhifs.xlsx"
+        ],
+        "file_checksums": {
+          "nuclear-features/data/features/brca_metadata.xlsx": "9f6072f70ef51c8fa575acc95d64863ac277c6c5143941e9334ba9091c50f307",
+          "nuclear-features/data/features/brca_nuhifs.xlsx": "e929a1e86404499117c228e81e5d4c9b3f147f1f2adc4ffaabcda538f3182449"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_wgd_and_pam50",
+      "metric": {
+        "name": "auroc",
+        "metric_key": "c3_brca_wgd_all30_auc",
+        "value": 0.785984,
+        "direction": "higher_is_better",
+        "unit_or_scale": "5-fold CV ROC AUROC [0, 1]",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "c3_brca_wgd_stain16_auc",
+          "rationale": "BRCA WGD All30 (0.7860) and Morph14 (0.7821) substantially exceed Stain16 (0.5767)."
+        }
+      },
+      "denominator": {
+        "cohort": "TCGA BRCA patients with non-missing genome_doublings (N=770 of 886; 335 WGD+)",
+        "cohort_accounting_key": "brca_wgd",
+        "eligible_n": 886,
+        "evaluated_n": 770,
+        "events": 335,
+        "exclusions_or_missing": "116 of 886 BRCA patients lack WGD status or cancer nuclear area features."
+      },
+      "uncertainty": {
+        "estimand": "5-fold StratifiedKFold Random Forest ROC AUROC for BRCA whole-genome doubling",
+        "estimate_type": "cross_validated_auroc",
+        "interval_type": "deterministic_cv_point_estimate",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Deterministic 5-fold CV (random_state=42); TSS-grouped GroupKFold achieves 0.7897 and pure Morph14 achieves 0.7821.",
+        "paired_split_summary": "BRCA WGD: All30=0.7860, TSS-grouped=0.7897, Morph14=0.7821, Stain16=0.5767; BRCA PAM50 (N=789): Basal=0.8402, LumA=0.7932.",
+        "notes": "Genuine morphometric signal in BRCA persists under hospital-site grouped CV and stain removal."
+      },
+      "limitations": "Evaluated via cross-validation within TCGA BRCA without an external non-TCGA hospital cohort.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "BRCA WGD prediction is driven by pure nuclear morphometry (0.7821 vs stain 0.5767) and invariant to TSS-grouped CV (0.7897), and PAM50 subtypes replicate cleanly.",
+      "brief_anchors": [
+        "770",
+        "335",
+        "0.790",
+        "0.793"
+      ]
+    },
+    {
+      "claim_id": "C5_PRAD_WGD_STAIN_ABLATION",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "In PRAD (N=366, 29 WGD+), 5x5 repeated CV WGD prediction drops to Morph14 AUROC=0.5672 under pure morphometry while cancer Stain16 reaches 0.6825 (and lymphocyte Stain16 reaches 0.6041), showing stain-driven confounding.",
+      "paper_claim": "Nuclear morphometry predicts whole-genome doubling in prostate adenocarcinoma (PRAD).",
+      "paper_or_code_location": "Results / Fig. 4 and nuclear-features/code/result-4-wgd.ipynb",
+      "input_version": {
+        "source_label": "Path-AI/nuclear-features GitHub repository",
+        "version_or_commit": "GitHub nuclear-features (HEAD)",
+        "manifest_paths": [
+          "nuclear-features/data/features/prad_metadata.xlsx",
+          "nuclear-features/data/features/prad_nuhifs.xlsx"
+        ],
+        "file_checksums": {
+          "nuclear-features/data/features/prad_metadata.xlsx": "b223703760cbb14ca768887b7ce2190b0f6404aa78cbbfd9e1ed253f29881bb9",
+          "nuclear-features/data/features/prad_nuhifs.xlsx": "c73d9a1397ea8c2b1d161e0c4f403740af10bb35d967b3aa6949cf7dc7c56b07"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_wgd_and_pam50",
+      "metric": {
+        "name": "auroc",
+        "metric_key": "c3_prad_wgd_morph14_auc",
+        "value": 0.567203,
+        "direction": "higher_is_better",
+        "unit_or_scale": "5x5 repeated CV ROC AUROC [0, 1]",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": "<",
+          "comparator_metric_key": "c3_prad_wgd_stain16_auc",
+          "rationale": "Pure morphometry (0.5672) is substantially weaker than cancer Stain16 (0.6825) and even lymphocyte Stain16 (0.6041)."
+        }
+      },
+      "denominator": {
+        "cohort": "TCGA PRAD patients with non-missing genome_doublings (N=366 of 392; 29 WGD+)",
+        "cohort_accounting_key": "prad_wgd",
+        "eligible_n": 392,
+        "evaluated_n": 366,
+        "events": 29,
+        "exclusions_or_missing": "26 of 392 PRAD patients lack WGD status or nuclear features; rare positive class (7.9%)."
+      },
+      "uncertainty": {
+        "estimand": "5x5 repeated StratifiedKFold Random Forest ROC AUROC for PRAD WGD using pure Morph14 features",
+        "estimate_type": "repeated_cv_auroc",
+        "interval_type": "deterministic_cv_point_estimate",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "5x5 repeated StratifiedKFold (seeds=0..4); All30=0.6440, Morph14=0.5672, Stain16=0.6825, lymphocyte Stain16=0.6041.",
+        "paired_split_summary": "Pure morphometry (0.5672) is near chance while stain/color features alone reach 0.6825.",
+        "notes": "Low event count (29 WGD+ cases) and strong stain dominance indicate PRAD WGD performance is not morphometry-driven."
+      },
+      "limitations": "Only 29 WGD+ cases exist in PRAD, limiting statistical precision for subgroup ablations.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "PRAD WGD discrimination relies primarily on slide staining/color features (0.6825) rather than nuclear shape/size (0.5672).",
+      "brief_anchors": [
+        "366",
+        "29"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_TSS_STRATIFIED_BRCA_SURVIVAL",
+      "title": "TCGA Tissue Source Site (TSS) Stratification on Uncalibrated BRCA Fibroblast Area Survival (N=869)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether BRCA continuous fibroblast nuclear area remains prognostic when comparing patients strictly within the same contributing hospital site.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_cohort_and_brca_survival",
+      "metric_key": "c5_tss_strata_cont_rz_pfs_hr",
+      "observed_value": 1.090759,
+      "expected_benchmark": "Significant HR > 1.25 (p < 0.05) if uncalibrated raw fibroblast area is free of site-level scale confounding",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "TSS stratification attenuates uncalibrated continuous fibroblast area to non-significance (PFS HR=1.091, p=0.326; OS HR=1.095, p=0.376) and collapses 30-feature FDR<0.05 survivors from 10 to 1 (PFS).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_26'); import reproduce_audit as ra; print(ra.audit_cohort_and_brca_survival()['c5_tss_strata_cont_rz_pfs_hr'])\""
+    },
+    {
+      "challenge_id": "CH2_STD_SOLIDITY_TAIL_ABLATION",
+      "title": "STD Tail-Feature Ablation on BRCA vs PRAD Lymphocyte Classification (N=1,278)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether near-perfect BRCA vs PRAD lymphocyte separation (0.9733) persists when STD tail features are removed (MEAN7).",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_intercancer_classification",
+      "metric_key": "c1_bp_lymph_mean7_auc",
+      "observed_value": 0.711003,
+      "expected_benchmark": "AUROC near 0.97 if mean nuclear morphometry drives inter-cancer lymphocyte separation",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Removing STD tail features drops BRCA-PRAD lymphocyte AUROC by -0.2623 (0.9733 to 0.7110) on cohorts with zero shared TSS.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_26'); import reproduce_audit as ra; print(ra.audit_intercancer_classification()['c1_bp_lymph_mean7_auc'])\""
+    },
+    {
+      "challenge_id": "CH3_PRAD_WGD_LYMPHOCYTE_STAIN_CONTROL",
+      "title": "Non-Tumor Lymphocyte Stain16 Negative Control for PRAD WGD (N=366)",
+      "kind": "negative_control",
+      "selection_rationale": "Tests whether slide-staining features extracted from non-tumor lymphocytes predict tumor WGD in PRAD better than cancer-cell pure morphometry.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_wgd_and_pam50",
+      "metric_key": "c3_prad_wgd_lymph_stain16_auc",
+      "observed_value": 0.604139,
+      "expected_benchmark": "AUROC near 0.50 for non-tumor lymphocyte staining if WGD prediction reflects tumor nuclear morphometry",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Non-tumor lymphocyte staining (0.6041) outperforms cancer-cell pure morphometry (0.5672), confirming stain-driven confounding in PRAD WGD.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_26'); import reproduce_audit as ra; print(ra.audit_wgd_and_pam50()['c3_prad_wgd_lymph_stain16_auc'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_LYMPHOCYTE_RATIO_CALIBRATED_SURVIVAL",
+      "summary": "Dividing BRCA fibroblast nuclear area by internal slide lymphocyte nuclear area recovers a statistically significant TSS-stratified PFS association (HR=1.2698, p=0.00287; TSS-clustered SE p=0.000178; OS HR=1.2734, p=0.01155).",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_cohort_and_brca_survival",
+      "metric_key": "c5_tss_strata_fib_lymph_ratio_pfs_hr",
+      "observed_value": 1.269797,
+      "how_it_supports_authors_or_temp_criticism": "Demonstrates that a genuine within-hospital biological signal underlies BRCA fibroblast enlargement once slide-level scale confounding is removed via internal calibration."
+    },
+    {
+      "counterevidence_id": "CE2_BRCA_WGD_TSS_GROUPED_CV",
+      "summary": "BRCA WGD prediction remains virtually unchanged under hospital-site-grouped 5-fold CV (AUROC=0.7897 vs standard 0.7860) and pure Morph14 (0.7821 vs Stain16 0.5767).",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_wgd_and_pam50",
+      "metric_key": "c3_brca_wgd_tss_auc",
+      "observed_value": 0.789738,
+      "how_it_supports_authors_or_temp_criticism": "Confirms that BRCA WGD prediction is driven by true nuclear morphometry and generalizes cleanly across TCGA contributing hospitals."
+    }
+  ],
+  "allowed_metric_keys": [
+    "brca_os_events",
+    "brca_pfs_events",
+    "c1_bl_cancer_mean7_auc",
+    "c1_bl_cancer_morph14_auc",
+    "c1_bl_fib_mean7_auc",
+    "c1_bp_fib_morph14_auc",
+    "c1_bp_lymph_drop",
+    "c1_bp_lymph_mean7_auc",
+    "c1_bp_lymph_morph14_auc",
+    "c1_bp_lymph_std_solidity_auc",
+    "c1_lymph_median_solidity_brca",
+    "c1_lymph_median_solidity_luad",
+    "c1_lymph_median_solidity_prad",
+    "c1_lymph_std_solidity_brca",
+    "c1_lymph_std_solidity_luad",
+    "c1_lymph_std_solidity_prad",
+    "c1_n_bl_all",
+    "c1_n_bp_all",
+    "c1_n_bp_matched",
+    "c2_brca_hrd_pam50_adj_p",
+    "c2_brca_hrd_pam50_adj_r",
+    "c2_luad_aneu_meanadj_p",
+    "c2_luad_aneu_meanadj_r",
+    "c2_luad_hrd_meanadj_p",
+    "c2_luad_hrd_meanadj_r",
+    "c2_n_brca_pam50",
+    "c2_n_luad",
+    "c2_n_pancancer",
+    "c2_pan_aneu_adj_p",
+    "c2_pan_aneu_adj_r",
+    "c2_pan_aneu_p",
+    "c2_pan_aneu_r",
+    "c2_pan_hrd_adj_p",
+    "c2_pan_hrd_adj_r",
+    "c2_pan_hrd_p",
+    "c2_pan_hrd_r",
+    "c3_brca_wgd_all30_auc",
+    "c3_brca_wgd_morph14_auc",
+    "c3_brca_wgd_pos",
+    "c3_brca_wgd_stain16_auc",
+    "c3_brca_wgd_tss_auc",
+    "c3_n_brca_wgd",
+    "c3_n_prad_wgd",
+    "c3_prad_wgd_all30_auc",
+    "c3_prad_wgd_lymph_stain16_auc",
+    "c3_prad_wgd_morph14_auc",
+    "c3_prad_wgd_pos",
+    "c3_prad_wgd_stain16_auc",
+    "c4_n_brca_pam50",
+    "c4_pam50_basal_all3_auc",
+    "c4_pam50_basal_lymph_shape6_auc",
+    "c4_pam50_luma_all3_auc",
+    "c5_author_cont_rz_os_ci_hi",
+    "c5_author_cont_rz_os_ci_lo",
+    "c5_author_cont_rz_os_hr",
+    "c5_author_cont_rz_os_n",
+    "c5_author_cont_rz_os_p",
+    "c5_author_cont_rz_pfs_ci_hi",
+    "c5_author_cont_rz_pfs_ci_lo",
+    "c5_author_cont_rz_pfs_hr",
+    "c5_author_cont_rz_pfs_n",
+    "c5_author_cont_rz_pfs_p",
+    "c5_author_median_split_os_ci_hi",
+    "c5_author_median_split_os_ci_lo",
+    "c5_author_median_split_os_hr",
+    "c5_author_median_split_os_n",
+    "c5_author_median_split_os_p",
+    "c5_author_median_split_pfs_ci_hi",
+    "c5_author_median_split_pfs_ci_lo",
+    "c5_author_median_split_pfs_hr",
+    "c5_author_median_split_pfs_n",
+    "c5_author_median_split_pfs_p",
+    "c5_pam50_basal_os_ci_hi",
+    "c5_pam50_basal_os_ci_lo",
+    "c5_pam50_basal_os_hr",
+    "c5_pam50_basal_os_n",
+    "c5_pam50_basal_os_p",
+    "c5_pam50_basal_pfs_ci_hi",
+    "c5_pam50_basal_pfs_ci_lo",
+    "c5_pam50_basal_pfs_hr",
+    "c5_pam50_basal_pfs_n",
+    "c5_pam50_basal_pfs_p",
+    "c5_pam50_luma_os_ci_hi",
+    "c5_pam50_luma_os_ci_lo",
+    "c5_pam50_luma_os_hr",
+    "c5_pam50_luma_os_n",
+    "c5_pam50_luma_os_p",
+    "c5_pam50_luma_pfs_ci_hi",
+    "c5_pam50_luma_pfs_ci_lo",
+    "c5_pam50_luma_pfs_hr",
+    "c5_pam50_luma_pfs_n",
+    "c5_pam50_luma_pfs_p",
+    "c5_tss_all_adj_lymph_pam50_stain_os_ci_hi",
+    "c5_tss_all_adj_lymph_pam50_stain_os_ci_lo",
+    "c5_tss_all_adj_lymph_pam50_stain_os_hr",
+    "c5_tss_all_adj_lymph_pam50_stain_os_n",
+    "c5_tss_all_adj_lymph_pam50_stain_os_p",
+    "c5_tss_all_adj_lymph_pam50_stain_pfs_ci_hi",
+    "c5_tss_all_adj_lymph_pam50_stain_pfs_ci_lo",
+    "c5_tss_all_adj_lymph_pam50_stain_pfs_hr",
+    "c5_tss_all_adj_lymph_pam50_stain_pfs_n",
+    "c5_tss_all_adj_lymph_pam50_stain_pfs_p",
+    "c5_tss_strata_cont_rz_os_ci_hi",
+    "c5_tss_strata_cont_rz_os_ci_lo",
+    "c5_tss_strata_cont_rz_os_hr",
+    "c5_tss_strata_cont_rz_os_n",
+    "c5_tss_strata_cont_rz_os_p",
+    "c5_tss_strata_cont_rz_pfs_ci_hi",
+    "c5_tss_strata_cont_rz_pfs_ci_lo",
+    "c5_tss_strata_cont_rz_pfs_hr",
+    "c5_tss_strata_cont_rz_pfs_n",
+    "c5_tss_strata_cont_rz_pfs_p",
+    "c5_tss_strata_fib_lymph_ratio_os_ci_hi",
+    "c5_tss_strata_fib_lymph_ratio_os_ci_lo",
+    "c5_tss_strata_fib_lymph_ratio_os_hr",
+    "c5_tss_strata_fib_lymph_ratio_os_n",
+    "c5_tss_strata_fib_lymph_ratio_os_p",
+    "c5_tss_strata_fib_lymph_ratio_pfs_ci_hi",
+    "c5_tss_strata_fib_lymph_ratio_pfs_ci_lo",
+    "c5_tss_strata_fib_lymph_ratio_pfs_hr",
+    "c5_tss_strata_fib_lymph_ratio_pfs_n",
+    "c5_tss_strata_fib_lymph_ratio_pfs_p",
+    "c5_tss_strata_fl_cluster_se_os_ci_hi",
+    "c5_tss_strata_fl_cluster_se_os_ci_lo",
+    "c5_tss_strata_fl_cluster_se_os_hr",
+    "c5_tss_strata_fl_cluster_se_os_n",
+    "c5_tss_strata_fl_cluster_se_os_p",
+    "c5_tss_strata_fl_cluster_se_pfs_ci_hi",
+    "c5_tss_strata_fl_cluster_se_pfs_ci_lo",
+    "c5_tss_strata_fl_cluster_se_pfs_hr",
+    "c5_tss_strata_fl_cluster_se_pfs_n",
+    "c5_tss_strata_fl_cluster_se_pfs_p",
+    "c5_tss_strata_median_split_os_ci_hi",
+    "c5_tss_strata_median_split_os_ci_lo",
+    "c5_tss_strata_median_split_os_hr",
+    "c5_tss_strata_median_split_os_n",
+    "c5_tss_strata_median_split_os_p",
+    "c5_tss_strata_median_split_pfs_ci_hi",
+    "c5_tss_strata_median_split_pfs_ci_lo",
+    "c5_tss_strata_median_split_pfs_hr",
+    "c5_tss_strata_median_split_pfs_n",
+    "c5_tss_strata_median_split_pfs_p",
+    "cross_cohort_shared_tss",
+    "fdr30_os_tss_strat",
+    "fdr30_os_unstrat",
+    "fdr30_pfs_tss_strat",
+    "fdr30_pfs_unstrat",
+    "n_brca",
+    "n_brca_survival",
+    "n_luad",
+    "n_prad",
+    "n_total_patients",
+    "r_fib_lymph_area",
+    "table1_deployment_overlap_count",
+    "table1_overlap_brca",
+    "table1_overlap_luad",
+    "table1_overlap_prad",
+    "tss_anova_r2_fib_area",
+    "unstrat_stage_ph_p"
+  ]
+}

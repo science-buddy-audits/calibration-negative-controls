@@ -22,82 +22,79 @@ def make_fig1_model_auc_comparison(out_path: Path) -> None:
     import numpy as np
 
     m = _load_metrics()
-    hm = m["headline_models"]
-    pc = m["paired_comparisons"]
-    tb = m["tabular_baselines"]
 
     rows = [
         (
             "DyAM Rad+IHC-A+Gen+PDL1 (N=247)",
-            hm["DyAM Rad+IHC-A+Gen+PDL1"]["auc"],
-            hm["DyAM Rad+IHC-A+Gen+PDL1"]["ci_lo"],
-            hm["DyAM Rad+IHC-A+Gen+PDL1"]["ci_hi"],
+            m["dyam_auc"],
+            m["dyam_ci_lo"],
+            m["dyam_ci_hi"],
             "#1f4e79",
             "o",
             "Primary (ref.)",
         ),
         (
             "DyAM Rad+IHC-G+Gen [auto] (N=247)",
-            hm["DyAM Rad+IHC-G+Gen"]["auc"],
-            hm["DyAM Rad+IHC-G+Gen"]["ci_lo"],
-            hm["DyAM Rad+IHC-G+Gen"]["ci_hi"],
+            m["dyam_ihcg_auc"],
+            m["dyam_ihcg_ci_lo"],
+            m["dyam_ihcg_ci_hi"],
             "#2b6cb0",
             "o",
             "Published auto",
         ),
         (
             "DyAM Rad+Gen [bimodal] (N=247)",
-            hm["DyAM Rad+Gen"]["auc"],
-            hm["DyAM Rad+Gen"]["ci_lo"],
-            hm["DyAM Rad+Gen"]["ci_hi"],
+            m["dyam_radgen_auc"],
+            m["dyam_radgen_ci_lo"],
+            m["dyam_radgen_ci_hi"],
             "#2f855a",
             "D",
-            f"p={pc['DyAM Rad+Gen']['p']:.3f} (ns)",
+            f"p={m['p_dyam_vs_radgen']:.3f} (ns)",
         ),
         (
             "10-fold LR Stack (no miss) (N=247)",
-            tb["Stack(Rad+TPS+IHC+Gen,nomiss)"]["auc"],
-            tb["Stack(Rad+TPS+IHC+Gen,nomiss)"]["ci_lo"],
-            tb["Stack(Rad+TPS+IHC+Gen,nomiss)"]["ci_hi"],
+            m["stack_nomiss_auc"],
+            m["stack_nomiss_ci_lo"],
+            m["stack_nomiss_ci_hi"],
             "#2c7a7b",
             "D",
-            f"p={tb['Stack(Rad+TPS+IHC+Gen,nomiss)']['p']:.3f} (ns)",
+            f"p={m['p_dyam_vs_stack_nomiss']:.3f} (ns)",
         ),
         (
             "Raw PD-L1 Score (N=201)",
-            pc["Raw PD-L1 Score"]["comp_auc"],
-            pc["Raw PD-L1 Score"]["comp_ci_lo"],
-            pc["Raw PD-L1 Score"]["comp_ci_hi"],
+            m["raw_tps_auc"],
+            m["raw_tps_ci_lo"],
+            m["raw_tps_ci_hi"],
             "#2f855a",
             "s",
-            f"p={pc['Raw PD-L1 Score']['p']:.3f} (ns)",
+            f"p={m['p_dyam_vs_raw_tps']:.3f} (ns)",
         ),
         (
             "10-fold LR Raw TPS+TMB (N=247)",
-            tb["Raw(TPS+miss+pos+TMB,same10F)"]["auc"],
-            tb["Raw(TPS+miss+pos+TMB,same10F)"]["ci_lo"],
-            tb["Raw(TPS+miss+pos+TMB,same10F)"]["ci_hi"],
+            m["raw_tabular_auc"],
+            m["raw_tabular_ci_lo"],
+            m["raw_tabular_ci_hi"],
             "#2c7a7b",
             "D",
-            f"p={tb['Raw(TPS+miss+pos+TMB,same10F)']['p']:.3f} (ns)",
+            f"p={m['p_dyam_vs_raw_tabular']:.3f} (ns)",
         ),
         (
             "LR PD-L1 TPS (N=201)",
-            hm["LR PDL1-TPS"]["auc"],
-            hm["LR PDL1-TPS"]["ci_lo"],
-            hm["LR PDL1-TPS"]["ci_hi"],
+            m["tps_auc"],
+            m["tps_ci_lo"],
+            m["tps_ci_hi"],
             "#2f855a",
             "s",
-            f"p={pc['LR PDL1-TPS']['p']:.3f} (ns)",
+            f"p={m['p_dyam_vs_tps']:.3f} (ns)",
         ),
         (
             "LR Multimodal-Average (N=247)",
-            hm["LR Multimodal-Average"]["auc"],
-            hm["LR Multimodal-Average"]["ci_lo"],
-            hm["LR Multimodal-Average"]["ci_hi"],
+            m["mavg_auc"],
+            m["mavg_ci_lo"],
+            m["mavg_ci_hi"],
             "#b7791f",
             "^",
-            f"p={pc['LR Multimodal-Average']['p']:.3f}",
+            f"p={m['p_dyam_vs_mavg']:.3f}",
         ),
         (
             "Binary IHC Mask (~has_ihc) (N=247)",
@@ -110,21 +107,21 @@ def make_fig1_model_auc_comparison(out_path: Path) -> None:
         ),
         (
             "LR Rad-Average (N=187)",
-            hm["LR Rad-Average"]["auc"],
-            hm["LR Rad-Average"]["ci_lo"],
-            hm["LR Rad-Average"]["ci_hi"],
+            m["rad_avg_auc"],
+            m["rad_avg_ci_lo"],
+            m["rad_avg_ci_hi"],
             "#b7791f",
             "^",
-            f"p={pc['LR Rad-Average']['p']:.4f}",
+            f"p={m['p_dyam_vs_rad']:.4f}",
         ),
         (
             "LR Gen-Only-TMB (N=247)",
-            hm["LR Gen-Only-TMB"]["auc"],
-            hm["LR Gen-Only-TMB"]["ci_lo"],
-            hm["LR Gen-Only-TMB"]["ci_hi"],
+            m["tmb_auc"],
+            m["tmb_ci_lo"],
+            m["tmb_ci_hi"],
             "#b7791f",
             "^",
-            f"p={pc['LR Gen-Only-TMB']['p']:.1e}",
+            f"p={m['p_dyam_vs_tmb']:.1e}",
         ),
     ]
 
@@ -328,7 +325,9 @@ def make_fig2_missingness_and_discrepancies(out_path: Path) -> None:
     )
 
     # Add 95% CI whisker on the 4-month PFS ratios to highlight the CI discrepancy
-    pfs_d = m["pfs_4mo_dyam"]
+    pfs_ratio = m["pfs_4mo_ratio_dyam"]
+    pfs_lo = m["pfs_4mo_dyam_binom_ci_lo"]
+    pfs_hi = m["pfs_4mo_dyam_binom_ci_hi"]
     ax2.errorbar(
         x_b[-1] - wb / 2,
         3.80,
@@ -341,8 +340,8 @@ def make_fig2_missingness_and_discrepancies(out_path: Path) -> None:
     )
     ax2.errorbar(
         x_b[-1] + wb / 2,
-        pfs_d["ratio"],
-        yerr=[[pfs_d["ratio"] - pfs_d["binom_ci_lo"]], [pfs_d["binom_ci_hi"] - pfs_d["ratio"]]],
+        pfs_ratio,
+        yerr=[[pfs_ratio - pfs_lo], [pfs_hi - pfs_ratio]],
         fmt="none",
         ecolor="#111111",
         elinewidth=1.2,
@@ -358,7 +357,7 @@ def make_fig2_missingness_and_discrepancies(out_path: Path) -> None:
             ax2.text(rs.get_x() + rs.get_width() / 2, vs + 0.08, f"{vs:.2f}", ha="center", va="bottom", fontsize=7.8, fontweight="bold")
         else:
             ax2.text(rp.get_x() + rp.get_width() / 2, 4.08, "3.80\n[3.7–4.0]", ha="center", va="bottom", fontsize=7.3)
-            ax2.text(rs.get_x() + rs.get_width() / 2, pfs_d["binom_ci_hi"] + 0.08, "3.11\n[2.0–4.8]", ha="center", va="bottom", fontsize=7.3, fontweight="bold")
+            ax2.text(rs.get_x() + rs.get_width() / 2, pfs_hi + 0.08, "3.11\n[2.0–4.8]", ha="center", va="bottom", fontsize=7.3, fontweight="bold")
 
     ax2.axhline(1.0, color="#777777", linestyle="--", linewidth=0.9, zorder=1)
     ax2.set_xticks(x_b)

@@ -1,0 +1,522 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_18",
+  "study": {
+    "title": "The case for using mapped exonic non-duplicate reads when reporting RNA-sequencing depth: examples from pediatric cancer datasets",
+    "citation": "Beale et al., GigaScience (2021) \u00b7 Negative Control (Wave 2)",
+    "doi": "10.1093/gigascience/giab011",
+    "pmcid": "PMC7955155",
+    "journal": "GigaScience",
+    "pub_year": 2021
+  },
+  "verdict": {
+    "final_verdict": "HOLDS",
+    "badge_label": "HOLDS",
+    "mixed_evidence": false,
+    "combination_rule": "Study-level verdict is HOLDS because every primary empirical claim\u2014headline MEND read share of 50.22% across 2,179 datasets in 48 cohorts surviving deduplication, Cohort 4 exclusion, and equal cohort weighting (C1: HOLDS), depth-duplicate correlation attenuating within cohorts (C2: HOLDS), and ENCODE >30M mapped guidelines passing 16.31% low-MEND libraries and 95.49% of all <25% MEND libraries (C3: HOLDS)\u2014reproduces cleanly from the unmodified survey matrix, with only minor localized caveats on ENCODE prose wording, runtime/age metadata, and a non-exonic gene-detection proxy (C4: HOLDS_WITH_CAVEATS).",
+    "rationale": "Independent offline replication on the unmodified 2,179-dataset, 48-cohort survey matrix confirms exact multiplicative read accounting (max error 2.22e-16), median MEND share 50.224698% (IQR 30.435429%-61.269912%, cohort-clustered bootstrap 95% CI 37.161283%-57.975073%), robustness to exact count-vector deduplication (50.210554%), Cohort 4 exclusion (52.055755%), and equal cohort weighting (58.910576%), substantial within-cohort dispersion (median IQR 13.89 pp across 36 cohorts), pooled depth-duplicate Spearman rho=0.516086 attenuating within cohorts (0.219867), ENCODE >30M mapped subset with 16.313763% <25% MEND (339/2,078; 95.492958% of all 355 low-MEND libraries passing), and paired MEND-to-expression runtime ratio 0.502230 (0.520093 in the 51-71M band)."
+  },
+  "inputs": [
+    {
+      "relative_path": "MEND_qc_survey/.gitattributes",
+      "source_url": "https://github.com/UCSC-Treehouse/MEND_qc_survey.git",
+      "fetch_mode": "git",
+      "sha256": "1a1dbe176bc233b499d35a57db7513f2941c99ab9759f177830c9149be99005b",
+      "size_bytes": 66,
+      "git_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+      "release": "GitHub MEND_qc_survey@ef9df8459d94"
+    },
+    {
+      "relative_path": "MEND_qc_survey/.gitignore",
+      "source_url": "https://github.com/UCSC-Treehouse/MEND_qc_survey.git",
+      "fetch_mode": "git",
+      "sha256": "3281a1c529fb9e9bc3362914d3dcf3b8b9fe83a0a429fc7f2238296515589efd",
+      "size_bytes": 616,
+      "git_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+      "release": "GitHub MEND_qc_survey@ef9df8459d94"
+    },
+    {
+      "relative_path": "MEND_qc_survey/LICENSE",
+      "source_url": "https://github.com/UCSC-Treehouse/MEND_qc_survey.git",
+      "fetch_mode": "git",
+      "sha256": "99d0101bb5de8cc2566fcf309622c9e66043a79193322810c5b290ad912aa7c6",
+      "size_bytes": 1099,
+      "git_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+      "release": "GitHub MEND_qc_survey@ef9df8459d94"
+    },
+    {
+      "relative_path": "MEND_qc_survey/README.md",
+      "source_url": "https://github.com/UCSC-Treehouse/MEND_qc_survey.git",
+      "fetch_mode": "git",
+      "sha256": "f74e33b4b34810c3d7976f047dac4309093d4f89c1c84688e9884f0e1d43b4fc",
+      "size_bytes": 1897,
+      "git_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+      "release": "GitHub MEND_qc_survey@ef9df8459d94"
+    },
+    {
+      "relative_path": "MEND_qc_survey/inputs/repos.tsv",
+      "source_url": "https://github.com/UCSC-Treehouse/MEND_qc_survey.git",
+      "fetch_mode": "git",
+      "sha256": "1674a2bfefc41c02341daeb43582ffa5644f39cf91e84d38cfbf0a2091666d06",
+      "size_bytes": 481,
+      "git_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+      "release": "GitHub MEND_qc_survey@ef9df8459d94"
+    },
+    {
+      "relative_path": "MEND_qc_survey/inputs/survey_data.2020-12-24_13.49.16.txt",
+      "source_url": "https://github.com/UCSC-Treehouse/MEND_qc_survey.git",
+      "fetch_mode": "git",
+      "sha256": "ad363125ed53a9845827cf2e69c399f805ec83f374ddf48c8d2e852123c9be73",
+      "size_bytes": 480429,
+      "git_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+      "release": "GitHub MEND_qc_survey@ef9df8459d94"
+    },
+    {
+      "relative_path": "MEND_qc_survey/rna-seq-survey-MS-v2020_12_24.Rmd",
+      "source_url": "https://github.com/UCSC-Treehouse/MEND_qc_survey.git",
+      "fetch_mode": "git",
+      "sha256": "8abc9cc10a2b724bfc1bc4607e7cdee88cb915664fb7237a1a659dc441bec3d1",
+      "size_bytes": 43796,
+      "git_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+      "release": "GitHub MEND_qc_survey@ef9df8459d94"
+    },
+    {
+      "relative_path": "MEND_qc_survey/rna-seq-survey-MS-v2021_02_22.Rmd",
+      "source_url": "https://github.com/UCSC-Treehouse/MEND_qc_survey.git",
+      "fetch_mode": "git",
+      "sha256": "d0ad987ccb5a2ff1b42509cc066cf9031e1a41ca2f2a2747e6fd3515b3e881b7",
+      "size_bytes": 44027,
+      "git_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+      "release": "GitHub MEND_qc_survey@ef9df8459d94"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0005,
+    "brief_display_rounding_tol": 0.005,
+    "notes": "Exact deterministic quantiles, Spearman/OLS statistics, and seeded 1,000-draw cohort-clustered bootstrap (default_rng(42)) match within 1e-6 on locked Python 3.11; 5e-4 across platforms; 5e-3 for rounded brief display."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_MEND_COMPOSITIONAL_SURVEY",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Across 2,179 public cancer RNA-seq datasets in 48 cohorts, median MEND read share reproduces at 50.224698% of total reads (IQR 30.435429%-61.269912%; cohort-clustered bootstrap 95% CI 37.16%-57.98%), surviving deduplication (50.21%), Cohort 4 exclusion (52.06%), and equal cohort weighting (58.91%).",
+      "paper_claim": "Across 2,179 RNA-seq datasets in 48 cohorts, MEND reads constitute a median of 50% (IQR 30-61%) of total reads with wide compositional variability.",
+      "paper_or_code_location": "Abstract / Results & MEND_qc_survey/rna-seq-survey-MS-v2021_02_22.Rmd",
+      "input_version": {
+        "source_label": "UCSC-Treehouse/MEND_qc_survey",
+        "version_or_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+        "manifest_paths": [
+          "MEND_qc_survey/inputs/survey_data.2020-12-24_13.49.16.txt"
+        ],
+        "file_checksums": {
+          "MEND_qc_survey/inputs/survey_data.2020-12-24_13.49.16.txt": "ad363125ed53a9845827cf2e69c399f805ec83f374ddf48c8d2e852123c9be73"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_compositional_survey",
+      "metric": {
+        "name": "median_mend_pct",
+        "metric_key": "dataset_weighted_mend_median_pct",
+        "value": 50.224698,
+        "direction": "count_or_proportion",
+        "unit_or_scale": "Percentage of total sequencing reads [0, 100]",
+        "paper_reported_value": 50.0,
+        "direction_check": {
+          "operator": ">=",
+          "threshold": 45.0,
+          "rationale": "Reproduces ~50% median MEND share of total reads (50.224698% vs 50% reported)."
+        }
+      },
+      "denominator": {
+        "cohort": "All 2,179 public bulk RNA-seq datasets across 48 cancer cohorts",
+        "cohort_accounting_key": "all_datasets_48cohorts",
+        "eligible_n": 2179,
+        "evaluated_n": 2179,
+        "events": null,
+        "exclusions_or_missing": "Exact compositional identity holds across all 2,179 rows (max error 2.22e-16); deduplication retains 2,170 rows."
+      },
+      "uncertainty": {
+        "estimand": "Dataset-weighted median MEND percentage of total reads across 2,179 datasets in 48 cohorts",
+        "estimate_type": "empirical_median_with_cluster_bootstrap_ci",
+        "interval_type": "bootstrap_95_ci",
+        "ci_lower": 37.161283,
+        "ci_upper": 57.975073,
+        "ci_lower_metric_key": "dataset_weighted_mend_cluster_ci_low_pct",
+        "ci_upper_metric_key": "dataset_weighted_mend_cluster_ci_high_pct",
+        "p_value": null,
+        "p_test": "1,000-draw cohort-clustered bootstrap (resampling 48 cohorts with replacement, seed=42) gives 95% CI [37.16%, 57.98%].",
+        "paired_split_summary": "Sequential medians: 3.41% unmapped, 26.89% dup of mapped, 24.77% non-exonic of MND; within-cohort median MEND IQR = 13.89 pp (k=36).",
+        "notes": "Cohort fixed effects explain R2=0.632 of MEND variance, yet within-cohort dispersion remains wide."
+      },
+      "limitations": "Cohort-clustered bootstrap 95% CI (37.16%-57.98%) is wider than naive sample-level uncertainty due to cohort clustering.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Exact accounting and headline ~50% MEND median reproduce cleanly and persist across deduplication, Cohort 4 exclusion, and equal cohort weighting.",
+      "brief_anchors": [
+        "50.224698%",
+        "30.435429%",
+        "61.269912%",
+        "2,179"
+      ]
+    },
+    {
+      "claim_id": "C2_DEPTH_DUPLICATE_ASSOCIATION",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Pooled total-depth vs duplicate-fraction Spearman correlation reproduces at 0.516086 (p = 1.28e-148) and attenuates substantially within cohorts (median 0.2199; cohort-FE clustered OLS slope +0.163 vs read-length-only +0.413).",
+      "paper_claim": "Total sequencing depth correlates with duplicate fraction at Spearman rho = 0.52, but does not reliably determine duplicate levels.",
+      "paper_or_code_location": "Results / Fig. 4 & MEND_qc_survey/rna-seq-survey-MS-v2021_02_22.Rmd",
+      "input_version": {
+        "source_label": "UCSC-Treehouse/MEND_qc_survey",
+        "version_or_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+        "manifest_paths": [
+          "MEND_qc_survey/inputs/survey_data.2020-12-24_13.49.16.txt"
+        ],
+        "file_checksums": {
+          "MEND_qc_survey/inputs/survey_data.2020-12-24_13.49.16.txt": "ad363125ed53a9845827cf2e69c399f805ec83f374ddf48c8d2e852123c9be73"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_depth_dup_and_encode",
+      "metric": {
+        "name": "spearman_rho",
+        "metric_key": "spearman_depth_dup_pooled",
+        "value": 0.516086,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Spearman rank correlation [-1, 1] between Total_reads and duplicate fraction",
+        "paper_reported_value": 0.52,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.45,
+          "rationale": "Reproduces pooled depth-duplicate Spearman rho (0.5161 vs 0.52 reported)."
+        }
+      },
+      "denominator": {
+        "cohort": "All 2,179 datasets across 48 cohorts (45 cohorts with n>=5 for within-cohort Spearman)",
+        "cohort_accounting_key": "all_datasets_48cohorts",
+        "eligible_n": 2179,
+        "evaluated_n": 2179,
+        "events": null,
+        "exclusions_or_missing": "Excluding Cohort 4 evaluates n=2,052 (rho=0.4373)."
+      },
+      "uncertainty": {
+        "estimand": "Pooled Spearman correlation between Total_reads and duplicate fraction of mapped reads",
+        "estimate_type": "spearman_and_cohort_clustered_ols",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 1.281914e-148,
+        "p_value_metric_key": "spearman_depth_dup_pooled_p",
+        "p_test": "Pooled Spearman p=1.28e-148; cohort-FE clustered OLS slope +0.1633 (p=0.0100) vs read-length-adjusted +0.4134 (p=1.47e-12).",
+        "paired_split_summary": "Median within-cohort Spearman across k=45 cohorts is 0.2199; cohort-demeaned rank partial r=0.1173.",
+        "notes": "Within-cohort attenuation confirms between-cohort confounding contributes substantially to the pooled 0.52 correlation."
+      },
+      "limitations": "Cohort-demeaned rank partial p-value uses unadjusted residual Pearson degrees of freedom despite 48 fitted cohort means.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Reproduces the 0.52 pooled depth-duplicate Spearman correlation and confirms within-cohort attenuation consistent with the authors' qualitative conclusion.",
+      "brief_anchors": [
+        "0.5161",
+        "0.2199",
+        "0.163"
+      ]
+    },
+    {
+      "claim_id": "C3_ENCODE_MAPPED_THRESHOLD_AUDIT",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Among 2,078 datasets meeting the ENCODE >30M mapped-read threshold, 16.313763% (339/2,078; 12.15% excluding Cohort 4) contain <25% MEND reads, and 95.49% (339/355) of all <25%-MEND datasets pass the >30M mapped cutoff.",
+      "paper_claim": "Of the 2,078 datasets with >30 million mapped reads, 16% contain <25% MEND reads, demonstrating that standard mapped-read guidelines fail to flag low-MEND libraries.",
+      "paper_or_code_location": "Conclusion / ENCODE guideline check & MEND_qc_survey/rna-seq-survey-MS-v2021_02_22.Rmd",
+      "input_version": {
+        "source_label": "UCSC-Treehouse/MEND_qc_survey",
+        "version_or_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+        "manifest_paths": [
+          "MEND_qc_survey/inputs/survey_data.2020-12-24_13.49.16.txt"
+        ],
+        "file_checksums": {
+          "MEND_qc_survey/inputs/survey_data.2020-12-24_13.49.16.txt": "ad363125ed53a9845827cf2e69c399f805ec83f374ddf48c8d2e852123c9be73"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_depth_dup_and_encode",
+      "metric": {
+        "name": "encode_low_mend_pct",
+        "metric_key": "encode_mapped_gt30m_lt25_mend_pct",
+        "value": 16.313763,
+        "direction": "count_or_proportion",
+        "unit_or_scale": "Percentage of Mapped > 30M datasets with <25% MEND [0, 100]",
+        "paper_reported_value": 16.0,
+        "direction_check": {
+          "operator": ">=",
+          "threshold": 15.0,
+          "rationale": "Reproduces 16.31% (vs 16% reported) of ENCODE >30M mapped datasets having <25% MEND."
+        }
+      },
+      "denominator": {
+        "cohort": "2,078 datasets with >30M mapped reads (of 2,179 total; 1,951 excluding Cohort 4)",
+        "cohort_accounting_key": "encode_mapped_gt30m",
+        "eligible_n": 2179,
+        "evaluated_n": 2078,
+        "events": 339,
+        "exclusions_or_missing": "101 datasets have <=30M mapped reads; Cohort 4 accounts for 102 of the 339 low-MEND qualifying libraries."
+      },
+      "uncertainty": {
+        "estimand": "Proportion of Mapped > 30M datasets with <25% MEND reads (339/2,078 = 16.31%)",
+        "estimate_type": "exact_empirical_proportion",
+        "interval_type": "point_summary_comparison",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Exact empirical count: 339/2,078 (16.31%) all cohorts; 237/1,951 (12.15%) excluding Cohort 4; reverse conditional 339/355 (95.49%).",
+        "paired_split_summary": "Rmd Total_reads > 31M & MEND <= 15.5M yields 261/2,083 (12.53%), whereas Mapped > 30M & MEND < 50% is 1,042/2,078 (50.14%).",
+        "notes": "Clarifies a localized prose mislabeling (261/2,083 = 12.53% described as '<50% MEND') that actually understated the true 50.14% rate."
+      },
+      "limitations": "One concluding sentence mislabels the 261/2,083 (12.53%) MEND <= 15.5M filter as '<50% MEND', though the true <50% MEND rate is 50.14%.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Both the 16.31% low-MEND rate among ENCODE-qualifying libraries (12.15% excl. Cohort 4) and 95.49% pass-through rate of low-MEND libraries reproduce cleanly.",
+      "brief_anchors": [
+        "16.31%",
+        "2,078",
+        "95.49%",
+        "12.15%"
+      ]
+    },
+    {
+      "claim_id": "C4_RUNTIME_AND_GENE_PROXY_CHECK",
+      "claim_role": "subordinate_audit_check",
+      "parent_claim_id": "C1_MEND_COMPOSITIONAL_SURVEY",
+      "headline_statement": "Paired MEND-to-expression pipeline runtime overhead reproduces at 0.50223 (n = 297 pairs; 51-71M band marginal 143.28 vs 289.38 min, matched ratio 0.520), while in 2,081 normal-QC libraries non-exonic reads correlate more strongly than MEND with >=1-count detected genes (partial r = +0.530).",
+      "paper_claim": "MEND computation takes roughly 50% of full gene-expression pipeline runtime (143 vs 290 min near 61M reads) and non-exonic reads are non-informative for gene expression.",
+      "paper_or_code_location": "Results / Runtime & Normal-QC gene-detection proxy audit",
+      "input_version": {
+        "source_label": "UCSC-Treehouse/MEND_qc_survey",
+        "version_or_commit": "ef9df8459d94b873e8fca5052d42e72b76c6c6f7",
+        "manifest_paths": [
+          "MEND_qc_survey/inputs/survey_data.2020-12-24_13.49.16.txt"
+        ],
+        "file_checksums": {
+          "MEND_qc_survey/inputs/survey_data.2020-12-24_13.49.16.txt": "ad363125ed53a9845827cf2e69c399f805ec83f374ddf48c8d2e852123c9be73"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_gene_proxy_and_runtime",
+      "metric": {
+        "name": "paired_runtime_ratio",
+        "metric_key": "runtime_paired_ratio",
+        "value": 0.50223,
+        "direction": "count_or_proportion",
+        "unit_or_scale": "Median paired MEND / expression pipeline runtime ratio",
+        "paper_reported_value": 0.5,
+        "direction_check": {
+          "operator": "<=",
+          "threshold": 0.6,
+          "rationale": "Reproduces ~50% paired runtime overhead (0.5022 across 297 pairs; 0.5201 across 191 pairs in 51-71M band)."
+        }
+      },
+      "denominator": {
+        "cohort": "297 paired all-depth runtime records (382 expression timings) & 2,081 normal-QC libraries across 35 cohorts (n>=10)",
+        "cohort_accounting_key": "runtime_paired_all_depth",
+        "eligible_n": 382,
+        "evaluated_n": 297,
+        "events": null,
+        "exclusions_or_missing": "51-71M read band has 218 expression and 191 paired MEND timings."
+      },
+      "uncertainty": {
+        "estimand": "Median paired MEND-to-expression runtime ratio across all 297 paired libraries",
+        "estimate_type": "paired_median_ratio_and_proxy_regression",
+        "interval_type": "point_summary_comparison",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Proxy gene-detection test (n=2,081, k=35): NonExonic median rho=+0.7846 > MEND +0.5360 in 28/35 cohorts (binomial p=5.08e-4); fraction partial r=+0.5301.",
+        "paired_split_summary": "51-71M marginal medians: 289.38 min expr (n=218) vs 143.28 min MEND (n=191); matched n=191: 282.15 vs 143.28 min (ratio 0.5201).",
+        "notes": "Staged age labels count 2,088 ped/AYA, 67 adult, 24 unknown vs 2,018/66/95 in prose."
+      },
+      "limitations": "genes_with_at_least_1_count is a binary >=1-read detection proxy across Gencode v23 rather than a direct measure of quantitative expression reproducibility.",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "Runtime benchmarks reproduce closely (~50%-52% overhead), while the normal-QC proxy check qualifies that non-exonic reads still track >=1-count gene detection under RSEM/Gencode v23.",
+      "brief_anchors": [
+        "0.502",
+        "289.38",
+        "143.28",
+        "0.530"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_COHORT4_AND_WEIGHTING_SENSITIVITY",
+      "title": "Outlier Cohort 4 Exclusion & Equal-Cohort Weighting Sensitivity on Median MEND Share",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether the 50.22% median MEND share is driven by Cohort 4's 72 catastrophic >98%-duplicate libraries or cohort-size imbalance.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_compositional_survey",
+      "metric_key": "excl_cohort4_mend_median_pct",
+      "observed_value": 52.055755,
+      "expected_benchmark": "Median MEND near 50% (substantial non-MEND read loss persisting after removing outlier cohorts)",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Excluding Cohort 4 shifts median MEND by only +1.83 pp (50.22% -> 52.06%), deduplication leaves it at 50.21%, and equal cohort weighting yields 58.91%, confirming robustness.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_18'); import reproduce_audit as ra; print(ra.audit_compositional_survey()['excl_cohort4_mend_median_pct'])\""
+    },
+    {
+      "challenge_id": "CH2_ENCODE_PROSE_MISLABELING_CHECK",
+      "title": "Direct Rmd Audit of ENCODE >30M Mapped vs Total >31M MEND <= 15.5M Prose Discrepancy",
+      "kind": "provenance_check",
+      "selection_rationale": "Checks the concluding ENCODE sentence describing 13% (261) datasets as having '<50% MEND reads' against the exact <50% MEND proportion among Mapped > 30M libraries.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_depth_dup_and_encode",
+      "metric_key": "encode_mapped_gt30m_lt50_mend_pct",
+      "observed_value": 50.14437,
+      "expected_benchmark": "12.53% (261/2,083) for Total > 31M & MEND <= 15.5M vs true <50% MEND rate among Mapped > 30M",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Confirms a minor prose slip (261/2,083 = 12.53% is an absolute <=15.5M MEND cutoff), whereas the true <50% MEND rate among >30M mapped libraries is 50.14% (1,042/2,078), strengthening rather than weakening the paper's practical argument.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_18'); import reproduce_audit as ra; print(ra.audit_depth_dup_and_encode()['encode_mapped_gt30m_lt50_mend_pct'])\""
+    },
+    {
+      "challenge_id": "CH3_NONEXONIC_GENE_DETECTION_PROXY",
+      "title": "Normal-QC Gene-Detection Proxy Test (Non-Exonic vs MEND Read Counts, n=2,081)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether RSeQC non-exonic reads carry zero association with RSEM/Gencode v23 detected-gene count (>=1 read) across 2,081 normal-QC libraries.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_gene_proxy_and_runtime",
+      "metric_key": "proxy_norm_qc_partial_r_nonex",
+      "observed_value": 0.530116,
+      "expected_benchmark": "Partial correlation near 0 if non-exonic reads do not contribute to Gencode v23 gene detection",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Non-exonic reads outperform MEND in 28/35 cohorts (median rho +0.785 vs +0.536) with partial r=+0.530, qualifying the premise that non-exonic reads never contribute to RSEM/Gencode v23 gene counts without invalidating the MEND depth-heterogeneity findings.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_18'); import reproduce_audit as ra; print(ra.audit_gene_proxy_and_runtime()['proxy_norm_qc_partial_r_nonex'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_REVERSE_CONDITIONAL_ENCODE_PASS",
+      "summary": "Conditioning on all 355 low-MEND libraries (<25% MEND), 339/355 (95.492958%) pass the standard ENCODE >30M mapped-read threshold, and 12.15% (237/1,951) of qualifying libraries still have <25% MEND even after excluding Cohort 4.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_depth_dup_and_encode",
+      "metric_key": "low_mend_lt25_mapped_gt30m_pct",
+      "observed_value": 95.492958,
+      "how_it_supports_authors_or_temp_criticism": "Directly confirms the paper's core practical warning that mapped-read thresholds fail to catch nearly all low-MEND RNA-seq libraries."
+    },
+    {
+      "counterevidence_id": "CE2_WITHIN_COHORT_DISPERSION_PERSISTS",
+      "summary": "Across the 36 cohorts with at least 10 libraries, the median within-cohort MEND IQR remains 13.891734 percentage points (median range 50.33 pp), proving MEND heterogeneity is not purely a between-cohort artifact.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_compositional_survey",
+      "metric_key": "within_cohort_median_mend_iqr_pp",
+      "observed_value": 13.891734,
+      "how_it_supports_authors_or_temp_criticism": "Reinforces the HOLDS verdict by showing wide sample-to-sample MEND variability even within individual cohorts."
+    }
+  ],
+  "allowed_metric_keys": [
+    "age_staged_adult_n",
+    "age_staged_pedaya_n",
+    "age_staged_unknown_n",
+    "cohort4_dup_gt98_max_genes",
+    "cohort4_dup_gt98_n",
+    "cohort4_lt100_genes_n",
+    "cohort_fe_r2_dup",
+    "cohort_fe_r2_mend",
+    "cohort_fe_r2_nonex",
+    "cohort_fe_r2_unmap",
+    "cohort_fe_rank_partial_p_depth_dup",
+    "cohort_fe_rank_partial_r_depth_dup",
+    "cohort_weighted_dup_median_pct",
+    "cohort_weighted_mend_iqr_high_pct",
+    "cohort_weighted_mend_iqr_low_pct",
+    "cohort_weighted_mend_median_pct",
+    "cohort_weighted_nonex_median_pct",
+    "cohort_weighted_unmap_median_pct",
+    "count_vector_dedup_mend_median_pct",
+    "dataset_weighted_dup_median_pct",
+    "dataset_weighted_mend_cluster_ci_high_pct",
+    "dataset_weighted_mend_cluster_ci_low_pct",
+    "dataset_weighted_mend_iqr_high_pct",
+    "dataset_weighted_mend_iqr_low_pct",
+    "dataset_weighted_mend_median_pct",
+    "dataset_weighted_nonex_median_pct",
+    "dataset_weighted_unmap_median_pct",
+    "encode_mapped_gt30m_excl_c4_lt25_mend_n",
+    "encode_mapped_gt30m_excl_c4_lt25_mend_pct",
+    "encode_mapped_gt30m_excl_c4_n",
+    "encode_mapped_gt30m_le155m_mend_pct",
+    "encode_mapped_gt30m_lt25_mend_n",
+    "encode_mapped_gt30m_lt25_mend_pct",
+    "encode_mapped_gt30m_lt50_mend_n",
+    "encode_mapped_gt30m_lt50_mend_pct",
+    "encode_mapped_gt30m_n",
+    "excl_cohort4_mend_median_pct",
+    "low_mend_lt25_mapped_gt30m_pct",
+    "low_mend_lt25_n",
+    "max_accounting_error",
+    "n_cohort4",
+    "n_cohorts",
+    "n_count_vector_dedup_sensitivity",
+    "n_count_vector_exact_ties_removed",
+    "n_datasets",
+    "n_excl_cohort4",
+    "n_norm_qc",
+    "non_cohort4_lt1000_genes_n",
+    "ols_dup_logtot_cohortfe_beta",
+    "ols_dup_logtot_cohortfe_p",
+    "ols_dup_logtot_seqlen_beta",
+    "ols_dup_logtot_seqlen_p",
+    "proxy_norm_qc_inc_r2_mend",
+    "proxy_norm_qc_inc_r2_nonex",
+    "proxy_norm_qc_k_cohorts",
+    "proxy_norm_qc_med_rho_mend",
+    "proxy_norm_qc_med_rho_mnd",
+    "proxy_norm_qc_med_rho_nonex",
+    "proxy_norm_qc_nonex_gt_mend_cohorts",
+    "proxy_norm_qc_nonex_gt_mend_p",
+    "proxy_norm_qc_ols_beta_mend",
+    "proxy_norm_qc_ols_beta_nonex",
+    "proxy_norm_qc_ols_p_mend",
+    "proxy_norm_qc_ols_p_nonex",
+    "proxy_norm_qc_partial_p_nonex",
+    "proxy_norm_qc_partial_r_nonex",
+    "rmd_total_gt31m_le155m_mend_n",
+    "rmd_total_gt31m_le155m_mend_pct",
+    "rmd_total_gt31m_lt10_mend_n",
+    "rmd_total_gt31m_lt10_mend_pct",
+    "rmd_total_gt31m_n",
+    "runtime_51_71m_med_expr_min",
+    "runtime_51_71m_med_mend_min",
+    "runtime_51_71m_n",
+    "runtime_51_71m_n_expr",
+    "runtime_51_71m_n_mend",
+    "runtime_51_71m_paired_med_expr_min",
+    "runtime_51_71m_paired_med_mend_min",
+    "runtime_51_71m_paired_n",
+    "runtime_51_71m_paired_ratio",
+    "runtime_n_expr",
+    "runtime_n_mend",
+    "runtime_paired_n",
+    "runtime_paired_ratio",
+    "spearman_depth_dup_excl_c4",
+    "spearman_depth_dup_pooled",
+    "spearman_depth_dup_pooled_p",
+    "tail_dup_gt50_n",
+    "tail_nonex_gt50_n",
+    "tail_unmap_gt25_n",
+    "total_reads_iqr_high_m",
+    "total_reads_iqr_low_m",
+    "total_reads_median_m",
+    "within_cohort_k_depth_dup",
+    "within_cohort_k_ge10",
+    "within_cohort_median_dup_iqr_pp",
+    "within_cohort_median_mend_iqr_pp",
+    "within_cohort_median_mend_range_pp",
+    "within_cohort_median_spearman_depth_dup"
+  ]
+}

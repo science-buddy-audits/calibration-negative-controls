@@ -48,14 +48,13 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
     _apply_style()
     fig, ax = plt.subplots(figsize=(7.4, 3.7), constrained_layout=True)
 
-    kf = metrics["key_factorial_specs"]
     rows = [
-        ("Author Faithful Spec (Raw RNA, N=209)", kf["author_faithful_raw"]["lme_p"], "#64748b"),
-        ("Date-Only Repair (Raw RNA, N=191)", kf["date_only_repair_raw"]["lme_p"], "#64748b"),
-        ("Rev. 1 Multi-Change, Raw RNA (N=59)", kf["rev1_profiled_reml_raw"]["lme_p"], "#d97706"),
-        ("Rev. 1 Multi-Change, log10 RNA (N=59)", kf["rev1_profiled_reml_log10"]["lme_p"], "#2563eb"),
-        ("Author Dates + log10 RNA Only (N=209)", kf["author_scale_only_log10"]["lme_p"], "#0d9488"),
-        ("Repaired Dates + log10 RNA (N=191)", kf["date_and_scale_log10"]["lme_p"], "#0f766e"),
+        ("Author Faithful Spec (Raw RNA, N=209)", metrics["author_faithful_raw_lme_p"], "#64748b"),
+        ("Date-Only Repair (Raw RNA, N=191)", metrics["date_only_repair_raw_lme_p"], "#64748b"),
+        ("Rev. 1 Multi-Change, Raw RNA (N=59)", metrics["rev1_profiled_reml_raw_lme_p"], "#d97706"),
+        ("Rev. 1 Multi-Change, log10 RNA (N=59)", metrics["rev1_profiled_reml_log10_lme_p"], "#2563eb"),
+        ("Author Dates + log10 RNA Only (N=209)", metrics["author_scale_only_log10_lme_p"], "#0d9488"),
+        ("Repaired Dates + log10 RNA (N=191)", metrics["date_and_scale_log10_lme_p"], "#0f766e"),
     ]
     labels = [r[0] for r in rows]
     pvals = [r[1] for r in rows]
@@ -96,18 +95,17 @@ def plot_layer2_factorial_and_seasons(metrics: dict[str, Any]) -> plt.Figure:
     _apply_style()
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.6, 4.0), constrained_layout=True)
 
-    mat = metrics["factorial_matrix"]
     groups = [
-        ("Raw\nAuthor", [r for r in mat if r["rna_scale"] == "raw" and r["date_mode"] == "author"], "#94a3b8"),
-        ("Raw\nRepaired", [r for r in mat if r["rna_scale"] == "raw" and r["date_mode"] == "repaired"], "#d97706"),
-        ("log10\nAuthor", [r for r in mat if r["rna_scale"] == "log10" and r["date_mode"] == "author"], "#2563eb"),
-        ("log10\nRepaired", [r for r in mat if r["rna_scale"] == "log10" and r["date_mode"] == "repaired"], "#0f766e"),
+        ("Raw\nAuthor", metrics["factorial_lme_p_raw_author"], "#94a3b8"),
+        ("Raw\nRepaired", metrics["factorial_lme_p_raw_repaired"], "#d97706"),
+        ("log10\nAuthor", metrics["factorial_lme_p_log10_author"], "#2563eb"),
+        ("log10\nRepaired", metrics["factorial_lme_p_log10_repaired"], "#0f766e"),
     ]
     ax1.axhline(-math.log10(0.05), color="#334155", linestyle=":", linewidth=1.0)
     rng = np.random.default_rng(42)
     markers = ["o", "s", "^", "D"]
-    for idx, ((lbl, rows, col), mk) in enumerate(zip(groups, markers)):
-        ys = [-math.log10(max(r["lme_p"], 1e-10)) for r in rows]
+    for idx, ((lbl, pvals_g, col), mk) in enumerate(zip(groups, markers)):
+        ys = [-math.log10(max(p, 1e-10)) for p in pvals_g]
         xs = idx + rng.uniform(-0.16, 0.16, size=len(ys))
         ax1.scatter(xs, ys, color=col, marker=mk, s=46, alpha=0.9, edgecolor="white", linewidth=0.5, zorder=3)
     ax1.set_xticks(range(len(groups)))
@@ -118,11 +116,9 @@ def plot_layer2_factorial_and_seasons(metrics: dict[str, Any]) -> plt.Figure:
     ax1.text(0.03, 0.95, "All 16 raw: p > 0.09\nAll 16 log10: p < 0.008", transform=ax1.transAxes,
              va="top", fontsize=9.0, bbox=dict(facecolor="white", edgecolor="#cbd5e1", pad=2.5))
 
-    sems = metrics["seasonal_and_year_shift"]["semester_summaries_jan_apr"]
     order_pairs = [(2021, "Spring"), (2021, "Summer"), (2021, "Fall"), (2022, "Spring"), (2022, "Summer"), (2022, "Fall"), (2023, "Spring")]
-    lookup = {(r["year"], r["semester"]): r for r in sems}
     s_labels = [f"{s[:2]}\n'{str(y)[2:]}" for y, s in order_pairs]
-    s_vals = [lookup[p]["mean_log10"] for p in order_pairs]
+    s_vals = [metrics[f"sem_{y}_{s.lower()}_mean_log10"] for y, s in order_pairs]
     s_cols = ["#94a3b8" if y == 2021 else ("#0f766e" if y == 2022 else "#2563eb") for y, _ in order_pairs]
 
     x2 = np.arange(len(order_pairs))

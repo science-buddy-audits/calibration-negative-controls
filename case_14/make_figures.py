@@ -48,19 +48,22 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
     fig, ax = plt.subplots(figsize=(7.4, 3.8), constrained_layout=True)
 
     rows = [
-        ("Single Math Question (Published Headline)", metrics["med_h2c_numeracy3"], "#2563eb"),
-        ("Full 11-Item Math Score (Disclosed by Authors)", metrics["med_h2c_numeracy_total_11item"], "#d97706"),
-        ("11-Item Math First Principal Component", metrics["med_h2c_numeracy_pca1"], "#64748b"),
-        ("Single Math Question (Sex, Ed. & Income Adj.)", metrics["med_h2c_numeracy3_sei"], "#64748b"),
-        ("DOSPERT Health/Safety Perception (Sep. Model)", metrics["med_dospert_perception"], "#0d9488"),
-        ("DOSPERT Health/Safety Likelihood (Sep. Model)", metrics["med_dospert_likelihood"], "#0f766e"),
+        ("Single Math Question (Published Headline)", "med_h2c_numeracy3", "#2563eb"),
+        ("Full 11-Item Math Score (Disclosed by Authors)", "med_h2c_numeracy_total_11item", "#d97706"),
+        ("11-Item Math First Principal Component", "med_h2c_numeracy_pca1", "#64748b"),
+        ("Single Math Question (Sex, Ed. & Income Adj.)", "med_h2c_numeracy3_sei", "#64748b"),
+        ("DOSPERT Health/Safety Perception (Sep. Model)", "med_dospert_perception", "#0d9488"),
+        ("DOSPERT Health/Safety Likelihood (Sep. Model)", "med_dospert_likelihood", "#0f766e"),
     ]
     y = np.arange(len(rows))[::-1]
     ax.axvline(0.0, color="#334155", linestyle=":", linewidth=1.1)
 
-    for yi, (lbl, m, col) in zip(y, rows):
-        ab, lo, hi = m["ab"], m["ci_low"], m["ci_high"]
-        mk = "D" if m["sig_95"] else "o"
+    for yi, (lbl, pref, col) in zip(y, rows):
+        ab = metrics[f"{pref}_ab"]
+        lo = metrics[f"{pref}_ci_low"]
+        hi = metrics[f"{pref}_ci_high"]
+        sig = metrics[f"{pref}_sig_95"]
+        mk = "D" if sig else "o"
         ax.hlines(yi, lo, hi, color=col, linewidth=2.2, zorder=3)
         ax.vlines([lo, hi], yi - 0.14, yi + 0.14, color=col, linewidth=1.4, zorder=3)
         ax.scatter([ab], [yi], color=col, marker=mk, s=46, edgecolor="#0f172a", linewidth=0.6, zorder=4)
@@ -70,7 +73,7 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
             f"ab = {ab:+.4f} [{lo:+.3f}, {hi:+.3f}]",
             va="center",
             fontsize=9.0,
-            fontweight="bold" if m["sig_95"] else "normal",
+            fontweight="bold" if sig else "normal",
             color="#0f172a",
             bbox=dict(facecolor="white", edgecolor="none", pad=1.0),
         )
@@ -87,18 +90,20 @@ def plot_layer2_items_and_decomposition(metrics: dict[str, Any]) -> plt.Figure:
     _apply_style()
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.5, 4.1), constrained_layout=True)
 
-    items = metrics["per_item_numeracy_mediation"]
-    y1 = np.arange(len(items))[::-1]
+    abs_l = metrics["num_items_ab"]
+    los_l = metrics["num_items_ci_low"]
+    his_l = metrics["num_items_ci_high"]
+    sigs_l = metrics["num_items_sig_95"]
+    y1 = np.arange(len(abs_l))[::-1]
     ax1.axvline(0.0, color="#334155", linestyle=":", linewidth=1.0)
-    for yi, row in zip(y1, items):
-        col = "#2563eb" if row["sig_95"] else "#94a3b8"
-        mk = "D" if row["sig_95"] else "o"
-        ab, lo, hi = row["ab"], row["ci_low"], row["ci_high"]
+    for yi, ab, lo, hi, sig in zip(y1, abs_l, los_l, his_l, sigs_l):
+        col = "#2563eb" if sig else "#94a3b8"
+        mk = "D" if sig else "o"
         ax1.hlines(yi, lo, hi, color=col, linewidth=1.8, zorder=3)
         ax1.vlines([lo, hi], yi - 0.18, yi + 0.18, color=col, linewidth=1.2, zorder=3)
         ax1.scatter([ab], [yi], color=col, marker=mk, s=34, edgecolor="#0f172a", linewidth=0.5, zorder=4)
     ax1.set_yticks(y1)
-    ax1.set_yticklabels([r["item"] for r in items], fontsize=9.0)
+    ax1.set_yticklabels([f"numeracy{i}" for i in range(1, len(abs_l) + 1)], fontsize=9.0)
     ax1.set_xlim(-0.055, 0.032)
     ax1.set_xlabel("Parallel Mediation Indirect Effect ab")
     ax1.set_title(
@@ -108,14 +113,14 @@ def plot_layer2_items_and_decomposition(metrics: dict[str, Any]) -> plt.Figure:
     )
 
     ols_rows = [
-        ("H1a: Age (Unadj.)", metrics["h1a_age"]["B"], metrics["h1a_age"]["SE"], "#0f766e"),
-        ("H1a: Age (SEI Adj.)", metrics["h1a_sei_adjusted"]["B"], metrics["h1a_sei_adjusted"]["SE"], "#0d9488"),
-        ("H1d: Num3 (Unadj.)", metrics["h1d_numeracy3"]["B"], metrics["h1d_numeracy3"]["SE"], "#2563eb"),
-        ("H1d: Num3 (Full)", metrics["h1d_numeracy3_full"]["B"], metrics["h1d_numeracy3_full"]["SE"], "#3b82f6"),
-        ("H1b: ObjRisk Total", metrics["h1b_objrisk_total"]["B"], metrics["h1b_objrisk_total"]["SE"], "#d97706"),
-        ("H1b: Age Points", metrics["h1b_embedded_age_pts"]["B"], metrics["h1b_embedded_age_pts"]["SE"], "#b45309"),
-        ("H1b: Non-Age Pts", metrics["h1b_nonage_pts"]["B"], metrics["h1b_nonage_pts"]["SE"], "#94a3b8"),
-        ("H1c: DOSPERT Beta", metrics["h1c_dospert_beta"]["B"], metrics["h1c_dospert_beta"]["SE"], "#94a3b8"),
+        ("H1a: Age (Unadj.)", metrics["h1a_age_b"], metrics["h1a_age_se"], "#0f766e"),
+        ("H1a: Age (SEI Adj.)", metrics["h1a_sei_adjusted_b"], metrics["h1a_sei_adjusted_se"], "#0d9488"),
+        ("H1d: Num3 (Unadj.)", metrics["h1d_numeracy3_b"], metrics["h1d_numeracy3_se"], "#2563eb"),
+        ("H1d: Num3 (Full)", metrics["h1d_numeracy3_full_b"], metrics["h1d_numeracy3_full_se"], "#3b82f6"),
+        ("H1b: ObjRisk Total", metrics["h1b_objrisk_total_b"], metrics["h1b_objrisk_total_se"], "#d97706"),
+        ("H1b: Age Points", metrics["h1b_embedded_age_pts_b"], metrics["h1b_embedded_age_pts_se"], "#b45309"),
+        ("H1b: Non-Age Pts", metrics["h1b_nonage_pts_b"], metrics["h1b_nonage_pts_se"], "#94a3b8"),
+        ("H1c: DOSPERT Beta", metrics["h1c_dospert_beta_b"], metrics["h1c_dospert_beta_se"], "#94a3b8"),
     ]
     y2 = np.arange(len(ols_rows))[::-1]
     ax2.axvline(0.0, color="#334155", linestyle=":", linewidth=1.0)

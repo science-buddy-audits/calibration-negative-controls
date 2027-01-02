@@ -1,0 +1,115 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_19",
+  "regeneration_command": "uv run --frozen python case_19/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "sarc021_survival_full": {
+      "eligible_n": 397,
+      "evaluated_n": 397,
+      "note": "397 SARC021 multi-metastatic soft-tissue sarcoma patients with complete survival, clinical, RECIST, and MIRV data."
+    },
+    "sarc021_lms_survival": {
+      "eligible_n": 165,
+      "evaluated_n": 165,
+      "note": "165 leiomyosarcoma (LMS) patients evaluated across 3 feature-selection regimes (author, unshifted_signed, unshifted_abs)."
+    },
+    "sarc021_lung_response": {
+      "eligible_n": 85,
+      "evaluated_n": 85,
+      "note": "85 SARC021 patients with lung metastases evaluated for TSRC and Vrange (marginal df=83; partial |K df=82)."
+    },
+    "sarc021_ctdna_liqb": {
+      "eligible_n": 53,
+      "evaluated_n": 53,
+      "events": 13,
+      "non_events": 40,
+      "note": "53 SARC021 LMS liquid-biopsy patients with Pre-cycle 3 ctDNA status (13 positive, 40 negative; marginal df=51, partial |K df=50)."
+    }
+  },
+  "model_settings_and_seeds": {
+    "seed": 42,
+    "n_permutations": 200,
+    "cv_folds": 5,
+    "alpha": 0.05,
+    "estimator": "Log-rank + BH-FDR8, multivariable Cox PH, exact partial Spearman |K (df=n-3), lesion-count-preserving permutation (B=200, (ex+1)/(B+1)), and 5-fold GridSearchCV LogisticRegression (tuning-CV)",
+    "notes": "Three feature-selection regimes compared: author (shifted + signed<=0.1), unshifted_signed (index-fix + signed<=0.1), and unshifted_abs (index-fix + |rho|<=0.1)."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_SURV_MAX_VOL_RHO_FIX",
+      "label": "Survival feature filter max |rho_vol|: Author code vs full |rho|<=0.1 fix",
+      "assumption_changed": "Align numeric column indices and enforce symmetric |rho| <= 0.10 against VoxelVolume",
+      "baseline_value": 0.6609,
+      "perturbed_value": 0.092,
+      "delta": -0.5689,
+      "baseline_metric_key": "surv_author_max_vol_rho",
+      "perturbed_metric_key": "surv_unshifted_abs_max_vol_rho",
+      "p_value": null,
+      "n_evaluated": 397,
+      "direction_preserved": false,
+      "note": "Fixing both bugs drops max |rho_vol| from 0.6609 (13 features) to 0.0920 (5 features), restoring compliance with the stated <=0.10 cap."
+    },
+    {
+      "check_id": "S2_LMS_MAXCOS_ADJ_HR_FIX",
+      "label": "LMS MaxCos adjusted Cox HR: Author code vs full |rho|<=0.1 fix",
+      "assumption_changed": "Re-evaluate multivariable LMS Cox PH (AGE+BECOG+logB+ARM+K) using volume-decorrelated features",
+      "baseline_value": 1.7232,
+      "perturbed_value": 0.8799,
+      "delta": -0.8433,
+      "baseline_metric_key": "surv_author_lms_maxcos_adj_hr",
+      "perturbed_metric_key": "surv_unshifted_abs_lms_maxcos_adj_hr",
+      "p_value": 0.4647,
+      "p_value_metric_key": "surv_unshifted_abs_lms_maxcos_adj_p",
+      "n_evaluated": 165,
+      "direction_preserved": false,
+      "note": "Adjusted LMS MaxCos HR drops from 1.7232 (p=0.0363) to 0.8799 (p=0.4647), and log-rank p weakens from 0.0072 to 0.1682."
+    },
+    {
+      "check_id": "S3_LUNG_MAXCOS_TSRC_PARTIAL_K_FIX",
+      "label": "Lung MaxCos vs TSRC partial |K rho (df=82): Author vs full |rho|<=0.1 fix",
+      "assumption_changed": "Apply full volume-decorrelation bug fix while controlling for lesion count K",
+      "baseline_value": -0.2069,
+      "perturbed_value": -0.3618,
+      "delta": -0.1549,
+      "baseline_metric_key": "lung_author_maxcos_tsrc_partial_k_rho",
+      "perturbed_metric_key": "lung_unshifted_abs_maxcos_tsrc_partial_k_rho",
+      "p_value": 0.00072,
+      "p_value_metric_key": "lung_unshifted_abs_maxcos_tsrc_partial_k_p_dfn3",
+      "n_evaluated": 85,
+      "direction_preserved": true,
+      "note": "Partial |K correlation strengthens from -0.2069 (p=0.05896) to -0.3618 (p=0.000720) after bug fixes."
+    },
+    {
+      "check_id": "S4_LUNG_MAXCOS_VRANGE_PARTIAL_K_FIX",
+      "label": "Lung MaxCos vs Vrange partial |K rho (df=82): Author vs full |rho|<=0.1 fix",
+      "assumption_changed": "Apply full volume-decorrelation bug fix while controlling for lesion count K",
+      "baseline_value": 0.3701,
+      "perturbed_value": 0.3109,
+      "delta": -0.0592,
+      "baseline_metric_key": "lung_author_maxcos_vrange_partial_k_rho",
+      "perturbed_metric_key": "lung_unshifted_abs_maxcos_vrange_partial_k_rho",
+      "p_value": 0.003994,
+      "p_value_metric_key": "lung_unshifted_abs_maxcos_vrange_partial_k_p_dfn3",
+      "n_evaluated": 85,
+      "direction_preserved": true,
+      "note": "Partial |K Vrange correlation remains nominally significant after bug fixes (+0.3109, p=0.003994)."
+    },
+    {
+      "check_id": "S5_LIQB_MAXCOS_CTDNA_PARTIAL_K_FIX",
+      "label": "ctDNA MaxCos partial |K rho (df=50): Author vs full |rho|<=0.1 fix",
+      "assumption_changed": "Apply full volume-decorrelation bug fix while controlling for lesion count K",
+      "baseline_value": 0.202,
+      "perturbed_value": -0.0734,
+      "delta": -0.2754,
+      "baseline_metric_key": "liqb_author_maxcos_ctdna_partial_k_rho",
+      "perturbed_metric_key": "liqb_unshifted_abs_maxcos_ctdna_partial_k_rho",
+      "p_value": 0.6049,
+      "p_value_metric_key": "liqb_unshifted_abs_maxcos_ctdna_partial_k_p_dfn3",
+      "n_evaluated": 53,
+      "direction_preserved": false,
+      "note": "Partial |K ctDNA MaxCos is non-significant in both pipelines (+0.2020 p=0.1510 -> -0.0734 p=0.6049)."
+    }
+  ],
+  "paired_trials": {}
+}

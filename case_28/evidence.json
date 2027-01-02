@@ -1,0 +1,2223 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_28",
+  "study": {
+    "title": "Multimodal integration of radiology, pathology and genomics for prediction of response to PD-(L)1 blockade in patients with non-small cell lung cancer",
+    "citation": "Vanguri et al., Nature Cancer (2022)",
+    "doi": "10.1038/s43018-022-00416-8",
+    "pmcid": "PMC9586871",
+    "journal": "Nature Cancer",
+    "pub_year": 2022
+  },
+  "verdict": {
+    "final_verdict": "FRAGILE",
+    "badge_label": "FRAGILE",
+    "mixed_evidence": true,
+    "combination_rule": "Study-level verdict is FRAGILE because headline pooled 10-fold CV ROC-AUCs reproduce closely and DyAM significantly outperforms TMB, radiology averaging, and multimodal LR averaging, yet matched paired DeLong tests show no significant edge over PD-L1 TPS, bimodal Rad+Gen, or matched-fold tabular logistic baselines (C1: FRAGILE); the 'fully automated' IHC-G model encodes a pathologist-gated missingness mask and degrades inside IHC-missing patients (C2: FRAGILE); and multiple prose statistics diverge from official Nature Cancer Source Data (C3, C4: FRAGILE).",
+    "rationale": "Offline reanalysis of Nature Cancer Source Data (MOESM3, MOESM5, MOESM6, MOESM8, MOESM17; N=247 NSCLC patients: 62 responders, 185 non-responders) reproduces DyAM pooled AUC=0.7982 (95% CI 0.7353-0.8610; reported 0.80) and significant paired DeLong gains over TMB (p=8.54e-6), Rad-Average (p=0.000463), and LR Multimodal-Average (p=0.0127). However, on matched denominators DyAM does not significantly beat LR PDL1-TPS (p=0.1051, N=201), raw PD-L1 Score (p=0.1719, N=201), bimodal DyAM Rad+Gen (p=0.1311, N=247), or 10-fold LR tabular baselines (p=0.1290 / 0.0943). Moreover, 105/105 IHC-present patients have PD-L1 > 0 (binary mask alone AUC=0.6684, Fisher p=5.98e-6) and automated IHC-G underperforms Rad+Gen in IHC-missing patients (0.7361 vs 0.7971, p=0.0493), while Fig. 4a HRs, Fig. 6b 4-month PFS ratio (3.110 vs 3.8), and Table 1 missingness (46 vs 0) diverge from Source Data."
+  },
+  "inputs": [
+    {
+      "relative_path": "luna/.codecov.yml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "1d08cdfc00a64ca4c830d71be0a4555a48f51b8f9f3b9325d731d99d76ef2362",
+      "size_bytes": 360,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/.flake8",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "a453e39818a1c9c92531259cf3c17cb9fa6b3a868ce5903b97de2285c3088cd3",
+      "size_bytes": 674,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/.github/workflows/build.yml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "1ce774ae884e92dc96967f07557fbd0f8c67ce1e9a2dcc065b0bc45b5d02a072",
+      "size_bytes": 4517,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/.gitignore",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "9779f1edfef7ce9187ef16848d9b32ad9e54bf7d52dd757b8456a96a3f9ca7ec",
+      "size_bytes": 763,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/.pre-commit-config.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "70cc6b0d8abbf23a0bdec4423328013a2c41bf48d703e7ad0017379267165329",
+      "size_bytes": 623,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/Dockerfile",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "8f641f27307703fd1602b721aed18a46b622992c902f51bb12b98e8acead8028",
+      "size_bytes": 1074,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/LICENSE",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a",
+      "size_bytes": 11323,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/Makefile",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "6fe92bd038ffed76c1feb4378b201e3173d1de4ff9f287c16e9b8aebf21efe92",
+      "size_bytes": 3388,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/README.md",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "1800875cf23fad0ae9115ee87aa0525c07ec74b729d41c762a4478c9eb9b9418",
+      "size_bytes": 1122,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/README.md",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "1058e8ad484da89393109f66afaa809b04a0b6c66b9bfb6cda3ab69d8dbdb7dd",
+      "size_bytes": 1107,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/localstack/docker-compose.yml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "ccacaaa4cb3eeba64cb016244016ffd4596d80602af1dacd82aa4c8bd934636a",
+      "size_bytes": 619,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/.dockerignore",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "d389d868a90dc892601035b6dccc367e29c335340bbb5690b07f9f053766e2eb",
+      "size_bytes": 99,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/Makefile",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "374cf8872d43c165f4a3110b0b314dd85807bcdc9a455d568eb059607d02a61b",
+      "size_bytes": 4824,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/README.md",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "87f30d4042fc244f21bec4c7615ae598036beb5245b2295e92b86c924f662c65",
+      "size_bytes": 1353,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/apply_ports.sh",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "0019fb9520cc72f783b84f25415d1dd853752422c0a40b7b396349edbda95885",
+      "size_bytes": 3600,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/docker-compose.yml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "bd1a618bb0d5adc3cc54676e34cd1e352c75edff4c536a373beb55e8da131780",
+      "size_bytes": 2803,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/dockerfile_girder",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "af35b820f83e4f67f655e74275cd32334734973746a64f1e9515890f78769583",
+      "size_bytes": 1892,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/dockerfile_luna_tutorial",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "3ca7e5bd1e67b1a4f668be907e44ad15a4b3ffe331b00017e15cf62f615ebb3c",
+      "size_bytes": 2101,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/entrypoint_luna_tutorial.sh",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "8b0f499a4b09f02491b3d817df66631e17d02c6bdecb123134216977c7c81163",
+      "size_bytes": 969,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/find_open_port.sh",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "ac0fd67ecd0b8745cc1a50fa000a9afaae8467529acbf5c312992343d65490b7",
+      "size_bytes": 1126,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/girder.cfg",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "682596e9a9eda3dfba7ee00a7a3c9dec521042c2d7e55e602703bc4d323c4cd2",
+      "size_bytes": 218,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/classifier/hubconf.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "cd8c1a69e561f650152b325a605b4a92f43da153c2c407d073be1702098474ad",
+      "size_bytes": 1196,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conda_python",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "e66a5269d8cee221582f8811d55cc5b279c9905011879cbfc85beee1a0d55d2e",
+      "size_bytes": 107,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/app_config.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "3455bb144a1957c2ca115b1ae3fceee33bece903948b03f366f880d11d804f90",
+      "size_bytes": 641,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/collect_tiles.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "44a5b7c682bd317504fda39980fc2acad4d56cbe9fe00b5db4b5b19884532508",
+      "size_bytes": 315,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/datastore.cfg",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "5a39592b09efd31731df2e989fc60d4f9af34d911072e26977396accbd085af3",
+      "size_bytes": 271,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/dsa_app_config.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "a63b18b9ebaa74b3a13f685d986fa9972268d86cbbd28a2f4eecc757052691d3",
+      "size_bytes": 86,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/dsa_point_annotation.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "a037247526ec745376c6c3740c216d98388a005e81b8c5831451b6a9fe0ecf87",
+      "size_bytes": 716,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/dsa_regional_annotation.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "6b89fa3ab26760d76f91c5b68971d3aab49220eda2d903a08c57543d969eb56f",
+      "size_bytes": 730,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/generate_tiles.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "03be9a8b39b749bcca62f84407be6247e75f335ab8035a99460c06e1962df05f",
+      "size_bytes": 932,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/generate_tiles_all_tissues.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "057277e2f84e4508e7fdb3a83633493b5aad68997d5fd4706c8d030b976b42d1",
+      "size_bytes": 643,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/infer_tiles.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "095c0896eaf647e44e95148986ba1dc2954f837d82301c85e9babc4d8f29da65",
+      "size_bytes": 577,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/load_slides.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "2bad73df5a7ef74eaf3047561aa823f53a224ed5323169d033fd6f5e25f76c2b",
+      "size_bytes": 302,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/logging.cfg",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "3514cf1e9305b248abea5779cc4eda36d29ab783a5eb37773dc23fb7e44e670c",
+      "size_bytes": 108,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/manifest.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "6b3dbe6cd54d8e65a284dcd6df20d07ee088d3bfc2d3421e20cd341f1c63336a",
+      "size_bytes": 241,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/project_slides.csv",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "f8c6fd09e26b7dda5e0c2b58a11433739676d3d07a07bd05821231e06afa3210",
+      "size_bytes": 271,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/regional_annotation_config.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "403276816e9c1fa2508e355842939d6dc982c2604cbbc1032719d999fe309a9b",
+      "size_bytes": 2667,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/snakemake-configs/Snakefile",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "6c58b17aa88d3521c29bf29216eccd2d5a55f4748e4f5f309b7c20aafd2e62c0",
+      "size_bytes": 3596,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/snakemake-configs/app_config.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "3455bb144a1957c2ca115b1ae3fceee33bece903948b03f366f880d11d804f90",
+      "size_bytes": 641,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/snakemake-configs/collect_tiles.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "cf7036135916d80af0cdb8d7200f6c0bbd16e98c1ff59e5823e5d86457bc61a5",
+      "size_bytes": 367,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/snakemake-configs/generate_tiles_test.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "348479c4173313dc62f2e7b35007732cef4e621868a5b101216763726638cfff",
+      "size_bytes": 685,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/snakemake-configs/generate_tiles_train.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "164be04facf231b6c374c9abb23d0c57512f07ec1c0bdb7b8d24cdbe53f1d79f",
+      "size_bytes": 1035,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/snakemake-configs/infer_tiles.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "cf3b7715174c0eb51c2d7702871418f42cb716c4b0a2536e418c49cbbf15d7fe",
+      "size_bytes": 703,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/snakemake-configs/load_slides.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "fe2530db5dbab50fe53c3d706440ce9640ec63b99f25dc19729c2e2d9493151e",
+      "size_bytes": 423,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/snakemake-configs/project_slides.csv",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "f8c6fd09e26b7dda5e0c2b58a11433739676d3d07a07bd05821231e06afa3210",
+      "size_bytes": 271,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/snakemake-configs/regional_annotation_config.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "446b2b8fe273a397d3b81f238b11d55af33d02ce3a1085444847f2e04e94b37c",
+      "size_bytes": 2910,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/snakemake-configs/scripts/collect_tiles_train.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "d2a54260ec7eb5159ed4765a99e866c19cbae7d8bddfb9cfbc2bb25b1a7cee3e",
+      "size_bytes": 690,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/snakemake-configs/scripts/generate_tiles_train.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "d92191a0073148c2a78a900a36334ad24e6a6285ba2ed3e1b014e7f5dcbf7748",
+      "size_bytes": 719,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/snakemake-configs/scripts/load_slides.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "8554823f35191db10ed7f1deddb5abccbe88f608af38bea8f4153006b0f90486",
+      "size_bytes": 782,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/snakemake-configs/scripts/train_model.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "43a5b76c3d2f16acf3de46c700c160a2d3b6d55334b10f0c96e97cfd5214c1de",
+      "size_bytes": 3761,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/snakemake-configs/scripts/update_patient_ids.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "40cd2ab7e82507962eeda064626235425ff73ee5aa1f42e9efe949dbc1484251",
+      "size_bytes": 1560,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/snakemake-configs/visualize_tiles.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "3ab8d48b2f32e15c92d809c17a12aa01762fb90dd572431f7cd6649232dc4017",
+      "size_bytes": 871,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/snakemake-configs/wsi_config.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "ae443733a9712a1a47c357c2c9b5784a1e813a391c3f971e4d039c3cdfe6e7fe",
+      "size_bytes": 2877,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/visualize_tiles.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "fb4ed5302c1c040581d96175f389a0912d4ae35d1f2b778d3edabea9b66d532e",
+      "size_bytes": 753,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/conf/wsi_config.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "aa77a8da6e835cbce947043d36e0bf181c58d5cf5be1eb2ccf8551a699982f53",
+      "size_bytes": 2513,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/download_sample_dataset.sh",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "3d2f83ce4d2fd0cec416af267a3155e87dfb543f2d6e6fab886d57048e585c17",
+      "size_bytes": 749,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/dsa_input/123_label.bmp",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "01c9ea8d50971412600b83d4918d3888818b77792f4c40a66861bbd586ae5d51",
+      "size_bytes": 3299422,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/dsa_input/Tumor.png",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "81d3ba769a7e8c1422f41b396a7bbf000b1c2e638ccb5175c954a3352284d1d3",
+      "size_bytes": 1126666,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/dsa_input/region_annotation_results.geojson",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "11d8d1de2f2354eb215ff80d02eeda849a7ba1f0d3dd50f967e45f618a60c51f",
+      "size_bytes": 7440,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/dsa_input/test_object_classification.geojson",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "11d8d1de2f2354eb215ff80d02eeda849a7ba1f0d3dd50f967e45f618a60c51f",
+      "size_bytes": 7440,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/dsa_input/test_object_detection.tsv",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "88f3ff1badf9f76abc0da3820b20e0267168056754527efe879354f1b626eea4",
+      "size_bytes": 5378,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/dsa_input/tile_scores.csv",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "470ce7581ec4421707cdf5ffb58b91f46b79b2e4982f16fcfe8df16d1b74629d",
+      "size_bytes": 2934,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/img/dsa-annotation-screenshot.png",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "8852f48775868425396eb3cee127c5936ad3426cbbb7016c6ef60bbf3abeb60f",
+      "size_bytes": 58085,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/img/dsa-collection-screenshot.png",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "94e197e7bfafdf37bb68d1b34a27e290f796deaca338dc11539b81a4fcb5aea3",
+      "size_bytes": 353080,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/img/dsa-document-screenshot.png",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "ee1da7bebb86d0a9258f4b3643a4c900f17a01fe33568b4fb47b151003d6fd54",
+      "size_bytes": 18954,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/img/dsa-histomicsui-screenshot.png",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "bda6baa473696df2f93f6983d41fab32cfb91c91b57dd7bca471fc114c08e0aa",
+      "size_bytes": 1908441,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/img/dsa-inference-screenshot.png",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "be528d0f53a38c05c49288ccbcab46f4e36f33b6c7aaa4a082cb8870750364b0",
+      "size_bytes": 1884859,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/img/dsa-organization-screenshot.png",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "cfd78783f72654f378d1e6ef79566927ae537477ca12bc30ae1defc58e4d8536",
+      "size_bytes": 99156,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/img/stardist-cell-screenshot.png",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "7f7b6435d40fb48ad708863882dcd5ca03125b1afaeecb74e65148a145e9e61d",
+      "size_bytes": 5504013,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/img/stardist-polygon-screenshot.png",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "67909e18cebe2352ff95497a11dae86173ce8a12fa3d8847fc4953df5e51b64b",
+      "size_bytes": 5219867,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/img/tensorboard-screenshot.png",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "9d20f9f5f3557846dc4d28b8498e8bc4d75a2d9a1ff4a1c9a5ae1d4c8cb8b0bd",
+      "size_bytes": 299863,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/notebooks/1_dataset-prep.ipynb",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "8c6b6b60ff00c6b7c4176c7cb485117710694d19ae81cfd6c9d3e16eaf2aefff",
+      "size_bytes": 137357,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/notebooks/2_tiling-file.ipynb",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "1af0bdfa0790b5782728af93db8d8a5d2918e1f1c84a70267efb265a1f4e4758",
+      "size_bytes": 21937,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/notebooks/2_tiling-waystation.ipynb",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "7061d5e10be2c094d9240ad573cdc532315be8e06242c0dc4decfa7f1e5190d1",
+      "size_bytes": 13489,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/notebooks/3_model-training.ipynb",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "edd148d60ef81d331d2696605b06e5b931e6c212ea6a2b7556e1f17b31ea3704",
+      "size_bytes": 57292,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/notebooks/4_inference-and-visualization.ipynb",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "05e1880bff8789c440cfc9f6915941bc86653d0779ce2f434154c312bf0ded09",
+      "size_bytes": 2834092,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/notebooks/5_end-to-end-pipeline.ipynb",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "b243056a6ee704be648088776228c2d98574fd782273bfe6bedcef77f9b7b747",
+      "size_bytes": 31694,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/notebooks/6_dsa-tools.ipynb",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "27753165ea5ba3e7e0a7e1a26eb5f42b9d63430043e73f507e7e0593cabc197b",
+      "size_bytes": 51352,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/notebooks/7_dsa-annotation.ipynb",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "768cbd54ac29c771bfc97198d737606dd414d44c519d2a20333b3fac8927867b",
+      "size_bytes": 127246,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/notebooks/8_teardown.ipynb",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "4fd4b3db086e526fcbf328480f6366b744a458b813e2a124e2da55695410feb8",
+      "size_bytes": 1353,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/notebooks/mk-cells/00-tile-extraction.ipynb",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "084797d7d8e20c64af0a66cd19f0b6943649fefb2f87715cb794181671d1014e",
+      "size_bytes": 2568,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/notebooks/mk-cells/01-template-matching-with-thresholding.ipynb",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "4646fa9ce02a1d6c2ae8d0db9c66cc5e2d34d86ea9a60008e516f6ba52ee3619",
+      "size_bytes": 44107309,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/notebooks/mk-cells/02-naive-kmeans.ipynb",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "6d109cce30939cb33e102f161e160847feee18d73c61a2aca865a392918cdea6",
+      "size_bytes": 3532044,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/notebooks/supplementary/1_dataset-prep-synapse.ipynb",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "f5afbb453e7f39238f0c7d081ffec65fb9de5cca50ce59e1d59c6d6465b2a1d2",
+      "size_bytes": 87370,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/provision_dremio.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "85f56cfa9532a0f33beb4b58e57144a6cc842310b5130666f1d63edb03ff96c5",
+      "size_bytes": 4309,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/vmount/provision_girder.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "fe13ed8eac48ae3fa2748a42b1ee0f437bcb183d351377b5f77a23cd7aae72df",
+      "size_bytes": 16239,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/docker/luna_tutorial/worker.local.cfg",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "de5f6c3913dc2a07ea56b66479a670b7d29777ea4f2ffb44b5f72c8f629568ef",
+      "size_bytes": 164,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/environment.yml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "c232d18cfd66651def990b51feae435b6941044c4b11557610d3bc4c01cf6beb",
+      "size_bytes": 193,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/luna_logo.png",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "739ad2714032428fe86d216e10c14cd2fa35c9a6499a63c041fc4f29c65e4fd8",
+      "size_bytes": 175916,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/mkdocs.yml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "762b11295840620d009712526462bf9df0286b2481da7f6ec66a2494e7997805",
+      "size_bytes": 826,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/poetry.lock",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "78c74526f35a29955030ae3b45820451e0eb96c7fa02cfe20540e4dbe2031e48",
+      "size_bytes": 627481,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/pyproject.toml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "1c3507cfec11d488dcd7e605c3a808beb72f3aadeca1ebcb4cfc7c8816434bbd",
+      "size_bytes": 5598,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/__init__.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "e767aad2174e675f71309a9eedee2c5632e4c1b55331985a1b03cae4fa8b3de3",
+      "size_bytes": 81,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/common/__init__.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/common/adapters.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "2b4ae33de8dd6c9dc450bb4590d9cf9cb3767250c2630b14a49ea850ea13ce3b",
+      "size_bytes": 8695,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/common/config.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "28c0519ae6fcf795009e62bd1cc2b0cd5b2a43752fce10059d1d715b8e88ea06",
+      "size_bytes": 10314,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/common/connectors.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "56fd939641743d386e08a07e8cccd5d7a0f27601125c0b637a7ae0b7d83efdd2",
+      "size_bytes": 4456,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/common/dask.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "bfbcff3e5388df7feed2236d8b4e49fbeec7e2aee2e57d584da3adf05210efbf",
+      "size_bytes": 8716,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/common/models.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "e991cec729459e6526ecd740005e9dc9ec3ac0e1da87b3d5a17102284033b930",
+      "size_bytes": 1594,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/common/runners.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "cc68e75c27475088d6ceb01c6b8ada40da9ed8dd1697b05a73e3958f0613444f",
+      "size_bytes": 2942,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/common/stats.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "c874cd21c0967760de70176ea7ab68576c74ef8f1e8f8ddcc48a37301090c511",
+      "size_bytes": 1119,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/common/utils.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "9b8f1805c06894529d30d745cdd3e263c9fc96f50369cef80d187b4e78ef8406",
+      "size_bytes": 17285,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/__init__.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/analysis/__init__.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "a0d95fbcdef95d3a08ed8df400c10fe5fb21ec189e92f4c19209717f39be5a24",
+      "size_bytes": 61,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/analysis/ml.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "c8503b2b85855d5bd076774da69d504c07909b2607eadc3a6ae0dd4f5de28a0f",
+      "size_bytes": 12118,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/__init__.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "a0d95fbcdef95d3a08ed8df400c10fe5fb21ec189e92f4c19209717f39be5a24",
+      "size_bytes": 61,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/create_wide_shape_features_query.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "7e3d5677e6a3405c5826b0c7c19dcba8d3be4cbffd62f0e8e97efe681c73543f",
+      "size_bytes": 1749,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/dsa_annotation_etl.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "59af75ac07e929d1bc50578fca27ca25080eac3d69d557f77c47ec44db9a6e01",
+      "size_bytes": 10026,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/dsa_upload.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "317aa3099250e2c14a1bbb170c40519395ecc6adb7d00cd6db31e62043d7232a",
+      "size_bytes": 8764,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/dsa_viz.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "b8ec72f3f9fbfda894240b7ad8b6eee10cde2ca87da7d31e88565bc922513fc6",
+      "size_bytes": 57872,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/examples/example_bitmask_polygon_config.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "51bbf7b061ccb426cf3f62642eca69fb14a013ab52783ca4a1169952d0ffac83",
+      "size_bytes": 696,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/examples/example_bmp_polygon_config.yml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "636ac842604aa5f888e5a7c12e911c85221c92f9789da56a297e465c1590333f",
+      "size_bytes": 426,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/examples/example_dsa_upload_config.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "e583c9ddd63d547506a23e796a755e82969a49342bc6fe96ec53c3f6cebe1d55",
+      "size_bytes": 219,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/examples/example_heatmap_config.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "1b064a1c30e576fdf4926693c73dba9af4d8634c86ad6c0c27e8c7fceaff253e",
+      "size_bytes": 447,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/examples/example_qupath_polygon_config.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "3e94c44548cffd3f666d244ef9de10a0676f5a15019acad9bb50c2a3118437da",
+      "size_bytes": 697,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/examples/example_regional_polygon_config.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "9695e4e3f8431c55cbf451a038b49061d91a68bf7b1c62e56e0465c696f77b24",
+      "size_bytes": 596,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/examples/example_stardist_cell_config.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "a034d0d34a08673fe9579d536cc53f6858a5efc56636f73328395007c78bdfa9",
+      "size_bytes": 511,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/examples/example_stardist_polygon_config.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "e7da55d5a20c463bde074dad637f4f424ea90067abf88537b7d4cb1b3190a8ef",
+      "size_bytes": 538,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/examples/generate_tile_labels_no_labels.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "55899580d18dbccc037472ac96de10033a8114f019a67193ec52be078ad920a6",
+      "size_bytes": 243,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/examples/generate_tile_labels_with_ov_labels.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "00452d999bfb3888e62e521d66cbcb6e6a37e330bbaad9252cf46d875ae067c0",
+      "size_bytes": 299,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/examples/visualize_model_inference.yaml",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "48dd5524f9d077c7623d0ea47c3a4a912a958c0f7b682d8db43142f9ed70829d",
+      "size_bytes": 241,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/extract_kfunction_statistics.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "7c24bd195a27900227c5ad30dafec7ee4e35402a2abfd2e68ad57d73038eb508",
+      "size_bytes": 5434,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/extract_shape_features.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "f2bf2bad256f661f83352521c069c9f551e4bcd8b94bae004aff9d970ac4e4db",
+      "size_bytes": 11340,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/extract_stain_texture.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "3b9796799cf5c6b119034ff25405dc4bf8400987e7592d461f7d0abea53ddb13",
+      "size_bytes": 7260,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/extract_tile_shape_features.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "f2560a1bd25e7326268224fc82bc55fd1ccf9e1f059e7b5ff1ffcf92fc647ad6",
+      "size_bytes": 15730,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/extract_tile_statistics.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "9efb0cdb2f1755dade09ebbcb7ca42bd24fffe4e022de150a8dd5f98b6855465",
+      "size_bytes": 3061,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/generate_mask.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "d5b6a4486dae832f1bcdbe140d491f3f153c3daf18301307a72cf94e0228c3e4",
+      "size_bytes": 4786,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/generate_tile_labels.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "19f89768fd15cd1f35bcebd3aac7670c44a79b12e42550c0ccca3eca714dc759",
+      "size_bytes": 5397,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/generate_tile_mask.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "fa1c0a3b35e419a2c71b562b471288ca5efe85d491066a152d35f194dc6c0ecc",
+      "size_bytes": 5581,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/generate_tiles.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "71223c22c7e5520916f70a273a38e5166a361873d586ba5ccb051f5001eecdcd",
+      "size_bytes": 6966,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/infer_tile_labels.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "efae25a10f1a73011afb50a53028d21f312b4cbbc5eaca34065f847245f0a1e2",
+      "size_bytes": 13573,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/merge_shape_features.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "b0f0fc2c94f056b9836523685a62f21f925baf579afc7e6df1c68a6cfd014d97",
+      "size_bytes": 3079,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/run_stardist_cell_detection.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "b65c986f8bfd0facb1b661de0046b928d9447e3854694651f9e0dc6fbf467891",
+      "size_bytes": 15794,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/run_tissue_detection.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "33ad7c361f1aa18888ae42198747e9f9a9c3cbd112c16e160052ff46e263f507",
+      "size_bytes": 16079,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/save_tiles.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "68830bf0f91ece355014c3b2987f4e1c0148c0b1e5ff7ba4bce31f1c68daadcf",
+      "size_bytes": 6902,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/slide_etl.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "ce0c8737f42cd708f339718852727773e1922ba4c206597638ae2510c55e0c1d",
+      "size_bytes": 8492,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/cli/visualize_tile_labels_png.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "99596536b8b5c4547b6cc268cebd2527a1346bb68a1cf54ba56801aa4648518a",
+      "size_bytes": 5972,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/common/__init__.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/common/annotation_utils.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "1118dca9989fa9a877ccace294c78e8fb624f3379858b70e51023ed5b8925781",
+      "size_bytes": 10768,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/common/build_geojson.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "409212bbe1e174c191c8e2e4e866e0860ac78eeefffa1d0b6fc4d50e208fb3aa",
+      "size_bytes": 13228,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/common/deepzoom.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "c008e36621b88c30d4f5c65967aad11d0da55701dc2dad567b4f5656bafb3cc8",
+      "size_bytes": 7400,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/common/schemas.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "50cd636d097a891eaf6336a9240c6e54944575152e771433335ff8713d5456cd",
+      "size_bytes": 799,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/common/slideviewer_client.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "b2b5a806fb5bf628747b2520e166d724cc9d5b6850aad6e191165054a08337fa",
+      "size_bytes": 4759,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/common/utils.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "5a76068556e6bc3c238f9db4d5e5860b1fbdb661e56eddd922888fb8220baae4",
+      "size_bytes": 18850,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/dsa/__init__.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/dsa/dsa_api_handler.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "3dcfa50f853d5ef9db604ebf565f305a7921ff4149f70a87a37db389ec172a63",
+      "size_bytes": 22720,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/dsa/utils.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "3d7bb4ca8f591a7ce0996ff0c68c0e0ed7a2a584914d5209bf9a2ce9eb7365d5",
+      "size_bytes": 3569,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/slideviewer/__init__.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/slideviewer/regional_annotation/__init__.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/slideviewer/regional_annotation/dask_data_config.template",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "c4a2bba2a44e12f48e21247e3aa355d2b516a17eec3f8a5dccea417641709168",
+      "size_bytes": 1649,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/slideviewer/regional_annotation/dask_generate.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "a336d6189deaa1dc6a0c15c0977c58891cbd6a6d4c0092d6a43eb672d7577763",
+      "size_bytes": 6829,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/spatial/__init__.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/spatial/stats.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "38ca1ae43a6c23585abb624637d94c78b5783d42684207019b1d259757bb7feb",
+      "size_bytes": 3872,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/pathology/spatial/transforms.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "e192d4d551a5003e8871dd8849fd5a388cdf7a1d619dee52e0f5eebb4eb73aad",
+      "size_bytes": 4946,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/__init__.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/cli/__init__.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/cli/coregister_volumes.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "bb91a6ac6766ef0a3245110d72c4c2e33ee8bc427aff3b4c80a9803c60546928",
+      "size_bytes": 4454,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/cli/dicom_to_itk.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "9f146a619ab928dc990cfd7d769f9f2ae857d893150075dd9fbc562c9cf29fa3",
+      "size_bytes": 5716,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/cli/extract_radiomics.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "3d426952b762036e352d26e72125f3b2d0c2f3abae198a6004171b9a2aed2905",
+      "size_bytes": 3490,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/cli/extract_voxels.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "ab7dfba819b2bcd031a163754608bda0d896a9084e054b5182c3d21f6d797a7d",
+      "size_bytes": 943,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/cli/generate_threshold_mask.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "4c8f75174c758db0568bd2a23f79ce21e74a850a73bc8be8feee00c4163a0798",
+      "size_bytes": 2274,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/cli/match_metadata.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "99a24526b0ebacc1a76d8e841d133410f17468ffeeedc9bb24209e1986f77dd0",
+      "size_bytes": 1932,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/cli/randomize_contours.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "53b89b55f3a8e44c1149e3d30c0d4358e5f98a7e672bc531c85e9215b8740bd4",
+      "size_bytes": 3867,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/cli/window_volume.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "bfc100c999c249c1f8721ee97e4c65bda24989c19232afdfccc13020bc17e376",
+      "size_bytes": 1243,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/cli/xnat_etl.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "ebe3dd395c9d2af898f30dca12b74de1707143ed2227610c578f7e4753ac2fe6",
+      "size_bytes": 3732,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/mirp/LICENSE.txt",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "6e5399ad2f4548dc22dd9eff1c367d5d286efc15723894b3a3b772347b609d11",
+      "size_bytes": 13865,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/mirp/MANIFEST.in",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "8aca7b3c50e2b972eeb37b457d00b970949eb089ec9996234b6df8322a4e39aa",
+      "size_bytes": 83,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/mirp/README.md",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "e764b91d18ceb6630d35785d4ab77066730dc1795d139a97efa314345eb89b32",
+      "size_bytes": 678,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/mirp/VERSION.txt",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "bfec2e34583ada7e6af2cb73993fb75a3f7147a6c943e5ff5f5c4294fc577b90",
+      "size_bytes": 5,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/mirp/__init__.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "a0d95fbcdef95d3a08ed8df400c10fe5fb21ec189e92f4c19209717f39be5a24",
+      "size_bytes": 61,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/mirp/imageClass.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "27e57144ebd0ae4709a8d581dc949372cdad6814febc3c877b34eb01c78c4e90",
+      "size_bytes": 52565,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/mirp/imageMetaData.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "e63473c84331f16897773175965d31a2d31174b5bf5fe403d287b14a557cebe1",
+      "size_bytes": 40628,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/mirp/imagePerturbations.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "d099a8d5eef2ff1da7fdcb612a04d7e7097df6f6ea56fd807b26f0425bc5f2ff",
+      "size_bytes": 9894,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/mirp/imageProcess.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "9c0c26afe103009e47c92b150fb17403b9db795733e7c8f958ef7046a612b17d",
+      "size_bytes": 30049,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/mirp/imageReaders.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "7a17ab5531954e704101b2bb6ebfdbf635475d8db5cdf9b5c41f6fc91887a35e",
+      "size_bytes": 2758,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/mirp/importSettings.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "481c18376366b2e34be87aa51ec9c4000d0d2fc041174d0ba957e473e9e4c97f",
+      "size_bytes": 1959,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/mirp/requirements.txt",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "3261d743d9807676f9e1d01c4566bf8ea8b9c371a97996a5678f41ae8b396b78",
+      "size_bytes": 118,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/mirp/roiClass.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "914e9087d26a523fda185e2aab1f4f3531aaa9217f0ae949e6dc1acce0f712b1",
+      "size_bytes": 47228,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "luna/src/luna/radiology/mirp/utilities.py",
+      "source_url": "https://github.com/msk-mind/luna.git",
+      "fetch_mode": "git",
+      "sha256": "bd4be45b915722244d0de1f8a3c2de8334d6ebb968fe63b8ee88ce32b9683d95",
+      "size_bytes": 3629,
+      "git_commit": "f68caaf6cded213539c7ade4b39db4e75c093f0c",
+      "release": "GitHub luna (HEAD)"
+    },
+    {
+      "relative_path": "nature_source_data/43018_2022_416_MOESM10_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM10_ESM.xlsx",
+      "fetch_mode": "http",
+      "sha256": "159ae29c245e626be633a6f61326a49508b44305dad29ec555633da9f360bccc",
+      "size_bytes": 5928,
+      "release": "Vanguri et al. (2022) Nature Cancer Source/Supplementary Data MOESM10"
+    },
+    {
+      "relative_path": "nature_source_data/43018_2022_416_MOESM11_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM11_ESM.xlsx",
+      "fetch_mode": "http",
+      "sha256": "58ce3cc9023db17e24464ddcd38a27213d98ce1aceb1261164291003fd5d8a85",
+      "size_bytes": 7786,
+      "release": "Vanguri et al. (2022) Nature Cancer Source/Supplementary Data MOESM11"
+    },
+    {
+      "relative_path": "nature_source_data/43018_2022_416_MOESM12_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM12_ESM.xlsx",
+      "fetch_mode": "http",
+      "sha256": "cf7e86eb3346a5d5c58b198df762022e6f12562264452b9a9a83a187ad289a0d",
+      "size_bytes": 5588,
+      "release": "Vanguri et al. (2022) Nature Cancer Source/Supplementary Data MOESM12"
+    },
+    {
+      "relative_path": "nature_source_data/43018_2022_416_MOESM13_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM13_ESM.xlsx",
+      "fetch_mode": "http",
+      "sha256": "681bc897e6612c9e7c4a2b07748fd8c02438833f5ee6b1da9432ce1753b02ce5",
+      "size_bytes": 6144,
+      "release": "Vanguri et al. (2022) Nature Cancer Source/Supplementary Data MOESM13"
+    },
+    {
+      "relative_path": "nature_source_data/43018_2022_416_MOESM14_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM14_ESM.xlsx",
+      "fetch_mode": "http",
+      "sha256": "9cf6497b85afa8f7beba0c5a0515a3a6e57541c4436aa2081d49d864804fff81",
+      "size_bytes": 6600,
+      "release": "Vanguri et al. (2022) Nature Cancer Source/Supplementary Data MOESM14"
+    },
+    {
+      "relative_path": "nature_source_data/43018_2022_416_MOESM15_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM15_ESM.xlsx",
+      "fetch_mode": "http",
+      "sha256": "ebb5e434801fc1c1c11a8187ccea073cf3b1371f56f416647b481fa3ff8d3b2e",
+      "size_bytes": 31604,
+      "release": "Vanguri et al. (2022) Nature Cancer Source/Supplementary Data MOESM15"
+    },
+    {
+      "relative_path": "nature_source_data/43018_2022_416_MOESM16_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM16_ESM.xlsx",
+      "fetch_mode": "http",
+      "sha256": "4dc6d89ece130ac25e45d9d747703d6d2d0f555d4c690e9f62b2e1ff7ca4cf74",
+      "size_bytes": 17053,
+      "release": "Vanguri et al. (2022) Nature Cancer Source/Supplementary Data MOESM16"
+    },
+    {
+      "relative_path": "nature_source_data/43018_2022_416_MOESM17_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM17_ESM.xlsx",
+      "fetch_mode": "http",
+      "sha256": "acd0211c6bcde5db27ecb367f0c2880f06a4c0fa4ce7b7e2e33db1fd7e58379c",
+      "size_bytes": 224386,
+      "release": "Vanguri et al. (2022) Nature Cancer Source/Supplementary Data MOESM17"
+    },
+    {
+      "relative_path": "nature_source_data/43018_2022_416_MOESM18_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM18_ESM.xlsx",
+      "fetch_mode": "http",
+      "sha256": "19124c0013d86aeca2e22c1efc557c6f1eea662465a106ba60f7f5d93850fefe",
+      "size_bytes": 538827,
+      "release": "Vanguri et al. (2022) Nature Cancer Source/Supplementary Data MOESM18"
+    },
+    {
+      "relative_path": "nature_source_data/43018_2022_416_MOESM3_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM3_ESM.xlsx",
+      "fetch_mode": "http",
+      "sha256": "37ed3563ac8fe2abc6e751f1b766f60443e6f3efce5041fda87462c07f0b89d9",
+      "size_bytes": 40800,
+      "release": "Vanguri et al. (2022) Nature Cancer Source/Supplementary Data MOESM3"
+    },
+    {
+      "relative_path": "nature_source_data/43018_2022_416_MOESM4_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM4_ESM.xlsx",
+      "fetch_mode": "http",
+      "sha256": "e8a386dae33129ac336586bd978befe440a2c7e2c0edc9858476cb8b54473727",
+      "size_bytes": 317059,
+      "release": "Vanguri et al. (2022) Nature Cancer Source/Supplementary Data MOESM4"
+    },
+    {
+      "relative_path": "nature_source_data/43018_2022_416_MOESM5_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM5_ESM.xlsx",
+      "fetch_mode": "http",
+      "sha256": "525fda28e951d7d7099b5c64f88a755a225e7e06cab6f411ffe675b399d1ce03",
+      "size_bytes": 122184,
+      "release": "Vanguri et al. (2022) Nature Cancer Source/Supplementary Data MOESM5"
+    },
+    {
+      "relative_path": "nature_source_data/43018_2022_416_MOESM6_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM6_ESM.xlsx",
+      "fetch_mode": "http",
+      "sha256": "df7d586fc92be7a445c33ded011065d1e7ef4889aa9e500efe21be5aeebe3f67",
+      "size_bytes": 14048,
+      "release": "Vanguri et al. (2022) Nature Cancer Source/Supplementary Data MOESM6"
+    },
+    {
+      "relative_path": "nature_source_data/43018_2022_416_MOESM7_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM7_ESM.xlsx",
+      "fetch_mode": "http",
+      "sha256": "4faef11b8d67ea18dd918215e0c3351efb7de47c4457cafc154d769bf5e5fc9c",
+      "size_bytes": 29726,
+      "release": "Vanguri et al. (2022) Nature Cancer Source/Supplementary Data MOESM7"
+    },
+    {
+      "relative_path": "nature_source_data/43018_2022_416_MOESM8_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM8_ESM.xlsx",
+      "fetch_mode": "http",
+      "sha256": "67043ce414fb533e5cc3145b8d908a717467d0982887d6c10fd6841feb706ae1",
+      "size_bytes": 45707,
+      "release": "Vanguri et al. (2022) Nature Cancer Source/Supplementary Data MOESM8"
+    },
+    {
+      "relative_path": "nature_source_data/43018_2022_416_MOESM9_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43018-022-00416-8/MediaObjects/43018_2022_416_MOESM9_ESM.xlsx",
+      "fetch_mode": "http",
+      "sha256": "21781dd0fbe8faf4a5d1b966a8617a47350634d8e528045197009e25bfd9dffc",
+      "size_bytes": 6875,
+      "release": "Vanguri et al. (2022) Nature Cancer Source/Supplementary Data MOESM9"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [
+    {
+      "item": "Raw DICOM CT scans, gigapixel PD-L1 whole-slide images, and end-to-end DyAM neural training scripts (luna provides data-ingestion and tile utilities only)",
+      "status": "unreleased_raw_imaging_and_training_code",
+      "impact_on_audit": "Audit evaluates the complete patient-level 10-fold CV out-of-fold predictions, feature tables, and survival/summary tables from official Nature Cancer Source Data rather than retraining neural networks from raw images.",
+      "manual_review_or_reopening_path": "Release end-to-end DyAM training code and run automated IHC feature extraction uniformly across PD-L1-negative and PD-L1-positive slides on an external multi-center cohort."
+    }
+  ],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0005,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "Deterministic midrank DeLong covariance, exact 10-fold CV logistic baselines, and KM 4-month progression ratios match within 1e-6 on locked Python 3.11."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_DYAM_HEADLINE_AND_COMPARISONS",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Primary DyAM pooled 10-fold CV AUC reproduces at 0.7982 (95% CI 0.7353-0.8610, N=247) and beats TMB (p=8.54e-6) and LR Multimodal-Average (p=0.0127), but shows no significant paired DeLong edge over LR PDL1-TPS (0.7289, p=0.105), raw PD-L1 (p=0.172), bimodal Rad+Gen (p=0.131), or a 10-fold LR stack (0.7508, p=0.129).",
+      "paper_claim": "Multimodal DyAM (AUC=0.80) outperforms unimodal clinical biomarkers (PD-L1 TPS AUC=0.73, TMB AUC=0.61) and linear multimodal averaging (AUC=0.72).",
+      "paper_or_code_location": "Abstract / Fig. 5c and Nature Cancer Source Data MOESM17_ESM.xlsx, MOESM3_ESM.xlsx",
+      "input_version": {
+        "source_label": "Vanguri et al. (2022) Nature Cancer Source Data",
+        "version_or_commit": "MOESM3_ESM.xlsx, MOESM17_ESM.xlsx",
+        "manifest_paths": [
+          "nature_source_data/43018_2022_416_MOESM3_ESM.xlsx",
+          "nature_source_data/43018_2022_416_MOESM17_ESM.xlsx"
+        ],
+        "file_checksums": {
+          "nature_source_data/43018_2022_416_MOESM3_ESM.xlsx": "37ed3563ac8fe2abc6e751f1b766f60443e6f3efce5041fda87462c07f0b89d9",
+          "nature_source_data/43018_2022_416_MOESM17_ESM.xlsx": "acd0211c6bcde5db27ecb367f0c2880f06a4c0fa4ce7b7e2e33db1fd7e58379c"
+        }
+      },
+      "analysis_type": "saved_prediction_rescoring",
+      "execution_mode": "saved_prediction_rescoring",
+      "analysis_function": "audit_headline_aucs_and_paired_delong",
+      "metric": {
+        "name": "auroc",
+        "metric_key": "dyam_auc",
+        "value": 0.798169,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Pooled 10-fold CV ROC AUROC [0, 1]",
+        "paper_reported_value": 0.8,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "mavg_auc",
+          "rationale": "DyAM (0.7982) significantly exceeds TMB (0.6064), Rad-Average (0.6472), and LR Multimodal-Average (0.7239), but not PD-L1 TPS (p=0.1051) or bimodal Rad+Gen (p=0.1311)."
+        }
+      },
+      "denominator": {
+        "cohort": "Full NSCLC immunotherapy cohort (N=247: 185 non-responders [label=1], 62 responders [label=0]); PD-L1 matched N=201",
+        "cohort_accounting_key": "nsclc_full_cohort",
+        "eligible_n": 247,
+        "evaluated_n": 247,
+        "events": 185,
+        "exclusions_or_missing": "Matched paired DeLong tests evaluate N=201 for PD-L1 TPS and N=187 for Rad-Average."
+      },
+      "uncertainty": {
+        "estimand": "Pooled 10-fold CV ROC AUROC for DyAM Rad+IHC-A+Gen+PDL1 with exact midrank DeLong 95% CI",
+        "estimate_type": "delong_roc_ci",
+        "interval_type": "95pct_delong_ci",
+        "ci_lower": 0.735292,
+        "ci_upper": 0.861046,
+        "ci_lower_metric_key": "dyam_ci_lo",
+        "ci_upper_metric_key": "dyam_ci_hi",
+        "p_value": 0.10510263751892022,
+        "p_value_metric_key": "p_dyam_vs_tps",
+        "p_test": "Two-sided paired DeLong test vs LR PDL1-TPS on matched N=201 (p=0.1051); vs raw PD-L1 p=0.1719; vs Rad+Gen p=0.1311; vs 10-fold LR stack p=0.1290.",
+        "paired_split_summary": "Fold-mean AUC=0.7787, within-fold z-standardized pooled AUC=0.7823, responder AP=0.5601.",
+        "notes": "Beats weak baselines (TMB, Rad-Average, LR Multimodal-Average) significantly, but lacks statistical separation from PD-L1 TPS, bimodal Rad+Gen, or tabular stacks."
+      },
+      "limitations": "Modest single-center cohort size (N=247, 62 responders) leaves paired DeLong comparisons against PD-L1 TPS and tabular baselines non-significant.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Point-estimate AUC replicates at 0.7982, but formal matched-denominator paired DeLong tests show no significant edge over PD-L1 TPS, bimodal Rad+Gen, or 10-fold LR baselines.",
+      "brief_anchors": [
+        "0.798",
+        "0.729",
+        "0.105",
+        "0.751"
+      ]
+    },
+    {
+      "claim_id": "C2_IHC_G_PATHOLOGIST_GATING",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Automated IHC texture features are present exclusively for pathologist-adjudicated PD-L1-positive slides (105/105 PD-L1 > 0; 40.0% vs 14.1% responders): the binary missingness mask alone reaches AUC=0.6684 (Fisher p=5.98e-6), and inside IHC-missing patients (N=142) DyAM Rad+IHC-G+Gen underperforms Rad+Gen (0.7361 vs 0.7971, p=0.0493).",
+      "paper_claim": "The fully automated 3-mode DyAM Rad+IHC-G+Gen model (AUC=0.78) achieves multimodal gains without manual pathologist PD-L1 TPS scoring.",
+      "paper_or_code_location": "Results / Fig. 5c and MOESM3_ESM.xlsx (1A), MOESM17_ESM.xlsx",
+      "input_version": {
+        "source_label": "Vanguri et al. (2022) Nature Cancer Source Data",
+        "version_or_commit": "MOESM3_ESM.xlsx, MOESM17_ESM.xlsx",
+        "manifest_paths": [
+          "nature_source_data/43018_2022_416_MOESM3_ESM.xlsx",
+          "nature_source_data/43018_2022_416_MOESM17_ESM.xlsx"
+        ],
+        "file_checksums": {
+          "nature_source_data/43018_2022_416_MOESM3_ESM.xlsx": "37ed3563ac8fe2abc6e751f1b766f60443e6f3efce5041fda87462c07f0b89d9",
+          "nature_source_data/43018_2022_416_MOESM17_ESM.xlsx": "acd0211c6bcde5db27ecb367f0c2880f06a4c0fa4ce7b7e2e33db1fd7e58379c"
+        }
+      },
+      "analysis_type": "saved_prediction_rescoring",
+      "execution_mode": "saved_prediction_rescoring",
+      "analysis_function": "audit_ihc_missingness_confounding",
+      "metric": {
+        "name": "auroc",
+        "metric_key": "mask_ihc_auc",
+        "value": 0.668439,
+        "direction": "higher_is_better",
+        "unit_or_scale": "ROC AUROC [0, 1] of binary IHC missingness mask alone",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.5,
+          "rationale": "Binary IHC missingness indicator alone achieves AUC=0.6684 (p=5.98e-6) because 105/105 IHC-present slides are pathologist-gated PD-L1 > 0."
+        }
+      },
+      "denominator": {
+        "cohort": "Full NSCLC cohort (N=247: 105 IHC-present [105/105 PD-L1>0], 142 IHC-missing)",
+        "cohort_accounting_key": "nsclc_full_cohort",
+        "eligible_n": 247,
+        "evaluated_n": 247,
+        "events": 185,
+        "exclusions_or_missing": "Subgroup paired DeLong evaluates N=142 IHC-missing and N=105 IHC-present strata separately."
+      },
+      "uncertainty": {
+        "estimand": "ROC AUROC of binary IHC missingness indicator (~has_ihc) predicting non-response",
+        "estimate_type": "delong_roc_ci_and_fisher",
+        "interval_type": "95pct_delong_ci",
+        "ci_lower": 0.600523,
+        "ci_upper": 0.736356,
+        "ci_lower_metric_key": "mask_ihc_ci_lo",
+        "ci_upper_metric_key": "mask_ihc_ci_hi",
+        "p_value": 5.982043564681217e-06,
+        "p_value_metric_key": "mask_ihc_fisher_p",
+        "p_test": "Two-sided Fisher exact test on IHC presence vs response (p=5.982e-6); within IHC-missing (N=142), IHC-G vs Rad+Gen paired DeLong dAUC=-0.0611 (p=0.04928).",
+        "paired_split_summary": "IHC-present (N=105): IHC-G=0.7902 vs Rad+Gen=0.7430 (p=0.239); IHC-missing (N=142): IHC-G=0.7361 vs Rad+Gen=0.7971 (p=0.0493).",
+        "notes": "Because DyAM receives the IHC presence mask, the automated IHC-G model implicitly consumes manual pathologist PD-L1>=1% gating."
+      },
+      "limitations": "Cannot re-extract IHC texture features on PD-L1-negative slides because raw gigapixel WSIs are not staged.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "The 'fully automated' IHC-G model inherits pathologist-adjudicated PD-L1 gating through its missingness mask and degrades significantly in IHC-missing patients.",
+      "brief_anchors": [
+        "0.668",
+        "105/105",
+        "0.736",
+        "0.0493"
+      ]
+    },
+    {
+      "claim_id": "C3_PFS_4MO_QUARTILE_RATIO",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Recomputing 4-month PFS progression from MOESM8 6B-DyAM yields Q4/Q1 ratio 3.110 (binomial 95% CI 2.003-4.829; 25.8% vs 80.3%), exceeding LR averaging (1.705) but diverging from the manuscript prose ratio 3.8 (95% CI 3.7-4.0, which tracks MOESM8 6C at m=1: 3.841).",
+      "paper_claim": "DyAM risk quartiles separate 4-month progression-free survival with progression rates of 21% vs 79% and risk ratio 3.8 (95% CI 3.7-4.0).",
+      "paper_or_code_location": "Results / Fig. 6b, 6c and MOESM8_ESM.xlsx (6B-DyAM, 6B-LR, 6C-PFSR)",
+      "input_version": {
+        "source_label": "Vanguri et al. (2022) Nature Cancer Source Data",
+        "version_or_commit": "MOESM8_ESM.xlsx",
+        "manifest_paths": [
+          "nature_source_data/43018_2022_416_MOESM8_ESM.xlsx"
+        ],
+        "file_checksums": {
+          "nature_source_data/43018_2022_416_MOESM8_ESM.xlsx": "67043ce414fb533e5cc3145b8d908a717467d0982887d6c10fd6841feb706ae1"
+        }
+      },
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_source_data_discrepancies",
+      "metric": {
+        "name": "risk_ratio",
+        "metric_key": "pfs_4mo_ratio_dyam",
+        "value": 3.110294,
+        "direction": "higher_is_better",
+        "unit_or_scale": "4-month Kaplan-Meier progression risk ratio (Q4 / Q1)",
+        "paper_reported_value": 3.8,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "pfs_4mo_ratio_lr",
+          "rationale": "DyAM 4-month progression ratio (3.110) remains stronger than LR averaging (1.705), though lower and with a much wider CI than the prose 3.8 [3.7-4.0]."
+        }
+      },
+      "denominator": {
+        "cohort": "Extreme DyAM risk quartiles Q1 (N=62, 16 events) and Q4 (N=62, 49 events) at 4 months",
+        "cohort_accounting_key": "pfs_quartiles_q1_q4",
+        "eligible_n": 124,
+        "evaluated_n": 124,
+        "events": null,
+        "exclusions_or_missing": "Evaluated directly from MOESM8 6B-DyAM Kaplan-Meier life table for event_at <= 4.0 months."
+      },
+      "uncertainty": {
+        "estimand": "4-month Kaplan-Meier cumulative progression ratio Q4 / Q1 with binomial log-scale 95% CI",
+        "estimate_type": "km_risk_ratio_ci",
+        "interval_type": "95pct_binomial_ci",
+        "ci_lower": 2.003119,
+        "ci_upper": 4.829433,
+        "ci_lower_metric_key": "pfs_4mo_dyam_binom_ci_lo",
+        "ci_upper_metric_key": "pfs_4mo_dyam_binom_ci_hi",
+        "p_value": null,
+        "p_test": "Binomial 95% CI [2.003, 4.829] and Poisson 95% CI [1.769, 5.469] are far wider than the prose 95% CI [3.7, 4.0].",
+        "paired_split_summary": "MOESM8 6B-DyAM Q1=25.8% vs Q4=80.3% (ratio=3.110); MOESM8 6B-LR ratio=1.705; MOESM8 6C m=1 gives 3.841 +/- 0.130.",
+        "notes": "Prose ratio and narrow CI appear to reflect the 6C reweighting table rather than the 6B Kaplan-Meier curves."
+      },
+      "limitations": "Computed from published KM life-table increments rather than raw patient-level censoring times.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Directional quartile separation over LR averaging holds, but both the 4-month progression ratio (3.110 vs 3.8) and its 95% CI ([2.00, 4.83] vs [3.7, 4.0]) conflict with prose.",
+      "brief_anchors": [
+        "3.110",
+        "1.705",
+        "3.841"
+      ]
+    },
+    {
+      "claim_id": "C4_GENOMIC_COX_SOURCE_MISMATCH",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Official Nature Cancer Source Data (MOESM6 4A, N=247) reports multivariable genomic Cox aHRs of EGFR=3.469 (p=0.000143), STK11=1.605 (p=0.0104), and TMB=0.079 (p=0.000846), diverging from manuscript prose (2.14, 2.53, 0.14), alongside 46 missing PD-L1 values in MOESM3 1A.",
+      "paper_claim": "Multivariable genomic Cox regression reports EGFR aHR=2.14 (p=0.03), STK11 aHR=2.53 (p<0.005), and TMB aHR=0.14 (p=0.04), with 0 missing PD-L1 values in Table 1.",
+      "paper_or_code_location": "Results / Fig. 4a, 4c, 3e, Table 1 and MOESM3, MOESM5, MOESM6",
+      "input_version": {
+        "source_label": "Vanguri et al. (2022) Nature Cancer Source Data",
+        "version_or_commit": "MOESM3_ESM.xlsx, MOESM5_ESM.xlsx, MOESM6_ESM.xlsx",
+        "manifest_paths": [
+          "nature_source_data/43018_2022_416_MOESM3_ESM.xlsx",
+          "nature_source_data/43018_2022_416_MOESM5_ESM.xlsx",
+          "nature_source_data/43018_2022_416_MOESM6_ESM.xlsx"
+        ],
+        "file_checksums": {
+          "nature_source_data/43018_2022_416_MOESM3_ESM.xlsx": "37ed3563ac8fe2abc6e751f1b766f60443e6f3efce5041fda87462c07f0b89d9",
+          "nature_source_data/43018_2022_416_MOESM5_ESM.xlsx": "525fda28e951d7d7099b5c64f88a755a225e7e06cab6f411ffe675b399d1ce03",
+          "nature_source_data/43018_2022_416_MOESM6_ESM.xlsx": "df7d586fc92be7a445c33ded011065d1e7ef4889aa9e500efe21be5aeebe3f67"
+        }
+      },
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_source_data_discrepancies",
+      "metric": {
+        "name": "hazard_ratio",
+        "metric_key": "cox_egfr_hr",
+        "value": 3.468629,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Multivariable genomic Cox adjusted hazard ratio (MOESM6 4A)",
+        "paper_reported_value": 2.14,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 1.0,
+          "rationale": "Source Data EGFR aHR=3.469 (p=0.000143) shares direction with prose (2.14, p=0.03) but diverges materially in magnitude."
+        }
+      },
+      "denominator": {
+        "cohort": "Full NSCLC genomic cohort (N=247 in MOESM6 4A and MOESM3 1A)",
+        "cohort_accounting_key": "nsclc_full_cohort",
+        "eligible_n": 247,
+        "evaluated_n": 247,
+        "events": 185,
+        "exclusions_or_missing": "MOESM3 1A records 46 missing PD-L1 Scores (91 at 0%, 40 at 1-49%, 70 at >=50%) vs 0 missing in Table 1."
+      },
+      "uncertainty": {
+        "estimand": "Source Data MOESM6 4A EGFR Mutation multivariable Cox adjusted hazard ratio",
+        "estimate_type": "published_table_verification",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.0001431327656171779,
+        "p_value_metric_key": "cox_egfr_p",
+        "p_test": "MOESM6 4A reports EGFR p=0.000143, STK11 aHR=1.605 (p=0.0104), TMB aHR=0.079 (p=0.000846).",
+        "paired_split_summary": "Additional CI mismatches: MOESM6 4C LR Gen-Combined [0.577, 0.733] vs prose [0.60, 0.80]; MOESM5 3E LR IHC-G-Valid [0.601, 0.887] vs prose [0.67, 0.81].",
+        "notes": "Consistent direction across genomic markers, but multiple quantitative mismatches between prose and official Source Data."
+      },
+      "limitations": "Without the original Cox fitting script, cannot determine whether prose reflects an earlier cohort snapshot.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Multiple secondary effect sizes, 95% CIs, and missingness counts in manuscript prose disagree quantitatively with official Nature Cancer Source Data.",
+      "brief_anchors": [
+        "3.469",
+        "1.605",
+        "0.079"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_PAIRED_DELONG_VS_PDL1_TPS",
+      "title": "Matched-Denominator Paired DeLong Test: DyAM vs LR PDL1-TPS (N=201)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether DyAM's point-estimate AUC advantage over clinical PD-L1 TPS is statistically significant when both are evaluated on the exact same 201 patients.",
+      "analysis_type": "saved_prediction_rescoring",
+      "execution_mode": "saved_prediction_rescoring",
+      "analysis_function": "audit_headline_aucs_and_paired_delong",
+      "metric_key": "p_dyam_vs_tps",
+      "observed_value": 0.10510263751892022,
+      "expected_benchmark": "Paired DeLong p < 0.05 if DyAM demonstrably outperforms PD-L1 TPS",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "DyAM does not significantly outperform LR PDL1-TPS (p=0.1051) or raw PD-L1 Score (p=0.1719) on matched patients.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_28'); import reproduce_audit as ra; print(ra.audit_headline_aucs_and_paired_delong()['p_dyam_vs_tps'])\""
+    },
+    {
+      "challenge_id": "CH2_BINARY_IHC_MASK_LEAKAGE",
+      "title": "Binary IHC Missingness Mask Alone (~has_ihc) Negative Control (N=247)",
+      "kind": "negative_control",
+      "selection_rationale": "Tests whether merely knowing if IHC texture was extracted (which only occurred for pathologist-gated PD-L1>=1% slides) predicts immunotherapy response.",
+      "analysis_type": "saved_prediction_rescoring",
+      "execution_mode": "saved_prediction_rescoring",
+      "analysis_function": "audit_ihc_missingness_confounding",
+      "metric_key": "mask_ihc_auc",
+      "observed_value": 0.668439,
+      "expected_benchmark": "AUC near 0.50 if IHC modality availability is independent of pathologist PD-L1 gating",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "The binary mask alone achieves AUC=0.6684 (Fisher p=5.98e-6), and automated IHC-G degrades AUC by -0.0611 (p=0.0493) inside IHC-missing patients.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_28'); import reproduce_audit as ra; print(ra.audit_ihc_missingness_confounding()['mask_ihc_auc'])\""
+    },
+    {
+      "challenge_id": "CH3_MATCHED_FOLD_TABULAR_STACK",
+      "title": "Matched 10-Fold LR Unimodal Stack Without Missingness Flags vs DyAM (N=247)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether DyAM's attention fusion significantly beats a simple L2 logistic stack trained on the exact same MOESM17 10-fold splits.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_headline_aucs_and_paired_delong",
+      "metric_key": "p_dyam_vs_stack_nomiss",
+      "observed_value": 0.12900349461204355,
+      "expected_benchmark": "Paired DeLong p < 0.05 if DyAM attention outperforms simple tabular stacking",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "A simple 10-fold LR stack reaches AUC=0.7508 (paired DeLong vs DyAM dAUC=+0.0473, p=0.1290).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_28'); import reproduce_audit as ra; print(ra.audit_headline_aucs_and_paired_delong()['p_dyam_vs_stack_nomiss'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_SIGNIFICANT_GAIN_OVER_TMB_AND_MAVG",
+      "summary": "Primary DyAM significantly outperforms LR Gen-Only-TMB (dAUC=+0.1918, p=8.54e-6, N=247), LR Rad-Average (dAUC=+0.1544, p=0.000463, N=187), and LR Multimodal-Average (dAUC=+0.0743, p=0.0127, N=247).",
+      "analysis_type": "saved_prediction_rescoring",
+      "execution_mode": "saved_prediction_rescoring",
+      "analysis_function": "audit_headline_aucs_and_paired_delong",
+      "metric_key": "p_dyam_vs_mavg",
+      "observed_value": 0.012735287396909913,
+      "how_it_supports_authors_or_temp_criticism": "Confirms genuine multimodal lift over TMB, radiology averaging, and naive multimodal averaging, ruling out invalidation."
+    },
+    {
+      "counterevidence_id": "CE2_MINIMAL_FOLD_POOLING_INFLATION",
+      "summary": "Within-fold z-standardized pooled AUC (0.7823) and unweighted 10-fold mean AUC (0.7787) closely track pooled DyAM AUC (0.7982).",
+      "analysis_type": "saved_prediction_rescoring",
+      "execution_mode": "saved_prediction_rescoring",
+      "analysis_function": "audit_headline_aucs_and_paired_delong",
+      "metric_key": "dyam_zpool_auc",
+      "observed_value": 0.782302,
+      "how_it_supports_authors_or_temp_criticism": "Rules out severe cross-fold score-shift pooling artifacts in the primary DyAM AUC estimate."
+    }
+  ],
+  "allowed_metric_keys": [
+    "cox_egfr_hr",
+    "cox_egfr_p",
+    "cox_stk11_hr",
+    "cox_stk11_p",
+    "cox_tmb_hr",
+    "cox_tmb_p",
+    "dauc_dyam_vs_mavg",
+    "dauc_dyam_vs_rad",
+    "dauc_dyam_vs_radgen",
+    "dauc_dyam_vs_raw_tabular",
+    "dauc_dyam_vs_raw_tps",
+    "dauc_dyam_vs_stack_nomiss",
+    "dauc_dyam_vs_tmb",
+    "dauc_dyam_vs_tps",
+    "dyam_ap_r",
+    "dyam_auc",
+    "dyam_ci_hi",
+    "dyam_ci_lo",
+    "dyam_fold_mean_auc",
+    "dyam_ihcg_auc",
+    "dyam_ihcg_ci_hi",
+    "dyam_ihcg_ci_lo",
+    "dyam_pdl1_matched_auc",
+    "dyam_radgen_auc",
+    "dyam_radgen_ci_hi",
+    "dyam_radgen_ci_lo",
+    "dyam_zpool_auc",
+    "gen_comb_auc",
+    "gen_comb_ci_hi",
+    "gen_comb_ci_lo",
+    "gen_comb_source_ci_hi",
+    "gen_comb_source_ci_lo",
+    "ihc_neg_ci_hi",
+    "ihc_neg_ci_lo",
+    "ihc_neg_dauc",
+    "ihc_neg_ihcg_auc",
+    "ihc_neg_ihcg_ci_hi",
+    "ihc_neg_ihcg_ci_lo",
+    "ihc_neg_p",
+    "ihc_neg_radgen_auc",
+    "ihc_neg_radgen_ci_hi",
+    "ihc_neg_radgen_ci_lo",
+    "ihc_pos_dauc",
+    "ihc_pos_ihcg_auc",
+    "ihc_pos_ihcg_ci_hi",
+    "ihc_pos_ihcg_ci_lo",
+    "ihc_pos_p",
+    "ihc_pos_radgen_auc",
+    "ihc_pos_radgen_ci_hi",
+    "ihc_pos_radgen_ci_lo",
+    "ihcg_valid_source_ci_hi",
+    "ihcg_valid_source_ci_lo",
+    "mask_ihc_auc",
+    "mask_ihc_ci_hi",
+    "mask_ihc_ci_lo",
+    "mask_ihc_fisher_p",
+    "mavg_auc",
+    "mavg_ci_hi",
+    "mavg_ci_lo",
+    "n_ihc_missing",
+    "n_ihc_present",
+    "n_ihc_present_pdl1_pos",
+    "n_nonresponders",
+    "n_pdl1_known",
+    "n_rad_known",
+    "n_resp_ihc_missing",
+    "n_resp_ihc_present",
+    "n_responders",
+    "n_total",
+    "p_dyam_vs_mavg",
+    "p_dyam_vs_rad",
+    "p_dyam_vs_radgen",
+    "p_dyam_vs_raw_tabular",
+    "p_dyam_vs_raw_tps",
+    "p_dyam_vs_stack_nomiss",
+    "p_dyam_vs_tmb",
+    "p_dyam_vs_tps",
+    "pdl1_1_49_n",
+    "pdl1_ge50_n",
+    "pdl1_missing_n",
+    "pdl1_zero_n",
+    "pfs_4mo_dyam_binom_ci_hi",
+    "pfs_4mo_dyam_binom_ci_lo",
+    "pfs_4mo_dyam_poisson_ci_hi",
+    "pfs_4mo_dyam_poisson_ci_lo",
+    "pfs_4mo_dyam_q1_rate",
+    "pfs_4mo_dyam_q4_rate",
+    "pfs_4mo_lr_binom_ci_hi",
+    "pfs_4mo_lr_binom_ci_lo",
+    "pfs_4mo_ratio_dyam",
+    "pfs_4mo_ratio_lr",
+    "pfs_6c_m1_err",
+    "pfs_6c_m1_ratio",
+    "rad_avg_auc",
+    "rad_avg_ci_hi",
+    "rad_avg_ci_lo",
+    "raw_tabular_auc",
+    "raw_tabular_ci_hi",
+    "raw_tabular_ci_lo",
+    "raw_tps_auc",
+    "raw_tps_ci_hi",
+    "raw_tps_ci_lo",
+    "resp_rate_ihc_missing",
+    "resp_rate_ihc_present",
+    "stack_nomiss_auc",
+    "stack_nomiss_ci_hi",
+    "stack_nomiss_ci_lo",
+    "tmb_auc",
+    "tmb_ci_hi",
+    "tmb_ci_lo",
+    "tps_auc",
+    "tps_ci_hi",
+    "tps_ci_lo"
+  ]
+}

@@ -1,0 +1,653 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_19",
+  "study": {
+    "title": "Measured intrapatient radiomic variability as a predictor of treatment response in multi-metastatic soft tissue sarcoma patients",
+    "citation": "Geady et al., Scientific Reports (2025) \u00b7 Negative Control (Wave 2)",
+    "doi": "10.1038/s41598-025-12451-3",
+    "pmcid": "PMC12311145",
+    "journal": "Scientific Reports",
+    "pub_year": 2025
+  },
+  "verdict": {
+    "final_verdict": "FRAGILE",
+    "badge_label": "FRAGILE",
+    "mixed_evidence": true,
+    "combination_rule": "Study-level verdict is FRAGILE because although all three primary lesion-count-adjusted lung volumetric-response correlations (MaxCos TSRC, MaxCos Vrange, MaxEuc TSRC; df=82) are nominally significant after bug fixes (C3: HOLDS_WITH_CAVEATS, p<=0.0047), two verified feature-selection bugs in functionals.py leaked strongly volume-correlated features up to 0.6609-0.7359 vs the stated 0.10 cap (C1: INVALIDATED), fixing both bugs weakens LMS overall survival to non-significance (C2: FRAGILE; log-rank p=0.1682, FDR8=0.2691, adj Cox HR=0.8799 p=0.4647), and lesion-count-adjusted ctDNA tests are non-significant in both pipelines (C4: FRAGILE).",
+    "rationale": "Independent offline audit of bhklab/MIRV on SARC021 (N=397 survival, n=165 LMS, n=85 lung response, n=53 ctDNA) reproduces the upstream numbers numerically (LMS MaxCos log-rank p=0.0072, FDR8=0.0580) but identifies two coding defects in functionals.py (numeric-only positions indexing full DataFrame columns and unsigned rho<=0.1 instead of |rho|<=0.1) that retain features correlated up to 0.6609 (survival), 0.6529 (lung), and 0.7359 (ctDNA) with VoxelVolume. Enforcing the stated |rho|<=0.10 rule reduces max |rho_vol| to 0.0920/0.0778/0.0768, attenuating LMS MaxCos survival to non-significance (log-rank p=0.1682, adj Cox HR=0.8799, p=0.4647) and leaving ctDNA partial |K tests non-significant in both pipelines (MaxCos p=0.6049, MaxEuc p=0.1378), while all three primary lung partial |K correlations (MaxCos TSRC -0.3618 p=0.000720, MaxCos Vrange +0.3109 p=0.003994, MaxEuc TSRC -0.3061 p=0.004624) are nominally significant after correction."
+  },
+  "inputs": [
+    {
+      "relative_path": "MIRV/.gitattributes",
+      "source_url": "https://github.com/bhklab/MIRV.git",
+      "fetch_mode": "git",
+      "sha256": "c2e7d21c81fc7938907f44ab97e8a2e7b1ec79f098caeaf2dce0df11fee70235",
+      "size_bytes": 169,
+      "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+      "release": "GitHub MIRV@4ca0d55d0ca0"
+    },
+    {
+      "relative_path": "MIRV/.gitignore",
+      "source_url": "https://github.com/bhklab/MIRV.git",
+      "fetch_mode": "git",
+      "sha256": "289eaaed2add57fad3c5f0e15580b7b288959a37db861f0bad588f732dceccfd",
+      "size_bytes": 132,
+      "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+      "release": "GitHub MIRV@4ca0d55d0ca0"
+    },
+    {
+      "relative_path": "MIRV/LICENSE",
+      "source_url": "https://github.com/bhklab/MIRV.git",
+      "fetch_mode": "git",
+      "sha256": "758c7137683c432cfbc9cd7a1ff1f3596478ff87aad87b788a9b3b41fd1004ce",
+      "size_bytes": 1068,
+      "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+      "release": "GitHub MIRV@4ca0d55d0ca0"
+    },
+    {
+      "relative_path": "MIRV/README.md",
+      "source_url": "https://github.com/bhklab/MIRV.git",
+      "fetch_mode": "git",
+      "sha256": "d957e507f7a4c5f71b3206c88ce6b361feea625a90156940ebba615c3aa36deb",
+      "size_bytes": 2665,
+      "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+      "release": "GitHub MIRV@4ca0d55d0ca0"
+    },
+    {
+      "relative_path": "MIRV/pixi.lock",
+      "source_url": "https://github.com/bhklab/MIRV.git",
+      "fetch_mode": "git",
+      "sha256": "f7e1b4cd3c51b674e804865bcf3658bf3b508b1ba0a9786a927fc5cfece6e8bf",
+      "size_bytes": 150844,
+      "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+      "release": "GitHub MIRV@4ca0d55d0ca0"
+    },
+    {
+      "relative_path": "MIRV/pixi.toml",
+      "source_url": "https://github.com/bhklab/MIRV.git",
+      "fetch_mode": "git",
+      "sha256": "ed7a52c986f3f64ec69597ce5c75649ec6b52977fca4088bf6e9607a0d0f5654",
+      "size_bytes": 542,
+      "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+      "release": "GitHub MIRV@4ca0d55d0ca0"
+    },
+    {
+      "relative_path": "MIRV/procdata/SARC021/radiomics-all.csv",
+      "source_url": "https://github.com/bhklab/MIRV.git",
+      "fetch_mode": "git",
+      "sha256": "eb3510d5810d629f11a98f063bf1488f3650d0a4b1581f9ea84a34cbe0e8e569",
+      "size_bytes": 19051906,
+      "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+      "release": "GitHub MIRV@4ca0d55d0ca0"
+    },
+    {
+      "relative_path": "MIRV/procdata/SARC021/radiomics-liqb.csv",
+      "source_url": "https://github.com/bhklab/MIRV.git",
+      "fetch_mode": "git",
+      "sha256": "6028f6e6666deee5a032855f85c565f5771f1575af60ff05d01bf818afa41efe",
+      "size_bytes": 19051879,
+      "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+      "release": "GitHub MIRV@4ca0d55d0ca0"
+    },
+    {
+      "relative_path": "MIRV/procdata/SARC021/radiomics-lung.csv",
+      "source_url": "https://github.com/bhklab/MIRV.git",
+      "fetch_mode": "git",
+      "sha256": "b35e6a6df101f615c0f02d8e5480b8d639ad86c1f2e6705cb1411e60ac3dc012",
+      "size_bytes": 15652510,
+      "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+      "release": "GitHub MIRV@4ca0d55d0ca0"
+    },
+    {
+      "relative_path": "MIRV/rawdata/SARC021/baseline-all.csv",
+      "source_url": "https://github.com/bhklab/MIRV.git",
+      "fetch_mode": "git",
+      "sha256": "256a7b0166cef4998ee478a496d92c17baab218e196a76f01421f74a7446e888",
+      "size_bytes": 35497,
+      "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+      "release": "GitHub MIRV@4ca0d55d0ca0"
+    },
+    {
+      "relative_path": "MIRV/rawdata/SARC021/ctdna-lms.csv",
+      "source_url": "https://github.com/bhklab/MIRV.git",
+      "fetch_mode": "git",
+      "sha256": "649aeb1be6c1cd6f61bb9c608de0eb41f7f267f808f0074532e399013b40c61a",
+      "size_bytes": 5268,
+      "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+      "release": "GitHub MIRV@4ca0d55d0ca0"
+    },
+    {
+      "relative_path": "MIRV/rawdata/SARC021/recist-all.csv",
+      "source_url": "https://github.com/bhklab/MIRV.git",
+      "fetch_mode": "git",
+      "sha256": "4b588236697cfd70942c28b29a313c952deb002534548d1e0bfec5f8cddabfa6",
+      "size_bytes": 33810,
+      "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+      "release": "GitHub MIRV@4ca0d55d0ca0"
+    },
+    {
+      "relative_path": "MIRV/rawdata/SARC021/survival-all.csv",
+      "source_url": "https://github.com/bhklab/MIRV.git",
+      "fetch_mode": "git",
+      "sha256": "5b46de47797e54a2dd8eb237b4565be71156bd3f3b20b7175ef578850cd0abec",
+      "size_bytes": 54692,
+      "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+      "release": "GitHub MIRV@4ca0d55d0ca0"
+    },
+    {
+      "relative_path": "MIRV/workflow/config/pyradiomics_params.yaml",
+      "source_url": "https://github.com/bhklab/MIRV.git",
+      "fetch_mode": "git",
+      "sha256": "da6572c93a11d5f08a908d69ee98b0996998075ffe549c56370b6b8111762c66",
+      "size_bytes": 1803,
+      "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+      "release": "GitHub MIRV@4ca0d55d0ca0"
+    },
+    {
+      "relative_path": "MIRV/workflow/scripts/functionals.py",
+      "source_url": "https://github.com/bhklab/MIRV.git",
+      "fetch_mode": "git",
+      "sha256": "0962adc82dc06dc88d998dfe5789afeeb1e7cffdf5bcb431290c572cba6429a1",
+      "size_bytes": 37936,
+      "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+      "release": "GitHub MIRV@4ca0d55d0ca0"
+    },
+    {
+      "relative_path": "MIRV/workflow/scripts/mirv-corrplot.Rmd",
+      "source_url": "https://github.com/bhklab/MIRV.git",
+      "fetch_mode": "git",
+      "sha256": "e170a0fa3cdd9ca7e56713c6d271d3948ac540a428935610f72f69ff94204f55",
+      "size_bytes": 7002,
+      "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+      "release": "GitHub MIRV@4ca0d55d0ca0"
+    },
+    {
+      "relative_path": "MIRV/workflow/scripts/mirvpipe.py",
+      "source_url": "https://github.com/bhklab/MIRV.git",
+      "fetch_mode": "git",
+      "sha256": "572248882f7f8deb0cbdb19e903b54c2f9b3614d8245e80441c69c318aeab3c7",
+      "size_bytes": 25800,
+      "git_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+      "release": "GitHub MIRV@4ca0d55d0ca0"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0005,
+    "brief_display_rounding_tol": 0.005,
+    "notes": "Deterministic Cox PH, log-rank, partial Spearman (df=n-3), seeded B=200 permutations (default_rng(42)), and 5-fold GridSearchCV (random_state=42) match within 1e-6 on locked Python 3.11; 5e-4 across platforms; 5e-3 for rounded brief display."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_VOLUME_FILTER_BUGS",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Two verified feature-selection bugs in functionals.py retain strongly volume-correlated features up to |rho_vol| = 0.6609 in survival (0.6529 lung, 0.7359 ctDNA) versus the Methods' stated <= 0.10 cap; fixing both brings max |rho_vol| to 0.0920 / 0.0778 / 0.0768.",
+      "paper_claim": "Radiomic feature reduction removes all features with |Spearman rho| > 0.10 against VoxelVolume so MIRV is volume-independent.",
+      "paper_or_code_location": "Methods (Radiomic feature handling) & MIRV/workflow/scripts/functionals.py",
+      "input_version": {
+        "source_label": "bhklab/MIRV",
+        "version_or_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "manifest_paths": [
+          "MIRV/procdata/SARC021/radiomics-all.csv",
+          "MIRV/workflow/scripts/functionals.py"
+        ],
+        "file_checksums": {
+          "MIRV/procdata/SARC021/radiomics-all.csv": "eb3510d5810d629f11a98f063bf1488f3650d0a4b1581f9ea84a34cbe0e8e569",
+          "MIRV/workflow/scripts/functionals.py": "0962adc82dc06dc88d998dfe5789afeeb1e7cffdf5bcb431290c572cba6429a1"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_survival_and_feature_filter",
+      "metric": {
+        "name": "max_abs_volume_spearman_rho",
+        "metric_key": "surv_author_max_vol_rho",
+        "value": 0.6609,
+        "direction": "lower_is_better",
+        "unit_or_scale": "Maximum |Spearman rho| with original_shape_VoxelVolume [0, 1]",
+        "paper_reported_value": 0.1,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.1,
+          "rationale": "Upstream code retains features with |rho_vol| = 0.6609, violating the stated 0.10 volume-decorrelation cap."
+        }
+      },
+      "denominator": {
+        "cohort": "397 SARC021 survival patients (13 retained features in author code vs 5 in unshifted_abs)",
+        "cohort_accounting_key": "sarc021_survival_full",
+        "eligible_n": 397,
+        "evaluated_n": 397,
+        "events": null,
+        "exclusions_or_missing": "Checked identically across survival (N=397), lung (n=85), and liquid biopsy (n=53) radiomics matrices."
+      },
+      "uncertainty": {
+        "estimand": "Maximum absolute Spearman correlation between retained MIRV features and tumor VoxelVolume",
+        "estimate_type": "direct_code_and_feature_audit",
+        "interval_type": "point_summary_comparison",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Deterministic code audit: numeric-only indices slice full DataFrame (1-column shift) and signed rho<=0.1 misses negative correlations.",
+        "paired_split_summary": "Author max |rho_vol|: 0.6609 (SURV), 0.6529 (LUNG), 0.7359 (LIQB) -> Fixed unshifted_abs: 0.0920, 0.0778, 0.0768.",
+        "notes": "In addition, MaxCos correlates mechanically with lesion count K (rho=+0.5311 author, +0.5495 fixed)."
+      },
+      "limitations": "Volume-filter compliance is verified directly on the staged PyRadiomics matrices.",
+      "verdict": "INVALIDATED",
+      "verdict_rationale": "Upstream functionals.py violates its own stated |rho| <= 0.10 rule across all three cohorts (0.6529-0.7359 vs <= 0.10).",
+      "brief_anchors": [
+        "0.6609",
+        "0.0920",
+        "0.6529",
+        "0.7359"
+      ]
+    },
+    {
+      "claim_id": "C2_LMS_SURVIVAL_AFTER_FIX",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "In 165 leiomyosarcoma patients (of 397), fixing both volume-filter bugs weakens MaxCos overall survival from author log-rank p = 0.0072 (FDR8 = 0.0580, already > 0.05) to p = 0.1682 (FDR8 = 0.2691) and adjusted Cox HR = 0.8799 (p = 0.4647).",
+      "paper_claim": "Higher MIRV (MaxCos) is significantly associated with worse overall survival in leiomyosarcoma patients (n = 165, log-rank p = 0.007, FDR = 0.06).",
+      "paper_or_code_location": "Abstract / Results (LMS overall survival) & MIRV/workflow/scripts/mirvpipe.py",
+      "input_version": {
+        "source_label": "bhklab/MIRV",
+        "version_or_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "manifest_paths": [
+          "MIRV/procdata/SARC021/radiomics-all.csv",
+          "MIRV/rawdata/SARC021/survival-all.csv",
+          "MIRV/rawdata/SARC021/baseline-all.csv",
+          "MIRV/rawdata/SARC021/recist-all.csv"
+        ],
+        "file_checksums": {
+          "MIRV/procdata/SARC021/radiomics-all.csv": "eb3510d5810d629f11a98f063bf1488f3650d0a4b1581f9ea84a34cbe0e8e569",
+          "MIRV/rawdata/SARC021/survival-all.csv": "5b46de47797e54a2dd8eb237b4565be71156bd3f3b20b7175ef578850cd0abec",
+          "MIRV/rawdata/SARC021/baseline-all.csv": "256a7b0166cef4998ee478a496d92c17baab218e196a76f01421f74a7446e888",
+          "MIRV/rawdata/SARC021/recist-all.csv": "4b588236697cfd70942c28b29a313c952deb002534548d1e0bfec5f8cddabfa6"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_survival_and_feature_filter",
+      "metric": {
+        "name": "adjusted_cox_hr",
+        "metric_key": "surv_unshifted_abs_lms_maxcos_adj_hr",
+        "value": 0.8799,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Multivariable Cox PH Hazard Ratio (AGE+BECOG+logB+ARM+K)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": "<",
+          "threshold": 1.0,
+          "rationale": "After enforcing |rho_vol| <= 0.10, adjusted LMS MaxCos Cox HR flips below 1.0 (0.8799, p=0.4647) vs author 1.7232 (p=0.0363)."
+        }
+      },
+      "denominator": {
+        "cohort": "165 SARC021 leiomyosarcoma (LMS) patients (subset of N=397 survival cohort)",
+        "cohort_accounting_key": "sarc021_lms_survival",
+        "eligible_n": 165,
+        "evaluated_n": 165,
+        "events": null,
+        "exclusions_or_missing": "Complete-case merge on T_OS, E_OS, CPCELL, AGE, BECOG, RECIST, MaxTumorSim, MaxEuclDist."
+      },
+      "uncertainty": {
+        "estimand": "Multivariable Cox PH hazard ratio for volume-decorrelated MaxCos in LMS (n=165)",
+        "estimate_type": "cox_ph_and_logrank_fdr8",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.4647,
+        "p_value_metric_key": "surv_unshifted_abs_lms_maxcos_adj_p",
+        "p_test": "Full-fix adjusted Cox p=0.4647, univ Cox HR=1.1285 (p=0.4267), log-rank p=0.1682 (FDR8=0.2691); index-fix only log-rank p=0.0400 (FDR8=0.3204).",
+        "paired_split_summary": "3-stage MaxCos log-rank p: 0.0072 (author, FDR8=0.0580) -> 0.0400 (index-fix) -> 0.1682 (full-fix); MaxEuc full-fix p=0.0517 (FDR8=0.2691).",
+        "notes": "Even in unmodified upstream code, 8-test BH-FDR is 0.0580 (> 0.05)."
+      },
+      "limitations": "Survival attenuation is specific to enforcing the manuscript's own stated |rho| <= 0.10 volume filter.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "LMS overall survival weakens to non-significance across log-rank (p=0.1682, FDR8=0.2691) and Cox models (adj HR=0.8799, p=0.4647) once the stated volume filter is enforced.",
+      "brief_anchors": [
+        "0.8799",
+        "0.4647",
+        "0.1682",
+        "0.0072"
+      ]
+    },
+    {
+      "claim_id": "C3_LUNG_RESPONSE_PARTIAL_K",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "In 85 lung-metastasis patients, after enforcing |rho_vol| <= 0.10 and controlling for lesion count K (df = 82), all three primary lung response correlations are nominally significant: MaxCos TSRC -0.3618 (p = 0.000720), MaxCos Vrange +0.3109 (p = 0.003994), and MaxEuc TSRC -0.3061 (p = 0.004624).",
+      "paper_claim": "MIRV correlates with lung target-sum response change (TSRC) and volumetric response heterogeneity (Vrange) and improves 5-fold CV TSRC ROC-AUC (0.70 -> 0.74 -> 0.75).",
+      "paper_or_code_location": "Results (Lung volumetric response, n = 85) & MIRV/procdata/SARC021/radiomics-lung.csv",
+      "input_version": {
+        "source_label": "bhklab/MIRV",
+        "version_or_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "manifest_paths": [
+          "MIRV/procdata/SARC021/radiomics-lung.csv",
+          "MIRV/rawdata/SARC021/baseline-all.csv",
+          "MIRV/rawdata/SARC021/recist-all.csv"
+        ],
+        "file_checksums": {
+          "MIRV/procdata/SARC021/radiomics-lung.csv": "b35e6a6df101f615c0f02d8e5480b8d639ad86c1f2e6705cb1411e60ac3dc012",
+          "MIRV/rawdata/SARC021/baseline-all.csv": "256a7b0166cef4998ee478a496d92c17baab218e196a76f01421f74a7446e888",
+          "MIRV/rawdata/SARC021/recist-all.csv": "4b588236697cfd70942c28b29a313c952deb002534548d1e0bfec5f8cddabfa6"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_lung_response_and_tuning_cv",
+      "metric": {
+        "name": "partial_spearman_rho_given_k",
+        "metric_key": "lung_unshifted_abs_maxcos_tsrc_partial_k_rho",
+        "value": -0.3618,
+        "direction": "lower_is_better",
+        "unit_or_scale": "Partial Spearman correlation |K (df = 82) [-1, 1]",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": "<",
+          "threshold": -0.25,
+          "rationale": "Bug-fixed MaxCos retains a significant negative partial |K correlation with TSRC (-0.3618, p=0.000720)."
+        }
+      },
+      "denominator": {
+        "cohort": "85 SARC021 lung-metastasis patients (marginal df = 83; partial |K df = 82)",
+        "cohort_accounting_key": "sarc021_lung_response",
+        "eligible_n": 85,
+        "evaluated_n": 85,
+        "events": null,
+        "exclusions_or_missing": "All 85 lung-response patients evaluated; 5 features retained under unshifted_abs (max |rho_vol|=0.0778)."
+      },
+      "uncertainty": {
+        "estimand": "Partial Spearman correlation between volume-decorrelated MaxCos and lung TSRC controlling for lesion count K",
+        "estimate_type": "partial_spearman_df_n3_and_tuning_cv",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.00072,
+        "p_value_metric_key": "lung_unshifted_abs_maxcos_tsrc_partial_k_p_dfn3",
+        "p_test": "Exact partial df=82 p=0.000720 (author p=0.05896); Vrange partial |K rho=+0.3109 (p=0.003994); MaxEuc TSRC -0.3061 (p=0.004624).",
+        "paired_split_summary": "5-fold GridSearchCV.best_score_ (tuning-CV, not held-out): Base 0.700, +MIRV 0.736, +MIRV+REC 0.747, Base+K 0.750.",
+        "notes": "Lesion-count-preserving permutation (B=200) yields Vrange Cos p=0.0249, Euc p=0.0100, TSRC Cos p=0.1244."
+      },
+      "limitations": "Reported 5-fold AUROCs are internal GridSearchCV tuning scores (not held-out validation), and Base + K (0.750) matches Base + MIRV + RECIST (0.747).",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "All three primary lung partial |K associations are nominally significant after bug fixes (p <= 0.0047), though 5-fold AUROCs are tuning-CV scores matched by lesion count K alone.",
+      "brief_anchors": [
+        "0.3618",
+        "0.000720",
+        "0.3109",
+        "0.003994"
+      ]
+    },
+    {
+      "claim_id": "C4_CTDNA_PARTIAL_K_DECOMPOSITION",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "In 53 liquid-biopsy patients (13 positive at Pre-cycle 3), partial |K correlations (df = 50) are non-significant in both pipelines: MaxCos drops to -0.0734 (p = 0.6049; author p = 0.1510) and MaxEuc yields +0.2086 (p = 0.1378; author p = 0.0895).",
+      "paper_claim": "MIRV correlates with pre-cycle-3 ctDNA positivity (n = 53) and improves 5-fold CV ROC-AUC from 0.66 to 0.77.",
+      "paper_or_code_location": "Results (Liquid biopsy ctDNA, n = 53) & MIRV/procdata/SARC021/radiomics-liqb.csv",
+      "input_version": {
+        "source_label": "bhklab/MIRV",
+        "version_or_commit": "4ca0d55d0ca0f3f3879b4131f0bf34688d39e115",
+        "manifest_paths": [
+          "MIRV/procdata/SARC021/radiomics-liqb.csv",
+          "MIRV/rawdata/SARC021/ctdna-lms.csv"
+        ],
+        "file_checksums": {
+          "MIRV/procdata/SARC021/radiomics-liqb.csv": "6028f6e6666deee5a032855f85c565f5771f1575af60ff05d01bf818afa41efe",
+          "MIRV/rawdata/SARC021/ctdna-lms.csv": "649aeb1be6c1cd6f61bb9c608de0eb41f7f267f808f0074532e399013b40c61a"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_ctdna_liquid_biopsy",
+      "metric": {
+        "name": "partial_spearman_rho_given_k",
+        "metric_key": "liqb_unshifted_abs_maxcos_ctdna_partial_k_rho",
+        "value": -0.0734,
+        "direction": "negative_indicates_attenuation",
+        "unit_or_scale": "Partial Spearman correlation |K (df = 50) [-1, 1]",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": "<",
+          "threshold": 0.1,
+          "rationale": "After enforcing |rho_vol| <= 0.10 and controlling for lesion count K, ctDNA MaxCos correlation vanishes (-0.0734, p=0.6049)."
+        }
+      },
+      "denominator": {
+        "cohort": "53 SARC021 LMS liquid-biopsy patients with Pre-cycle 3 ctDNA status (13 positive, 40 negative)",
+        "cohort_accounting_key": "sarc021_ctdna_liqb",
+        "eligible_n": 53,
+        "evaluated_n": 53,
+        "events": 13,
+        "exclusions_or_missing": "Marginal Spearman df=51; partial |K df=50; 4 features retained under unshifted_abs (max |rho_vol|=0.0768)."
+      },
+      "uncertainty": {
+        "estimand": "Partial Spearman correlation between volume-decorrelated MaxCos and Pre-cycle 3 ctDNA controlling for K",
+        "estimate_type": "partial_spearman_df_n3_and_permutation",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.6049,
+        "p_value_metric_key": "liqb_unshifted_abs_maxcos_ctdna_partial_k_p_dfn3",
+        "p_test": "Fixed MaxCos |K p=0.6049 (marginal p=0.3792); MaxEuc |K p=0.1378 (marginal p=0.0191); author perm Cos p=0.0697, Euc p=0.0896.",
+        "paired_split_summary": "Author tuning-CV AUROC: Base 0.679, +MIRV 0.771, +MIRV+REC 0.750, Base+K 0.721 (n=53, 13 events).",
+        "notes": "Lesion count K alone correlates with Pre-cycle 3 ctDNA at rho=+0.3286 (p=0.0163)."
+      },
+      "limitations": "Non-significance after K-adjustment weakens the claim of K-independent signal but does not by itself prove K explains the marginal association.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Marginal MaxCos vanishes after bug fixes (p=0.0074 -> 0.3792), and partial |K tests are non-significant in both pipelines (MaxCos p=0.1510 -> 0.6049; MaxEuc p=0.0895 -> 0.1378).",
+      "brief_anchors": [
+        "0.0734",
+        "0.6049",
+        "0.1510",
+        "0.3641"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_VOLUME_DECORRELATION_REPAIR",
+      "title": "Direct Code Audit & Repair of functionals.py Column Shift + Unsigned Volume Filter",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether repairing both verified feature-selection bugs to enforce |rho_vol| <= 0.10 preserves the LMS overall survival finding.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_survival_and_feature_filter",
+      "metric_key": "surv_unshifted_abs_lms_maxcos_lr_p",
+      "observed_value": 0.1682,
+      "expected_benchmark": "Significant LMS survival separation (log-rank p < 0.05) persisting after enforcing stated |rho_vol| <= 0.10",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "LMS MaxCos log-rank p weakens from 0.0072 (FDR8=0.0580) to 0.0400 (index-fix) to 0.1682 (full-fix, FDR8=0.2691), and adjusted Cox HR drops from 1.7232 to 0.8799 (p=0.4647).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_19'); import reproduce_audit as ra; print(ra.audit_survival_and_feature_filter()['surv_unshifted_abs_lms_maxcos_lr_p'])\""
+    },
+    {
+      "challenge_id": "CH2_LESION_COUNT_K_CONFOUNDING_TUNING_CV",
+      "title": "Matched Base + Lesion Count (K) Baseline vs Base + MIRV + RECIST in Lung Tuning-CV",
+      "kind": "negative_control",
+      "selection_rationale": "Tests whether adding simple lesion count K alone matches adding radiomic MIRV + RECIST in 5-fold lung TSRC tuning-CV.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_lung_response_and_tuning_cv",
+      "metric_key": "lung_author_tuning_cv_auc_base_k",
+      "observed_value": 0.75,
+      "expected_benchmark": "Base + MIRV + RECIST substantially outperforming Base + K alone",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Base + K achieves 5-fold tuning-CV AUROC = 0.750, matching Base + MIRV + RECIST (0.747) without any radiomic features.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_19'); import reproduce_audit as ra; print(ra.audit_lung_response_and_tuning_cv()['lung_author_tuning_cv_auc_base_k'])\""
+    },
+    {
+      "challenge_id": "CH3_CTDNA_PERMUTATION_AND_K_CONTROL",
+      "title": "Lesion-Count-Preserving Permutation Null (B=200) on Pre-Cycle 3 ctDNA Associations",
+      "kind": "negative_control",
+      "selection_rationale": "Permutes lesions across patients while preserving each patient's exact lesion count K to test whether ctDNA MIRV correlations exceed mechanical K-driven inflation.",
+      "analysis_type": "simulation",
+      "execution_mode": "simulation",
+      "analysis_function": "audit_ctdna_liquid_biopsy",
+      "metric_key": "liqb_author_perm_ctdna_cos_p_plus1",
+      "observed_value": 0.0697,
+      "expected_benchmark": "Permutation p < 0.05 above the lesion-count-preserving null",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Neither MaxCos (perm p=0.0697) nor MaxEuc (perm p=0.0896) reaches 0.05 against the lesion-count-preserving null, paralleling the non-significant partial |K tests.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_19'); import reproduce_audit as ra; print(ra.audit_ctdna_liquid_biopsy()['liqb_author_perm_ctdna_cos_p_plus1'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_LUNG_PARTIAL_K_STRENGTHENS_AFTER_FIX",
+      "summary": "After enforcing |rho_vol| <= 0.10 (max |rho_vol|=0.0778) and controlling for K (df=82), all three primary lung response correlations are nominally significant: MaxCos TSRC (-0.3618, p=0.000720), MaxCos Vrange (+0.3109, p=0.003994), and MaxEuc TSRC (-0.3061, p=0.004624).",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_lung_response_and_tuning_cv",
+      "metric_key": "lung_unshifted_abs_maxcos_vrange_partial_k_rho",
+      "observed_value": 0.3109,
+      "how_it_supports_authors_or_temp_criticism": "Confirms genuine volume-independent and K-adjusted radiomic signal in lung volumetric response, anchoring the FRAGILE rather than INVALIDATED verdict."
+    },
+    {
+      "counterevidence_id": "CE2_LUNG_VRANGE_PERMUTATION_SIGNIFICANT",
+      "summary": "In the lesion-count-preserving permutation test (B=200), lung volumetric response range (Vrange) exceeds the null for both MaxCos (p=0.0249) and MaxEuc (p=0.0100).",
+      "analysis_type": "simulation",
+      "execution_mode": "simulation",
+      "analysis_function": "audit_lung_response_and_tuning_cv",
+      "metric_key": "lung_author_perm_vrange_cos_p_plus1",
+      "observed_value": 0.0249,
+      "how_it_supports_authors_or_temp_criticism": "Shows that lung volumetric response heterogeneity cannot be explained purely by mechanical lesion-count scaling."
+    }
+  ],
+  "allowed_metric_keys": [
+    "liqb_author_k_ctdna_p",
+    "liqb_author_k_ctdna_rho",
+    "liqb_author_max_vol_rho",
+    "liqb_author_maxcos_ctdna_p",
+    "liqb_author_maxcos_ctdna_partial_k_p_dfn3",
+    "liqb_author_maxcos_ctdna_partial_k_rho",
+    "liqb_author_maxcos_ctdna_rho",
+    "liqb_author_maxeuc_ctdna_p",
+    "liqb_author_maxeuc_ctdna_partial_k_p_dfn3",
+    "liqb_author_maxeuc_ctdna_partial_k_rho",
+    "liqb_author_maxeuc_ctdna_rho",
+    "liqb_author_n",
+    "liqb_author_n_feats",
+    "liqb_author_perm_ctdna_cos_p_plus1",
+    "liqb_author_perm_ctdna_euc_p_plus1",
+    "liqb_author_pos_n",
+    "liqb_author_tuning_cv_auc_base",
+    "liqb_author_tuning_cv_auc_base_k",
+    "liqb_author_tuning_cv_auc_base_mirv",
+    "liqb_author_tuning_cv_auc_base_mirv_rec",
+    "liqb_author_tuning_cv_auc_sd_base",
+    "liqb_author_tuning_cv_auc_sd_base_k",
+    "liqb_author_tuning_cv_auc_sd_base_mirv",
+    "liqb_author_tuning_cv_auc_sd_base_mirv_rec",
+    "liqb_unshifted_abs_k_ctdna_p",
+    "liqb_unshifted_abs_k_ctdna_rho",
+    "liqb_unshifted_abs_max_vol_rho",
+    "liqb_unshifted_abs_maxcos_ctdna_p",
+    "liqb_unshifted_abs_maxcos_ctdna_partial_k_p_dfn3",
+    "liqb_unshifted_abs_maxcos_ctdna_partial_k_rho",
+    "liqb_unshifted_abs_maxcos_ctdna_rho",
+    "liqb_unshifted_abs_maxeuc_ctdna_p",
+    "liqb_unshifted_abs_maxeuc_ctdna_partial_k_p_dfn3",
+    "liqb_unshifted_abs_maxeuc_ctdna_partial_k_rho",
+    "liqb_unshifted_abs_maxeuc_ctdna_rho",
+    "liqb_unshifted_abs_n",
+    "liqb_unshifted_abs_n_feats",
+    "liqb_unshifted_abs_pos_n",
+    "lung_author_avgcos_tsrc_partial_k_p_dfn3",
+    "lung_author_avgcos_tsrc_partial_k_rho",
+    "lung_author_k_tsrc_p",
+    "lung_author_k_tsrc_rho",
+    "lung_author_k_vrange_p",
+    "lung_author_k_vrange_rho",
+    "lung_author_max_vol_rho",
+    "lung_author_maxcos_tsrc_p",
+    "lung_author_maxcos_tsrc_partial_k_p_dfn3",
+    "lung_author_maxcos_tsrc_partial_k_rho",
+    "lung_author_maxcos_tsrc_rho",
+    "lung_author_maxcos_vrange_p",
+    "lung_author_maxcos_vrange_partial_k_p_dfn3",
+    "lung_author_maxcos_vrange_partial_k_rho",
+    "lung_author_maxcos_vrange_rho",
+    "lung_author_maxeuc_tsrc_partial_k_p_dfn3",
+    "lung_author_maxeuc_tsrc_partial_k_rho",
+    "lung_author_n",
+    "lung_author_n_feats",
+    "lung_author_perm_tsrc_cos_p_plus1",
+    "lung_author_perm_vrange_cos_p_plus1",
+    "lung_author_perm_vrange_euc_p_plus1",
+    "lung_author_tuning_cv_auc_base",
+    "lung_author_tuning_cv_auc_base_k",
+    "lung_author_tuning_cv_auc_base_mirv",
+    "lung_author_tuning_cv_auc_base_mirv_rec",
+    "lung_author_tuning_cv_auc_sd_base",
+    "lung_author_tuning_cv_auc_sd_base_k",
+    "lung_author_tuning_cv_auc_sd_base_mirv",
+    "lung_author_tuning_cv_auc_sd_base_mirv_rec",
+    "lung_unshifted_abs_avgcos_tsrc_partial_k_p_dfn3",
+    "lung_unshifted_abs_avgcos_tsrc_partial_k_rho",
+    "lung_unshifted_abs_k_tsrc_p",
+    "lung_unshifted_abs_k_tsrc_rho",
+    "lung_unshifted_abs_k_vrange_p",
+    "lung_unshifted_abs_k_vrange_rho",
+    "lung_unshifted_abs_max_vol_rho",
+    "lung_unshifted_abs_maxcos_tsrc_p",
+    "lung_unshifted_abs_maxcos_tsrc_partial_k_p_dfn3",
+    "lung_unshifted_abs_maxcos_tsrc_partial_k_rho",
+    "lung_unshifted_abs_maxcos_tsrc_rho",
+    "lung_unshifted_abs_maxcos_vrange_p",
+    "lung_unshifted_abs_maxcos_vrange_partial_k_p_dfn3",
+    "lung_unshifted_abs_maxcos_vrange_partial_k_rho",
+    "lung_unshifted_abs_maxcos_vrange_rho",
+    "lung_unshifted_abs_maxeuc_tsrc_partial_k_p_dfn3",
+    "lung_unshifted_abs_maxeuc_tsrc_partial_k_rho",
+    "lung_unshifted_abs_n",
+    "lung_unshifted_abs_n_feats",
+    "perm_b",
+    "surv_author_lms_maxcos_adj_hr",
+    "surv_author_lms_maxcos_adj_p",
+    "surv_author_lms_maxcos_fdr8",
+    "surv_author_lms_maxcos_lr_p",
+    "surv_author_lms_maxcos_univ_hr",
+    "surv_author_lms_maxcos_univ_p",
+    "surv_author_lms_maxeuc_adj_hr",
+    "surv_author_lms_maxeuc_adj_p",
+    "surv_author_lms_maxeuc_fdr8",
+    "surv_author_lms_maxeuc_lr_p",
+    "surv_author_max_vol_rho",
+    "surv_author_n_feats",
+    "surv_author_n_full",
+    "surv_author_n_lms",
+    "surv_author_onehot_ix_lrt_p",
+    "surv_author_rho_k_cos",
+    "surv_unshifted_abs_lms_maxcos_adj_hr",
+    "surv_unshifted_abs_lms_maxcos_adj_p",
+    "surv_unshifted_abs_lms_maxcos_fdr8",
+    "surv_unshifted_abs_lms_maxcos_lr_p",
+    "surv_unshifted_abs_lms_maxcos_univ_hr",
+    "surv_unshifted_abs_lms_maxcos_univ_p",
+    "surv_unshifted_abs_lms_maxeuc_adj_hr",
+    "surv_unshifted_abs_lms_maxeuc_adj_p",
+    "surv_unshifted_abs_lms_maxeuc_fdr8",
+    "surv_unshifted_abs_lms_maxeuc_lr_p",
+    "surv_unshifted_abs_max_vol_rho",
+    "surv_unshifted_abs_n_feats",
+    "surv_unshifted_abs_n_full",
+    "surv_unshifted_abs_n_lms",
+    "surv_unshifted_abs_rho_k_cos",
+    "surv_unshifted_signed_lms_maxcos_adj_hr",
+    "surv_unshifted_signed_lms_maxcos_adj_p",
+    "surv_unshifted_signed_lms_maxcos_fdr8",
+    "surv_unshifted_signed_lms_maxcos_lr_p",
+    "surv_unshifted_signed_lms_maxcos_univ_hr",
+    "surv_unshifted_signed_lms_maxcos_univ_p",
+    "surv_unshifted_signed_lms_maxeuc_adj_hr",
+    "surv_unshifted_signed_lms_maxeuc_adj_p",
+    "surv_unshifted_signed_lms_maxeuc_fdr8",
+    "surv_unshifted_signed_lms_maxeuc_lr_p",
+    "surv_unshifted_signed_max_vol_rho",
+    "surv_unshifted_signed_n_feats",
+    "surv_unshifted_signed_n_full",
+    "surv_unshifted_signed_n_lms",
+    "surv_unshifted_signed_rho_k_cos"
+  ]
+}

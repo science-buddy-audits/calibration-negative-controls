@@ -27,8 +27,9 @@ def make_fig1_survival_hr_reversal(out_path: Path) -> None:
     import numpy as np
 
     m = _load_metrics()
-    tx = m["tx_models"]
-    la = m["la_models"]
+
+    def _rec(pfx: str) -> dict[str, Any]:
+        return {"hr": m[f"{pfx}_hr"], "ci_lo": m[f"{pfx}_ci_lo"], "ci_hi": m[f"{pfx}_ci_hi"], "p": m[f"{pfx}_p"]}
 
     fig, (ax1, ax2) = plt.subplots(
         1, 2, figsize=(7.5, 4.1), constrained_layout=True, gridspec_kw={"width_ratios": [1.0, 1.12]}
@@ -36,10 +37,10 @@ def make_fig1_survival_hr_reversal(out_path: Path) -> None:
 
     # Panel A: TRACERx DFS
     rows_tx = [
-        ("Unadjusted n_cold\n(TX-1, N=85)", tx["tx1_unadj_cont"], "#1f4e79", "o"),
-        ("Adjusted n_cold\n(TX-4, N=78)", tx["tx4_mv_cont"], "#2b6cb0", "o"),
-        ("Adj. joint: n_cold\n(TX-6, N=78)", tx["tx6_mv_joint_cold"], "#2f855a", "D"),
-        ("Adj. joint: mean lym %\n(TX-6, N=78)", tx["tx6_mv_joint_lym"], "#718096", "s"),
+        ("Unadjusted n_cold\n(TX-1, N=85)", _rec("tx1"), "#1f4e79", "o"),
+        ("Adjusted n_cold\n(TX-4, N=78)", _rec("tx4"), "#2b6cb0", "o"),
+        ("Adj. joint: n_cold\n(TX-6, N=78)", _rec("tx6_cold"), "#2f855a", "D"),
+        ("Adj. joint: mean lym %\n(TX-6, N=78)", _rec("tx6_lym"), "#718096", "s"),
     ]
     y1 = np.arange(len(rows_tx))[::-1]
     ax1.axvline(1.0, color="#666666", linestyle="--", linewidth=1.0, zorder=1)
@@ -79,12 +80,12 @@ def make_fig1_survival_hr_reversal(out_path: Path) -> None:
 
     # Panel B: LATTICe-A RFS
     rows_la = [
-        ("Unadj. n_cold\n(LA-1, N=970)", la["la1_unadj_cont"], "#1f4e79", "o"),
-        ("Adj. single: n_cold\n(LA-4, N=827)", la["la4_mv_single_cold"], "#2b6cb0", "o"),
-        ("Adj. single: mean lym %\n(LA-5, N=827)", la["la5_mv_single_lym"], "#2f855a", "D"),
-        ("Adj. joint: n_cold\n(LA-6, N=827)", la["la6_mv_joint_cold"], "#c53030", "s"),
-        ("Adj. joint: mean lym %\n(LA-6, N=827)", la["la6_mv_joint_lym"], "#2f855a", "D"),
-        ("Adj. joint: n_cold\n(LA-9 MissInd, N=970)", la["la9_mv_joint_missind_cold"], "#c53030", "s"),
+        ("Unadj. n_cold\n(LA-1, N=970)", _rec("la1"), "#1f4e79", "o"),
+        ("Adj. single: n_cold\n(LA-4, N=827)", _rec("la4"), "#2b6cb0", "o"),
+        ("Adj. single: mean lym %\n(LA-5, N=827)", _rec("la5"), "#2f855a", "D"),
+        ("Adj. joint: n_cold\n(LA-6, N=827)", _rec("la6_cold"), "#c53030", "s"),
+        ("Adj. joint: mean lym %\n(LA-6, N=827)", _rec("la6_lym"), "#2f855a", "D"),
+        ("Adj. joint: n_cold\n(LA-9 MissInd, N=970)", _rec("la9_cold"), "#c53030", "s"),
     ]
     y2 = np.arange(len(rows_la))[::-1]
     ax2.axvline(1.0, color="#666666", linestyle="--", linewidth=1.0, zorder=1)

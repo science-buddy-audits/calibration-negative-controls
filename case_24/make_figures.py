@@ -48,18 +48,14 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
     _apply_style()
     fig, ax = plt.subplots(figsize=(7.4, 4.0), constrained_layout=True)
 
-    ml = metrics["multilead_signal_comparison"]
-    ed = metrics["external_distribution_sign_discrepancy"]
-    nb = metrics["notebook_rf_external_val"]
-
     rows = [
-        ("HistGB + Isotonic (Exploratory, 70 Unshifted)", ml["histgb_70_unshifted_ext"]["auroc"], "#0f766e", "//"),
-        ("300-Tree RF + Sigmoid (Exploratory, 70 Unshifted)", ml["rf300_70_unshifted_ext"]["auroc"], "#0d9488", "//"),
-        ("Reconstructed RF (Drop TrelAmp, 73 Feat.)", ed["notebook_rf_drop_trelamp_ext_auroc"], "#2563eb", ".."),
-        ("Reconstructed Published RF (All 74 Feat.)", nb["auroc"], "#1d4ed8", ""),
-        ("L2 LogReg (Exploratory, 70 Unshifted)", ed["logreg_70_unshifted_ext_auroc"], "#64748b", "//"),
-        ("ST80-Only Baseline (10 ST80 Feat.)", ml["st80_only_logreg_ext_auroc"], "#d97706", "\\\\"),
-        ("L2 LogReg (All 74 Feat., Frozen Scaler)", ed["logreg_74_frozen_scaler_ext_auroc"], "#b91c1c", "xx"),
+        ("HistGB + Isotonic (Exploratory, 70 Unshifted)", metrics["histgb_70_ext_auroc"], "#0f766e", "//"),
+        ("300-Tree RF + Sigmoid (Exploratory, 70 Unshifted)", metrics["rf300_70_ext_auroc"], "#0d9488", "//"),
+        ("Reconstructed RF (Drop TrelAmp, 73 Feat.)", metrics["nb_rf_drop_trelamp_ext_auroc"], "#2563eb", ".."),
+        ("Reconstructed Published RF (All 74 Feat.)", metrics["nb_ext_auroc"], "#1d4ed8", ""),
+        ("L2 LogReg (Exploratory, 70 Unshifted)", metrics["logreg_70_unshifted_ext_auroc"], "#64748b", "//"),
+        ("ST80-Only Baseline (10 ST80 Feat.)", metrics["st80_only_logreg_ext_auroc"], "#d97706", "\\\\"),
+        ("L2 LogReg (All 74 Feat., Frozen Scaler)", metrics["logreg_74_frozen_scaler_ext_auroc"], "#b91c1c", "xx"),
     ]
     labels = [r[0] for r in rows]
     vals = [r[1] for r in rows]
@@ -119,17 +115,13 @@ def plot_layer2_thresholds_and_subgroups(metrics: dict[str, Any]) -> plt.Figure:
         1, 2, figsize=(7.6, 4.1), gridspec_kw={"width_ratios": [1.28, 1.0]}, constrained_layout=True
     )
 
-    nb = metrics["notebook_rf_external_val"]
-    hgb = metrics["multilead_signal_comparison"]["histgb_70_unshifted_ext"]
-    sg = metrics["subgroups_external_notebook_rf"]
-
     # Panel A: Matched Single-Threshold vs 2-Threshold (3-tier) separation (in %)
     cats = ["Spec=0.93\n(vs. Clin.)", "Spec=0.80\n(vs. DXL)", "3-Tier Low<5\n(Rule-Out)"]
     x = np.arange(len(cats))
     w = 0.27
     ref_vals = [58.0, 79.0]
-    nb_vals = [nb["sens_at_spec93"] * 100, nb["sens_at_spec80"] * 100, nb["ro_sens"] * 100]
-    hgb_vals = [hgb["sens_at_spec93"] * 100, hgb["sens_at_spec80"] * 100, hgb["ro_sens"] * 100]
+    nb_vals = [metrics["nb_ext_sens_at_spec93"] * 100, metrics["nb_ext_sens_at_spec80"] * 100, metrics["nb_ext_ro_sens"] * 100]
+    hgb_vals = [metrics["histgb_70_ext_sens_at_spec93"] * 100, metrics["histgb_70_ext_sens_at_spec80"] * 100, metrics["histgb_70_ext_ro_sens"] * 100]
 
     b_ref = ax1.bar(
         x[:2] - w, ref_vals, width=w, color="#94a3b8", edgecolor="#0f172a", linewidth=0.6, hatch="..", label="Ref."
@@ -189,11 +181,11 @@ def plot_layer2_thresholds_and_subgroups(metrics: dict[str, Any]) -> plt.Figure:
 
     # Panel B: Zero-baseline Subgroup External AUROC (Reconstructed Notebook RF)
     sg_rows = [
-        ("All External (n=3,287)", nb["auroc"], "#2563eb", ""),
-        ("Narrow QRS (<120 ms)", sg["narrow_qrs_lt120"]["auroc"], "#0f766e", ""),
-        ("Wide QRS (≥120 ms)", sg["wide_qrs_ge120"]["auroc"], "#d97706", "//"),
-        ("Contig. ST80 Flagged", sg["contiguous_st80_flagged"]["auroc"], "#0d9488", ""),
-        ("Non-Flagged ST80", sg["contiguous_st80_nonflagged"]["auroc"], "#b91c1c", "xx"),
+        ("All External (n=3,287)", metrics["nb_ext_auroc"], "#2563eb", ""),
+        ("Narrow QRS (<120 ms)", metrics["sg_narrow_qrs_auroc"], "#0f766e", ""),
+        ("Wide QRS (≥120 ms)", metrics["sg_wide_qrs_auroc"], "#d97706", "//"),
+        ("Contig. ST80 Flagged", metrics["sg_st80_flagged_auroc"], "#0d9488", ""),
+        ("Non-Flagged ST80", metrics["sg_st80_nonflagged_auroc"], "#b91c1c", "xx"),
     ]
     y2 = np.arange(len(sg_rows))[::-1]
     bars2 = ax2.barh(
@@ -268,23 +260,19 @@ FIGURES: list[dict[str, Any]] = [
 
 
 def _caption_context(metrics: dict[str, Any]) -> dict[str, Any]:
-    ml = metrics["multilead_signal_comparison"]
-    ed = metrics["external_distribution_sign_discrepancy"]
-    nb = metrics["notebook_rf_external_val"]
-    sg = metrics["subgroups_external_notebook_rf"]
     return {
-        "hgb_auroc": ml["histgb_70_unshifted_ext"]["auroc"],
-        "rf300_auroc": ml["rf300_70_unshifted_ext"]["auroc"],
-        "lr70_auroc": ed["logreg_70_unshifted_ext_auroc"],
-        "nb_auroc": nb["auroc"],
-        "st80_auroc": ml["st80_only_logreg_ext_auroc"],
-        "trel_neg": ed["trelamp_negative_count_external"],
+        "hgb_auroc": metrics["histgb_70_ext_auroc"],
+        "rf300_auroc": metrics["rf300_70_ext_auroc"],
+        "lr70_auroc": metrics["logreg_70_unshifted_ext_auroc"],
+        "nb_auroc": metrics["nb_ext_auroc"],
+        "st80_auroc": metrics["st80_only_logreg_ext_auroc"],
+        "trel_neg": metrics["trelamp_negative_count_external"],
         "n_ext": metrics["n_external"],
-        "lr74_auroc": ed["logreg_74_frozen_scaler_ext_auroc"],
-        "nb_s93": nb["sens_at_spec93"],
-        "nb_s80": nb["sens_at_spec80"],
-        "wide_qrs_auroc": sg["wide_qrs_ge120"]["auroc"],
-        "nonflagged_st80_auroc": sg["contiguous_st80_nonflagged"]["auroc"],
+        "lr74_auroc": metrics["logreg_74_frozen_scaler_ext_auroc"],
+        "nb_s93": metrics["nb_ext_sens_at_spec93"],
+        "nb_s80": metrics["nb_ext_sens_at_spec80"],
+        "wide_qrs_auroc": metrics["sg_wide_qrs_auroc"],
+        "nonflagged_st80_auroc": metrics["sg_st80_nonflagged_auroc"],
     }
 
 

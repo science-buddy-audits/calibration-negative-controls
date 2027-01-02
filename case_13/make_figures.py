@@ -48,18 +48,13 @@ def plot_layer1_plain_english(metrics: dict[str, Any]) -> plt.Figure:
     _apply_style()
     fig, ax = plt.subplots(figsize=(7.4, 3.8), constrained_layout=True)
 
-    fa = metrics["exploratory_distal_trained_5_metrics"]["fa"]
-    did = metrics["full_cohort_did_fa"]
-    perm = metrics["exact_sign_permutation_fa_26nodes"]
-    disp = metrics["displacement_sensitivity_coord_units"]
-
     items = [
-        ("Paper LMM (N=16, cond.-indep. 26-node)", fa["lmm_p"], "#b91c1c"),
-        ("Full-Cohort Blind vs. Sighted DiD (N=16)", did["p_value"], "#0f766e"),
-        ("Exact 65,536-Perm Cluster-Mass (26 FA)", perm["exact_max_cluster_mass_p"], "#0d9488"),
-        ("Exact 65,536-Perm Max-|t| FWER (26 FA)", perm["exact_max_abs_t_fwer_p"], "#2563eb"),
-        ("Participant-Level Paired t-Test (N=16)", fa["paired_p"], "#d97706"),
-        ("Sensitivity: <10 Coord. Units (N=13)", disp["lt10_fa_paired_p"], "#64748b"),
+        ("Paper LMM (N=16, cond.-indep. 26-node)", metrics["distal_fa_lmm_p"], "#b91c1c"),
+        ("Full-Cohort Blind vs. Sighted DiD (N=16)", metrics["did_fa_p"], "#0f766e"),
+        ("Exact 65,536-Perm Cluster-Mass (26 FA)", metrics["perm_fa_cluster_mass_p"], "#0d9488"),
+        ("Exact 65,536-Perm Max-|t| FWER (26 FA)", metrics["perm_fa_fwer_p"], "#2563eb"),
+        ("Participant-Level Paired t-Test (N=16)", metrics["distal_fa_paired_p"], "#d97706"),
+        ("Sensitivity: <10 Coord. Units (N=13)", metrics["disp_lt10_fa_paired_p"], "#64748b"),
     ]
     labels = [x[0] for x in items]
     pvals = [x[1] for x in items]
@@ -104,11 +99,10 @@ def plot_layer2_pseudoreplication_and_displacement(metrics: dict[str, Any]) -> p
     _apply_style()
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.5, 4.0), constrained_layout=True)
 
-    m5 = metrics["exploratory_distal_trained_5_metrics"]
     order = ["fa", "ndi", "odi", "md", "isovf"]
     names = [k.upper() for k in order]
-    ratios = [m5[k]["se_inflation_ratio"] for k in order]
-    acs = [m5[k]["lmm_resid_lag1_ac"] for k in order]
+    ratios = [metrics[f"distal_{k}_se_inflation_ratio"] for k in order]
+    acs = [metrics[f"distal_{k}_lmm_resid_lag1_ac"] for k in order]
     cols = ["#b91c1c" if k in ("fa", "ndi", "odi") else "#64748b" for k in order]
 
     x1 = np.arange(len(order))
@@ -134,11 +128,8 @@ def plot_layer2_pseudoreplication_and_displacement(metrics: dict[str, Any]) -> p
     ax1.set_ylabel("Participant SE / Paper LMM SE")
     ax1.set_title("A. Empirical SE Ratios (N=16)", fontweight="bold", pad=8)
 
-    disp = metrics["displacement_sensitivity_coord_units"]
-    loo = disp["leave_one_out"]
-    dx = np.array([row["displacement_coord_units"] for row in loo], dtype=float)
-    dy = np.array([row["subject_fa_change"] for row in loo], dtype=float)
-    subs = [row["dropped_subject"] for row in loo]
+    dx = np.array(metrics["disp_loo_displacements"], dtype=float)
+    dy = np.array(metrics["disp_loo_fa_changes"], dtype=float)
 
     hi_mask = dx >= 10.0
     ax2.scatter(dx[~hi_mask], dy[~hi_mask], color="#0f766e", marker="o", s=46, label="Shift < 10 units (n=13)", zorder=3)
@@ -154,16 +145,15 @@ def plot_layer2_pseudoreplication_and_displacement(metrics: dict[str, Any]) -> p
     ax2.plot(xs, ys, color="#475569", linestyle="--", linewidth=1.1, zorder=2)
     ax2.axhline(0.0, color="#94a3b8", linestyle=":", linewidth=0.9)
 
-    offsets = {"R013": (-1.5, -0.019), "R017": (-3.6, 0.011), "R023": (0.8, -0.016)}
-    for s, xv, yv in zip(subs, dx, dy):
-        if s in offsets:
-            ox, oy = offsets[s]
-            ax2.text(xv + ox, yv + oy, s, fontsize=9.0, fontweight="bold", color="#7c2d12")
+    top_idx = np.argsort(dx)[::-1][:3]
+    top_labels = [("R013", (-1.5, -0.019)), ("R017", (-3.6, 0.011)), ("R023", (0.8, -0.016))]
+    for idx_i, (s, (ox, oy)) in zip(top_idx, top_labels):
+        ax2.text(dx[idx_i] + ox, dy[idx_i] + oy, s, fontsize=9.0, fontweight="bold", color="#7c2d12")
 
     ax2.text(
         0.04,
         0.90,
-        f"r = +{disp['r_disp_vs_fa_change']:.3f} (R² = {disp['r2_disp_vs_fa_change']:.3f})",
+        f"r = +{metrics['disp_r_vs_fa']:.3f} (R² = {metrics['disp_r2_vs_fa']:.3f})",
         transform=ax2.transAxes,
         fontsize=9.0,
         fontweight="bold",

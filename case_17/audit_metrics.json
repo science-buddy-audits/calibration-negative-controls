@@ -4,127 +4,6 @@
   "continuous_log1p_tmb_loocv_rho": -0.022,
   "faithful_nested_exact_model_recovery_n": 7,
   "faithful_nested_failed_folds": 0,
-  "faithful_nested_fold_records": [
-    {
-      "held_out_cancer": "BLCA",
-      "observed_os_tmb_power": 1.5978,
-      "predicted_os_tmb_power": 1.8426,
-      "selected_features": [
-        "M1 macrophage",
-        "PDL1 gene expression",
-        "Resting dendritic cells"
-      ]
-    },
-    {
-      "held_out_cancer": "BRCA",
-      "observed_os_tmb_power": 2.7488,
-      "predicted_os_tmb_power": 2.7661,
-      "selected_features": [
-        "M1 macrophage",
-        "Resting dendritic cells"
-      ]
-    },
-    {
-      "held_out_cancer": "COAD",
-      "observed_os_tmb_power": 2.1335,
-      "predicted_os_tmb_power": 2.2729,
-      "selected_features": [
-        "M1 macrophage",
-        "Resting dendritic cells"
-      ]
-    },
-    {
-      "held_out_cancer": "ESCA",
-      "observed_os_tmb_power": 2.6317,
-      "predicted_os_tmb_power": 1.6037,
-      "selected_features": [
-        "Tumor purity",
-        "M1 macrophage",
-        "CPS"
-      ]
-    },
-    {
-      "held_out_cancer": "GBM",
-      "observed_os_tmb_power": 1.3719,
-      "predicted_os_tmb_power": 1.2924,
-      "selected_features": [
-        "M1 macrophage",
-        "Resting dendritic cells"
-      ]
-    },
-    {
-      "held_out_cancer": "HNSC",
-      "observed_os_tmb_power": 1.7058,
-      "predicted_os_tmb_power": 2.3393,
-      "selected_features": [
-        "M1 macrophage",
-        "Tumor purity"
-      ]
-    },
-    {
-      "held_out_cancer": "LIHC",
-      "observed_os_tmb_power": 2.838,
-      "predicted_os_tmb_power": 2.1264,
-      "selected_features": [
-        "M1 macrophage",
-        "Resting dendritic cells"
-      ]
-    },
-    {
-      "held_out_cancer": "NSCLC",
-      "observed_os_tmb_power": 1.4147,
-      "predicted_os_tmb_power": 1.0604,
-      "selected_features": [
-        "Tumor purity",
-        "M1 macrophage"
-      ]
-    },
-    {
-      "held_out_cancer": "OV",
-      "observed_os_tmb_power": 3.3226,
-      "predicted_os_tmb_power": 2.7453,
-      "selected_features": [
-        "M1 macrophage",
-        "Resting dendritic cells"
-      ]
-    },
-    {
-      "held_out_cancer": "PAAD",
-      "observed_os_tmb_power": 0.2062,
-      "predicted_os_tmb_power": 2.5226,
-      "selected_features": [
-        "CD4+ resting T-cells"
-      ]
-    },
-    {
-      "held_out_cancer": "SARC",
-      "observed_os_tmb_power": 1.8666,
-      "predicted_os_tmb_power": 2.4791,
-      "selected_features": [
-        "M1 macrophage",
-        "Resting dendritic cells"
-      ]
-    },
-    {
-      "held_out_cancer": "SKCM",
-      "observed_os_tmb_power": 1.7446,
-      "predicted_os_tmb_power": 2.7145,
-      "selected_features": [
-        "Tumor purity",
-        "M1 macrophage",
-        "CPS"
-      ]
-    },
-    {
-      "held_out_cancer": "UCEC",
-      "observed_os_tmb_power": 2.4175,
-      "predicted_os_tmb_power": 2.043,
-      "selected_features": [
-        "M1 macrophage",
-        "Resting dendritic cells"
-      ]
-    }
-  ],
   "faithful_nested_loocv_p": 0.2159,
   "faithful_nested_loocv_r2": -0.1827,
   "faithful_nested_loocv_rho": 0.3681,
@@ -134,9 +13,7 @@
   "faithful_obs_loocv_r2": 0.6817,
   "faithful_obs_loocv_rho": 0.7637,
   "faithful_obs_n_ranking_analyses": 12,
-  "faithful_obs_selected_model_features": "M1 macrophage; Resting dendritic cells",
   "faithful_obs_selected_model_k": 2,
-  "faithful_obs_selected_top2_bot2": "Tumor purity; M1 macrophage; Resting dendritic cells; CPS",
   "faithful_obs_split_tie_entries": 6,
   "faithful_perm2000_matched_r2_p": 0.008,
   "faithful_perm2000_matched_rho_p": 0.0655,
@@ -146,18 +23,11 @@
   "faithful_perm2000_null_p95_r2": 0.4698,
   "faithful_perm2000_null_p95_rho": 0.7747,
   "faithful_perm2000_r2_exceedances": 15,
-  "faithful_perm2000_r2_tested_statistic": "selected_non_nested_observed_r2",
   "faithful_perm2000_rho_exceedances": 130,
-  "faithful_perm2000_rho_tested_statistic": "selected_non_nested_observed_rho",
   "faithful_perm2000_seed": 42,
   "faithful_sig_subset_orr_n": 3,
   "faithful_sig_subset_os_n": 8,
   "faithful_sig_subset_pfs_n": 4,
-  "faithful_spec_eligibility": "OS=13 (excl KIRC separation); PFS=12 (excl GBM NA, KIRC separation); ORR=11 finite (excl GBM NA, BRCA/KIRC Inf; PAAD OR=0 kept; 10 strictly positive)",
-  "faithful_spec_model_selection": "Exhaustive 15 non-empty subsets of top-2 + bottom-2 features via OLS LOOCV on OS 1/HR maximizing Spearman rho (scores rounded to 12 decimals; deterministic COMBOS_15 order tie-break: smaller k first, then lexicographic)",
-  "faithful_spec_permutation_null": "Joint permutation of 14 cancer-type outcome rows (OS/PFS/ORR effect sizes & p-values together) preserving cross-endpoint dependence & missingness; B=2000, seed=42, boundary-safe exceedance >= obs - 1e-12, exact (exceedances+1)/(B+1), testing selected NON-NESTED observed rho and R\u00b2",
-  "faithful_spec_ranking": "Manuscript-aligned reconstruction: 12 signed correlation analyses (OS/PFS/ORR x all/sig x Spearman/Pearson); correlations rounded to 12 decimals before average-rank ties, degenerate NaNs omitted from feature mean, mean ranks rounded to 12 decimals before mergesort tie-break; top-2 + bottom-2 modulators",
-  "faithful_spec_sig_subset": "Per-endpoint BH-FDR < 0.1 (two-sided Cox Wald p for OS/PFS, Fisher exact p for ORR); subsets with <3 cancers skipped",
   "fixed2_adj_cox_loocv_p": 0.0024,
   "fixed2_adj_cox_loocv_r2": 0.5849,
   "fixed2_adj_cox_loocv_rho": 0.7637,
@@ -172,7 +42,6 @@
   "m1_os_spearman_rho": 0.6052,
   "mcgrail_cd8_snvneo_p": 0.7479,
   "mcgrail_cd8_snvneo_rho": -0.0989,
-  "model_selection_tie_breaking_convention": "Strict improvement on round(loocv_rho, 12) over COMBOS_15 order (k=1..4, lexicographic)",
   "n_cancer_types_orr_analyzable": 10,
   "n_cancer_types_orr_finite": 11,
   "n_cancer_types_os_analyzable": 13,
@@ -187,7 +56,6 @@
   "os_only_sensitivity_nested_loocv_p": 0.5171,
   "os_only_sensitivity_nested_loocv_r2": -0.7091,
   "os_only_sensitivity_nested_loocv_rho": -0.1978,
-  "os_only_sensitivity_obs_selected_features": "Tumor purity; CD4+ resting T-cells; M1 macrophage",
   "os_only_sensitivity_obs_selected_k": 3,
   "os_only_sensitivity_obs_selected_r2": 0.7407,
   "os_only_sensitivity_obs_selected_rho": 0.9121,
@@ -207,88 +75,10 @@
   "permutation_exceedance_tolerance": 1e-12,
   "pfs_min_bh_fdr_q": 0.4092,
   "pfs_n_features_fdr_lt01": 0,
-  "ranking_tie_breaking_convention": "scipy.stats.rankdata(np.round(corrs, 12), method='average'); np.argsort(-np.round(avg_rank, 12), kind='mergesort')",
   "rdc_os_bh_fdr_q": 0.7073,
   "rdc_os_spearman_p": 0.2053,
   "rdc_os_spearman_rho": -0.3761,
   "tie_handling_decimals": 12,
-  "tie_handling_policy": "Round computed correlations and mean ranks to 12 decimal places immediately before rankdata(..., method='average') and mergesort, uniformly across observed, nested training-fold, and permutation rankings; raw inputs, outcomes, and predictions are never rounded",
-  "tie_precision_sensitivity": {
-    "decimals_10": {
-      "draws_changed_features_vs_unrounded": 40,
-      "draws_changed_r2_exceedance_vs_unrounded": [],
-      "draws_changed_rho_exceedance_vs_unrounded": [
-        963
-      ],
-      "draws_with_split_ties": 1963,
-      "formerly_split_tie_entries": 19264,
-      "null_median_r2": -0.0124,
-      "null_median_rho": 0.456,
-      "null_p95_r2": 0.4698,
-      "null_p95_rho": 0.7747,
-      "obs_loocv_r2": 0.6817,
-      "obs_loocv_rho": 0.7637,
-      "perm_r2_exceedances": 15,
-      "perm_r2_p": 0.008,
-      "perm_rho_exceedances": 130,
-      "perm_rho_p": 0.0655
-    },
-    "decimals_12": {
-      "draws_changed_features_vs_unrounded": 40,
-      "draws_changed_r2_exceedance_vs_unrounded": [],
-      "draws_changed_rho_exceedance_vs_unrounded": [
-        963
-      ],
-      "draws_with_split_ties": 1963,
-      "formerly_split_tie_entries": 19262,
-      "null_median_r2": -0.0124,
-      "null_median_rho": 0.456,
-      "null_p95_r2": 0.4698,
-      "null_p95_rho": 0.7747,
-      "obs_loocv_r2": 0.6817,
-      "obs_loocv_rho": 0.7637,
-      "perm_r2_exceedances": 15,
-      "perm_r2_p": 0.008,
-      "perm_rho_exceedances": 130,
-      "perm_rho_p": 0.0655
-    },
-    "decimals_14": {
-      "draws_changed_features_vs_unrounded": 40,
-      "draws_changed_r2_exceedance_vs_unrounded": [],
-      "draws_changed_rho_exceedance_vs_unrounded": [
-        963
-      ],
-      "draws_with_split_ties": 1963,
-      "formerly_split_tie_entries": 19180,
-      "null_median_r2": -0.0124,
-      "null_median_rho": 0.456,
-      "null_p95_r2": 0.4698,
-      "null_p95_rho": 0.7747,
-      "obs_loocv_r2": 0.6817,
-      "obs_loocv_rho": 0.7637,
-      "perm_r2_exceedances": 15,
-      "perm_r2_p": 0.008,
-      "perm_rho_exceedances": 130,
-      "perm_rho_p": 0.0655
-    },
-    "unrounded": {
-      "draws_changed_features_vs_unrounded": 0,
-      "draws_changed_r2_exceedance_vs_unrounded": [],
-      "draws_changed_rho_exceedance_vs_unrounded": [],
-      "draws_with_split_ties": 0,
-      "formerly_split_tie_entries": 0,
-      "null_median_r2": -0.0126,
-      "null_median_rho": 0.456,
-      "null_p95_r2": 0.4705,
-      "null_p95_rho": 0.7747,
-      "obs_loocv_r2": 0.6817,
-      "obs_loocv_rho": 0.7637,
-      "perm_r2_exceedances": 15,
-      "perm_r2_p": 0.008,
-      "perm_rho_exceedances": 129,
-      "perm_rho_p": 0.065
-    }
-  },
   "top20_incancer_loocv_p": 0.005,
   "top20_incancer_loocv_r2": -0.7799,
   "top20_incancer_loocv_rho": -0.7253,

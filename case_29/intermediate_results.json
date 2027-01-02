@@ -1,0 +1,129 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_29",
+  "regeneration_command": "uv run --frozen python case_29/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "pancancer_table_s1": {
+      "eligible_n": 4612,
+      "evaluated_n": 4612,
+      "note": "All 4,612 TCGA participants across 13 tumor types in TILMap_TableS1.xlsx."
+    },
+    "blca_spatial_molecular": {
+      "eligible_n": 4612,
+      "evaluated_n": 288,
+      "note": "BLCA participants with both spatial til_percentage and molecular TIL fraction."
+    },
+    "pancancer_ancova": {
+      "eligible_n": 4612,
+      "evaluated_n": 4507,
+      "note": "Participants with non-missing Ball_Hall, Ball_Hall_Adjusted, til_percentage, and Study."
+    },
+    "brca_os_survival": {
+      "eligible_n": 942,
+      "evaluated_n": 919,
+      "events": 130,
+      "non_events": 789,
+      "note": "BRCA participants with non-missing OS and Ball_Hall_Adjusted (130 OS events; TSS-stratified N=873)."
+    },
+    "skcm_os_survival": {
+      "eligible_n": 370,
+      "evaluated_n": 368,
+      "events": 177,
+      "non_events": 191,
+      "note": "SKCM participants with non-missing OS and Banfeld_Raftery_Adjusted (177 OS events; TSS-stratified N=357)."
+    },
+    "global_pattern_enrichment": {
+      "eligible_n": 4612,
+      "evaluated_n": 4580,
+      "note": "Table S1 participants with non-Indeterminate Global_Pattern labels (5,202 slides in TIL-Pattern-Labels.csv)."
+    },
+    "molecular_lymphocyte_ols": {
+      "eligible_n": 4612,
+      "evaluated_n": 4263,
+      "note": "Table S1 participants with Brisk vs Non-Brisk Global_Pattern, Study, til_percentage, and molecular Lymphocytes."
+    }
+  },
+  "model_settings_and_seeds": {
+    "alpha": 0.05,
+    "estimator": "lifelines.CoxPHFitter (1-SD z-scored, penalizer ladder 0.0/0.01/0.1), statsmodels OLS, BH-FDR across 52 tests, two-sided Fisher exact & Spearman tests",
+    "notes": "Table S1 omits clinical age and sex covariates; Models A-F evaluate Table S1 OS directly with within-cancer log_til+log_area residualization and TSS stratification."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_52TEST_BH_NONLINEAR_AREA",
+      "label": "52-test BH<0.05 survival count: Table S1 baseline vs log_til+log_area residualized",
+      "assumption_changed": "Residualize each raw clustering index within cancer type on log_til and log_area before fitting 52 Cox models",
+      "baseline_value": 1.0,
+      "perturbed_value": 0.0,
+      "delta": -1.0,
+      "baseline_metric_key": "base_bh_sig_count",
+      "perturbed_metric_key": "nl_area_bh_sig_count",
+      "p_value": null,
+      "n_evaluated": 52,
+      "direction_preserved": false,
+      "note": "FDR-significant survival associations drop from 1/52 on Table S1 (vs 5/52 reported with age/sex) to 0/52 after nonlinear density and tissue-area adjustment."
+    },
+    {
+      "check_id": "S2_BRCA_BALL_HALL_NONLINEAR_AREA",
+      "label": "BRCA Ball_Hall OS HR: Table S1 baseline vs log_til+log_area residualized",
+      "assumption_changed": "Residualize BRCA Ball_Hall on log_til and log_area",
+      "baseline_value": 1.17673,
+      "perturbed_value": 1.097555,
+      "delta": -0.079175,
+      "baseline_metric_key": "brca_base_hr",
+      "perturbed_metric_key": "brca_nl_hr",
+      "p_value": 0.14553611131537683,
+      "p_value_metric_key": "brca_nl_p",
+      "n_evaluated": 919,
+      "direction_preserved": true,
+      "note": "BRCA Ball_Hall attenuates from HR=1.177 (p=0.00324, BH=0.084) to non-significant HR=1.098 (p=0.146, BH=0.823)."
+    },
+    {
+      "check_id": "S3_BRCA_BALL_HALL_TSS_STRATA",
+      "label": "BRCA Ball_Hall_Adjusted OS HR: unstratified vs TSS-stratified",
+      "assumption_changed": "Stratify baseline hazard by TCGA Tissue Source Site (TSS)",
+      "baseline_value": 1.17673,
+      "perturbed_value": 1.097488,
+      "delta": -0.079242,
+      "baseline_metric_key": "brca_base_hr",
+      "perturbed_metric_key": "brca_tss_hr",
+      "p_value": 0.1812973406309643,
+      "p_value_metric_key": "brca_tss_p",
+      "n_evaluated": 873,
+      "direction_preserved": true,
+      "note": "Hospital-site stratification attenuates BRCA Ball_Hall_Adjusted to null (HR=1.097, p=0.181)."
+    },
+    {
+      "check_id": "S4_SKCM_BANFELD_NONLINEAR_AREA",
+      "label": "SKCM Banfeld_Raftery OS HR: Table S1 baseline vs log_til+log_area residualized",
+      "assumption_changed": "Residualize SKCM Banfeld_Raftery on log_til and log_area",
+      "baseline_value": 0.767708,
+      "perturbed_value": 0.757929,
+      "delta": -0.009779,
+      "baseline_metric_key": "skcm_base_hr",
+      "perturbed_metric_key": "skcm_nl_hr",
+      "p_value": 0.0017077474414570872,
+      "p_value_metric_key": "skcm_nl_p",
+      "n_evaluated": 368,
+      "direction_preserved": true,
+      "note": "SKCM retains nominal significance (HR=0.758, p=0.00171) but misses BH<0.05 (BH=0.089) and is weaker than simple log_til (HR=0.738, p=8.34e-6)."
+    },
+    {
+      "check_id": "S5_SKCM_BANFELD_TSS_STRATA",
+      "label": "SKCM Banfeld_Raftery_Adjusted OS HR: unstratified vs TSS-stratified",
+      "assumption_changed": "Stratify SKCM baseline hazard by TCGA Tissue Source Site (TSS)",
+      "baseline_value": 0.767708,
+      "perturbed_value": 0.6981,
+      "delta": -0.069608,
+      "baseline_metric_key": "skcm_base_hr",
+      "perturbed_metric_key": "skcm_tss_hr",
+      "p_value": 0.00047836333909047145,
+      "p_value_metric_key": "skcm_tss_p",
+      "n_evaluated": 357,
+      "direction_preserved": true,
+      "note": "SKCM Banfeld_Raftery_Adjusted strengthens under TSS stratification (HR=0.698, p=0.000478)."
+    }
+  ],
+  "paired_trials": {}
+}

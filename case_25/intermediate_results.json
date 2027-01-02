@@ -1,0 +1,105 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_25",
+  "regeneration_command": "uv run --frozen python case_25/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "srm1950_cer16_0_retained": {
+      "eligible_n": 39,
+      "evaluated_n": 34,
+      "note": "39 active laboratory workbooks (34 distinct labs: 23 SOP, 16 OTHER); 34 workbooks (30 unique labs) retained after Tukey 1.5xIQR filtering for Cer 16:0."
+    },
+    "stoichiometry_cer16_0": {
+      "eligible_n": 39,
+      "evaluated_n": 36,
+      "note": "36 Tukey-filtered laboratory calibration curves for Cer 16:0 stoichiometry K = Slope * ISConc."
+    },
+    "srm1950_cer24_0_nonauth": {
+      "eligible_n": 39,
+      "evaluated_n": 34,
+      "note": "34 Tukey-retained SRM 1950 workbooks for Cer 24:0 evaluated under both authentic D7-Cer 24:0 and non-authentic D7-Cer 16:0 (IS1)."
+    },
+    "recalibration_all_39_workbooks": {
+      "eligible_n": 39,
+      "evaluated_n": 39,
+      "note": "All 39 active workbooks evaluated for SRM 1950 recalibration across RM 8231 pools (DB, hTAG, YAA), including leave-one-workbook-out rescaling."
+    },
+    "matched_paired_htag_cer24_0": {
+      "eligible_n": 39,
+      "evaluated_n": 34,
+      "note": "34 matched Tukey-retained workbooks present in both NIST hTAG and NIST SRM 1950 for Cer 24:0."
+    },
+    "outlier_cells_624": {
+      "eligible_n": 624,
+      "evaluated_n": 624,
+      "events": 106,
+      "non_events": 518,
+      "note": "624 workbook-matrix-analyte cells (39 workbooks x 4 matrices x 4 ceramides): 368 SOP cells (36 outliers) vs 256 OTHER cells (70 outliers), clustered on 34 unique LabNum IDs."
+    }
+  },
+  "model_settings_and_seeds": {
+    "estimator": "1/x^2 weighted least-squares calibration curves, Tukey 1.5xIQR outlier filtering, Welch two-sample t-test, Kruskal-Wallis vendor test, paired t-test, LabNum-clustered OLS/Binomial GLM, workbook-level Mann-Whitney U",
+    "alpha": 0.05,
+    "notes": "Fully deterministic analytical recomputation from all 39 raw Excel workbooks; no stochastic resampling."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_UNIQUE_LAB_DEDUP_CER16",
+      "label": "SRM 1950 Cer 16:0 inter-lab CV: 34 retained workbooks vs 30 unique laboratories",
+      "assumption_changed": "Average multi-workbook submissions to 1 value per unique LabNum before computing inter-lab CV",
+      "baseline_value": 13.69,
+      "perturbed_value": 13.62,
+      "delta": -0.07,
+      "baseline_metric_key": "srm_cer16_0_mp_inter_cv_pct",
+      "perturbed_metric_key": "srm_cer16_0_uniq34_cv_pct",
+      "p_value": null,
+      "n_evaluated": 30,
+      "direction_preserved": true,
+      "note": "Deduplicating multi-workbook labs leaves inter-lab CV virtually unchanged (13.69% -> 13.62%)."
+    },
+    {
+      "check_id": "S2_CER24_0_AUTH_VS_NONAUTH_IS",
+      "label": "SRM 1950 Cer 24:0 inter-lab CV: Authentic D7-Cer 24:0 vs non-authentic D7-Cer 16:0",
+      "assumption_changed": "Replace authentic D7-Cer 24:0 internal standard with mismatched D7-Cer 16:0 (IS1)",
+      "baseline_value": 11.29,
+      "perturbed_value": 58.28,
+      "delta": 46.99,
+      "baseline_metric_key": "srm_cer24_0_mp_inter_cv_pct",
+      "perturbed_metric_key": "cer24_0_nonauth_is1_cv_pct",
+      "p_value": null,
+      "n_evaluated": 34,
+      "direction_preserved": false,
+      "note": "Mismatched IS inflates Cer 24:0 inter-lab CV 5.16-fold (11.29% -> 58.28%)."
+    },
+    {
+      "check_id": "S3_RECAL_DB_UNFILTERED_VS_FILTERED",
+      "label": "SRM 1950 recalibration DB CV fold reduction: Unfiltered (39 wb) vs Tukey-filtered",
+      "assumption_changed": "Apply Tukey 1.5xIQR outlier filtering before measuring SRM 1950 recalibration CV fold reduction",
+      "baseline_value": 6.23,
+      "perturbed_value": 2.85,
+      "delta": -3.38,
+      "baseline_metric_key": "recal_db_mean_fold",
+      "perturbed_metric_key": "recal_db_flt_mean_fold",
+      "p_value": null,
+      "n_evaluated": 39,
+      "direction_preserved": true,
+      "note": "Substantial CV reduction persists even after Tukey filtering (6.23x unfiltered -> 2.85x filtered; max LOO CV 5.69%)."
+    },
+    {
+      "check_id": "S4_OUTLIER_RATE_SOP_VS_OTHER",
+      "label": "Multi-point Tukey outlier rate: SOP cells vs OTHER protocol cells",
+      "assumption_changed": "Compare OTHER in-house protocol cells (n=256) against SOP cells (n=368) with LabNum-clustered logit",
+      "baseline_value": 9.78,
+      "perturbed_value": 27.34,
+      "delta": 17.56,
+      "baseline_metric_key": "outlier_cell_sop_pct",
+      "perturbed_metric_key": "outlier_cell_other_pct",
+      "p_value": 0.1487,
+      "p_value_metric_key": "outlier_lab_clustered_logit_p",
+      "n_evaluated": 624,
+      "direction_preserved": true,
+      "note": "OTHER has 2.80x higher raw cell outlier rate (27.34% vs 9.78%); lab-clustered logit p=0.1487 vs workbook MWU p=0.0216."
+    }
+  ],
+  "paired_trials": {}
+}

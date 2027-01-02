@@ -1,0 +1,113 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_12",
+  "regeneration_command": "uv run --frozen python case_12/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "baseline_t1": {
+      "eligible_n": 2305,
+      "evaluated_n": 2305,
+      "note": "Full randomized UK YouGov trial cohort at T1 (1,177 Fact box, 1,128 Text) across Flu and Ear topics."
+    },
+    "followup_t2": {
+      "eligible_n": 2305,
+      "evaluated_n": 1666,
+      "note": "Returning respondents at 6-week follow-up T2 (861 Fact box, 805 Text; 72.28% retention)."
+    }
+  },
+  "model_settings_and_seeds": {
+    "alpha": 0.05,
+    "estimator": "Two-way Type I/II OLS ANOVA/ANCOVA, HC3 WLS (YouGov W8 and IPAW), Binomial GLM (HC3), Welch TOST (+/-0.20 d, alpha=0.01)",
+    "notes": "Deterministic analytical models with zero stochastic resampling; IPAW propensity clipped to [0.1, 1.0]."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_FLU8_BUG_IMPACT_ON_H1",
+      "label": "H1 baseline comprehension d: unfixed archived vs repaired Flu item 8",
+      "assumption_changed": "Repair Text Flu item 8 scoring (credit 172/552 responses of 62 and remove 4 false credits for 1)",
+      "baseline_value": 0.4467,
+      "perturbed_value": 0.392073,
+      "delta": -0.054627,
+      "baseline_metric_key": "h1_d_orig",
+      "perturbed_metric_key": "h1_d_fix",
+      "p_value": null,
+      "n_evaluated": 2305,
+      "direction_preserved": true,
+      "note": "Repairing the archived scoring bug reduces H1 d from 0.4467 to 0.392073, matching the published means."
+    },
+    {
+      "check_id": "S2_FLU8_BUG_IMPACT_ON_H3",
+      "label": "H3 6-week open-book comprehension d: unfixed archived vs repaired Flu item 8",
+      "assumption_changed": "Repair T2 open-book Text Flu item 8 scoring (credit 112/382 responses of 62 and remove 5 false credits)",
+      "baseline_value": 0.4704,
+      "perturbed_value": 0.4252,
+      "delta": -0.0452,
+      "baseline_metric_key": "h3_d_orig",
+      "perturbed_metric_key": "h3_d_fix",
+      "p_value": null,
+      "n_evaluated": 1666,
+      "direction_preserved": true,
+      "note": "Repairing Flu item 8 reduces H3 d from 0.4704 to 0.4252 while remaining strongly significant."
+    },
+    {
+      "check_id": "S3_H2_TYPE1_VS_TYPE2_ANCOVA",
+      "label": "H2 6-week recall manuscript ANCOVA: sequential Type I vs marginal Type II F",
+      "assumption_changed": "Evaluate marginal Type II SS instead of sequential Type I SS on repaired rec_fix_p ~ format + topic + comp_fix_p",
+      "baseline_value": 8.988,
+      "perturbed_value": 2.068,
+      "delta": -6.92,
+      "baseline_metric_key": "h2_ms_type1_fix_f",
+      "perturbed_metric_key": "h2_type2_fix_f",
+      "p_value": 0.15061,
+      "p_value_metric_key": "h2_type2_fix_p",
+      "n_evaluated": 1666,
+      "direction_preserved": false,
+      "note": "Switching from Type I (F=8.988, p=0.0028) to Type II SS (F=2.068, p=0.1506) eliminates significance."
+    },
+    {
+      "check_id": "S4_H2_ARCHIVED_TYPE1_VS_TYPE2",
+      "label": "H2 archived formula (format * comp): Type I vs Type II F on unfixed scores",
+      "assumption_changed": "Evaluate Type II SS on the archived R interaction formula rec_orig_p ~ format * comp_orig_p",
+      "baseline_value": 7.544,
+      "perturbed_value": 2.686,
+      "delta": -4.858,
+      "baseline_metric_key": "h2_type1_orig_f",
+      "perturbed_metric_key": "h2_arch_type2_orig_f",
+      "p_value": 0.101407,
+      "p_value_metric_key": "h2_arch_type2_orig_p",
+      "n_evaluated": 1666,
+      "direction_preserved": false,
+      "note": "Type I F=7.544 (p=0.0061, approximating reported 7.62) drops to Type II F=2.686 (p=0.1014)."
+    },
+    {
+      "check_id": "S5_H2_W8_TOTAL_VS_ANCOVA",
+      "label": "H2 YouGov W8 survey-weighted recall: total effect vs post-assignment ANCOVA",
+      "assumption_changed": "Apply census-matched YouGov W8 survey weights and add post-assignment T1 comprehension covariate",
+      "baseline_value": 1.6185,
+      "perturbed_value": -1.5909,
+      "delta": -3.2094,
+      "baseline_metric_key": "h2_w8_tot_beta_pp",
+      "perturbed_metric_key": "h2_w8_anc_beta_pp",
+      "p_value": 0.055382,
+      "p_value_metric_key": "h2_w8_anc_p",
+      "n_evaluated": 1666,
+      "direction_preserved": false,
+      "note": "W8-weighted total recall (+1.62 pp, p=0.0973) is non-significant and W8 ANCOVA reverses sign (-1.59 pp, p=0.0554)."
+    },
+    {
+      "check_id": "S6_H2_MC8_VS_EXACT4_ITEMS",
+      "label": "H2 6-week recall item subtypes: 8 multiple-choice vs 4 exact numeric items",
+      "assumption_changed": "Decompose 12-item recall score into 8 multiple-choice items vs 4 open-response exact numeric items",
+      "baseline_value": 0.1367,
+      "perturbed_value": -0.0445,
+      "delta": -0.1812,
+      "baseline_metric_key": "h2_mc8_d",
+      "perturbed_metric_key": "h2_exact4_d",
+      "p_value": null,
+      "n_evaluated": 1666,
+      "direction_preserved": false,
+      "note": "Small recall gain is confined to multiple-choice items (d=0.1367), whereas exact numeric recall is slightly negative (d=-0.0445)."
+    }
+  ],
+  "paired_trials": {}
+}

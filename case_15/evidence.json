@@ -1,0 +1,601 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_15",
+  "study": {
+    "title": "Warning 'Don't spread' versus 'Don't be a spreader' to prevent the COVID-19 pandemic",
+    "citation": "Yonemitsu et al., Royal Society Open Science (2020) \u00b7 Negative Control",
+    "doi": "10.1098/rsos.200793",
+    "pmcid": "PMC7540770",
+    "journal": "Royal Society Open Science",
+    "pub_year": 2020
+  },
+  "verdict": {
+    "final_verdict": "FRAGILE",
+    "badge_label": "FRAGILE",
+    "mixed_evidence": true,
+    "combination_rule": "Study-level verdict is FRAGILE because the primary 3-arm messaging RCT null and preregistered TOST equivalence claims (C1 IP-intention F=0.7246 p=0.4848, C2 IP-behaviour F=0.5056 p=0.6033, C3 TOST +/-0.50 p<=1.25e-8) hold cleanly across 1,104 participants, whereas a verified reverse-scoring bug in analysis.R lines 325-338 invalidates both preregistered secondary PVD comparisons (C4 PVD-PI flips from d=-0.2873 to +0.2004; C5 PVD-GA jumps 18.28x from +0.0416 to +0.7603) alongside an unexplained df discrepancy (2,684 vs 3,177).",
+    "rationale": "Deterministic re-execution on the unmodified OSF archive (COVID19_analysis.zip: dataset.csv N=1,104, PVD_before.csv N=1,382, PVD_after.csv N=1,304, analysis.R) confirms the primary randomized messaging null across ANOVA, ANCOVA, Kruskal-Wallis, LMM, and non-ceiling checks, with TOST equivalence passing at +/-0.50 and +/-0.32 (while failing at post-hoc +/-0.17). Direct code audit confirms analysis.R L325-338 computes PVDa.sum from un-reversed PVD.after instead of PVDchange.after, flipping PVD-PI from -0.2873 (alpha=-0.0982) to +0.2004 (alpha=0.8601) and raising PVD-GA from +0.0416 (alpha=-0.0247) to +0.7603 (alpha=0.7686), while leaving an unresolved 493-df gap vs the manuscript's df=3,177."
+  },
+  "inputs": [
+    {
+      "relative_path": "osf_dc7rs/COVID19_analysis.zip",
+      "source_url": "https://osf.io/download/z3tjp/",
+      "fetch_mode": "http",
+      "sha256": "b9218153128c4fff17be9d1d9cd74b149b7aa2e2cc8f5b8f7b3039630a7692c4",
+      "size_bytes": 333957,
+      "release": "OSF dc7rs primary Stage 2 datasets, codebook descriptions, and analysis.R archive (COVID19_analysis.zip)"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [
+    {
+      "item": "Raw pre-exclusion Wave 1/Wave 2 survey CSVs (wave1_rawdata.csv, wave2_rawdata.csv) and provenance log for manuscript PVD df=3,177",
+      "status": "not_deposited_in_archive",
+      "impact_on_audit": "Primary RCT (N=1,104) and archived PVD tables (N=1,382 + 1,304, df=2,684) are fully audited, but the 493-df discrepancy vs manuscript df=3,177 cannot be reconciled.",
+      "manual_review_or_reopening_path": "Deposit the raw pre-exclusion survey files or provenance reconciliation explaining the 493-df gap in the PVD t-tests."
+    }
+  ],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0005,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "All ANOVA, ANCOVA, Kruskal-Wallis, LMM, TOST, and two-sample t-test computations are deterministic with zero random resampling; exact parity within 1e-6."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_PRIMARY_IP_INTENTION_NULL",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Primary 3-arm RCT ANOVA on infection-prevention intention change reproduces the published null (F(2, 1101) = 0.7246, p = 0.4848, eta_p2 = 0.00131), persisting under ANCOVA (p = 0.6515), Kruskal-Wallis (p = 0.6185), LMM (p = 0.4838), and non-ceiling subgroup checks (n = 448, p = 0.1226).",
+      "paper_claim": "Identity- versus action-framed COVID-19 warnings produce no significant difference in infection-prevention intention change (F(2, 1101) = 0.73, p = 0.49, eta_p2 = 0.001).",
+      "paper_or_code_location": "Results (IP-intention ANOVA); OSF dc7rs COVID19_analysis.zip (dataset.csv, analysis.R)",
+      "input_version": {
+        "source_label": "Yonemitsu et al. (2020) OSF dc7rs",
+        "version_or_commit": "OSF dc7rs COVID19_analysis.zip (sha256-pinned)",
+        "manifest_paths": [
+          "osf_dc7rs/COVID19_analysis.zip"
+        ],
+        "file_checksums": {
+          "osf_dc7rs/COVID19_analysis.zip": "b9218153128c4fff17be9d1d9cd74b149b7aa2e2cc8f5b8f7b3039630a7692c4"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_rct_randomization_and_anova",
+      "metric": {
+        "name": "f_statistic",
+        "metric_key": "ip_intention_f",
+        "value": 0.7246,
+        "direction": "two_sided_difference",
+        "unit_or_scale": "One-way ANOVA F(2, 1101) on intention change score",
+        "paper_reported_value": 0.73,
+        "direction_check": {
+          "operator": "<",
+          "threshold": 3.0,
+          "rationale": "Reproduces null ANOVA F=0.7246 (p=0.4848) matching reported F=0.73."
+        }
+      },
+      "denominator": {
+        "cohort": "Primary 3-arm RCT cohort (N=1,104: 409 control, 355 spreader, 340 spreading)",
+        "cohort_accounting_key": "rct_messaging",
+        "eligible_n": 1104,
+        "evaluated_n": 1104,
+        "events": null,
+        "exclusions_or_missing": "All 1,104 participants in dataset.csv evaluated; non-ceiling subgroup evaluates n=448 (Wave 1 intention < 6.0)."
+      },
+      "uncertainty": {
+        "estimand": "One-way ANOVA F-statistic and p-value across the 3 warning framing arms",
+        "estimate_type": "one_way_anova_and_robustness",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.4848,
+        "p_value_metric_key": "ip_intention_p",
+        "p_test": "One-way ANOVA p=0.4848 (eta_p2=0.00131); ANCOVA p=0.6515; Kruskal-Wallis p=0.6185; LMM p=0.4838; non-ceiling p=0.1226.",
+        "paired_split_summary": "Wave 1 intention baseline balance p=0.6497 (alpha=0.8860); calendar-weighted birthday randomization chi2=4.0304 (p=0.1333).",
+        "notes": "Non-significant ANOVA alone does not establish equivalence; see C3 for TOST margins."
+      },
+      "limitations": "Self-reported intention scores exhibit ceiling effects (only 448/1,104 below 6.0 at Wave 1), though non-ceiling check remains null.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Exact reproduction of the primary null ANOVA (0.7246 vs 0.73) across all parametric, non-parametric, and mixed-model checks.",
+      "brief_anchors": [
+        "0.7246",
+        "0.4848",
+        "0.00131",
+        "1,104"
+      ]
+    },
+    {
+      "claim_id": "C2_PRIMARY_IP_BEHAVIOUR_NULL",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Primary 3-arm RCT ANOVA on infection-prevention behaviour change reproduces the published null (F(2, 1101) = 0.5056, p = 0.6033, eta_p2 = 0.00092), holding under ANCOVA (p = 0.4877), Kruskal-Wallis (p = 0.7841), and LMM (p = 0.6025), noting low Wave 1 reliability (alpha = 0.5371).",
+      "paper_claim": "Identity- versus action-framed COVID-19 warnings produce no significant difference in infection-prevention behaviour change (F(2, 1101) = 0.51, p = 0.60, eta_p2 = 0.0009).",
+      "paper_or_code_location": "Results (IP-behaviour ANOVA); OSF dc7rs COVID19_analysis.zip (dataset.csv, analysis.R)",
+      "input_version": {
+        "source_label": "Yonemitsu et al. (2020) OSF dc7rs",
+        "version_or_commit": "OSF dc7rs COVID19_analysis.zip (sha256-pinned)",
+        "manifest_paths": [
+          "osf_dc7rs/COVID19_analysis.zip"
+        ],
+        "file_checksums": {
+          "osf_dc7rs/COVID19_analysis.zip": "b9218153128c4fff17be9d1d9cd74b149b7aa2e2cc8f5b8f7b3039630a7692c4"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_rct_randomization_and_anova",
+      "metric": {
+        "name": "f_statistic",
+        "metric_key": "ip_behaviour_f",
+        "value": 0.5056,
+        "direction": "two_sided_difference",
+        "unit_or_scale": "One-way ANOVA F(2, 1101) on behaviour change score",
+        "paper_reported_value": 0.51,
+        "direction_check": {
+          "operator": "<",
+          "threshold": 3.0,
+          "rationale": "Reproduces null ANOVA F=0.5056 (p=0.6033) matching reported F=0.51."
+        }
+      },
+      "denominator": {
+        "cohort": "Primary 3-arm RCT cohort (N=1,104: 409 control, 355 spreader, 340 spreading)",
+        "cohort_accounting_key": "rct_messaging",
+        "eligible_n": 1104,
+        "evaluated_n": 1104,
+        "events": null,
+        "exclusions_or_missing": "All 1,104 participants in dataset.csv evaluated."
+      },
+      "uncertainty": {
+        "estimand": "One-way ANOVA F-statistic and p-value across the 3 warning framing arms on behaviour change",
+        "estimate_type": "one_way_anova_and_robustness",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.6033,
+        "p_value_metric_key": "ip_behaviour_p",
+        "p_test": "One-way ANOVA p=0.6033 (eta_p2=0.00092); ANCOVA p=0.4877; Kruskal-Wallis p=0.7841; LMM p=0.6025.",
+        "paired_split_summary": "Wave 1 behaviour balance p=0.9346; Wave 1 7-item Cronbach's alpha=0.5371.",
+        "notes": "Low Wave 1 reliability (0.5371) reflects weak correlation between forward and reverse items."
+      },
+      "limitations": "Wave 1 7-item IP-behaviour Cronbach's alpha is modest (0.5371), and outcomes are self-reported.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Exact reproduction of the primary IP-behaviour null ANOVA (0.5056 vs 0.51) across all alternative specifications.",
+      "brief_anchors": [
+        "0.5056",
+        "0.6033",
+        "0.5371"
+      ]
+    },
+    {
+      "claim_id": "C3_PLANNED_TOST_EQUIVALENCE",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Planned spreading-vs-control TOST equivalence reproduces exactly at preregistered d=+/-0.50 (intention |t|(747) = 5.633, p = 1.2547e-08; behaviour |t|(747) = 6.073, p = 1.0018e-09) and passes at +/-0.32, while the tighter post-hoc +/-0.17 margin is inconclusive (intention p = 0.128065, behaviour p = 0.057722).",
+      "paper_claim": "TOST equivalence testing establishes statistical equivalence between spreading and control arms within d = +/-0.50 (intention t(747)=5.633, p<0.001; behaviour t(747)=6.073, p<0.001).",
+      "paper_or_code_location": "Results (TOST equivalence tests); OSF dc7rs COVID19_analysis.zip (dataset.csv, analysis.R)",
+      "input_version": {
+        "source_label": "Yonemitsu et al. (2020) OSF dc7rs",
+        "version_or_commit": "OSF dc7rs COVID19_analysis.zip (sha256-pinned)",
+        "manifest_paths": [
+          "osf_dc7rs/COVID19_analysis.zip"
+        ],
+        "file_checksums": {
+          "osf_dc7rs/COVID19_analysis.zip": "b9218153128c4fff17be9d1d9cd74b149b7aa2e2cc8f5b8f7b3039630a7692c4"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_rct_tost_margins",
+      "metric": {
+        "name": "tost_t_statistic",
+        "metric_key": "ip_intention_tost50_ctrl_spdg_t",
+        "value": 5.633,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Limiting |t|(747) statistic for TOST at d = +/-0.50",
+        "paper_reported_value": 5.633,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 1.96,
+          "rationale": "Exact reproduction of planned TOST |t|=5.633 (p=1.25e-8) at d=+/-0.50."
+        }
+      },
+      "denominator": {
+        "cohort": "Planned equivalence pair: spreading (n=340) vs control (n=409), N=749, df=747",
+        "cohort_accounting_key": "rct_planned_pair",
+        "eligible_n": 749,
+        "evaluated_n": 749,
+        "events": null,
+        "exclusions_or_missing": "All 749 participants in the spreading and control arms evaluated."
+      },
+      "uncertainty": {
+        "estimand": "Limiting one-sided TOST t-statistic and p-value at d=+/-0.50 for spreading vs control",
+        "estimate_type": "student_pooled_sd_tost",
+        "interval_type": "one_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 1.2547e-08,
+        "p_value_metric_key": "ip_intention_tost50_ctrl_spdg_p",
+        "p_test": "Planned +/-0.50 TOST p=1.2547e-08 (intention) and p=1.0018e-09 (behaviour); worst-of-3 +/-0.32 p=7.6595e-04 / 2.7155e-04; worst-of-3 +/-0.17 p=0.1281 / 0.0801.",
+        "paired_split_summary": "All 3 pairs pass +/-0.50 and +/-0.32; planned pair fails tighter post-hoc +/-0.17 (intention p=0.128065, behaviour p=0.057722).",
+        "notes": "Equivalence conclusions are bounded by the tested +/-0.50 and +/-0.32 margins."
+      },
+      "limitations": "Equivalence does not hold at the tighter post-hoc +/-0.17 literature benchmark cited in the Discussion.",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "Exact reproduction of preregistered +/-0.50 and power-implied +/-0.32 equivalence, with explicit boundary caveat at +/-0.17.",
+      "brief_anchors": [
+        "5.633",
+        "6.073",
+        "0.128065",
+        "0.057722"
+      ]
+    },
+    {
+      "claim_id": "C4_SECONDARY_PVD_INFECTABILITY_REVERSAL",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Fixing the verified reverse-scoring bug in analysis.R L325-338 reverses secondary Perceived Infectability from bugged d = -0.2873 (alpha = -0.0982) to corrected d = +0.2004 (t(2684) = +5.1904, p = 2.2556e-07, alpha = 0.8601), a +0.4877 d shift.",
+      "paper_claim": "Perceived Infectability (PVD-PI) was significantly lower during the COVID-19 pandemic than in the pre-pandemic sample (t(3177)=8.49, p<0.001, d=0.30 before minus during).",
+      "paper_or_code_location": "Results & Discussion (Secondary PVD-PI comparison); OSF dc7rs analysis.R lines 325-338",
+      "input_version": {
+        "source_label": "Yonemitsu et al. (2020) OSF dc7rs",
+        "version_or_commit": "OSF dc7rs COVID19_analysis.zip (sha256-pinned)",
+        "manifest_paths": [
+          "osf_dc7rs/COVID19_analysis.zip"
+        ],
+        "file_checksums": {
+          "osf_dc7rs/COVID19_analysis.zip": "b9218153128c4fff17be9d1d9cd74b149b7aa2e2cc8f5b8f7b3039630a7692c4"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_secondary_pvd_coding_bug",
+      "metric": {
+        "name": "cohens_d",
+        "metric_key": "pvd_pi_corr_d",
+        "value": 0.2004,
+        "direction": "two_sided_difference",
+        "unit_or_scale": "Standardized mean difference (Cohen's d, during minus before, reverse-scoring fixed)",
+        "paper_reported_value": -0.3,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.0,
+          "rationale": "Corrected PVD-PI is significantly positive (+0.2004), opposite in sign to the bugged negative estimate (-0.2873) and manuscript claim."
+        }
+      },
+      "denominator": {
+        "cohort": "Archived cross-sectional PVD samples: pre-pandemic N=1,382 vs during-pandemic N=1,304 (total N=2,686, df=2,684)",
+        "cohort_accounting_key": "pvd_cross_sectional",
+        "eligible_n": 2686,
+        "evaluated_n": 2686,
+        "events": null,
+        "exclusions_or_missing": "Archived CSVs yield df=2,684 vs manuscript df=3,177 (unexplained 493-df discrepancy)."
+      },
+      "uncertainty": {
+        "estimand": "Two-sample Student's t Cohen's d (during minus before) on properly reverse-coded PVD-PI items",
+        "estimate_type": "two_sample_student_t",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 2.2556e-07,
+        "p_value_metric_key": "pvd_pi_corr_p",
+        "p_test": "Corrected Student t(2684)=+5.1904 (p=2.2556e-07, alpha=0.8601) vs bugged t(2684)=-7.4418 (p=1.33e-13, alpha=-0.0982).",
+        "paired_split_summary": "Balanced forward/reverse estimator confirms positive shift (d=+0.2319, p=2.1415e-09); female-only baseline p=0.0067054.",
+        "notes": "Item-keying decomposition shows forward items diff=+0.0123 (p=0.8006) vs reverse items diff=+0.5281 (p=2.87e-25)."
+      },
+      "limitations": "Archived CSVs yield df=2,684 vs manuscript df=3,177, and cross-sectional comparison does not establish a causal pandemic effect.",
+      "verdict": "INVALIDATED",
+      "verdict_rationale": "Verified coding bug in analysis.R L325-338 (computing PVDa.sum from un-reversed PVD.after) completely reverses the direction of Perceived Infectability.",
+      "brief_anchors": [
+        "0.2004",
+        "0.2873",
+        "0.8601",
+        "2,684"
+      ]
+    },
+    {
+      "claim_id": "C5_SECONDARY_PVD_GERM_AVERSION_SHIFT",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Fixing the reverse-scoring bug increases secondary Germ Aversion 18.28-fold from bugged d = +0.0416 (p = 0.2816, alpha = -0.0247) to corrected d = +0.7603 (t(2684) = +19.6933, p = 9.4506e-81, alpha = 0.7686).",
+      "paper_claim": "Germ Aversion (PVD-GA) showed only a tiny increase during COVID-19 (t(3177)=2.41, p=0.02, d=0.09).",
+      "paper_or_code_location": "Results & Discussion (Secondary PVD-GA comparison); OSF dc7rs analysis.R lines 325-338",
+      "input_version": {
+        "source_label": "Yonemitsu et al. (2020) OSF dc7rs",
+        "version_or_commit": "OSF dc7rs COVID19_analysis.zip (sha256-pinned)",
+        "manifest_paths": [
+          "osf_dc7rs/COVID19_analysis.zip"
+        ],
+        "file_checksums": {
+          "osf_dc7rs/COVID19_analysis.zip": "b9218153128c4fff17be9d1d9cd74b149b7aa2e2cc8f5b8f7b3039630a7692c4"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_secondary_pvd_coding_bug",
+      "metric": {
+        "name": "cohens_d",
+        "metric_key": "pvd_ga_corr_d",
+        "value": 0.7603,
+        "direction": "two_sided_difference",
+        "unit_or_scale": "Standardized mean difference (Cohen's d, during minus before, reverse-scoring fixed)",
+        "paper_reported_value": 0.09,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.5,
+          "rationale": "Corrected PVD-GA is a large effect (d=0.7603), 18.28x the bugged archived estimate (0.0416) and >8x reported 0.09."
+        }
+      },
+      "denominator": {
+        "cohort": "Archived cross-sectional PVD samples: pre-pandemic N=1,382 vs during-pandemic N=1,304 (total N=2,686, df=2,684)",
+        "cohort_accounting_key": "pvd_cross_sectional",
+        "eligible_n": 2686,
+        "evaluated_n": 2686,
+        "events": null,
+        "exclusions_or_missing": "Archived CSVs yield df=2,684 vs manuscript df=3,177 (unexplained 493-df discrepancy)."
+      },
+      "uncertainty": {
+        "estimand": "Two-sample Student's t Cohen's d (during minus before) on properly reverse-coded PVD-GA items",
+        "estimate_type": "two_sample_student_t",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 9.4506e-81,
+        "p_value_metric_key": "pvd_ga_corr_p",
+        "p_test": "Corrected Student t(2684)=+19.6933 (p=9.4506e-81, alpha=0.7686) vs bugged t(2684)=+1.077 (p=0.2816, alpha=-0.0247).",
+        "paired_split_summary": "Female-only pre-pandemic baseline retains large effect (d=+0.5543, p=2.5413e-26).",
+        "notes": "Bugged archived d=0.0416 is 18.28x smaller than corrected d=0.7603."
+      },
+      "limitations": "Archived df=2,684 differs from manuscript df=3,177 by 493, and cross-sectional design cannot prove causality.",
+      "verdict": "INVALIDATED",
+      "verdict_rationale": "Bypassing reverse-coding understated Germ Aversion by 18.28-fold and collapsed internal consistency below zero (alpha=-0.0247 -> 0.7686).",
+      "brief_anchors": [
+        "0.7603",
+        "0.0416",
+        "18.28",
+        "3,177"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_PVD_REVERSE_SCORING_BUG",
+      "title": "Direct Code & Psychometric Audit of analysis.R Lines 325-338 Reverse-Scoring Bug",
+      "kind": "provenance_check",
+      "selection_rationale": "Tests whether analysis.R properly applies reverse-coded PVDchange.after when computing during-pandemic PVD subscale means and Cronbach's alpha.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_secondary_pvd_coding_bug",
+      "metric_key": "pvd_pi_bug_alpha",
+      "observed_value": -0.0982,
+      "expected_benchmark": "Positive internal consistency (alpha > 0.70) matching paper's Ave_pi=0.48",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Computing PVDa.sum from un-reversed PVD.after collapses Cronbach's alpha to -0.0982 (PI) and -0.0247 (GA), flipping PI direction and understating GA 18.28-fold.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_15'); import reproduce_audit as ra; print(ra.audit_secondary_pvd_coding_bug()['pvd_pi_bug_alpha'])\""
+    },
+    {
+      "challenge_id": "CH2_POSTHOC_TOST_MARGIN_017",
+      "title": "Post-Hoc Tighter Literature TOST Margin (d = +/-0.17) Stress Test (N=1,104)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Evaluates whether the primary messaging RCT supports equivalence at the tighter d=+/-0.17 literature benchmark discussed in the paper.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_rct_tost_margins",
+      "metric_key": "ip_intention_tost17_worst_p",
+      "observed_value": 0.1281,
+      "expected_benchmark": "TOST p < 0.05 across all pairs if small effects (|d| < 0.17) are ruled out",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Equivalence fails at +/-0.17 (worst-of-3 p=0.1281 intention, p=0.0801 behaviour), bounding equivalence conclusions to +/-0.50 and +/-0.32.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_15'); import reproduce_audit as ra; print(ra.audit_rct_tost_margins()['ip_intention_tost17_worst_p'])\""
+    },
+    {
+      "challenge_id": "CH3_PVD_DF_PROVENANCE_GAP",
+      "title": "Secondary PVD Degrees-of-Freedom Discrepancy (Archived df=2,684 vs Manuscript df=3,177)",
+      "kind": "provenance_check",
+      "selection_rationale": "Verifies whether archived PVD_before.csv (1,382) and PVD_after.csv (1,304) reproduce the manuscript's printed df=3,177.",
+      "analysis_type": "published_summary_recalculation",
+      "execution_mode": "published_summary_recalculation",
+      "analysis_function": "audit_secondary_pvd_coding_bug",
+      "metric_key": "df_pvd_gap",
+      "observed_value": 493,
+      "expected_benchmark": "0 difference between archived df (N_before + N_after - 2) and manuscript df",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Archived tables match the manuscript's stated N (1,382 and 1,304 -> df=2,684), leaving an unexplained 493-df gap relative to printed df=3,177.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_15'); import reproduce_audit as ra; print(ra.audit_secondary_pvd_coding_bug()['df_pvd_gap'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_POWER_IMPLIED_TOST_032",
+      "summary": "All three messaging arm pairs pass TOST equivalence not only at preregistered +/-0.50 but also at the tighter power-implied +/-0.32 margin (worst-of-3 p=7.6595e-04 intention, p=2.7155e-04 behaviour).",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_rct_tost_margins",
+      "metric_key": "ip_intention_tost32_worst_p",
+      "observed_value": 0.00076595,
+      "how_it_supports_authors_or_temp_criticism": "Confirms the primary randomized messaging null is genuinely robust well inside the preregistered +/-0.50 equivalence bound."
+    },
+    {
+      "counterevidence_id": "CE2_CALENDAR_RANDOMIZATION_BALANCE",
+      "summary": "Accounting for unequal calendar birth-date bucket widths (120 / 120 / 125.25 days) confirms balanced randomization (chi2=4.0304, p=0.1333) alongside balanced Wave 1 baselines (p=0.6497 / 0.9346).",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_rct_randomization_and_anova",
+      "metric_key": "chi2_calendar_p",
+      "observed_value": 0.1333,
+      "how_it_supports_authors_or_temp_criticism": "Rules out randomization failure as an explanation for the unequal arm counts (409 vs 355 vs 340), preserving confidence in the primary RCT."
+    }
+  ],
+  "allowed_metric_keys": [
+    "bug_confirmed_in_analysis_R",
+    "chi2_calendar",
+    "chi2_calendar_p",
+    "chi2_unif",
+    "chi2_unif_p",
+    "df_pvd_archived",
+    "df_pvd_gap",
+    "df_pvd_manuscript",
+    "ip_behaviour_ancova_p",
+    "ip_behaviour_eta_p2",
+    "ip_behaviour_f",
+    "ip_behaviour_kw_p",
+    "ip_behaviour_lmm_p",
+    "ip_behaviour_p",
+    "ip_behaviour_tost17_spreader_vs_control_d",
+    "ip_behaviour_tost17_spreader_vs_control_df",
+    "ip_behaviour_tost17_spreader_vs_control_diff",
+    "ip_behaviour_tost17_spreader_vs_control_p",
+    "ip_behaviour_tost17_spreader_vs_control_t",
+    "ip_behaviour_tost17_spreading_vs_control_d",
+    "ip_behaviour_tost17_spreading_vs_control_df",
+    "ip_behaviour_tost17_spreading_vs_control_diff",
+    "ip_behaviour_tost17_spreading_vs_control_p",
+    "ip_behaviour_tost17_spreading_vs_control_t",
+    "ip_behaviour_tost17_spreading_vs_spreader_d",
+    "ip_behaviour_tost17_spreading_vs_spreader_df",
+    "ip_behaviour_tost17_spreading_vs_spreader_diff",
+    "ip_behaviour_tost17_spreading_vs_spreader_p",
+    "ip_behaviour_tost17_spreading_vs_spreader_t",
+    "ip_behaviour_tost17_worst_p",
+    "ip_behaviour_tost32_spreader_vs_control_d",
+    "ip_behaviour_tost32_spreader_vs_control_df",
+    "ip_behaviour_tost32_spreader_vs_control_diff",
+    "ip_behaviour_tost32_spreader_vs_control_p",
+    "ip_behaviour_tost32_spreader_vs_control_t",
+    "ip_behaviour_tost32_spreading_vs_control_d",
+    "ip_behaviour_tost32_spreading_vs_control_df",
+    "ip_behaviour_tost32_spreading_vs_control_diff",
+    "ip_behaviour_tost32_spreading_vs_control_p",
+    "ip_behaviour_tost32_spreading_vs_control_t",
+    "ip_behaviour_tost32_spreading_vs_spreader_d",
+    "ip_behaviour_tost32_spreading_vs_spreader_df",
+    "ip_behaviour_tost32_spreading_vs_spreader_diff",
+    "ip_behaviour_tost32_spreading_vs_spreader_p",
+    "ip_behaviour_tost32_spreading_vs_spreader_t",
+    "ip_behaviour_tost32_worst_p",
+    "ip_behaviour_tost50_ctrl_spdg_df",
+    "ip_behaviour_tost50_ctrl_spdg_p",
+    "ip_behaviour_tost50_ctrl_spdg_t",
+    "ip_behaviour_tost50_spreader_vs_control_d",
+    "ip_behaviour_tost50_spreader_vs_control_df",
+    "ip_behaviour_tost50_spreader_vs_control_diff",
+    "ip_behaviour_tost50_spreader_vs_control_p",
+    "ip_behaviour_tost50_spreader_vs_control_t",
+    "ip_behaviour_tost50_spreading_vs_control_d",
+    "ip_behaviour_tost50_spreading_vs_control_df",
+    "ip_behaviour_tost50_spreading_vs_control_diff",
+    "ip_behaviour_tost50_spreading_vs_control_p",
+    "ip_behaviour_tost50_spreading_vs_control_t",
+    "ip_behaviour_tost50_spreading_vs_spreader_d",
+    "ip_behaviour_tost50_spreading_vs_spreader_df",
+    "ip_behaviour_tost50_spreading_vs_spreader_diff",
+    "ip_behaviour_tost50_spreading_vs_spreader_p",
+    "ip_behaviour_tost50_spreading_vs_spreader_t",
+    "ip_behaviour_tost50_worst_p",
+    "ip_behaviour_w1_alpha",
+    "ip_intention_ancova_p",
+    "ip_intention_eta_p2",
+    "ip_intention_f",
+    "ip_intention_kw_p",
+    "ip_intention_lmm_p",
+    "ip_intention_nonceiling_n",
+    "ip_intention_nonceiling_p",
+    "ip_intention_p",
+    "ip_intention_tost17_spreader_vs_control_d",
+    "ip_intention_tost17_spreader_vs_control_df",
+    "ip_intention_tost17_spreader_vs_control_diff",
+    "ip_intention_tost17_spreader_vs_control_p",
+    "ip_intention_tost17_spreader_vs_control_t",
+    "ip_intention_tost17_spreading_vs_control_d",
+    "ip_intention_tost17_spreading_vs_control_df",
+    "ip_intention_tost17_spreading_vs_control_diff",
+    "ip_intention_tost17_spreading_vs_control_p",
+    "ip_intention_tost17_spreading_vs_control_t",
+    "ip_intention_tost17_spreading_vs_spreader_d",
+    "ip_intention_tost17_spreading_vs_spreader_df",
+    "ip_intention_tost17_spreading_vs_spreader_diff",
+    "ip_intention_tost17_spreading_vs_spreader_p",
+    "ip_intention_tost17_spreading_vs_spreader_t",
+    "ip_intention_tost17_worst_p",
+    "ip_intention_tost32_spreader_vs_control_d",
+    "ip_intention_tost32_spreader_vs_control_df",
+    "ip_intention_tost32_spreader_vs_control_diff",
+    "ip_intention_tost32_spreader_vs_control_p",
+    "ip_intention_tost32_spreader_vs_control_t",
+    "ip_intention_tost32_spreading_vs_control_d",
+    "ip_intention_tost32_spreading_vs_control_df",
+    "ip_intention_tost32_spreading_vs_control_diff",
+    "ip_intention_tost32_spreading_vs_control_p",
+    "ip_intention_tost32_spreading_vs_control_t",
+    "ip_intention_tost32_spreading_vs_spreader_d",
+    "ip_intention_tost32_spreading_vs_spreader_df",
+    "ip_intention_tost32_spreading_vs_spreader_diff",
+    "ip_intention_tost32_spreading_vs_spreader_p",
+    "ip_intention_tost32_spreading_vs_spreader_t",
+    "ip_intention_tost32_worst_p",
+    "ip_intention_tost50_ctrl_spdg_df",
+    "ip_intention_tost50_ctrl_spdg_p",
+    "ip_intention_tost50_ctrl_spdg_t",
+    "ip_intention_tost50_spreader_vs_control_d",
+    "ip_intention_tost50_spreader_vs_control_df",
+    "ip_intention_tost50_spreader_vs_control_diff",
+    "ip_intention_tost50_spreader_vs_control_p",
+    "ip_intention_tost50_spreader_vs_control_t",
+    "ip_intention_tost50_spreading_vs_control_d",
+    "ip_intention_tost50_spreading_vs_control_df",
+    "ip_intention_tost50_spreading_vs_control_diff",
+    "ip_intention_tost50_spreading_vs_control_p",
+    "ip_intention_tost50_spreading_vs_control_t",
+    "ip_intention_tost50_spreading_vs_spreader_d",
+    "ip_intention_tost50_spreading_vs_spreader_df",
+    "ip_intention_tost50_spreading_vs_spreader_diff",
+    "ip_intention_tost50_spreading_vs_spreader_p",
+    "ip_intention_tost50_spreading_vs_spreader_t",
+    "ip_intention_tost50_worst_p",
+    "ip_intention_w1_alpha",
+    "n_control",
+    "n_ip",
+    "n_pvd_after",
+    "n_pvd_before",
+    "n_spreader",
+    "n_spreading",
+    "pvd_ga_bug_alpha",
+    "pvd_ga_bug_d",
+    "pvd_ga_bug_m_after",
+    "pvd_ga_bug_mean_r",
+    "pvd_ga_bug_p",
+    "pvd_ga_bug_t",
+    "pvd_ga_corr_alpha",
+    "pvd_ga_corr_d",
+    "pvd_ga_corr_m_after",
+    "pvd_ga_corr_mean_r",
+    "pvd_ga_corr_p",
+    "pvd_ga_corr_t",
+    "pvd_ga_d_ratio",
+    "pvd_ga_female_d",
+    "pvd_ga_female_p",
+    "pvd_ga_m_before",
+    "pvd_pi_balanced_fr_d",
+    "pvd_pi_balanced_fr_p",
+    "pvd_pi_bug_alpha",
+    "pvd_pi_bug_d",
+    "pvd_pi_bug_m_after",
+    "pvd_pi_bug_mean_r",
+    "pvd_pi_bug_p",
+    "pvd_pi_bug_t",
+    "pvd_pi_corr_alpha",
+    "pvd_pi_corr_d",
+    "pvd_pi_corr_m_after",
+    "pvd_pi_corr_mean_r",
+    "pvd_pi_corr_p",
+    "pvd_pi_corr_t",
+    "pvd_pi_d_shift",
+    "pvd_pi_female_p",
+    "pvd_pi_fwd_diff",
+    "pvd_pi_fwd_p",
+    "pvd_pi_m_before",
+    "pvd_pi_rev_diff",
+    "pvd_pi_rev_p",
+    "w1_behaviour_balance_p",
+    "w1_intention_balance_p"
+  ]
+}

@@ -1,0 +1,4127 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_29",
+  "study": {
+    "title": "Spatial Organization and Molecular Correlation of Tumor-Infiltrating Lymphocytes Using Deep Learning on Pathology Images",
+    "citation": "Saltz et al., Cell Reports (2018)",
+    "doi": "10.1016/j.celrep.2018.03.086",
+    "pmcid": "PMC5943714",
+    "journal": "Cell Reports",
+    "pub_year": 2018
+  },
+  "verdict": {
+    "final_verdict": "FRAGILE",
+    "badge_label": "FRAGILE",
+    "mixed_evidence": true,
+    "combination_rule": "Study-level verdict is FRAGILE because descriptive pan-cancer spatial TIL maps and molecular correlations reproduce closely (C1: HOLDS) and global structural pattern counts/enrichments replicate verbatim alongside an aggregate molecular lymphocyte proxy (C4: HOLDS_WITH_CAVEATS), yet the published linear density adjustment leaves strong residual density and hospital-linked tissue-area confounding (C2: FRAGILE) and the headline 5/52 BH-significant local clustering survival claim drops to 1/52 on Table S1 and 0/52 after nonlinear density and tissue-area adjustment (C3: FRAGILE).",
+    "rationale": "Offline reanalysis of the official NCI GDC TILMap tables (N=4,612 participants in Table S1; N=5,202 slides in TIL-Pattern-Labels.csv) confirms pan-cancer mean spatial TIL% (STAD 14.67%, READ 13.00%, LUSC 11.71%, UVM 0.16%), spatial-molecular concordance (BLCA rho=0.4535, p=5.16e-16; UVM rho=0.1027, p=0.423), all 6 global pattern counts verbatim, Fisher enrichments (BRCA Non-Brisk Focal BH p=2.10e-82), and Brisk aggregate molecular lymphocyte OLS beta=+0.0244 (p=4.94e-6). However, the published adjustment behaves as a pooled linear ANCOVA (R2=0.9934) leaving strong residual confounding (BRCA Ball_Hall_Adj vs til_percentage rho=-0.4558; SKCM Banfeld_Raftery_Adj vs total_patches rho=+0.8352; BRCA TSS explains R2=0.6868 of log_area). On Table S1 (omitting age/sex), 52-test BH<0.05 survival associations drop to 1/52 and to 0/52 after within-cancer log_til+log_area residualization (BRCA HR=1.0976, p=0.1455; TSS-stratified HR=1.0975, p=0.1813), while simple log_til outperforms both adjusted clustering indices."
+  },
+  "inputs": [
+    {
+      "relative_path": "gdc_tilmap/Adjusted_indices_October_23_2017.tsv",
+      "source_url": "https://api.gdc.cancer.gov/data/f07f31d2-33c9-4b2e-b4a4-b2425b3f2615",
+      "fetch_mode": "http",
+      "sha256": "10c6c6fbf6ae5fda831e39f5679e9ec01288ca28bfb40a0579d554dae5bb6a7b",
+      "size_bytes": 387361,
+      "release": "NCI GDC TILMap publication file (f07f31d2-33c9-4b2e-b4a4-b2425b3f2615)"
+    },
+    {
+      "relative_path": "gdc_tilmap/TIL-Pattern-Labels.csv",
+      "source_url": "https://api.gdc.cancer.gov/data/9f533e19-86c1-4501-a049-22d183cb013c",
+      "fetch_mode": "http",
+      "sha256": "046c715375a09b35f19b8cf5e324e8e8a87f6074cfaeb46ec2df84de3e4a6e03",
+      "size_bytes": 218543,
+      "release": "NCI GDC TILMap publication file (9f533e19-86c1-4501-a049-22d183cb013c)"
+    },
+    {
+      "relative_path": "gdc_tilmap/TILMap_TableS1.xlsx",
+      "source_url": "https://api.gdc.cancer.gov/data/08096f8f-7b56-495a-be45-62d5a56f2ee8",
+      "fetch_mode": "http",
+      "sha256": "c87d325c9cdcf6391728e36d1a830734b5e334f10d3f85eba28c8ad0bd8e713a",
+      "size_bytes": 1746174,
+      "release": "NCI GDC TILMap publication file (08096f8f-7b56-495a-be45-62d5a56f2ee8)"
+    },
+    {
+      "relative_path": "gdc_tilmap/TILMap_TableS2.xlsx",
+      "source_url": "https://api.gdc.cancer.gov/data/db70665f-868d-46cf-bf90-173484b64ed9",
+      "fetch_mode": "http",
+      "sha256": "5b70e7814167ba1033c10f9c1832a6d924c042e0032f5bb36d7bd3a7b9e99a02",
+      "size_bytes": 1333741,
+      "release": "NCI GDC TILMap publication file (db70665f-868d-46cf-bf90-173484b64ed9)"
+    },
+    {
+      "relative_path": "gdc_tilmap/TILmap_Summary_20171013.tsv",
+      "source_url": "https://api.gdc.cancer.gov/data/bb07f3ec-da93-4f31-825a-263505b161de",
+      "fetch_mode": "http",
+      "sha256": "9b1eef349658b82174294543f0906022e5c930d17a639ad1822b271b35358c04",
+      "size_bytes": 5727543,
+      "release": "NCI GDC TILMap publication file (bb07f3ec-da93-4f31-825a-263505b161de)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/Instructions.md",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "23e1f14826c7288571c39b9683912dbee11d139cb4f9b6f305d638f97188581a",
+      "size_bytes": 2113,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/LICENSE",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "3bb80db8ccf93b80681ef1a1c38a9479fda6cfe5cbd2a49a9e4e9602132fb9fe",
+      "size_bytes": 1536,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/README.md",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c30d07c1fefd641dc301f6f31d3c5255cd2428c24cc044381ab9a4e93d274227",
+      "size_bytes": 1432,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/camic_setup/copy_svs_to_camic.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "4456d77c673abcdcfdc0f0b62f1e5e6de715d17a1934e9988b89c629003f372c",
+      "size_bytes": 310,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/camic_setup/gen_humanmark_list.txt",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/camic_setup/gen_humanmark_list_done.txt",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/camic_setup/gen_humanmark_meta.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "3ba026165caf7107c43415f796ef28af13c02dc75073349144979edf8014a893",
+      "size_bytes": 901,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/camic_setup/meta_file.csv",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "23242404ce47893337c108455ef40828f999ea8d796147d3834e2d955c12597d",
+      "size_bytes": 723,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/camic_setup/put_meta_data_in.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "fc67427ce989ea0fff3cb8a752875f391644364d59dea5588282eee083f6b0f9",
+      "size_bytes": 589,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/camic_setup/start.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "eead175162a57e2f0bef8c06056f0f93fe8df5629dab45f6c5d08210137585b8",
+      "size_bytes": 96,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/camic_setup/tcga_svs_image_csv.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "dc16d6b1aa956ddcb568860ec7938538dc80aa19a0c94256175ed9d09de978ee",
+      "size_bytes": 1240,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/camic_setup/touch_humanmark.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "3096e51543db3382409dbe8a8c39d026da5de9ddfc9e4f6a01bbe2e1cda325ae",
+      "size_bytes": 887,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/get_ground_truth/draw_patches.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "04dc28cd6fae14dcdb408f9b0df35f055a603e9e9fc3c7aba74273a91c288d03",
+      "size_bytes": 1684,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/get_ground_truth/draw_patches.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "a89add39b270803839a24a76cdf218e00fd2ae82eeb569670dd37373c3548365",
+      "size_bytes": 655,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/get_ground_truth/extract_patches_from_annotation_maps.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "b8be184e787c0a76f2d24ee8a9cf6df61623aa86161e71898a0d1de2acb8b900",
+      "size_bytes": 72,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/get_ground_truth/format_response.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "eddd5f226e18c8249538e9e92c5163a3c41ce7714c53fd4dbf9adaec32b831d0",
+      "size_bytes": 210,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/get_ground_truth/get_annotation_map.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "1270ec8dbc19f6ab310ce9605eb7000bf7b3564897e86bb0192edda0463a7a7e",
+      "size_bytes": 373,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/get_ground_truth/get_annotation_map.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c2b3c7dbd16d1ee9b508cc6a77e8bca79cdf8cae96d4cfec0412bb644043df6e",
+      "size_bytes": 1882,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/get_ground_truth/get_modified_prediction.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d5c6a0a9542529d289d4819855c78033b98cf639284d01f1a43d64526aa5330d",
+      "size_bytes": 7197,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/get_ground_truth/get_patch_coordinates.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "1d30ed1220ceb1ff55e2944fd711c6576d64fba17f694f8bf723baf8eaa7692a",
+      "size_bytes": 668,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/get_ground_truth/get_patch_coordinates.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "713ae6ab05bb2bd3fa59e5f0a67cb7a89dea1ed0eda2b9c838f9e5d89aafa2f6",
+      "size_bytes": 1522,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/get_ground_truth/get_raw_human_annotations.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "72794ad821055a9701df6218b654ca7c932080d4b2291be0108fdb014dc3d288",
+      "size_bytes": 1194,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/get_ground_truth/list_case.txt",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "b685c78669b1590e3b9255c4eae8581060e396c917f99a28cc74d20c0f9fb030",
+      "size_bytes": 360,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/get_ground_truth/list_type.txt",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "9a099e323017c828b64f36bf89365ffd7a1847177637aee85453c75fc9930184",
+      "size_bytes": 21,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/get_ground_truth/list_user.txt",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "001232c27a44f7205ae75e95506772a75e942a2de11cdce2e0db378ad088dcb9",
+      "size_bytes": 89,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/get_ground_truth/raw_data_formating.awk",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "feb26902bfb38e8e2c2545ea58756257f67e369a2f376a4c8449ca7fc9acb2ec",
+      "size_bytes": 737,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/get_ground_truth/start_get_labeled_patches.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "f3378f4d62ede21d679fbc8176f38a9c9006b73bc3eecc3337f5a8c038257347",
+      "size_bytes": 228,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/util/get_level_count.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "3f9fd242cd00fed8ff737830199f603c09244efec3b9ef8383fbc172f8ddff82",
+      "size_bytes": 222,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/util/get_mpp_w_h.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "17a75cf98cf22513b770c8c72d7564dd69a3b836b493f8294375561307c6c592",
+      "size_bytes": 473,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/util/get_selected_thresholds.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "318507df1ab6f12d6223aa35b116cf5436f644cf293d4966508e44ddd0ff578c",
+      "size_bytes": 198,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/util/operation_on_remote_camic.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "5f13dc3d6f1e35686ed783658ef165fd85ea11dcd64822cd0362164a7b1d2016",
+      "size_bytes": 85,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/util/query_database.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "3daa5099225e62ead86133bdaddfec3cd2e0fc2b80fa814b0feb3acfddee3821",
+      "size_bytes": 291,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/util/save_tile.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "8b6594fb392d8a95a9a740562af0374f4b8a4b903cbab737c9709dffbb490b14",
+      "size_bytes": 113,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/util/scp_from_remote_camic.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e864ccdb58f35b14c07f83a5ecde8ed0c37882b24c81e72e8204060f202e7711",
+      "size_bytes": 109,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/additional_code/util/scp_to_remote_camic.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "284b97727c8f9ab60472790d41de18e8cde5caaaf8d0ea1acdb386a9db464d10",
+      "size_bytes": 109,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/.gitignore",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "ebe11c81e0d586c6941ae4d72da260751757cdf171e4fb144550333a7591394a",
+      "size_bytes": 94,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/Converting_saved_rdata_to_star_maps_func.R",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "de4049b88b74f4e39005943bb07d93489f57937994766c7abfb11c26861b2b0e",
+      "size_bytes": 2087,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/README.md",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "325d1c2409bb0504e2bd4d481990bbdb18cbe79c3e652b988804d32bd305f099",
+      "size_bytes": 1120,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/calculate_clust_indx_apclust_q_0.R",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "11f41dad7000cfa4ce79ae3e95c5741951eb1fc8c8eed5a19ec70a997bf8c3b3",
+      "size_bytes": 4405,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/calculate_clust_indx_apclust_q_0_with_details.R",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c621b3e179a52dc07daf7cd2f9159684db524bb40171fd711e7f8f951ee098c7",
+      "size_bytes": 5421,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/clust_idx.pbs",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "1d8b6e8c1a069f6bc8a1bb1afa77ddf970553ba48b260f5830dcf319d86460e6",
+      "size_bytes": 617,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/clust_index_single.R",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "90b7dd84515fe4f30c4045b248ec2e850995e132d587a4d2dd2531696441c56b",
+      "size_bytes": 3306,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/clust_index_single_with_details.R",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "6e8f4bd6897df8f53bc4d41bca7f72a2d9687e5c1377957c75dcbee8211b6268",
+      "size_bytes": 4382,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/cluster_attributes.R",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "9942cccd3be3544581be4d9e729d2aaf0aee2eeae7fdbce3263eada908c36de7",
+      "size_bytes": 1035,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/collateClusterIdx.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "2c329c3ad823e338535ea37815953e0344e743ac7b67083fdf3211ba6efdc9e6",
+      "size_bytes": 1241,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/collect_result.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "cac306619b92f2953a6b1e8234de3e6f92ca2545629a14ac26a52e71f937ff4a",
+      "size_bytes": 4310,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/gen_csv.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "55137ab1df0c87a5d6cfaf52194fc0bd91896f778af76a1414cbd781ffb02bec",
+      "size_bytes": 281,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/get_patch_til_svs_file_wrap.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "f7ad67b439ce1d8240e72e191c3d7e9fc7b8f6c1e122f5be9d8acd4c7f35f8b8",
+      "size_bytes": 2582,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/input_demo.csv",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "60d918d8dc8130c2c62670a2e3a68c5e5e80954a395488a43b04ec1e9a635e2f",
+      "size_bytes": 26559,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/input_full.csv",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c61a1b4dc5b28b784d36cf10f8737022b22757ee765bbdcac316a0158800aa83",
+      "size_bytes": 312720,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/inputs/.gitkeep",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/original_ReadMe.txt",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e783e82acabf9a5391572e276466460ef28029729d5d39e1cdcad946f2ddcf09",
+      "size_bytes": 3200,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/populate_inputs.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "fb281453cfcf6c4c1fd438ed5d26b5bb5a0201437b58f14d605eff3ec98ea04a",
+      "size_bytes": 1018,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/populate_inputs.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d0a4fb8e7efd9fb6ef7ff24d9b14b94b0bb61d15451eed7848ba6ce17c8680ed",
+      "size_bytes": 340,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/run_all.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "82bee3893daebd71270b50cf2a903bbbf3333c1c10fd12acdb39eb69bfd26d0b",
+      "size_bytes": 91,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/cluster_indices/run_clust.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "15b74e53832973d3d0598f2132df0878838c394458cf412f9234bed4529aa9a6",
+      "size_bytes": 187,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/conf/variables.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "342e1b966c17bf3385081d392dc30abe3b66168ffca49346349233922a1e8579",
+      "size_bytes": 2351,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/csv_generation/get_patch_til_group_svs_file_wrap.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "13aad908ae73a91478ced67042b10816bba1dbb9bfa8d71f4fe7a8388ee3d1ef",
+      "size_bytes": 2527,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/csv_generation/get_patch_til_svs_file_singlefile_wrap.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "205911f61432f44775d3f783adcc83b978c18c1c99056afbbccdb51e4c056c8d",
+      "size_bytes": 2254,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/grayscale_heatmaps/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/heatmap_jsons/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/heatmap_metadata/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "size_bytes": 1,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/heatmap_txt/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/log/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/models_cae/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/models_cnn/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/modified_heatmaps/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/patch_sample_list/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/patches/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/patches_from_heatmap/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/raw_marking_to_download_case_list/case_list.txt",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "8953b75db78d08dc04e2abab877599d9553a19572cbac7cb344bb1881a686c7d",
+      "size_bytes": 13081,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/raw_marking_xy/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/svs/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/threshold_list/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/threshold_list/threshold_list.txt",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "151206e5a3dc3ee44ec693e4a2704c2de93859706a36453771ccc8f6d8349eea",
+      "size_bytes": 70,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/thresholded_heatmaps/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/tumor_ground_truth_maps/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/tumor_images_to_extract/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/data/tumor_labeled_heatmaps/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/download_markings/download_markings_weights.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "ffebabc5daa91efcd114cb885fc0524d214c6d6aacef9c6ca59c75f2ecabfb67",
+      "size_bytes": 726,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/download_markings/get_formatted_mark.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "1b9c1e2caba9f4de66aea9b6cca1141b6a2602d14e60addb64f7be452216fcab",
+      "size_bytes": 772,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/download_markings/get_formatted_weight.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "50ddfc34e0f9aa0805a7520cc77f7b18d78acea1cd4f96eae59a543ec87b437c",
+      "size_bytes": 684,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/download_markings/raw_data_formating.awk",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "feb26902bfb38e8e2c2545ea58756257f67e369a2f376a4c8449ca7fc9acb2ec",
+      "size_bytes": 737,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/download_markings/start.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "52642154997ec89a5cc06af3d3287e36e05583aa5450a8fc8b3f6f53a0c5c33f",
+      "size_bytes": 1129,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_grayscale_heatmaps/clusterPoints.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "6ba8699c8a56efc9d9c86c4a8ba867b453e6e68429697e1f57c48e153317e196",
+      "size_bytes": 626,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_grayscale_heatmaps/clusterPoints_spatio_temporal.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "f2604d7ebc5da8480e694b069e5525d73844c30a541110aa2985463f2099a627",
+      "size_bytes": 947,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_grayscale_heatmaps/get_grayscale_heatmap.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "8aa6d40d60237c8810825540a7f193879327475d3d15471b7234907d335b03d8",
+      "size_bytes": 491,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_grayscale_heatmaps/get_grayscale_heatmap.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d2fd8a119fced5f19cfba61296d801853884d1067dd6fbdc637e294252bff9d3",
+      "size_bytes": 1490,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_grayscale_heatmaps/get_labeled_im.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "53c19ec63eda51a631aac393f73fe77b39e5d1faba7fd00108a613c5fab672ac",
+      "size_bytes": 746,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_grayscale_heatmaps/get_tissue_map.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "2382e621fcd6f907621e2011a233c3364b8fe86e71e01654a75395b99f63ba83",
+      "size_bytes": 118,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_grayscale_heatmaps/get_whiteness_im.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "13ed7cfd58b911507f0c9064ca2352cfe7e02ec3007d8a228e00f291fd2a6955",
+      "size_bytes": 589,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_grayscale_heatmaps/grayscale_heatmaps/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_grayscale_heatmaps/start.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e9c37022ad0cadd08f4a6cee5051d57e5d2d972b19897c68c5c7a797d5da2eab",
+      "size_bytes": 138,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_modified_heatmaps/README.txt",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "a2c7c4147ba2cf434b726c88f5053f50196ce1052d04497412d2dfbb059b1fb8",
+      "size_bytes": 666,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_modified_heatmaps/clusterPoints.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "6ba8699c8a56efc9d9c86c4a8ba867b453e6e68429697e1f57c48e153317e196",
+      "size_bytes": 626,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_modified_heatmaps/clusterPoints_spatio_temporal.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "f2604d7ebc5da8480e694b069e5525d73844c30a541110aa2985463f2099a627",
+      "size_bytes": 947,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_modified_heatmaps/get_labeled_im.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "1bca3d708adf9e83124ff9c41c6c539d9f35896d60de8a3de4f497c31c2edfed",
+      "size_bytes": 7654,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_modified_heatmaps/get_modified_heatmap.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "ea4ef29f62c4d6cf87f8dc189c0752a497dcdd9b63c6e4a71b80e26f6d967419",
+      "size_bytes": 1184,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_modified_heatmaps/modified_heatmaps/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_modified_heatmaps/points2contour.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d815685733cb84646242a50e85a56787a6982eb4725511a8e650874edf5853e7",
+      "size_bytes": 8768,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_modified_heatmaps/start.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "08d413b75db8c0fc451fcad9a240807399df00ffc758f470fcbd0d59ef1094b4",
+      "size_bytes": 2461,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_tumor_labeled_maps/get_labeled_im_high_res.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "f3c3f2dea9a8f1f8b19e5911f53015cbc78415f487083ab78f9356cc27b85936",
+      "size_bytes": 3142,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_tumor_labeled_maps/get_tumor_pos_neg_map.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "27ff451abec7f4b81698f6a61538ce45f4355d0fe0b152776b243faed7379f1b",
+      "size_bytes": 494,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_tumor_labeled_maps/get_tumor_region_extract.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "67736d50febff5cf622dbac0cc3746a0462cf501f43f99fc294e27823f5e1329",
+      "size_bytes": 1212,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_tumor_labeled_maps/points2contour.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d815685733cb84646242a50e85a56787a6982eb4725511a8e650874edf5853e7",
+      "size_bytes": 8768,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_tumor_labeled_maps/start.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "ee4a3529998651dcc4e40c1cf0ce3cfe23dd12cff1ad5f41a35ebdb6786a8209",
+      "size_bytes": 2292,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_tumor_labeled_maps/tumor_ground_truth/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_tumor_labeled_maps/tumor_heatmaps/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/get_tumor_labeled_maps/tumor_image_to_extract/folder_holder",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/threshold_grayscale_heatmaps/auto_thres.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "53a7fd7a5f8a6289714a351866f7b19a8618885621ae264a4d063224a5ef2b67",
+      "size_bytes": 2144,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/download_heatmap/threshold_grayscale_heatmaps/start.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "2935057b57b8ba67ba8948a8c9668864e8889ae61e99fcfdb293edfc971caf79",
+      "size_bytes": 361,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/heatmap_gen/combine_lym_necrosis.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "07164366ff723031e204fdbb3a61e9848d1590e5f57ac16e2c2a9c3492e64323",
+      "size_bytes": 1467,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/heatmap_gen/combine_lym_necrosis_all.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "95120ba49678af6c2c2dead6cb0367a7cd8d8a8ca51ca4e7eb1695c337f80f05",
+      "size_bytes": 520,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/heatmap_gen/combine_lym_no_necrosis.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d92e75b991a509b72893eb7016658f879c562e5ba172dcf606e94fba38b31c34",
+      "size_bytes": 173,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/heatmap_gen/cp_heatmaps_all.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "7f195a3fce6eb6c83ca998585b42844a04fbda0b8a050442ad9501b1da12b286",
+      "size_bytes": 778,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/heatmap_gen/gen_all_json.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "21a602b8716ee201a71256a26c657fcda3327477673cf3eaafbeddd4e86d66ef",
+      "size_bytes": 513,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/heatmap_gen/gen_json_multipleheat.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "6d8f5416c5201f393ef243eb8b576d98c896d7291edd2583709294eb3523712b",
+      "size_bytes": 6595,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/heatmap_gen/low_res_all.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "ad5266898fb6ab5719bfb2fce0d544e2b951f5088cbbd93642d65783292a3499",
+      "size_bytes": 1699,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/heatmap_gen/start.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "da262072622657db9ab953f79be5a7c7e33b5482e863ce548638af56f171f325",
+      "size_bytes": 1000,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/heatmap_gen/upload_heatmaps.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "8cf70784afd1a260431bbf2f38177c2a49d510d861c3ad7942a72697a28eb1c7",
+      "size_bytes": 549,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_extraction/nohup.out",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_extraction/save_svs_to_tiles.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "81cdda6c2c31101c8bf6ecc57da44f3cba36aa99e5aa9ff64d6c6420200c5bd2",
+      "size_bytes": 2085,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_extraction/save_svs_to_tiles.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "93e5ea054fb11afb3d6dff61e5cf4dfa21fe3d0067dcb55bd6af57430106f624",
+      "size_bytes": 505,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_extraction/start.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "dbfee954ef557ae5eac1b97bca87b5e3d251471f020d7e1bc1d84e8afc79c542",
+      "size_bytes": 443,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_extraction_from_list/get_mpp_w_h.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "a54ea9fbec3954466e68c945cbc09f626585fc50b4c44291a46308ecf39f4d88",
+      "size_bytes": 462,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_extraction_from_list/start.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "235b10cb006111241dcd17816e99088daf0e4985bb8ccda84e63e564eac1bc8f",
+      "size_bytes": 2045,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/add_center_rectangle.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c762edd295dcc237eba7f92cb1ff74c68979ac9fa18fc67265ad974e46867a3c",
+      "size_bytes": 491,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/click.php",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c1095eccfe2a5aa35bc90a7b6502c35b280a47e4a8a7e33abcbcdf49fddbfa50",
+      "size_bytes": 537,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/clicks/clicked_1.txt",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/clicks/clicked_11.txt",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/clicks/clicked_14.txt",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/clicks/clicked_19.txt",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/clicks/clicked_2.txt",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/clicks/clicked_5.txt",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/clicks/clicked_8.txt",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/clicks/ignored_8.txt",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/clicks_summarize.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "79baa4cf818ccc2fc3db6de42526ae0427c6bd6975407e83f961b0321c3a5f19",
+      "size_bytes": 215,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/images/1.png",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "4ddb82b54e3c346061557a4310bcafbea653cd42ae2b1617f307420086c3942a",
+      "size_bytes": 9361,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/images/10.png",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "3b6f7f316297d9fe829f91f6ea59ef5a4be6c072042e4623069cc0d02216cd18",
+      "size_bytes": 10466,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/images/11.png",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "1ce421cc8ca14de603423066c121c16888704592f49ac6830b52d439943a81b7",
+      "size_bytes": 10248,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/images/12.png",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "aa914cfddac2f3de8421231570926fe36720d81c02d8a886f4357d344cd99ca4",
+      "size_bytes": 10727,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/images/13.png",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "46c5a9cafd343447034b682d929ce9a8633318c650c35896f79df7eaac211a99",
+      "size_bytes": 9155,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/images/14.png",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "aee4992d7da5bea2e87f6860511b2c9910c2833e7cb9afb20742f7da058403e7",
+      "size_bytes": 10854,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/images/15.png",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "1b737b749de9e3f461617a94b9aa18e882650706914f565799b69727d648be4d",
+      "size_bytes": 7201,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/images/16.png",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "baa83203540e8403ee6f674d5f13c5038f7cc1718cffd6b95395e486ed345234",
+      "size_bytes": 12679,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/images/17.png",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "03289f6df810857761df238cec8d5cb8c6f54e06a76763e65d21f18ccc37bd80",
+      "size_bytes": 11556,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/images/18.png",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "8f97f3f770076755f8537d84bb34d4cf447477b19c55502aff3424e270233854",
+      "size_bytes": 9926,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/images/19.png",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d1268067203970fb3785d720938003a85d50918e0ff9525fd0901c1ac1de1ec1",
+      "size_bytes": 11199,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/images/2.png",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "08d7219096bd44f6c67ceb4ce640dcfb0ee780229acf2f5d20cbcacb9fd13bf0",
+      "size_bytes": 11126,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/images/3.png",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "02695f2f41b004fe3e1f370f91eb29aef672ae0abf4ca1385ffe864e124ad467",
+      "size_bytes": 9967,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/images/4.png",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "638e965b8339286cba49096f5b3b9dbf11f199a2175b3b209005261deda67cc0",
+      "size_bytes": 10101,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/images/5.png",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "f375af549f20272a221ecfe19f365c677d49a21fae4a263dcd301fa98677115b",
+      "size_bytes": 10454,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/images/6.png",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "bd1f7bd46b6f623a06cbabf223bed9d1379a8e73456d50e935840c6212c65e97",
+      "size_bytes": 9311,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/images/7.png",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "2ad1c9c7cda7afec91579a4d38b3260be34013048ccb38e9492f2d56ad6f03ac",
+      "size_bytes": 10809,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/images/8.png",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "7d4ca39363443dc52085cb7aabf4fdc97a94479db60463fc783bc6e8edac6a17",
+      "size_bytes": 8526,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/images/9.png",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d9afe32a2832ad8d55b89106bcfdc21dea328cc5450bad6ef80567889d6f426e",
+      "size_bytes": 10259,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_labeling_web/view.php",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "11b3dbf627a0908dabb390953d33b9bfc055fd29101acb8dac1e1137f42f1e9d",
+      "size_bytes": 1338,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_sampling/get_sample_list.m",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d1fbd2494861388dc60d784f1bc99fa5db45f1360d8feebcb180dbe576c2f4a6",
+      "size_bytes": 1622,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/patch_sampling/start.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c37645d28c5836bc948852af8707b75653bb2b2788eceb86dfd81f864c5fca32",
+      "size_bytes": 1391,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/prediction/color/color_stats.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "2f4a5b1c83d3649f5c1ac6c13215e40b81e2aafa902197660cfdf20184d94a44",
+      "size_bytes": 2089,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/prediction/color/color_stats.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "3676cea56fa6b973018d79637280f3981f319904f6455b998be02e7e90d2991f",
+      "size_bytes": 848,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/prediction/common/__init__.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "844ed78d74de45f1fc9b21824d3fc38359dbda21730d3003040b993087623a11",
+      "size_bytes": 54,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/prediction/common/batch_norms.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "f735f54addcf042dd8393f5ad6941e9859e9a2e11e637cfc7e8682450c0773a4",
+      "size_bytes": 19659,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/prediction/common/ch_inner_prod.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "1896f34d67aa720b855d54c4ccdde35e4a7c601eef65bdd4eec22b815ec2b038",
+      "size_bytes": 1481,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/prediction/common/shape.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "8af6f3c3e4a8697134f4718fa33927645e824672ee51b061deb43b5d7b1c84aa",
+      "size_bytes": 10466,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/prediction/lymphocyte/data_aug.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d9e005772ee403904295fb2991a6d17de732c4a3cc31e71b3fa4ab4155c30ddf",
+      "size_bytes": 1322,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/prediction/lymphocyte/pred.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "f4cb5214dfe2df7b6024ffab1ad0cf7c41ca6ebaf9d7f577fa8840f97add63be",
+      "size_bytes": 14399,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/prediction/lymphocyte/pred_thread_lym.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "041c1eed3fbe5c2e509163f99086d60d86997e3495f0090caf860274a8cf5496",
+      "size_bytes": 963,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/prediction/necrosis/data_aug_necrosis.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "a40d58939b4440496b930450f3f5bfe955b54c4ba35f0228b25705439bde70f9",
+      "size_bytes": 2794,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/prediction/necrosis/pred_necrosis.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c1a77401398428cd6d6246641c8daed7a147e2187afddf54c6d44c56c86198af",
+      "size_bytes": 701,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/prediction/necrosis/pred_necrosis_batch.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "f9c1a3c8c71f79b74190e2f46128b08d1dd93829e36203ba9ff339f5b61e3418",
+      "size_bytes": 12955,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/prediction/necrosis/pred_necrosis_wsi.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "3f2827d84ef9199e40551dc8ee204e3a67264db3512f76f91a83b6e15f9901b3",
+      "size_bytes": 4623,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/prediction/necrosis/pred_thread_nec.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "12962929096010bae9a530ddbaa3c6652d45d28dea7dc9184b2dde621adaa7bb",
+      "size_bytes": 977,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/prediction/start.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "a9880ce639d9475904e22a549ff2e1e9c69003cc5e22d7dca8f7caec9887a530",
+      "size_bytes": 577,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/scripts/download_training_patches.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "55a88faef2b3069e0f31e218fc9790115e13edfa1be9d51e38bb70d20aa94220",
+      "size_bytes": 630,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/scripts/download_training_tumor_patches.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "9e35d5c0f1928e7b25a4c17a70be1a81f4114e4f8c6a7a175245d39420b649d2",
+      "size_bytes": 531,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/scripts/get_grayscale_and_thresholded_heatmaps.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "5bd7f065fe9882166d60c77ccdaf2fbad82c94a0b01a29923c577df1cfa803ac",
+      "size_bytes": 171,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/scripts/straitified_patch_sampling.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d9758f2be51f790df17cd3db6e3a36b56043ba0015e87112784163b47f7534b1",
+      "size_bytes": 380,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/scripts/svs_2_heatmap.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "2e7472a26febb4d2f9ef1e203a6e83118248f14bd0301060828f9f906df18f26",
+      "size_bytes": 205,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/scripts/train_models.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3f7486a474c179b8e7975a70b1398c9dee1bc905095425782cfde9d8b83df60",
+      "size_bytes": 226,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/__init__.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "f76b798438869cd3a44c4f8f97399756d4260cbfa4aa398691719795ae1f1be7",
+      "size_bytes": 526,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/core/__init__.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "3673838de57ad3005bade268f4a3094bbc3402d533d9f08fd22a72a275ef7c80",
+      "size_bytes": 1351,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/core/children_container.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "3f39204c4c6b03195a74bd189a883404a34bdcca5df4b0be26a765b3acadb4de",
+      "size_bytes": 6462,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/core/graph.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "36a59fbb3d81d13d96f57c2951953dcc82b66c2e49b8a6040b89a3730faafcfa",
+      "size_bytes": 7818,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/core/inits.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e847d25a68d3b939b583157a003f25e8962559385d1c27b0c792ae09094f897b",
+      "size_bytes": 3056,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/core/network.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "efe90fd85bcf2a63c02156bfadeeb5d36a04b41920e7087a22f88b08eace32a8",
+      "size_bytes": 20424,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/core/node.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "08f1956a733cbd242c99d0108c3ae51b23fa41fb7df68271aaaaf283df9363e3",
+      "size_bytes": 3378,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/core/node_impl.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "62f0db93dd5d8e8c010db45acf32071f41b1050e34ae7de7c436d5db93433e74",
+      "size_bytes": 6525,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/core/serialization_state.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "4770ed5d50b5ef037a5848b99dbbdd2d69f920676e923c9c497da19778cc5b2d",
+      "size_bytes": 2744,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/core/tests/__init__.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/core/tests/children_container_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "a248455ffbc529b81d9384055fd8518a89b79e48e7a033a91d45b8a4452e2dd0",
+      "size_bytes": 3932,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/core/tests/inits_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "4ba1669e8cd0d45ae54b3e5dc7b5b3f862af3208dbf97fb18b350dbb990b571c",
+      "size_bytes": 945,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/core/tests/network_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e97cfd2ea7fd2ff6e273edae15f271826e382c81ced9369e0331dca974db9e04",
+      "size_bytes": 1153,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/core/tests/node_impl_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "013526b4586748f4404e42166d76ee123ad053e1539262ef736a5af8fda332ab",
+      "size_bytes": 1652,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/core/tests/serialization_state_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d8c946bbad8305472c5810a27f8cdb6e71532df9d9fb050c66c66e319638d49a",
+      "size_bytes": 341,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/core/tests/update_deltas_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "6f8c7574bdfc8ba44db228f68db96735eee1c7288298c3c8f88275018337e192",
+      "size_bytes": 2559,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/core/tests/variable_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "242e98fe973e1259b7c1683ed20ae054983f08c7b12a64879c1eda3ad37d5d2f",
+      "size_bytes": 1382,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/core/update_deltas.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "7dcc5e254ab53e8ff9cfb84acceedf4796723ede8cabb1dbe01cbc587e7b2548",
+      "size_bytes": 3858,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/core/variable.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "43dac7591f21f32b69af293059d9d3c150fda0a90177d55630b0437aaa51cdc8",
+      "size_bytes": 7794,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/inits/__init__.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "3c81a51ab8c36dca443f72d6c5f4f63bab4ea1e267f71786724ec08c14482ef4",
+      "size_bytes": 11668,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/inits/tests/__init__.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/inits/tests/inits_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "535c52b7bcfe24e48e1f1ede2a19626feeb581e2191a9d83e7bb4574af0fdeae",
+      "size_bytes": 603,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/lasagne/__init__.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "ff8575540a2a5327d0e1bd98e88dca9bda6a05589159a412f4261a01953a26d0",
+      "size_bytes": 198,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/lasagne/inits.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "2e836b33e5e7ab325e53d15cc8f05ea42284f8e25d4b6bee11f9df1b4a1722d4",
+      "size_bytes": 292,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/lasagne/nodes.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "90c6e982546618983ff77ea5a57d3277ac4edc1c9d845e0e468f48c5904ca048",
+      "size_bytes": 13666,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/lasagne/tests/multi_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "b2983173a967023efbc0795392d65f07dde5426fa65f73a99f57d0a5029138c7",
+      "size_bytes": 2914,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/lasagne/tests/updates_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "b113a0c31f91f32f1a13bc19387104a3a50c9dbafcca613752122fe40d39022a",
+      "size_bytes": 310,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/node_utils.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "6c04bc74597615b16ebaf43499da192fa450da5b21fab96be174cbb31ef5dbba",
+      "size_bytes": 98,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/__init__.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e727ab10bf0eaa4864c92dd46f522c8a022ffae37144a03a2874a315929f62d4",
+      "size_bytes": 4259,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/activations.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "59185fa4fd661da336130243e8eda12da24e19de65a14193895f961011aa7e4b",
+      "size_bytes": 4637,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/combine.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "7eeb6d29be61da24e8343958feff32de8b8a8d5b0f98f20a12ac8986640e5ea0",
+      "size_bytes": 6111,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/composite.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "ff87069fd31aab4c269fd222f1c6601d32b2642458ded5c258d0a6bf36d5cedf",
+      "size_bytes": 3469,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/containers.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "9abbcb37a34b711244e3e0c961fe8c894b62cad74f5293676875dc8488694f3f",
+      "size_bytes": 3327,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/conv.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "281db8c824ea12fcc657da9b34be38795521166a030a1b3f12172f42a3cbdad7",
+      "size_bytes": 9525,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/costs.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "5d80e0a015bf23cb04d1b6ccdd6cbdb37efceeb6a227073ef769b613ef5e5c9f",
+      "size_bytes": 6840,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/debug.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "b2e98b5e1b3d0b215421e57fafd42533c7174dd5b8652296db83ca5b411b1b44",
+      "size_bytes": 607,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/dnn.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "a1b663fdbdbb9663b8be919e5577fb71f7359b1e74f997e0a51a010d78c43757",
+      "size_bytes": 7754,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/downsample.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "ecb29afecf714949df9175b743b54225faa96ebf583ed1fae7df917e0b569fb0",
+      "size_bytes": 10893,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/embedding.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "857dae8abff8ee09c787496d4794b7139ecf4cde6aa67ad8855c5268375972f5",
+      "size_bytes": 1132,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/hyperparameter.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c5b74de1de09cc41671338ab129673506243bbb79b9141f571ca7cc49356b55d",
+      "size_bytes": 4900,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/monitor.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "df83f166e43b31599d46c36980220fb63dc8c1de4101bc0b7b280a6ac8ac428b",
+      "size_bytes": 560,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/recurrent.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "01f85fb5ac66aeac0df5293b9d952898b825cce457b27bc5c3dd01996ee9e3d3",
+      "size_bytes": 3052,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/scan.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "13d26cedddfe3990983a8ebc21bad6099485a82c6440c13ece8e797b2ee54b05",
+      "size_bytes": 12654,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/simple.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "5ca3c7f226bd27b74c73d6b4b66d8cc26b7267683d2776328637bbf15ef02d22",
+      "size_bytes": 9350,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/stochastic.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "061de0b6ba78fe52a4d0cef5e0f0016ae22ea5cb3f5c5b63c0b4a822092e2a95",
+      "size_bytes": 8835,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/test_utils.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d86f0cfa56173d6dce2cba0e67ce3b509fed98d6e31da3d6677c1af9c4c6523a",
+      "size_bytes": 2437,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/tests/__init__.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/tests/activations_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "9300ed9aa7716dcca3a6865a83771e89caf0275a2b4e99530f04f5f69bad6303",
+      "size_bytes": 412,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/tests/combine_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "32e3970b87006a6c95e452e69489f61087cb6706a65d9ad4ca898509f62caada",
+      "size_bytes": 6325,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/tests/composite_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c9d9e5c5ea04d65a956d0aad8010ca490218a3df10a78bd13c4172beff23c3d1",
+      "size_bytes": 5315,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/tests/containers_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "8c5e161855c5d75500fce71c31405a94a794285860d53118f7ffacfb01102b98",
+      "size_bytes": 2847,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/tests/conv_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "233d10284516c031360029055583b52a1ec465b86f604cdbc10476ff0a049e67",
+      "size_bytes": 715,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/tests/costs_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "0b60e7dbc0ea74d1a4fd5d11d7a30a1df344bfedc661094ac13fd62bc32271f6",
+      "size_bytes": 3647,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/tests/debug_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c6338bcfd19919d4ef8ce5a5948099cc3589c316a7fc4b6038713d3e15dcef14",
+      "size_bytes": 238,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/tests/dnn_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "4c1d19f472d3fe9afcb80d80d68f4e60b05b9d7731ee69410b28327aa4d0f712",
+      "size_bytes": 243,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/tests/downsample_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "67229b8a92d5c50d71a5923c5ab7447252304de82630182d2e0c6f6b3e58cb47",
+      "size_bytes": 7116,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/tests/hyperparameter_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d8ed7e4c797fe960069756dfa767f87d021fbdefaf1cc40dc36415330eab67a6",
+      "size_bytes": 2004,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/tests/monitor_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "11c5313dd7685239ff62f98a6938378f8a9525d44bab3870bf5a425ea8e3d2d0",
+      "size_bytes": 639,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/tests/recurrent_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "ad2160bc96581a2287861712e5f51cc64a11d0ac7ebd5caa8f753d8fd8c5bb2f",
+      "size_bytes": 1190,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/tests/scan_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "320c7b5a7db20d4a9cb6e00c4d6766c9c9af103397d999e0821d4309e8eefb36",
+      "size_bytes": 934,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/tests/simple_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "4aa63c47e89d8c1f7f82052981efb10186420a5446f933dbfa09de9a53b44b17",
+      "size_bytes": 6692,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/tests/stochastic_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "b37dedf4522e7e3f4b41e53aca66686e213bf861da1c1ed998da300d8d00356b",
+      "size_bytes": 2448,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/tests/theanode_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c21f76184be67b3c84d8d08b1c141646772716ecdbf8362e7ae618ca1a9cfb73",
+      "size_bytes": 4229,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/tests/updates_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "4e8091a32ab81212604e012eeb37922a50c90ab8b60be7303a2fa45a0fbb78f0",
+      "size_bytes": 3284,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/tests/upsample_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "41c4074fb4731256ea56b76845e785069786ace8ad59c6564e6575ad00c6177e",
+      "size_bytes": 2424,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/theanode.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c4bcdd14bc5ac27855c2d83df0d24a951cea880fd4559a2b1343e69701840e02",
+      "size_bytes": 12788,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/toy.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c3a5ee092a577160988e89552d879625234dbc38572accd73ceda68b17223cf7",
+      "size_bytes": 885,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/updates.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "faeb47ea2223475d02d654ef0ecfe707a7641cb6520f96838c2df962b027b600",
+      "size_bytes": 24639,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/nodes/upsample.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d10db6be8adf3719a29468e37c2b6706f966b1a35739300e47146a3d37cee5eb",
+      "size_bytes": 3281,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/__init__.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/REINFORCE.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "38c0b0141cc80aa78e6da899c6a42b56a4e481d1722e53311fbdddce5325f66c",
+      "size_bytes": 4343,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/__init__.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/activation_transformation.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "fb8c0e650ca6b35f359b4daa63913eb169e892b957895cd09cd833165fdecd00",
+      "size_bytes": 2003,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/adaadam.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "3d402fe726374fb1aec20c587d0bb5ee4fd6ad8f712369cbf538e16dde529391",
+      "size_bytes": 4539,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/anrat.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "3548dcd7cb814b5b3eafe1e58f20b812a1bbab66a857afa76dea3df3ce7ee540",
+      "size_bytes": 4881,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/auxiliary_costs.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "367e9147b9e15afb09c1d90f2d87f955afbf47f303cfe217b05e31d5fc935e37",
+      "size_bytes": 904,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/bachelor_normalization.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "6e45b26f5fb355ea908bf91832b79177e6ebf5231447b343adbbd5d8ab22f77e",
+      "size_bytes": 10410,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/batch_fold.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "876d342436641a4d572ca7d24563b8221d2badad569d002400de6e5fcc110ad8",
+      "size_bytes": 5545,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/batch_normalization.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "57d8e5eff2197245393a5f96a3c6ed787d4c1961199e22dd836fb301db882ed7",
+      "size_bytes": 14053,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/biased_adam.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "84201960182b4cb1c8e7573ee69abaa98a6f7ecce963dc581c6e2c49f6b998c9",
+      "size_bytes": 3103,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/bttf_mean.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "16a09ccc5b6487ee3c97973e19d84f6ffaa58861e4345cc671586fa38c929e1d",
+      "size_bytes": 2432,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/channel_out.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d6f34bbcc95c3ff2d2f33498233adaef5b2e68d33bda4edbcab7acb12e8628da",
+      "size_bytes": 2016,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/contraction_penalty.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "75a0675d022ca7d2d3b3df44226acc0fc089f35407ed40f3bc52a6ff19d7f49d",
+      "size_bytes": 4353,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/dNDF.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "39587ce8078bdfc796e647b6707ee362cbaa3c0302c7bb755ec074e94c797cd0",
+      "size_bytes": 5687,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/deconv_upsample.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "4bff5bc1166b8b9b35a8c0e6b3aebc56d79ecb4cfcc062e1d2979f0d4007e857",
+      "size_bytes": 3930,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/deconvnet.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "ef99cfb06c0baf5863b905c5baff1afa98808ab7a65686a173737b053f9eba01",
+      "size_bytes": 1603,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/dropout_max_pool.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "528cedf864f0623aefbac1ffd63b695182b7bf25f2a397a556ae592ce4c98152",
+      "size_bytes": 4017,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/equilibrated_sgd.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "7acd4ebc376af5ee4f70e2455cc5a3668dca040f02a24b1295b5d1c77b0d0ce9",
+      "size_bytes": 2464,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/expected_batches.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "1645112a22745d6a5a6777ddaf9d5505f27594ddc1755337789c5932eaecbeb0",
+      "size_bytes": 9917,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/fmp.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "b74ab91688d10424701f5bc71385974ca63482eef8a563d57aa3dd9e4b886a78",
+      "size_bytes": 3782,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/gradient_normalization.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "987aa241a6b8fe6e01513cd9a93268350d27039e99823db5055b2c9f666379a9",
+      "size_bytes": 3670,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/gradnet.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "647fa719bdf638f7de438f1d68d6852300a5866b5b86c1f8fb234ac92bbdcb7e",
+      "size_bytes": 4767,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/guided_backprop.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e528b8f5d143583007234aca1930931c35b27c068e8b87f8c44792a133c46f4d",
+      "size_bytes": 1593,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/highway.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "7d99e09a6ed05eba89d470ab40ae13dbedf3df288fbbadf0fbe73d883e1534bf",
+      "size_bytes": 2927,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/inception.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "4c186ab00719506e0e61b15515b808be3225df83c8df708c7176253a4869a79b",
+      "size_bytes": 4531,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/input_scaling.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "8ce4a6a699566cb1b359486d674eb1e3156b6888237a2c55fc9757e085cb1aee",
+      "size_bytes": 7429,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/interval_relu.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "afb23d3381979d6e2fa10397e434967801a022d6e374093d4f1a32d19b8305f8",
+      "size_bytes": 1043,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/invariant_dropout.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "39c91106b722929f7ca28d9e781a3ba3b3445c5672e1c890c59c4a92ea98d679",
+      "size_bytes": 786,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/inverse.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "fb0ca36373f737aa26476e49d2d59cde1910e08fcd67dde86f4a56913bcf9c19",
+      "size_bytes": 1046,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/irregular_length.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "a984473930b8b8e59db52e238bd620337d8465755b717c690e535a5cd77a1088",
+      "size_bytes": 4416,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/kl_sparsity_penalty.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "fb5470e70d1b3944a3ca2d98c476293d2992df321a47371822d4c99e7805f743",
+      "size_bytes": 2852,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/kumaraswamy_unit.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "4f8e6e227bb8dc2848cd1f8e527d1b7e5ddfd823f1f0a95530042dfb1151da94",
+      "size_bytes": 895,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/l2_pool.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "3b1339746f433b84129e13c34134e7cfe80c125f64c54477a3362c5afa2c42c8",
+      "size_bytes": 1651,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/label_smoothing.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c0e868d84fa194d83856f59ebe29fcefd842774edb3db77dbb235b036464a104",
+      "size_bytes": 1193,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/lrn.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "129f22c925cc9a1ab76ca04fa85b24a2b0b958d74fa099162d131a9f0cb7741f",
+      "size_bytes": 6388,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/mixed_pooling.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c35b0d5d3d685e001df40aa761a50a53de968231ad05722c1732ffc452d37734",
+      "size_bytes": 4967,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/monitor_update_ratio.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "b77af3fbf1ade0241f6adfa79a72eb72e6852e88ba3e3bb0cda0e5b7b3f94c77",
+      "size_bytes": 2743,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/monitored_adam.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "ecd1bd41d4a9c6a9b8e3a6a1d426ae236d9a58a52540e96e35dff26e2f200539",
+      "size_bytes": 3808,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/nadam.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "ea8c75decaf762d164d18b8c11db87979b6a7423a7005f173fda61f1c94bf910",
+      "size_bytes": 3696,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/no_batch_normalization.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "25844705b33e4c1f9a4815f295e077c0d88ac9ac8f87a7533d794420cb09c1b5",
+      "size_bytes": 9214,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/norm_stabilizer.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d450ecfa3bba35d21888bedd437cd97714ad028f56721ea411d6ce7bcf455446",
+      "size_bytes": 4908,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/paired_conv.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "5a75ee1f18a6ed029e6ede2be136a169f3a6cdcd424ab0d826276b346e807bda",
+      "size_bytes": 2082,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/partition_axis.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "9c908cd0fce838e3b1d0c41390a94fe464421e9b4be328195ca718f458a708b9",
+      "size_bytes": 2371,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/prelu.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "5d7e985749476d202e6fb7c2f47e8637a6ab177c3006b63ba74db479b5c38d5b",
+      "size_bytes": 4784,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/quickprop.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "91095b162014e1fd268e7e28585d779c50ff88525818d391c0aaca918e080770",
+      "size_bytes": 1864,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/randomized_relu.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "1fadf38415a7a287cf58c6ed3536d659c0b434d660b688158bab29a4e1edf195",
+      "size_bytes": 4591,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/recurrent_convolution.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "206be1511f997995eeb89ec6d22cef7a78f9417f0cd090dc444bdaf59308b41a",
+      "size_bytes": 2656,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/recurrent_hc.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e1d6a9219b896d454d562f00435715a4c4c82eaba4966161cf814c1b7a7f3792",
+      "size_bytes": 16501,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/relu_grad_modifications.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "b8465a77c06fd927576af5c6beda26a6675dfb913ffba64cd1d884a2f619818e",
+      "size_bytes": 5797,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/resnet.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "2686b74ad695a79aee860c1b4afad6573dc74142bc9b5f7a6b49caeb7eb307c7",
+      "size_bytes": 18099,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/rms_normalization.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "9f4f8050c6c02995d3e4f299ca80d1dd1790bea1cda2d6b8fc1df1fb8b6b34fa",
+      "size_bytes": 974,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/rmsprop.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "5b7d7743d30b1d552b320a916bb2efc6960d2bd01ff7834c769d666e24f63c25",
+      "size_bytes": 7045,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/sample_variance_penalization.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d19a5f69ddd7477c9c3a4db11578021579b25fc6bdf1ce518cf625dd7a0faa69",
+      "size_bytes": 1228,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/scaled_updates.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "9447cbdd392e9701263f100d03adf1e7d44686ab7765bda3f6ee0a42b05f2390",
+      "size_bytes": 6245,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/segmentation.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "8413ba01ddaf93c4b31436ea26110f666865e410db1e9d4ce9742077b295764f",
+      "size_bytes": 2729,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/smorms3.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "6fb7261162f282e0f03290d7beea23ff9e2fa45ff6abdfc589de40fd5422a1eb",
+      "size_bytes": 2209,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/spatial_attention.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "9f9a720f0b57820a30c2354c052a27139e2d8bee6b074abeed27fbe620bfa81d",
+      "size_bytes": 4511,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/spatial_transformer.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "b4760e56e6bd6dad5af64341f9f8a2fb57984700b41c9ff8f2039bbeac987722",
+      "size_bytes": 12161,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/spp_net.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c6e464ced5f8a16deec0ca912a229f78090dc1e818af355aea471d66f348f8ff",
+      "size_bytes": 2940,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/static_bucket.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "2a98e3a6457a120a2686776322a5dd7c66e62e4f025bcfdf668a9f94ea455907",
+      "size_bytes": 3523,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/std_adam.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "ddf959c960bace229b36caf6c2b4f02642fbcb3dbf56257021c16251279018a2",
+      "size_bytes": 3945,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/stochastic_pooling.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "56a8c887d14f8eb9073ef33bb7ba0fcb3ee8e68af395c74de49bad621db4c720",
+      "size_bytes": 1601,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/activation_transformation_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "21545723ee9928ea06212e3b3f35a1065b66536b8c35d733bef10dce658726a7",
+      "size_bytes": 770,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/anrat_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "098475c1db9465b32e9943edbdc8e9fa437ccfdbf9f2d5f758ce1719903050ab",
+      "size_bytes": 894,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/auxiliary_costs_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "0debb3054c249df3ef74b54bb41dc370efa106aeb6992a7ab40100a208bd0407",
+      "size_bytes": 1285,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/batch_fold_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "0429ebb010a50da58b53bd449be222ed523fc8bd5eb32fda0b403e0315969520",
+      "size_bytes": 3855,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/batch_normalization_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "b955f02619a846107f17b1eee111f94acb69b668461aa57bffc301de9e39c6a4",
+      "size_bytes": 3017,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/bttf_mean_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "73ab7941ad2207065c113621ec46c898822684361dead41c521373c714eabf1f",
+      "size_bytes": 1189,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/channel_out_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "45175de8654d86a8937033023364832979bbed06a873b77ff8c3e5c8daf76542",
+      "size_bytes": 716,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/contraction_penalty_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "956aa054b834a7d5179c24c9b0929240a336836bb9dd3d526c431d1c19de8ae0",
+      "size_bytes": 2255,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/dNDF_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "921302fa048a78511efc49413c8f7eb14930d23c875436c45ae80c264495b158",
+      "size_bytes": 2219,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/deconv_upsample_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "05faa2870c0f9990dd041036dee4964996d90aa6859e14156fda16a565a4327e",
+      "size_bytes": 1010,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/dropout_max_pool_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "7b28521d49eea54dcc3f435837ca99ab9450e04fb1723c4b61d9b272272811db",
+      "size_bytes": 1434,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/equilibrated_sgd_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "eee5af7f6a73e61be2ad201b4bc367244ec8917b42ad4e728ed681250f1fa988",
+      "size_bytes": 368,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/expected_batches_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c13acbfdbe174c278689fce40d4ecbf6a80cdb3d2b09d6b4419e8653d4426c12",
+      "size_bytes": 1139,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/gradient_normalization_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e524165fa06b7796f8185de154ae16327a100e4a5840b4f31e4f74d6bd4f9f20",
+      "size_bytes": 1251,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/gradnet_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "f1db3122298bb5bce586bd1942077fdd5fb1c607a1b6a82256ba6f5141154480",
+      "size_bytes": 2221,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/input_scaling_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d3da22787815fad1f0bba76ab85c6f945e762fe368872caac6abcec893db6c4c",
+      "size_bytes": 1659,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/interval_relu_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "cf87fc1dc837dc16a8a79dde99c837f86a985e25ef073e0b6b26b1b0e2746455",
+      "size_bytes": 793,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/invariant_dropout_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "00b78ec3d4ce2327a809994d9bfffa849ce812d1612b2ccfcb642cd3a7a95861",
+      "size_bytes": 635,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/inverse_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "89e16ea2c1dbf071b0942d895c7639a3da52d4d7e59c70f1defb96c790f2f344",
+      "size_bytes": 931,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/irregular_length_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "bd535c2591bba4c284660da3e04ec205cb1e1571b76e905a69d745c4a92d1d46",
+      "size_bytes": 1630,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/kl_sparsity_penalty_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "0c7a46f998128055c435d0a9d71e57c3e67d0389678ee892b3b785284e8398c7",
+      "size_bytes": 2278,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/kumaraswamy_unit_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d52d7e22437f23b6482d0e9cf8a41ca9b23e9241e945d2a749f60dbf572bb1bb",
+      "size_bytes": 613,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/l2_pool_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "23600373b2e37ffb6f49006ff5b2e5b209f92f114963e4d70c04425e28833db4",
+      "size_bytes": 891,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/lrn_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "1081dd3c9adb146ec919da8584640da2d38f8f215aa1391986326c43436937ba",
+      "size_bytes": 3413,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/mixed_pooling_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "b215ae3293d27f104a158b2f741b8d83239edb7ff2040afbfe1c3082e476f4a4",
+      "size_bytes": 416,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/monitor_update_ratio_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "853c56c58c657818218f2c5fc583a853f2321d09d40a644f4948ec770b22a157",
+      "size_bytes": 910,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/paired_conv_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d98cd65c4bf6c260690057aecac4ef54845f68cd7d73f2db52854cab7a681d2d",
+      "size_bytes": 873,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/partition_axis_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c78a7bc0e71ebdad436f47d09b4b65254af90c0c35fe165084fbf1c40e313ad1",
+      "size_bytes": 968,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/prelu_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c84b776a58736625914988a556bd634fa7b0525fb136b6518d1d5419d49fe8ec",
+      "size_bytes": 666,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/randomized_relu_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "55a7ca0d2d897a2d01bd8a923bcf8cb5efcde797ede699e9fed764248a2616fa",
+      "size_bytes": 1218,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/recurrent_convolution_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "cac7c7eb12feb354b5ed8c71fc16d9b95ad21e33c45a4455f3551def59ad5ed2",
+      "size_bytes": 939,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/resnet_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "76389c4c9b79b4fb2cc4e1a099b14a9077679e68227949fd1b778d9fa2f6b307",
+      "size_bytes": 570,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/smorms3_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "b75f462fb6fbb7cb47651e0a0c4b845a249ea1a647b292a041693b41445f1879",
+      "size_bytes": 248,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/spatial_attention_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "dba0edfb91fcce6720d1b1099e980dc4d94daf0f213ea2ab6f6db1e18339e6e5",
+      "size_bytes": 1456,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/spatial_transformer_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "97e2f3ee856c34aeb42aefd19d172f97246d2606213bc14e08e4356d79087fd7",
+      "size_bytes": 1985,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/spp_net_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "30fc60e5045f8dbc6b44a9e24c7e22fc5d1e04ac43893f723ba35abee51420b5",
+      "size_bytes": 2142,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/stochastic_pooling_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "f607f1217992f6661582cb12405e48d3b0ae491807e3f398a6b089675fbbcbab",
+      "size_bytes": 1599,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/triplet_network_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "f95422701430acf01bacff8e3683df922db6173c8aba07ec3a46cabf484bdbd3",
+      "size_bytes": 2949,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/unbiased_nesterov_momentum_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "51ead4d49a5a21a1e9f8cb6700c0c4ea593532b65546cb4c651ced3601648a0b",
+      "size_bytes": 693,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/tests/wta_sparsity_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "4c9f0d45b66cab4e4d1b7a3750e3687dc588bbcdc1b08d09acf9a3952b95aaa5",
+      "size_bytes": 1271,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/timesout.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "330265cb0c7966bf12a1f281a24c3f7f3024cb4c820283dda95b4ab48bb59705",
+      "size_bytes": 2801,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/triplet_network.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "9e28c207b56a1223efae3409018c04b1ef77fbdfaee8d653d42cfef697da63fd",
+      "size_bytes": 3629,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/unbiased_nesterov_momentum.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "b1abd0f31033eee24db53f895512806a67c097c706e0d9b702cf759009d074db",
+      "size_bytes": 1700,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/update_dropout.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c96e75bbcd3b7df2d92147b3d37a3ac086e457b7875ebb3565ab8ea2ab45bac1",
+      "size_bytes": 3588,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/weight_normalization.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "62e40ea329a8c66ad5cd49d6f8efecd240011095066b0a6e27ad202a01d9116f",
+      "size_bytes": 7173,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/word_vectors.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "997a9efaa3e486631686171eca6e3fc2697eae2ac9548d5948e9e6c1b68c2e5a",
+      "size_bytes": 6032,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/nodes/wta_sparisty.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "89370a18b5227e33f02acf3a5339ae4256f4809b9d1557915461c0f5a76b81ca",
+      "size_bytes": 3184,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/sensitivity_analysis.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "55f000f653df8b3e00265c611ccc8bed7bd529e9d51e224eb78a42af482f8ab4",
+      "size_bytes": 3916,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/tests/utils_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c0bda1563b8a6a1176406d612c54682145ca5d0027c00e5f6dc69b96a6264cfd",
+      "size_bytes": 804,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/update_utils.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "a1a61ee52d96dd9c8d134b94a028b8f8afad229ea0eb91429bf4dd82ef517287",
+      "size_bytes": 3375,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/sandbox/utils.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "f2d64807051836fc16f9aea80293e507627f462ffc9f663d8efce89548a56cc7",
+      "size_bytes": 3524,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/tests/treeano_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "e1b00199f62cd767049f2737b2bb65e25689330ce30dad7993543bab8a37abc5",
+      "size_bytes": 3796,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/tests/utils_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "4ae46438ecd6ec8c6d12d52dd5639509300346a70563b41e3d3a031ea7ffb2a6",
+      "size_bytes": 5175,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/theano_extensions/__init__.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c636b76b52b999fa25f2401f62bc6e34c8ba517608b492e54008e80f93454ad6",
+      "size_bytes": 169,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/theano_extensions/fractional_max_pooling.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "350fb2fd73af3fa1b339bb34e5e81d4e9bdc826f102ed911aba0d1093b67a95c",
+      "size_bytes": 9022,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/theano_extensions/gradient.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "b4eba420a5d86833f62902de3798d51c3d8fbb3af71e83f2353d37ff3ca350a6",
+      "size_bytes": 237,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/theano_extensions/irregular_length.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "7b4c92e7de63a8ed952407c3acf73062d6828a852f74c42a9151019595023f79",
+      "size_bytes": 3936,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/theano_extensions/meshgrid.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "78af9c062bd2658b13a39ad055f75dc16878ae3512a23a8549db911b138c3677",
+      "size_bytes": 1445,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/theano_extensions/nanguardmode.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c7e530763cfb10c92531203afbf1bdcae5028b6c41b70ff46f2562d1d44bfe35",
+      "size_bytes": 8140,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/theano_extensions/padding.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "282510d4e6b3856fbfcc7de571e2cc08eff0d80fe385a3df67879eef5cf518c5",
+      "size_bytes": 648,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/theano_extensions/tensor.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "d0363b87a7b65403c1175b96a522d4e5c53f5d68cd7a87443017150fc5732c2f",
+      "size_bytes": 1694,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/theano_extensions/tests/fractional_max_pooling_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "bdd4a180b0c5a4939e52f2115d0d91893628d36d8a0dd452241f6cd6141f9dae",
+      "size_bytes": 1467,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/theano_extensions/tests/gradient_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "18ccd18914225bd3b0d084ae69a876f3f6f5b3c526dbcbd883c4f658f24ad51c",
+      "size_bytes": 640,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/theano_extensions/tests/irregular_length_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "a2c46c4b06f3cbd675138a669a82f0f3fa08f857277afcd71957053a24d9ffc3",
+      "size_bytes": 1684,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/theano_extensions/tests/meshgrid_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "928b81abbe273df63634f7d201ffbdfc0282d69b3a2c5bd9c7ce8c71018153ea",
+      "size_bytes": 802,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/theano_extensions/tests/nanguardmode_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "9257cd4b5ac46a8b195c5545016d978c733d0302472dc672736f09ffb259c124",
+      "size_bytes": 949,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/theano_extensions/tests/padding_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "7384803fc2684018a3927bbd4312edc5824f7f5f9887535bfeb43bbf00fe4604",
+      "size_bytes": 411,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/theano_extensions/tests/tensor_test.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "5353f733d78d6ce363f9505327323daec0c8537c0bb28e84f7b9103857bb3447",
+      "size_bytes": 3939,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/theano_extensions/tree_probability.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "7229f2c1a316b94d933cfebde7557b76fb43ee516432c94f3bcb60e7cf9d7444",
+      "size_bytes": 4132,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/utils.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "0b340bc1ee2fb913e6dbba48a353b303dca2f59aa2ebeb5e161cfcab9c930c9c",
+      "size_bytes": 9075,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/third_party/treeano/visualization.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "484694b2c798f87455ebe53935897580ad5dbf30004d00b0e7d7da5e18fdbd64",
+      "size_bytes": 1590,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/todo.txt",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "ac52077eee5433476b0edbae134e3f8aab55a9888b28d6705c47ad185b806130",
+      "size_bytes": 154,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/training/autoencoder/data_aug_100x100.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "49be9eb09b213ccd3eb5d5a40d4cb08838d0d796404bced45d5bba6897ee91e9",
+      "size_bytes": 1087,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/training/autoencoder/start_cae_training.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "931b89b5eb12148a0acb7d813228bd50412770a5ba120bbada15663ff9dd3830",
+      "size_bytes": 368,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/training/autoencoder/train_cae.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "a8f119a00aff46e4f567dd8d1f3aa085dc2bb0d262c1e2805e66c6442b0d789e",
+      "size_bytes": 9362,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/training/common/__init__.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "844ed78d74de45f1fc9b21824d3fc38359dbda21730d3003040b993087623a11",
+      "size_bytes": 54,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/training/common/batch_norms.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "f735f54addcf042dd8393f5ad6941e9859e9a2e11e637cfc7e8682450c0773a4",
+      "size_bytes": 19659,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/training/common/ch_inner_prod.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "1896f34d67aa720b855d54c4ccdde35e4a7c601eef65bdd4eec22b815ec2b038",
+      "size_bytes": 1481,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/training/common/shape.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "8af6f3c3e4a8697134f4718fa33927645e824672ee51b061deb43b5d7b1c84aa",
+      "size_bytes": 10466,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/training/lymphocyte/data_aug.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "84a919189cffb41905dc098a1256f09774b781277d2c24b2a52eba0aba928e49",
+      "size_bytes": 3130,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/training/lymphocyte/start_cnn_lymphocyte_training.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "fbedd614f910b30afcb0866fecd615247d369f704296e2fa81f8aa1aec21479e",
+      "size_bytes": 512,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/training/lymphocyte/train_cnn_lymphocyte.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "9d4f8d7f82bda54d5b964fddcca54e0a3550c7e0b15ac5642d05d5646767e8a4",
+      "size_bytes": 16857,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/training/necrosis/data_aug_500x500.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "a40d58939b4440496b930450f3f5bfe955b54c4ba35f0228b25705439bde70f9",
+      "size_bytes": 2794,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/training/necrosis/necrosis_lib.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c91bf6f0483e0c77cf1897fbcb7d54a16e5cdb90fa6118873b01ae5834c820ec",
+      "size_bytes": 18538,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/training/necrosis/start_cnn_necrosis_training.sh",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "c428f012c4d68e7fd3e31511c33911d9837760d13be04d5e38bfffc53987332a",
+      "size_bytes": 445,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    },
+    {
+      "relative_path": "u24_lymphocyte/training/necrosis/train_cnn_necrosis.py",
+      "source_url": "https://github.com/SBU-BMI/u24_lymphocyte.git",
+      "fetch_mode": "git",
+      "sha256": "b10cc4bc4d9f8d9e1202029f3bf271226f070c82a4d1af74cd017d5d8e912ab2",
+      "size_bytes": 1056,
+      "git_commit": "11f06b253b36e2398edbffd8e478a777ff05cf79",
+      "release": "GitHub u24_lymphocyte (HEAD)"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [
+    {
+      "item": "Raw TCGA whole-slide images, CNN patch training sets, clinical age/sex covariates omitted from Table S1, and separate molecular CD8/CD4 T-cell columns",
+      "status": "omitted_from_public_summary_tables",
+      "impact_on_audit": "Upstream CNN patch accuracy (Fig. 2) and exact age/sex-adjusted Cox models or CD8 vs CD4 contrasts (Fig. 7B) cannot be directly re-executed from Table S1; audit evaluates Table S1 OS sensitivity models and aggregate molecular Lymphocytes.",
+      "manual_review_or_reopening_path": "Link TCGA clinical age/sex and separate CIBERSORT CD8/CD4 T-cell fractions to Table S1 to re-verify age/sex-adjusted survival and Fig. 7B subset contrasts."
+    }
+  ],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0005,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "Deterministic Spearman, OLS, Fisher exact, and lifelines Cox PH models match within 1e-6 on locked Python 3.11."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_PANCANCER_SPATIAL_AND_MOLECULAR_TIL",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Pan-cancer spatial TIL fractions across 13 TCGA tumor types (N=4,612) reproduce Figure 3A closely\u2014STAD 14.67% (vs 14.6%), READ 13.00%, LUSC 11.71%, UVM negative control 0.16%\u2014alongside spatial-molecular concordance (BLCA rho=0.4535, p=5.16e-16; UVM null rho=0.1027).",
+      "paper_claim": "Automated CNN TIL maps quantify pan-cancer spatial TIL fractions (highest in STAD 14.6% and READ 13.0%, minimal in UVM ~1%) that correlate with molecular immune estimates.",
+      "paper_or_code_location": "Results / Fig. 3a, 3b and NCI GDC TILMap_TableS1.xlsx",
+      "input_version": {
+        "source_label": "NCI GDC TILMap publication release",
+        "version_or_commit": "TILMap_TableS1.xlsx, Adjusted_indices_October_23_2017.tsv",
+        "manifest_paths": [
+          "gdc_tilmap/TILMap_TableS1.xlsx",
+          "gdc_tilmap/Adjusted_indices_October_23_2017.tsv"
+        ],
+        "file_checksums": {
+          "gdc_tilmap/TILMap_TableS1.xlsx": "c87d325c9cdcf6391728e36d1a830734b5e334f10d3f85eba28c8ad0bd8e713a",
+          "gdc_tilmap/Adjusted_indices_October_23_2017.tsv": "10c6c6fbf6ae5fda831e39f5679e9ec01288ca28bfb40a0579d554dae5bb6a7b"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_spatial_til_and_molecular",
+      "metric": {
+        "name": "mean_til_percentage",
+        "metric_key": "stad_til_mean",
+        "value": 14.6656,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Mean spatial TIL patch percentage [0, 100]",
+        "paper_reported_value": 14.6,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "uvm_til_mean",
+          "rationale": "STAD mean spatial TIL% (14.67%) closely matches reported 14.6% and vastly exceeds the UVM negative control (0.16%)."
+        }
+      },
+      "denominator": {
+        "cohort": "TCGA pan-cancer TILMap Table S1 cohort (N=4,612 across 13 tumor types; BLCA molecular N=288, UVM N=63)",
+        "cohort_accounting_key": "pancancer_table_s1",
+        "eligible_n": 4612,
+        "evaluated_n": 4612,
+        "events": null,
+        "exclusions_or_missing": "All 4,612 Table S1 participants evaluated; Adjusted_indices TSV agrees with Table S1 identically (max_adj_diff=0.0)."
+      },
+      "uncertainty": {
+        "estimand": "Tumor-type mean spatial TIL percentage and within-cancer spatial-molecular Spearman correlation",
+        "estimate_type": "descriptive_mean_and_spearman",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 5.161239323186016e-16,
+        "p_value_metric_key": "blca_mol_p",
+        "p_test": "Two-sided Spearman test in BLCA (rho=0.4535, p=5.16e-16, N=288) vs null in UVM negative control (rho=0.1027, p=0.423, N=63).",
+        "paired_split_summary": "STAD=14.67%, READ=13.00%, LUSC=11.71%, SKCM=8.06%, BRCA=3.66%, UVM=0.16%.",
+        "notes": "Descriptive pan-cancer TIL mapping resource reproduces cleanly."
+      },
+      "limitations": "Raw whole-slide images and CNN patch training sets are not staged, so upstream patch classification accuracy (Fig. 2) was not re-evaluated.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Pan-cancer spatial TIL distributions, UVM negative control, and spatial-molecular concordance reproduce cleanly on Table S1.",
+      "brief_anchors": [
+        "14.67%",
+        "13.00%",
+        "0.16%",
+        "0.4535"
+      ]
+    },
+    {
+      "claim_id": "C2_CLUSTERING_ANCOVA_AND_AREA_CONFOUNDING",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "While raw clustering correlations match verbatim (Ball-Hall vs CE_mean rho=0.9455; Banfeld-Raftery vs N_clusters rho=0.9552), the published adjustment behaves as a pooled linear ANCOVA (R2=0.9934) leaving strong residual confounding\u2014SKCM Banfeld_Raftery_Adj correlates at rho=0.8352 with tissue area (total_patches) and BRCA TSS explains R2=0.6868 of log_area.",
+      "paper_claim": "Density-adjusted affinity-propagation clustering indices isolate local spatial TIL organization independent of overall TIL density.",
+      "paper_or_code_location": "Results / Fig. 5 & STAR Methods (Adjusted_indices_October_23_2017.tsv, TILMap_TableS1.xlsx)",
+      "input_version": {
+        "source_label": "NCI GDC TILMap publication release",
+        "version_or_commit": "TILMap_TableS1.xlsx, Adjusted_indices_October_23_2017.tsv",
+        "manifest_paths": [
+          "gdc_tilmap/TILMap_TableS1.xlsx",
+          "gdc_tilmap/Adjusted_indices_October_23_2017.tsv"
+        ],
+        "file_checksums": {
+          "gdc_tilmap/TILMap_TableS1.xlsx": "c87d325c9cdcf6391728e36d1a830734b5e334f10d3f85eba28c8ad0bd8e713a",
+          "gdc_tilmap/Adjusted_indices_October_23_2017.tsv": "10c6c6fbf6ae5fda831e39f5679e9ec01288ca28bfb40a0579d554dae5bb6a7b"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_clustering_residualization",
+      "metric": {
+        "name": "spearman_r",
+        "metric_key": "skcm_br_adj_area_rho",
+        "value": 0.8352,
+        "direction": "two_sided_difference",
+        "unit_or_scale": "Spearman rank correlation [-1, 1] with slide tissue foreground area (total_patches)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.5,
+          "rationale": "SKCM Banfeld_Raftery_Adjusted retains very high correlation (+0.8352) with total scanned tissue area."
+        }
+      },
+      "denominator": {
+        "cohort": "Pan-cancer ANCOVA cohort (N=4,507 of 4,612); SKCM area check N=382; BRCA density check N=921",
+        "cohort_accounting_key": "pancancer_ancova",
+        "eligible_n": 4612,
+        "evaluated_n": 4507,
+        "events": null,
+        "exclusions_or_missing": "105 of 4,612 participants lack adjusted clustering indices."
+      },
+      "uncertainty": {
+        "estimand": "Within-SKCM Spearman correlation between published Banfeld_Raftery_Adjusted and reconstructed slide tissue area (total_patches)",
+        "estimate_type": "spearman_and_anova_r2",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 1.0480394489348246e-100,
+        "p_value_metric_key": "skcm_br_adj_area_p",
+        "p_test": "Two-sided Spearman test (p=1.05e-100); BRCA Ball_Hall_Adjusted vs til_percentage rho=-0.4558 (p=1.90e-48) and vs total_patches rho=+0.5151 (p=1.48e-63).",
+        "paired_split_summary": "Pooled ANCOVA R2=0.9934 (N=4,507); BRCA TSS explains R2=0.6868 of log_area variance (N=924).",
+        "notes": "Linear pooled ANCOVA fails to remove nonlinear TIL density dependence and slide-level institutional tissue-area variation."
+      },
+      "limitations": "Foreground tissue area (total_patches) is reconstructed algebraically from Number of TIL Patches / (til_percentage / 100) for slides with til_percentage > 0.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "The published density-adjusted indices remain heavily confounded by nonlinear TIL density and hospital-driven scanned tissue area.",
+      "brief_anchors": [
+        "0.9934",
+        "0.8352",
+        "0.6868"
+      ]
+    },
+    {
+      "claim_id": "C3_SURVIVAL_52TEST_MULTIVERSE",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "On Table S1 (omitting age/sex), baseline 52-test Cox models yield 1/52 BH<0.05 (vs 5/52 reported), dropping to 0/52 after within-cancer log_til+log_area residualization (BRCA HR=1.098, p=0.146; SKCM HR=0.758, p=0.0017, BH=0.089), while simple log_til outperforms both clustering scores (BRCA 0.783; SKCM 0.738, p=8.34e-6).",
+      "paper_claim": "Density-adjusted local spatial clustering indices yield 5/52 BH-significant overall-survival associations across 13 TCGA cancers beyond overall TIL density.",
+      "paper_or_code_location": "Results / Fig. 6b and TILMap_TableS1.xlsx",
+      "input_version": {
+        "source_label": "NCI GDC TILMap publication release",
+        "version_or_commit": "TILMap_TableS1.xlsx",
+        "manifest_paths": [
+          "gdc_tilmap/TILMap_TableS1.xlsx"
+        ],
+        "file_checksums": {
+          "gdc_tilmap/TILMap_TableS1.xlsx": "c87d325c9cdcf6391728e36d1a830734b5e334f10d3f85eba28c8ad0bd8e713a"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_survival_multiverse",
+      "metric": {
+        "name": "bh_significant_count",
+        "metric_key": "nl_area_bh_sig_count",
+        "value": 0,
+        "direction": "count_or_proportion",
+        "unit_or_scale": "Count of BH-FDR < 0.05 Cox OS associations out of 52 (4 indices x 13 cancers)",
+        "paper_reported_value": 5,
+        "direction_check": {
+          "operator": "<",
+          "comparator_metric_key": "paper_reported_bh_sig_count",
+          "rationale": "Nonlinear density and tissue-area residualization reduces 52-test BH<0.05 survivors to 0/52 (vs 1/52 Table S1 baseline and 5/52 reported)."
+        }
+      },
+      "denominator": {
+        "cohort": "52 (Study, Index) Cox OS models across Table S1 (BRCA N=919, 130 OS events; SKCM N=368, 177 OS events)",
+        "cohort_accounting_key": "brca_os_survival",
+        "eligible_n": 942,
+        "evaluated_n": 919,
+        "events": 130,
+        "exclusions_or_missing": "Table S1 omits clinical age and sex covariates; TSS-stratified models evaluate BRCA N=873 and SKCM N=357."
+      },
+      "uncertainty": {
+        "estimand": "Count of 52 pan-cancer Cox OS tests passing BH-FDR < 0.05 after within-cancer log_til + log_area residualization",
+        "estimate_type": "cox_ph_bh_fdr_multiverse",
+        "interval_type": "multiple_testing_threshold",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "BRCA Ball_Hall residualized HR=1.0976 (p=0.1455, BH=0.8226), TSS-stratified HR=1.0975 (p=0.1813); SKCM Banfeld_Raftery residualized HR=0.7579 (p=0.00171, BH=0.0888), TSS-stratified HR=0.6981 (p=0.000478).",
+        "paired_split_summary": "52-test BH<0.05 counts: paper 5/52 -> Table S1 base 1/52 -> winsorized 2/52 -> log_til+log_area residualized 0/52.",
+        "notes": "Matched simple log_til baseline yields BRCA HR=0.7835 (p=0.00391) and SKCM HR=0.7381 (p=8.34e-6)."
+      },
+      "limitations": "Clinical age and sex covariates are absent from Table S1, so baseline Cox models are evaluated without age/sex.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "The 5/52 survival headline collapses to 0/52 after nonlinear density and tissue-area adjustment, BRCA Ball_Hall attenuates to null under both area and TSS controls, and simple log_til is stronger.",
+      "brief_anchors": [
+        "0/52",
+        "1.098",
+        "0.758",
+        "0.738"
+      ]
+    },
+    {
+      "claim_id": "C4_GLOBAL_PATTERNS_AND_LYMPHOCYTES",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "All 6 pathologist global pattern counts across 5,202 slides match verbatim (Brisk Diffuse 1,856), Fisher enrichments replicate (BRCA Non-Brisk Focal BH p=2.10e-82), and Brisk patterns show higher aggregate molecular Lymphocytes controlling for Study and til_percentage (OLS beta=+0.0244, p=4.94e-6, N=4,263).",
+      "paper_claim": "Pathologist-scored global TIL structural patterns show distinct tumor-type/immune-subtype enrichments and higher molecular lymphocyte infiltration in Brisk patterns.",
+      "paper_or_code_location": "Results / Fig. 7a, 7b and TIL-Pattern-Labels.csv, TILMap_TableS1.xlsx",
+      "input_version": {
+        "source_label": "NCI GDC TILMap publication release",
+        "version_or_commit": "TIL-Pattern-Labels.csv, TILMap_TableS1.xlsx",
+        "manifest_paths": [
+          "gdc_tilmap/TIL-Pattern-Labels.csv",
+          "gdc_tilmap/TILMap_TableS1.xlsx"
+        ],
+        "file_checksums": {
+          "gdc_tilmap/TIL-Pattern-Labels.csv": "046c715375a09b35f19b8cf5e324e8e8a87f6074cfaeb46ec2df84de3e4a6e03",
+          "gdc_tilmap/TILMap_TableS1.xlsx": "c87d325c9cdcf6391728e36d1a830734b5e334f10d3f85eba28c8ad0bd8e713a"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_global_patterns_and_lymphocytes",
+      "metric": {
+        "name": "ols_beta",
+        "metric_key": "c6_ols_lymph_beta",
+        "value": 0.02443,
+        "direction": "higher_is_better",
+        "unit_or_scale": "OLS difference in molecular Lymphocyte fraction (Brisk vs Non-Brisk, adjusted for Study + til_percentage)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.0,
+          "rationale": "Brisk patterns retain significantly higher aggregate molecular Lymphocytes (+0.0244, p=4.94e-6) beyond spatial TIL density."
+        }
+      },
+      "denominator": {
+        "cohort": "Table S1 participants with Brisk/Non-Brisk Global_Pattern and molecular Lymphocytes (N=4,263 of 4,612); pattern counts N=5,202 slides",
+        "cohort_accounting_key": "molecular_lymphocyte_ols",
+        "eligible_n": 4612,
+        "evaluated_n": 4263,
+        "events": null,
+        "exclusions_or_missing": "349 of 4,612 participants lack non-Indeterminate Brisk/Non-Brisk label or molecular Lymphocytes."
+      },
+      "uncertainty": {
+        "estimand": "Study- and til_percentage-adjusted OLS difference in molecular Lymphocytes between Brisk and Non-Brisk patterns",
+        "estimate_type": "ols_regression_and_fisher",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 4.944285453541691e-06,
+        "p_value_metric_key": "c6_ols_lymph_p",
+        "p_test": "Two-sided OLS t-test (p=4.94e-6); Fisher BH p-values: BRCA Non-Brisk Focal 2.10e-82, SKCM Brisk Band-like 7.21e-9, Immune C3 depletion 5.33e-27.",
+        "paired_split_summary": "5,202 slides: Brisk Diffuse 1,856, Brisk Band-like 1,185, Non-Brisk Multifocal 1,083, Non-Brisk Focal 874, None 143, Indeterminate 61.",
+        "notes": "Table S1 reports aggregate Lymphocytes rather than separate CD8/CD4 columns, so Fig. 7B CD8 vs CD4 contrast is evaluated via aggregate proxy."
+      },
+      "limitations": "Table S1 omits separate molecular CD8 and CD4 T-cell subpopulation columns, preventing direct replication of the specific CD8 vs CD4 contrast in Fig. 7B.",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "All 6 global pattern counts and Fisher enrichments replicate verbatim and the aggregate molecular lymphocyte proxy is strongly significant, bounded only by the absence of separate CD8/CD4 columns.",
+      "brief_anchors": [
+        "1,856",
+        "2.10e-82",
+        "0.0244"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_NONLINEAR_DENSITY_AREA_RESIDUALIZATION",
+      "title": "Within-Cancer log_til + log_area Residualization Across All 52 Survival Tests",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether any of the 52 clustering survival associations survive BH<0.05 once nonlinear TIL density and scanned slide tissue area are controlled within each cancer type.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_survival_multiverse",
+      "metric_key": "nl_area_bh_sig_count",
+      "observed_value": 0,
+      "expected_benchmark": "5/52 BH-significant associations if adjusted clustering indices carry independent prognostic signal beyond density and tissue area",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Drops BH-significant associations from 5/52 reported (1/52 Table S1 baseline) to 0/52, with BRCA Ball_Hall attenuating to null (p=0.146).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_29'); import reproduce_audit as ra; print(ra.audit_survival_multiverse()['nl_area_bh_sig_count'])\""
+    },
+    {
+      "challenge_id": "CH2_BRCA_TSS_STRATIFICATION",
+      "title": "Hospital-Site (TCGA TSS) Stratification on BRCA Ball_Hall_Adjusted OS (N=873)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether BRCA Ball_Hall_Adjusted remains prognostic when stratified by TCGA Tissue Source Site, given TSS explains R2=0.6868 of BRCA log_area.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_survival_multiverse",
+      "metric_key": "brca_tss_p",
+      "observed_value": 0.1812973406309643,
+      "expected_benchmark": "p < 0.05 if BRCA Ball_Hall survival signal is independent of hospital-level slide geometry",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "TSS stratification attenuates BRCA Ball_Hall_Adjusted to non-significance (HR=1.0975, p=0.1813).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_29'); import reproduce_audit as ra; print(ra.audit_survival_multiverse()['brca_tss_p'])\""
+    },
+    {
+      "challenge_id": "CH3_UVM_NEGATIVE_CONTROL_CONCORDANCE",
+      "title": "Uveal Melanoma (UVM) Immune-Poor Negative Control Spatial-Molecular Check (N=63)",
+      "kind": "negative_control",
+      "selection_rationale": "Verifies that the CNN TIL pipeline produces near-zero infiltration and null spatial-molecular correlation in the UVM negative control cohort.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_spatial_til_and_molecular",
+      "metric_key": "uvm_mol_rho",
+      "observed_value": 0.1027,
+      "expected_benchmark": "Near-zero TIL% and null spatial-molecular correlation (p > 0.05) in UVM",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Confirms UVM mean TIL%=0.16% and null spatial-molecular correlation (rho=0.1027, p=0.423), validating the descriptive CNN mapping pipeline.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_29'); import reproduce_audit as ra; print(ra.audit_spatial_til_and_molecular()['uvm_mol_rho'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_SKCM_TSS_STRATIFIED_PERSISTENCE",
+      "summary": "In SKCM (N=357, 177 events), Banfeld_Raftery_Adjusted strengthens under TSS stratification (HR=0.6981, p=0.000478) and retains nominal significance under log_til+log_area residualization (HR=0.7579, p=0.00171).",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_survival_multiverse",
+      "metric_key": "skcm_tss_hr",
+      "observed_value": 0.6981,
+      "how_it_supports_authors_or_temp_criticism": "Demonstrates that SKCM retains genuine nominal prognostic signal under hospital-site and density/area controls, tempering the survival critique."
+    },
+    {
+      "counterevidence_id": "CE2_SKCM_IMMUNE_SUBTYPE_MISSINGNESS_ARTIFACT",
+      "summary": "On the restricted N=79 SKCM subset with non-missing Immune Subtype, unstratified (HR=1.006, p=0.971) and stratified (HR=0.991, p=0.960) estimates are identically null, proving that null Immune-Subtype-stratified SKCM survival is a missing-data artifact.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_survival_multiverse",
+      "metric_key": "skcm_imm_unstrat_hr",
+      "observed_value": 1.006001,
+      "how_it_supports_authors_or_temp_criticism": "Prevents over-interpreting missing-data-induced nullness in SKCM Immune Subtype stratification as confounding."
+    }
+  ],
+  "allowed_metric_keys": [
+    "ancova_n",
+    "ancova_r2_bh",
+    "base_bh_sig_count",
+    "bh_ce_n",
+    "bh_ce_p",
+    "bh_ce_rho",
+    "blca_mol_n",
+    "blca_mol_p",
+    "blca_mol_rho",
+    "br_ncl_n",
+    "br_ncl_p",
+    "br_ncl_rho",
+    "brca_base_ci_hi",
+    "brca_base_ci_lo",
+    "brca_base_ev",
+    "brca_base_hr",
+    "brca_base_n",
+    "brca_base_p",
+    "brca_base_p_bh",
+    "brca_bh_adj_area_p",
+    "brca_bh_adj_area_rho",
+    "brca_bh_adj_til_n",
+    "brca_bh_adj_til_p",
+    "brca_bh_adj_til_rho",
+    "brca_log_til_ci_hi",
+    "brca_log_til_ci_lo",
+    "brca_log_til_ev",
+    "brca_log_til_hr",
+    "brca_log_til_n",
+    "brca_log_til_p",
+    "brca_nl_ci_hi",
+    "brca_nl_ci_lo",
+    "brca_nl_ev",
+    "brca_nl_hr",
+    "brca_nl_n",
+    "brca_nl_p",
+    "brca_nl_p_bh",
+    "brca_til_mean",
+    "brca_tss_ci_hi",
+    "brca_tss_ci_lo",
+    "brca_tss_ev",
+    "brca_tss_hr",
+    "brca_tss_log_area_n",
+    "brca_tss_log_area_r2",
+    "brca_tss_n",
+    "brca_tss_p",
+    "brca_winsor_ci_hi",
+    "brca_winsor_ci_lo",
+    "brca_winsor_ev",
+    "brca_winsor_hr",
+    "brca_winsor_n",
+    "brca_winsor_p",
+    "brca_winsor_p_bh",
+    "c5_brca_nbf_exp",
+    "c5_brca_nbf_n",
+    "c5_brca_nbf_obs",
+    "c5_brca_nbf_p",
+    "c5_brca_nbf_p_bh",
+    "c5_immune_c3_bbl_exp",
+    "c5_immune_c3_bbl_n",
+    "c5_immune_c3_bbl_obs",
+    "c5_immune_c3_bbl_p",
+    "c5_immune_c3_bbl_p_bh",
+    "c5_skcm_bbl_exp",
+    "c5_skcm_bbl_obs",
+    "c5_skcm_bbl_p",
+    "c5_skcm_bbl_p_bh",
+    "c6_ols_lymph_beta",
+    "c6_ols_lymph_n",
+    "c6_ols_lymph_p",
+    "lusc_til_mean",
+    "max_adj_diff",
+    "n_adjusted_tsv",
+    "n_pattern_labels",
+    "n_studies",
+    "n_table_s1",
+    "nl_area_bh_sig_count",
+    "paper_reported_bh_sig_count",
+    "pat_count_brisk_band_like",
+    "pat_count_brisk_diffuse",
+    "pat_count_indeterminate",
+    "pat_count_non_brisk_focal",
+    "pat_count_non_brisk_multifocal",
+    "pat_count_none",
+    "read_til_mean",
+    "skcm_base_ci_hi",
+    "skcm_base_ci_lo",
+    "skcm_base_ev",
+    "skcm_base_hr",
+    "skcm_base_n",
+    "skcm_base_p",
+    "skcm_base_p_bh",
+    "skcm_br_adj_area_n",
+    "skcm_br_adj_area_p",
+    "skcm_br_adj_area_rho",
+    "skcm_br_adj_til_p",
+    "skcm_br_adj_til_rho",
+    "skcm_imm_strat_ci_hi",
+    "skcm_imm_strat_ci_lo",
+    "skcm_imm_strat_ev",
+    "skcm_imm_strat_hr",
+    "skcm_imm_strat_n",
+    "skcm_imm_strat_p",
+    "skcm_imm_unstrat_ci_hi",
+    "skcm_imm_unstrat_ci_lo",
+    "skcm_imm_unstrat_ev",
+    "skcm_imm_unstrat_hr",
+    "skcm_imm_unstrat_n",
+    "skcm_imm_unstrat_p",
+    "skcm_log_til_ci_hi",
+    "skcm_log_til_ci_lo",
+    "skcm_log_til_ev",
+    "skcm_log_til_hr",
+    "skcm_log_til_n",
+    "skcm_log_til_p",
+    "skcm_nl_ci_hi",
+    "skcm_nl_ci_lo",
+    "skcm_nl_ev",
+    "skcm_nl_hr",
+    "skcm_nl_n",
+    "skcm_nl_p",
+    "skcm_nl_p_bh",
+    "skcm_til_mean",
+    "skcm_tss_ci_hi",
+    "skcm_tss_ci_lo",
+    "skcm_tss_ev",
+    "skcm_tss_hr",
+    "skcm_tss_n",
+    "skcm_tss_p",
+    "skcm_winsor_ci_hi",
+    "skcm_winsor_ci_lo",
+    "skcm_winsor_ev",
+    "skcm_winsor_hr",
+    "skcm_winsor_n",
+    "skcm_winsor_p",
+    "skcm_winsor_p_bh",
+    "stad_til_mean",
+    "uvm_mol_n",
+    "uvm_mol_p",
+    "uvm_mol_rho",
+    "uvm_til_mean",
+    "winsor_bh_sig_count"
+  ]
+}

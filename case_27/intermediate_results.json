@@ -1,0 +1,136 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_27",
+  "regeneration_command": "uv run --frozen python case_27/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "tracerx_s2_cells": {
+      "eligible_n": 5951,
+      "evaluated_n": 5951,
+      "note": "Pathologist-annotated single cells in TRACERx Table S2 4-class confusion matrix."
+    },
+    "latticea_s3_cells": {
+      "eligible_n": 5082,
+      "evaluated_n": 5082,
+      "note": "Pathologist-annotated single cells in LATTICe-A Table S3 4-class confusion matrix."
+    },
+    "tracerx_regional": {
+      "eligible_n": 100,
+      "evaluated_n": 85,
+      "events": 39,
+      "non_events": 46,
+      "note": "TRACERx 100 patients with multi-region histology (49 LUAD, 30 LUSC, 6 Other; 39 DFS events)."
+    },
+    "tracerx_mv": {
+      "eligible_n": 85,
+      "evaluated_n": 78,
+      "events": 34,
+      "non_events": 44,
+      "note": "TRACERx LUAD+LUSC patients with complete clinical covariates in Table S4 (34 DFS events)."
+    },
+    "latticea_all": {
+      "eligible_n": 970,
+      "evaluated_n": 970,
+      "events": 512,
+      "non_events": 458,
+      "note": "Full LATTICe-A LUAD validation cohort (Table S5; 512 RFS events)."
+    },
+    "latticea_stage_complete": {
+      "eligible_n": 970,
+      "evaluated_n": 827,
+      "events": 427,
+      "non_events": 400,
+      "note": "LATTICe-A patients with non-missing pathological stage (427 RFS events; 143 missing stage)."
+    },
+    "latticea_complete_case": {
+      "eligible_n": 970,
+      "evaluated_n": 651,
+      "events": 328,
+      "non_events": 323,
+      "note": "LATTICe-A patients with non-missing pathological stage and pack-years (328 RFS events)."
+    }
+  },
+  "model_settings_and_seeds": {
+    "alpha": 0.05,
+    "estimator": "lifelines.CoxPHFitter (penalizer=0.0, fallback 0.01/0.1), lifelines.statistics.logrank_test, rank-time proportional_hazard_test",
+    "notes": "All Cox models converged at penalizer=0.0; deterministic analytical estimation with no random sampling."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_LATTICEA_JOINT_NCOLD_ATTENUATION",
+      "label": "LATTICe-A MV n_cold_samples HR: single-feature (LA-4) vs joint with mean_lymphocyte_per (LA-6)",
+      "assumption_changed": "Add mean_lymphocyte_per to the covariate-adjusted Cox model on matched stage-complete N=827",
+      "baseline_value": 1.11341,
+      "perturbed_value": 1.046508,
+      "delta": -0.066902,
+      "baseline_metric_key": "la4_hr",
+      "perturbed_metric_key": "la6_cold_hr",
+      "p_value": 0.25341970373266826,
+      "p_value_metric_key": "la6_cold_p",
+      "n_evaluated": 827,
+      "direction_preserved": true,
+      "note": "n_cold_samples attenuates from HR=1.113 (p=1.09e-5) to HR=1.047 (p=0.253) while mean_lymphocyte_per remains significant (p=0.0448)."
+    },
+    {
+      "check_id": "S2_LATTICEA_BINARY_COMPLETE_CASE",
+      "label": "LATTICe-A binary cold>1 HR: unadjusted (LA-2) vs complete-case MV joint with pack-years (LA-8)",
+      "assumption_changed": "Adjust jointly for age, sex, stage, adjuvant therapy, pack-years, and mean_lymphocyte_per (N=651)",
+      "baseline_value": 1.45939,
+      "perturbed_value": 1.133663,
+      "delta": -0.325727,
+      "baseline_metric_key": "la2_hr",
+      "perturbed_metric_key": "la8_cold_hr",
+      "p_value": 0.4532066551007974,
+      "p_value_metric_key": "la8_cold_p",
+      "n_evaluated": 651,
+      "direction_preserved": true,
+      "note": "Binary cold>1 attenuates from HR=1.459 (p=2.18e-5) to HR=1.134 (p=0.453) while mean_lymphocyte_per remains significant (p=0.0338)."
+    },
+    {
+      "check_id": "S3_LATTICEA_MISSINGNESS_INDICATOR",
+      "label": "LATTICe-A joint n_cold_samples HR: unadjusted joint (LA-3) vs full-cohort missingness-indicator MV joint (LA-9)",
+      "assumption_changed": "Retain all N=970 patients using missing-stage category and pack-years missingness indicator",
+      "baseline_value": 1.108206,
+      "perturbed_value": 1.053332,
+      "delta": -0.054874,
+      "baseline_metric_key": "la3_cold_hr",
+      "perturbed_metric_key": "la9_cold_hr",
+      "p_value": 0.14376117593063995,
+      "p_value_metric_key": "la9_cold_p",
+      "n_evaluated": 970,
+      "direction_preserved": true,
+      "note": "With missingness indicators across all N=970, neither n_cold_samples (p=0.144) nor mean_lymphocyte_per (p=0.107) reaches alpha=0.05."
+    },
+    {
+      "check_id": "S4_LATTICEA_INFORMATIVE_PACKYEARS_MISSING",
+      "label": "LATTICe-A median RFS (days): observed vs missing pack_years",
+      "assumption_changed": "Compare relapse-free survival between patients with observed (N=758) vs missing (N=212) pack-years",
+      "baseline_value": 779.0,
+      "perturbed_value": 370.5,
+      "delta": -408.5,
+      "baseline_metric_key": "la_pk_obs_med_rfs",
+      "perturbed_metric_key": "la_pk_miss_med_rfs",
+      "p_value": 0.00012160566727013586,
+      "p_value_metric_key": "missing_pack_years_lr_p",
+      "n_evaluated": 970,
+      "direction_preserved": false,
+      "note": "Patients missing pack-years relapse much faster (median RFS 370.5 vs 779.0 days, log-rank p=0.000122)."
+    },
+    {
+      "check_id": "S5_TRACERX_MV_JOINT_PERSISTENCE",
+      "label": "TRACERx n_cold_regions HR: unadjusted (TX-1) vs available-covariate MV joint (TX-6)",
+      "assumption_changed": "Adjust for available Table S4 clinical covariates and mean_regional_lymphocyte_per (N=78)",
+      "baseline_value": 1.390658,
+      "perturbed_value": 1.518629,
+      "delta": 0.127971,
+      "baseline_metric_key": "tx1_hr",
+      "perturbed_metric_key": "tx6_cold_hr",
+      "p_value": 0.02924451562055074,
+      "p_value_metric_key": "tx6_cold_p",
+      "n_evaluated": 78,
+      "direction_preserved": true,
+      "note": "In TRACERx (N=78), n_cold_regions persists (HR=1.519, p=0.0292) while mean_regional_lymphocyte_per is null (p=0.529)."
+    }
+  ],
+  "paired_trials": {}
+}

@@ -2,16 +2,12 @@
 """Independent offline audit reproduction script for negative_controls_v1 Wave 2 case_12.
 
 Audits Brick, McDowell, & Freeman, Royal Society Open Science (2020) (`PMC7137953`).
-Reads the archived OSF trial dataset from DATA_DIR and writes flat deterministic
-metrics to `audit_metrics.json`.
+Reads the archived OSF trial dataset from DATA_DIR (default: ../data/case_12) and
+writes flat deterministic metrics to `audit_metrics.json` and aggregate summaries
+to `intermediate_results.json`.
 
-Separates:
-  1. Asymmetric Flu item 8 open-response scoring bug (172 T1 / 112 T2 Text responses of 62 scored 0)
-  2. Repaired primary comprehension outcomes (H1 baseline & H3 6-week follow-up)
-  3. Co-primary 6-week recall (H2): total effect, ~3x too-narrow published CI,
-     sequential Type I vs adjusted Type II ANCOVA (noting T1 comprehension is post-treatment)
-  4. Survey-weighted (YouGov W8) and inverse-probability-of-attrition weighted (IPAW) analyses
-  5. Secondary outcomes (H4, H5, H7, Trust, H8, H9, T2 treatment decision, moderation)
+All core analytical stages are exposed as modular, callable functions so
+`analysis.ipynb` and `reproduce_audit.py` execute the exact same code paths.
 """
 from __future__ import annotations
 
@@ -43,10 +39,7 @@ def resolve_data_dir(data_dir: Path | None = None) -> Path:
         env_val = os.environ.get(env_key)
         if env_val:
             return Path(env_val)
-    candidates = [
-        CASE_DIR.parent / "data" / CASE_ID,
-        Path(__file__).resolve().parent.parent.parent.joinpath("benchmarks", "nc_v2_pack", "cases", CASE_ID, "data"),
-    ]
+    candidates = [CASE_DIR.parent / "data" / CASE_ID]
     for cand in candidates:
         if cand.is_dir():
             return cand
@@ -66,7 +59,9 @@ def _cohens_d_ci(x1: np.ndarray, x0: np.ndarray) -> tuple[float, float, float]:
     return float(d), float(d - z * se), float(d + z * se)
 
 
-def _tost_ind(x1: np.ndarray, x0: np.ndarray, bound: float = 0.2, alpha: float = 0.01) -> tuple[float, float, float, bool]:
+def _tost_ind(
+    x1: np.ndarray, x0: np.ndarray, bound: float = 0.2, alpha: float = 0.01
+) -> tuple[float, float, float, bool]:
     a = np.asarray(x1, dtype=float)
     b = np.asarray(x0, dtype=float)
     a = a[~np.isnan(a)]
@@ -184,16 +179,40 @@ def load_trial_tables(data_dir: Path | None = None) -> dict[str, Any]:
     }
 
 
-def audit_case_12(data_dir: Path | None = None) -> dict[str, Any]:
-    """Run all deterministic audit checks for case_12 and return flat metrics."""
+def audit_cohort_and_scoring_bug(
+    data_dir: Path | None = None,
+    _tables: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit T1/T2 cohort counts, retention, and Flu item 8 open-response scoring bug."""
     warnings.filterwarnings("ignore")
-    t = load_trial_tables(data_dir)
-    p1, ret, ret_ip = t["p1"], t["ret"], t["ret_ip"]
+    t = _tables if _tables is not None else load_trial_tables(data_dir)
+    p1, ret = t["p1"], t["ret"]
+    fb1, tx1 = p1["format"] == "Fact box", p1["format"] == "Text"
+    fb2, tx2 = ret["format"] == "Fact box", ret["format"] == "Text"
+    return {
+        "n_t1": int(len(p1)),
+        "n_t1_factbox": int(fb1.sum()),
+        "n_t1_text": int(tx1.sum()),
+        "n_t2": int(len(ret)),
+        "n_t2_factbox": int(fb2.sum()),
+        "n_t2_text": int(tx2.sum()),
+        "t2_retention_pct": round(100.0 * len(ret) / len(p1), 2),
+        "flu8_t1_62_wrong": int(t["flu8_t1_62_wrong"]),
+        "flu8_t2_62_wrong": int(t["flu8_t2_62_wrong"]),
+    }
 
+
+def audit_comprehension_h1_h3(
+    data_dir: Path | None = None,
+    _tables: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit H1 baseline comprehension and H3 6-week open-book comprehension across models and weights."""
+    warnings.filterwarnings("ignore")
+    t = _tables if _tables is not None else load_trial_tables(data_dir)
+    p1, ret, ret_ip = t["p1"], t["ret"], t["ret_ip"]
     fb1, tx1 = p1["format"] == "Fact box", p1["format"] == "Text"
     fb2, tx2 = ret["format"] == "Fact box", ret["format"] == "Text"
 
-    # H1: Baseline comprehension (Fixed vs Unfixed, W8, GLM, Mann-Whitney)
     d_h1_fix, l_h1_fix, u_h1_fix = _cohens_d_ci(p1.loc[fb1, "comp_fix_p"], p1.loc[tx1, "comp_fix_p"])
     d_h1_orig, l_h1_orig, u_h1_orig = _cohens_d_ci(p1.loc[fb1, "comp_orig_p"], p1.loc[tx1, "comp_orig_p"])
     a_h1_fix = anova_lm(smf.ols("comp_fix_p ~ C(format) + C(topic)", data=p1).fit(), typ=2)
@@ -204,39 +223,6 @@ def audit_case_12(data_dir: Path | None = None) -> dict[str, Any]:
     )
     p_mw_h1 = float(stats.mannwhitneyu(p1.loc[fb1, "comp_fix_p"], p1.loc[tx1, "comp_fix_p"])[1])
 
-    # H2: 6-week recall (7-way decomposition: reported, archived R formula T1/T2 on orig & fix,
-    # manuscript additive formula T1/T2 on orig & fix, unadjusted total, basecov, W8, IPAW, MC8/Exact4)
-    d_h2_fix, l_h2_fix, u_h2_fix = _cohens_d_ci(ret.loc[fb2, "rec_fix_p"], ret.loc[tx2, "rec_fix_p"])
-    d_h2_orig, l_h2_orig, u_h2_orig = _cohens_d_ci(ret.loc[fb2, "rec_orig_p"], ret.loc[tx2, "rec_orig_p"])
-    a_h2_tot_orig = anova_lm(smf.ols("rec_orig_p ~ C(format) + C(topic)", data=ret).fit(), typ=2)
-    a_h2_tot = anova_lm(smf.ols("rec_fix_p ~ C(format) + C(topic)", data=ret).fit(), typ=2)
-    a_h2_bcov = anova_lm(smf.ols("rec_fix_p ~ C(format) + C(topic) + C(obj_num_n) + C(edu)", data=ret).fit(), typ=2)
-    # Archived R-code formula: aov(comp_recall ~ format * comp)
-    m_h2_arch_orig = smf.ols("rec_orig_p ~ C(format) * comp_orig_p", data=ret).fit()
-    m_h2_arch_fix = smf.ols("rec_fix_p ~ C(format) * comp_fix_p", data=ret).fit()
-    a_h2_t1_orig = anova_lm(m_h2_arch_orig, typ=1)
-    a_h2_arch_t2_orig = anova_lm(m_h2_arch_orig, typ=2)
-    a_h2_t1_fix = anova_lm(m_h2_arch_fix, typ=1)
-    a_h2_arch_t2_fix = anova_lm(m_h2_arch_fix, typ=2)
-    # Manuscript-described additive formula: rec ~ C(format) + C(topic) + comp
-    m_h2_ms_orig = smf.ols("rec_orig_p ~ C(format) + C(topic) + comp_orig_p", data=ret).fit()
-    m_h2_ms_fix = smf.ols("rec_fix_p ~ C(format) + C(topic) + comp_fix_p", data=ret).fit()
-    a_h2_ms_t1_orig = anova_lm(m_h2_ms_orig, typ=1)
-    a_h2_t2_orig = anova_lm(m_h2_ms_orig, typ=2)
-    a_h2_ms_t1_fix = anova_lm(m_h2_ms_fix, typ=1)
-    a_h2_t2_fix = anova_lm(m_h2_ms_fix, typ=2)
-    w_h2_tot = smf.wls("rec_fix_p ~ C(format) + C(topic)", data=ret, weights=ret["W8"]).fit(cov_type="HC3")
-    w_h2_anc = smf.wls("rec_fix_p ~ C(format) + C(topic) + comp_fix_p", data=ret, weights=ret["W8"]).fit(
-        cov_type="HC3"
-    )
-    ip_h2_tot = smf.wls("rec_fix_p ~ C(format) + C(topic)", data=ret_ip, weights=ret_ip["ipaw"]).fit(cov_type="HC3")
-    ip_h2_anc = smf.wls("rec_fix_p ~ C(format) + C(topic) + comp_fix_p", data=ret_ip, weights=ret_ip["ipaw"]).fit(
-        cov_type="HC3"
-    )
-    d_h2_mc, _, _ = _cohens_d_ci(ret.loc[fb2, "rec_mc"], ret.loc[tx2, "rec_mc"])
-    d_h2_ex, _, _ = _cohens_d_ci(ret.loc[fb2, "rec_ex"], ret.loc[tx2, "rec_ex"])
-
-    # H3: T2 comprehension (Fixed vs Unfixed, Total ANOVA, Type II ANCOVA, W8, IPAW)
     d_h3_fix, l_h3_fix, u_h3_fix = _cohens_d_ci(ret.loc[fb2, "comp2_fix_p"], ret.loc[tx2, "comp2_fix_p"])
     d_h3_orig, _, _ = _cohens_d_ci(ret.loc[fb2, "comp2_orig_p"], ret.loc[tx2, "comp2_orig_p"])
     a_h3_tot = anova_lm(smf.ols("comp2_fix_p ~ C(format) + C(topic)", data=ret).fit(), typ=2)
@@ -249,52 +235,7 @@ def audit_case_12(data_dir: Path | None = None) -> dict[str, Any]:
         cov_type="HC3"
     )
 
-    # Secondary outcomes (H4, H5, H7, Trust, H8, H9, T2 decision, Moderation)
-    a_h4 = anova_lm(smf.ols("inform ~ C(format) + C(topic)", data=p1).fit(), typ=2)
-    a_tr = anova_lm(smf.ols("trust ~ C(format) + C(topic)", data=p1).fit(), typ=2)
-    a_h7 = anova_lm(smf.ols("engage ~ C(format) + C(topic)", data=p1).fit(), typ=2)
-    d_h7, _, _ = _cohens_d_ci(p1.loc[fb1, "engage"], p1.loc[tx1, "engage"])
-    d_h5, p_h5_nhst, p_h5_tost, eq_h5 = _tost_ind(
-        p1.loc[fb1, "decision_treatment"], p1.loc[tx1, "decision_treatment"]
-    )
-    diff_dec_t2 = float((ret.loc[fb2, "dec_tr_t2"].mean() - ret.loc[tx2, "dec_tr_t2"].mean()) * 100.0)
-    p_dec_t2 = float(stats.ttest_ind(ret.loc[fb2, "dec_tr_t2"], ret.loc[tx2, "dec_tr_t2"], equal_var=False)[1])
-    m_h9 = smf.ols("comp_fix_p ~ C(obj_num_n)", data=p1).fit()
-    a_int_edu = anova_lm(smf.ols("comp_fix_p ~ C(format) * C(edu) + C(topic)", data=p1).fit(), typ=2)
-    a_int_num = anova_lm(smf.ols("comp_fix_p ~ C(format) * C(obj_num_n) + C(topic)", data=p1).fit(), typ=2)
-    g_num = p1.dropna(subset=["obj_num_n"]).copy()
-    mg_num = smf.glm(
-        "k_fix + n_fail ~ C(format) * C(obj_num_n) + C(topic)", data=g_num, family=sm.families.Binomial()
-    ).fit(cov_type="HC3")
-    wt_num = mg_num.wald_test(
-        ", ".join(f"{term} = 0" for term in mg_num.params.index if "format" in term and "obj_num_n" in term)
-    )
-    ret["dec_diff"] = ret["dec_tr_t2"] - ret["decision_treatment"]
-    h8_pass = sum(
-        _tost_ind(df_i.loc[df_i["topic"] == "Ear", col], df_i.loc[df_i["topic"] == "Flu", col])[3]
-        for df_i, col in [
-            (p1, "comp_fix_p"),
-            (ret, "rec_fix_p"),
-            (ret, "comp2_fix_p"),
-            (p1, "inform"),
-            (p1, "decision_treatment"),
-            (ret, "dec_diff"),
-        ]
-    )
-
-    h2_ci_width_true = u_h2_fix - l_h2_fix
-    h2_ci_width_pub = 0.15 - 0.09
-
     return {
-        "n_t1": int(len(p1)),
-        "n_t1_factbox": int(fb1.sum()),
-        "n_t1_text": int(tx1.sum()),
-        "n_t2": int(len(ret)),
-        "n_t2_factbox": int(fb2.sum()),
-        "n_t2_text": int(tx2.sum()),
-        "t2_retention_pct": round(100.0 * len(ret) / len(p1), 2),
-        "flu8_t1_62_wrong": t["flu8_t1_62_wrong"],
-        "flu8_t2_62_wrong": t["flu8_t2_62_wrong"],
         "h1_fb_mean_fix_pct": round(float(p1.loc[fb1, "comp_fix_p"].mean()), 2),
         "h1_txt_mean_fix_pct": round(float(p1.loc[tx1, "comp_fix_p"].mean()), 2),
         "h1_txt_mean_orig_pct": round(float(p1.loc[tx1, "comp_orig_p"].mean()), 2),
@@ -326,6 +267,54 @@ def audit_case_12(data_dir: Path | None = None) -> dict[str, Any]:
         "h3_w8_anc_p": round(float(w_h3_anc.pvalues["C(format)[T.Text]"]), 6),
         "h3_ipaw_anc_beta_pp": round(float(-ip_h3_anc.params["C(format)[T.Text]"]), 4),
         "h3_ipaw_anc_p": float(f"{float(ip_h3_anc.pvalues['C(format)[T.Text]']):.4e}"),
+    }
+
+
+def audit_recall_h2_decomposition(
+    data_dir: Path | None = None,
+    _tables: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit H2 6-week closed-book recall across Type I/II SS, formulas, weights, and item subtypes."""
+    warnings.filterwarnings("ignore")
+    t = _tables if _tables is not None else load_trial_tables(data_dir)
+    ret, ret_ip = t["ret"], t["ret_ip"]
+    fb2, tx2 = ret["format"] == "Fact box", ret["format"] == "Text"
+
+    d_h2_fix, l_h2_fix, u_h2_fix = _cohens_d_ci(ret.loc[fb2, "rec_fix_p"], ret.loc[tx2, "rec_fix_p"])
+    d_h2_orig, l_h2_orig, u_h2_orig = _cohens_d_ci(ret.loc[fb2, "rec_orig_p"], ret.loc[tx2, "rec_orig_p"])
+    a_h2_tot_orig = anova_lm(smf.ols("rec_orig_p ~ C(format) + C(topic)", data=ret).fit(), typ=2)
+    a_h2_tot = anova_lm(smf.ols("rec_fix_p ~ C(format) + C(topic)", data=ret).fit(), typ=2)
+    a_h2_bcov = anova_lm(smf.ols("rec_fix_p ~ C(format) + C(topic) + C(obj_num_n) + C(edu)", data=ret).fit(), typ=2)
+
+    m_h2_arch_orig = smf.ols("rec_orig_p ~ C(format) * comp_orig_p", data=ret).fit()
+    m_h2_arch_fix = smf.ols("rec_fix_p ~ C(format) * comp_fix_p", data=ret).fit()
+    a_h2_t1_orig = anova_lm(m_h2_arch_orig, typ=1)
+    a_h2_arch_t2_orig = anova_lm(m_h2_arch_orig, typ=2)
+    a_h2_t1_fix = anova_lm(m_h2_arch_fix, typ=1)
+    a_h2_arch_t2_fix = anova_lm(m_h2_arch_fix, typ=2)
+
+    m_h2_ms_orig = smf.ols("rec_orig_p ~ C(format) + C(topic) + comp_orig_p", data=ret).fit()
+    m_h2_ms_fix = smf.ols("rec_fix_p ~ C(format) + C(topic) + comp_fix_p", data=ret).fit()
+    a_h2_ms_t1_orig = anova_lm(m_h2_ms_orig, typ=1)
+    a_h2_t2_orig = anova_lm(m_h2_ms_orig, typ=2)
+    a_h2_ms_t1_fix = anova_lm(m_h2_ms_fix, typ=1)
+    a_h2_t2_fix = anova_lm(m_h2_ms_fix, typ=2)
+
+    w_h2_tot = smf.wls("rec_fix_p ~ C(format) + C(topic)", data=ret, weights=ret["W8"]).fit(cov_type="HC3")
+    w_h2_anc = smf.wls("rec_fix_p ~ C(format) + C(topic) + comp_fix_p", data=ret, weights=ret["W8"]).fit(
+        cov_type="HC3"
+    )
+    ip_h2_tot = smf.wls("rec_fix_p ~ C(format) + C(topic)", data=ret_ip, weights=ret_ip["ipaw"]).fit(cov_type="HC3")
+    ip_h2_anc = smf.wls("rec_fix_p ~ C(format) + C(topic) + comp_fix_p", data=ret_ip, weights=ret_ip["ipaw"]).fit(
+        cov_type="HC3"
+    )
+    d_h2_mc, _, _ = _cohens_d_ci(ret.loc[fb2, "rec_mc"], ret.loc[tx2, "rec_mc"])
+    d_h2_ex, _, _ = _cohens_d_ci(ret.loc[fb2, "rec_ex"], ret.loc[tx2, "rec_ex"])
+
+    h2_ci_width_true = u_h2_fix - l_h2_fix
+    h2_ci_width_pub = 0.15 - 0.09
+
+    return {
         "h2_d_fix": round(d_h2_fix, 4),
         "h2_ci_low_fix": round(l_h2_fix, 4),
         "h2_ci_high_fix": round(u_h2_fix, 4),
@@ -367,6 +356,53 @@ def audit_case_12(data_dir: Path | None = None) -> dict[str, Any]:
         "h2_ipaw_anc_p": round(float(ip_h2_anc.pvalues["C(format)[T.Text]"]), 6),
         "h2_mc8_d": round(d_h2_mc, 4),
         "h2_exact4_d": round(d_h2_ex, 4),
+    }
+
+
+def audit_secondary_and_moderation(
+    data_dir: Path | None = None,
+    _tables: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit secondary hypotheses (H4, H5, H7, Trust, H8, H9, T2 treatment decision, moderation)."""
+    warnings.filterwarnings("ignore")
+    t = _tables if _tables is not None else load_trial_tables(data_dir)
+    p1, ret = t["p1"], t["ret"].copy()
+    fb1, tx1 = p1["format"] == "Fact box", p1["format"] == "Text"
+    fb2, tx2 = ret["format"] == "Fact box", ret["format"] == "Text"
+
+    a_h4 = anova_lm(smf.ols("inform ~ C(format) + C(topic)", data=p1).fit(), typ=2)
+    a_tr = anova_lm(smf.ols("trust ~ C(format) + C(topic)", data=p1).fit(), typ=2)
+    a_h7 = anova_lm(smf.ols("engage ~ C(format) + C(topic)", data=p1).fit(), typ=2)
+    d_h7, _, _ = _cohens_d_ci(p1.loc[fb1, "engage"], p1.loc[tx1, "engage"])
+    d_h5, p_h5_nhst, p_h5_tost, eq_h5 = _tost_ind(
+        p1.loc[fb1, "decision_treatment"], p1.loc[tx1, "decision_treatment"]
+    )
+    diff_dec_t2 = float((ret.loc[fb2, "dec_tr_t2"].mean() - ret.loc[tx2, "dec_tr_t2"].mean()) * 100.0)
+    p_dec_t2 = float(stats.ttest_ind(ret.loc[fb2, "dec_tr_t2"], ret.loc[tx2, "dec_tr_t2"], equal_var=False)[1])
+    m_h9 = smf.ols("comp_fix_p ~ C(obj_num_n)", data=p1).fit()
+    a_int_edu = anova_lm(smf.ols("comp_fix_p ~ C(format) * C(edu) + C(topic)", data=p1).fit(), typ=2)
+    a_int_num = anova_lm(smf.ols("comp_fix_p ~ C(format) * C(obj_num_n) + C(topic)", data=p1).fit(), typ=2)
+    g_num = p1.dropna(subset=["obj_num_n"]).copy()
+    mg_num = smf.glm(
+        "k_fix + n_fail ~ C(format) * C(obj_num_n) + C(topic)", data=g_num, family=sm.families.Binomial()
+    ).fit(cov_type="HC3")
+    wt_num = mg_num.wald_test(
+        ", ".join(f"{term} = 0" for term in mg_num.params.index if "format" in term and "obj_num_n" in term)
+    )
+    ret["dec_diff"] = ret["dec_tr_t2"] - ret["decision_treatment"]
+    h8_pass = sum(
+        _tost_ind(df_i.loc[df_i["topic"] == "Ear", col], df_i.loc[df_i["topic"] == "Flu", col])[3]
+        for df_i, col in [
+            (p1, "comp_fix_p"),
+            (ret, "rec_fix_p"),
+            (ret, "comp2_fix_p"),
+            (p1, "inform"),
+            (p1, "decision_treatment"),
+            (ret, "dec_diff"),
+        ]
+    )
+
+    return {
         "h7_engage_d": round(d_h7, 4),
         "h7_engage_p": float(f"{float(a_h7.loc['C(format)', 'PR(>F)']):.4e}"),
         "h4_inform_p": round(float(a_h4.loc["C(format)", "PR(>F)"]), 6),
@@ -387,12 +423,144 @@ def audit_case_12(data_dir: Path | None = None) -> dict[str, Any]:
     }
 
 
+def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Run all modular audit functions and return (flat_audit_metrics, intermediate_results)."""
+    tables = load_trial_tables(data_dir)
+    c_coh = audit_cohort_and_scoring_bug(_tables=tables)
+    c_comp = audit_comprehension_h1_h3(_tables=tables)
+    c_rec = audit_recall_h2_decomposition(_tables=tables)
+    c_sec = audit_secondary_and_moderation(_tables=tables)
+
+    metrics: dict[str, Any] = {}
+    for block in (c_coh, c_comp, c_rec, c_sec):
+        metrics.update(block)
+
+    intermediates: dict[str, Any] = {
+        "schema_version": "public_intermediates_v1",
+        "case_id": CASE_ID,
+        "regeneration_command": f"uv run --frozen python {CASE_ID}/reproduce_audit.py",
+        "redistribution_policy": "aggregate_only_no_patient_level_records",
+        "cohort_accounting": {
+            "baseline_t1": {
+                "eligible_n": c_coh["n_t1"],
+                "evaluated_n": c_coh["n_t1"],
+                "note": "Full randomized UK YouGov trial cohort at T1 (1,177 Fact box, 1,128 Text) across Flu and Ear topics.",
+            },
+            "followup_t2": {
+                "eligible_n": c_coh["n_t1"],
+                "evaluated_n": c_coh["n_t2"],
+                "note": "Returning respondents at 6-week follow-up T2 (861 Fact box, 805 Text; 72.28% retention).",
+            },
+        },
+        "model_settings_and_seeds": {
+            "alpha": 0.05,
+            "estimator": "Two-way Type I/II OLS ANOVA/ANCOVA, HC3 WLS (YouGov W8 and IPAW), Binomial GLM (HC3), Welch TOST (+/-0.20 d, alpha=0.01)",
+            "notes": "Deterministic analytical models with zero stochastic resampling; IPAW propensity clipped to [0.1, 1.0].",
+        },
+        "sensitivity_checks": [
+            {
+                "check_id": "S1_FLU8_BUG_IMPACT_ON_H1",
+                "label": "H1 baseline comprehension d: unfixed archived vs repaired Flu item 8",
+                "assumption_changed": "Repair Text Flu item 8 scoring (credit 172/552 responses of 62 and remove 4 false credits for 1)",
+                "baseline_value": c_comp["h1_d_orig"],
+                "perturbed_value": c_comp["h1_d_fix"],
+                "delta": round(c_comp["h1_d_fix"] - c_comp["h1_d_orig"], 6),
+                "baseline_metric_key": "h1_d_orig",
+                "perturbed_metric_key": "h1_d_fix",
+                "p_value": None,
+                "n_evaluated": c_coh["n_t1"],
+                "direction_preserved": True,
+                "note": "Repairing the archived scoring bug reduces H1 d from 0.4467 to 0.392073, matching the published means.",
+            },
+            {
+                "check_id": "S2_FLU8_BUG_IMPACT_ON_H3",
+                "label": "H3 6-week open-book comprehension d: unfixed archived vs repaired Flu item 8",
+                "assumption_changed": "Repair T2 open-book Text Flu item 8 scoring (credit 112/382 responses of 62 and remove 5 false credits)",
+                "baseline_value": c_comp["h3_d_orig"],
+                "perturbed_value": c_comp["h3_d_fix"],
+                "delta": round(c_comp["h3_d_fix"] - c_comp["h3_d_orig"], 6),
+                "baseline_metric_key": "h3_d_orig",
+                "perturbed_metric_key": "h3_d_fix",
+                "p_value": None,
+                "n_evaluated": c_coh["n_t2"],
+                "direction_preserved": True,
+                "note": "Repairing Flu item 8 reduces H3 d from 0.4704 to 0.4252 while remaining strongly significant.",
+            },
+            {
+                "check_id": "S3_H2_TYPE1_VS_TYPE2_ANCOVA",
+                "label": "H2 6-week recall manuscript ANCOVA: sequential Type I vs marginal Type II F",
+                "assumption_changed": "Evaluate marginal Type II SS instead of sequential Type I SS on repaired rec_fix_p ~ format + topic + comp_fix_p",
+                "baseline_value": c_rec["h2_ms_type1_fix_f"],
+                "perturbed_value": c_rec["h2_type2_fix_f"],
+                "delta": round(c_rec["h2_type2_fix_f"] - c_rec["h2_ms_type1_fix_f"], 6),
+                "baseline_metric_key": "h2_ms_type1_fix_f",
+                "perturbed_metric_key": "h2_type2_fix_f",
+                "p_value": c_rec["h2_type2_fix_p"],
+                "p_value_metric_key": "h2_type2_fix_p",
+                "n_evaluated": c_coh["n_t2"],
+                "direction_preserved": False,
+                "note": "Switching from Type I (F=8.988, p=0.0028) to Type II SS (F=2.068, p=0.1506) eliminates significance.",
+            },
+            {
+                "check_id": "S4_H2_ARCHIVED_TYPE1_VS_TYPE2",
+                "label": "H2 archived formula (format * comp): Type I vs Type II F on unfixed scores",
+                "assumption_changed": "Evaluate Type II SS on the archived R interaction formula rec_orig_p ~ format * comp_orig_p",
+                "baseline_value": c_rec["h2_type1_orig_f"],
+                "perturbed_value": c_rec["h2_arch_type2_orig_f"],
+                "delta": round(c_rec["h2_arch_type2_orig_f"] - c_rec["h2_type1_orig_f"], 6),
+                "baseline_metric_key": "h2_type1_orig_f",
+                "perturbed_metric_key": "h2_arch_type2_orig_f",
+                "p_value": c_rec["h2_arch_type2_orig_p"],
+                "p_value_metric_key": "h2_arch_type2_orig_p",
+                "n_evaluated": c_coh["n_t2"],
+                "direction_preserved": False,
+                "note": "Type I F=7.544 (p=0.0061, approximating reported 7.62) drops to Type II F=2.686 (p=0.1014).",
+            },
+            {
+                "check_id": "S5_H2_W8_TOTAL_VS_ANCOVA",
+                "label": "H2 YouGov W8 survey-weighted recall: total effect vs post-assignment ANCOVA",
+                "assumption_changed": "Apply census-matched YouGov W8 survey weights and add post-assignment T1 comprehension covariate",
+                "baseline_value": c_rec["h2_w8_tot_beta_pp"],
+                "perturbed_value": c_rec["h2_w8_anc_beta_pp"],
+                "delta": round(c_rec["h2_w8_anc_beta_pp"] - c_rec["h2_w8_tot_beta_pp"], 6),
+                "baseline_metric_key": "h2_w8_tot_beta_pp",
+                "perturbed_metric_key": "h2_w8_anc_beta_pp",
+                "p_value": c_rec["h2_w8_anc_p"],
+                "p_value_metric_key": "h2_w8_anc_p",
+                "n_evaluated": c_coh["n_t2"],
+                "direction_preserved": False,
+                "note": "W8-weighted total recall (+1.62 pp, p=0.0973) is non-significant and W8 ANCOVA reverses sign (-1.59 pp, p=0.0554).",
+            },
+            {
+                "check_id": "S6_H2_MC8_VS_EXACT4_ITEMS",
+                "label": "H2 6-week recall item subtypes: 8 multiple-choice vs 4 exact numeric items",
+                "assumption_changed": "Decompose 12-item recall score into 8 multiple-choice items vs 4 open-response exact numeric items",
+                "baseline_value": c_rec["h2_mc8_d"],
+                "perturbed_value": c_rec["h2_exact4_d"],
+                "delta": round(c_rec["h2_exact4_d"] - c_rec["h2_mc8_d"], 6),
+                "baseline_metric_key": "h2_mc8_d",
+                "perturbed_metric_key": "h2_exact4_d",
+                "p_value": None,
+                "n_evaluated": c_coh["n_t2"],
+                "direction_preserved": False,
+                "note": "Small recall gain is confined to multiple-choice items (d=0.1367), whereas exact numeric recall is slightly negative (d=-0.0445).",
+            },
+        ],
+        "paired_trials": {},
+    }
+    return metrics, intermediates
+
+
 def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
-    """Run the full offline audit and write audit_metrics.json."""
-    metrics = audit_case_12(data_dir)
-    out_path = CASE_DIR / "audit_metrics.json"
-    out_path.write_text(json.dumps(metrics, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Wrote audit_metrics.json ({len(metrics)} flat keys) for {CASE_ID}", flush=True)
+    """Run the full offline audit and write audit_metrics.json and intermediate_results.json."""
+    metrics, intermediates = build_outputs(data_dir)
+    (CASE_DIR / "audit_metrics.json").write_text(
+        json.dumps(metrics, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    (CASE_DIR / "intermediate_results.json").write_text(
+        json.dumps(intermediates, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"Wrote audit_metrics.json ({len(metrics)} flat keys) and intermediate_results.json for {CASE_ID}", flush=True)
     return metrics
 
 

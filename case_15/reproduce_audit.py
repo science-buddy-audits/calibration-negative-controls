@@ -2,14 +2,12 @@
 """Independent offline audit reproduction script for negative_controls_v1 Wave 2 case_15.
 
 Audits Yonemitsu et al., Royal Society Open Science (2020) (`PMC7540770`).
-Reads the archived OSF dataset (`COVID19_analysis.zip`) from DATA_DIR and writes
-flat deterministic metrics to `audit_metrics.json`.
+Reads the archived OSF dataset (`COVID19_analysis.zip`) from DATA_DIR (default:
+../data/case_15) and writes flat deterministic metrics to `audit_metrics.json`
+and aggregate summaries to `intermediate_results.json`.
 
-Separates:
-  1. Primary experimental null & preregistered TOST equivalence (d = +-0.5) for IP-intention & IP-behaviour
-  2. Planned equivalence bounds (d = +-0.5, power-implied +-0.32) vs post-hoc literature bound (d = +-0.17)
-  3. Verified secondary coding bug in `analysis.R` lines 325-338 (un-reversed `PVD.after` used for subscale means)
-  4. Provenance gap between archived PVD degrees of freedom (`df = 2,684`) and manuscript (`df = 3,177`)
+All core analytical stages are exposed as modular, callable functions so
+`analysis.ipynb` and `reproduce_audit.py` execute the exact same code paths.
 """
 from __future__ import annotations
 
@@ -38,10 +36,7 @@ def resolve_data_dir(data_dir: Path | None = None) -> Path:
         env_val = os.environ.get(env_key)
         if env_val:
             return Path(env_val)
-    candidates = [
-        CASE_DIR.parent / "data" / CASE_ID,
-        Path(__file__).resolve().parent.parent.parent.joinpath("benchmarks", "nc_v2_pack", "cases", CASE_ID, "data"),
-    ]
+    candidates = [CASE_DIR.parent / "data" / CASE_ID]
     for cand in candidates:
         if cand.is_dir():
             return cand
@@ -103,9 +98,7 @@ def _pvd_compare(before_s: pd.Series, after_s: pd.Series) -> dict[str, Any]:
     }
 
 
-def audit_case_15(data_dir: Path | None = None) -> dict[str, Any]:
-    """Run all deterministic audit checks for case_15 and return flat metrics."""
-    warnings.filterwarnings("ignore")
+def _load_archive_tables(data_dir: Path | None = None) -> dict[str, Any]:
     d = resolve_data_dir(data_dir)
     zip_path = d / "osf_dc7rs" / "COVID19_analysis.zip"
     with zipfile.ZipFile(zip_path, "r") as zf:
@@ -119,8 +112,6 @@ def audit_case_15(data_dir: Path | None = None) -> dict[str, Any]:
         )
         r_text = zf.read([n for n in names if n.lower().endswith(".r")][0]).decode("utf-8-sig", errors="replace")
 
-    bug_confirmed = ("PVDchange.after <- PVD.after" in r_text) and ("PVDa.sum <- PVD.after" in r_text)
-
     i1_cols = [f"1st_intention{i}" for i in range(1, 10)]
     i2_cols = [f"2nd_intention{i}" for i in range(1, 10)]
     b1_cols = [f"1st_behaviour{i}" for i in range(1, 8)]
@@ -128,14 +119,31 @@ def audit_case_15(data_dir: Path | None = None) -> dict[str, Any]:
     df["i1"], df["i2"] = df[i1_cols].mean(axis=1), df[i2_cols].mean(axis=1)
     df["b1"], df["b2"] = df[b1_cols].mean(axis=1), df[b2_cols].mean(axis=1)
     df["di"], df["db"] = df["i2"] - df["i1"], df["b2"] - df["b1"]
-    n_ip = int(len(df))
+    return {
+        "df": df,
+        "pb": pb,
+        "pa": pa,
+        "r_text": r_text,
+        "i1_cols": i1_cols,
+        "b1_cols": b1_cols,
+    }
 
+
+def audit_rct_randomization_and_anova(
+    data_dir: Path | None = None,
+    _tables: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit primary 3-arm RCT randomization balance, ANOVAs, ANCOVA, Kruskal-Wallis, and LMM checks."""
+    warnings.filterwarnings("ignore")
+    t = _tables if _tables is not None else _load_archive_tables(data_dir)
+    df, i1_cols, b1_cols = t["df"], t["i1_cols"], t["b1_cols"]
+    n_ip = int(len(df))
     cnt = df["IMC"].value_counts().to_dict()
     obs_cnt = np.array([cnt["spreader"], cnt["spreading"], cnt["control"]], dtype=float)
     chi_unif = stats.chisquare(obs_cnt, np.array([1.0 / 3, 1.0 / 3, 1.0 / 3]) * n_ip)
     chi_cal = stats.chisquare(obs_cnt, np.array([120.0, 120.0, 125.25]) / 365.25 * n_ip)
 
-    def _run_ip(col: str, c1: str, c2: str) -> dict[str, Any]:
+    def _run_anova_suite(col: str, c1: str, c2: str) -> dict[str, float]:
         gs = [df.loc[df["IMC"] == g, col].to_numpy() for g in ["control", "spreader", "spreading"]]
         f_val, p_val = stats.f_oneway(*gs)
         eta_p2 = float(2 * f_val / (2 * f_val + (n_ip - 3)))
@@ -152,42 +160,17 @@ def audit_case_15(data_dir: Path | None = None) -> dict[str, Any]:
         m1 = smf.mixedlm('y ~ C(IMC, Treatment("control")) * wave', long, groups=long["ID"]).fit(reml=False)
         m0 = smf.mixedlm('y ~ C(IMC, Treatment("control")) + wave', long, groups=long["ID"]).fit(reml=False)
         lmm_p = float(1.0 - stats.chi2.cdf(max(2.0 * (m1.llf - m0.llf), 0.0), df=2))
-        pairs = [
-            ("spreading", "control", "planned"),
-            ("spreading", "spreader", "post_hoc"),
-            ("spreader", "control", "post_hoc"),
-        ]
-        tost_by_margin: dict[str, dict[str, dict[str, Any]]] = {}
-        for m_key, bound in [("50", 0.50), ("32", 0.32), ("17", 0.17)]:
-            tost_by_margin[m_key] = {}
-            for a, b, pair_status in pairs:
-                res_pair = _tost_d(
-                    df.loc[df["IMC"] == a, col].to_numpy(),
-                    df.loc[df["IMC"] == b, col].to_numpy(),
-                    bound,
-                )
-                res_pair["pair_status"] = pair_status
-                tost_by_margin[m_key][f"{a}_vs_{b}"] = res_pair
-
-        p_tost50_max = float(max(v["p_raw"] for v in tost_by_margin["50"].values()))
-        p_tost32_max = float(max(v["p_raw"] for v in tost_by_margin["32"].values()))
-        p_tost17_max = float(max(v["p_raw"] for v in tost_by_margin["17"].values()))
         return {
             "f": float(f_val),
             "p": float(p_val),
             "eta_p2": eta_p2,
             "kw_p": float(kw_p),
-            "ancova_f": float(np.asarray(anc_f.fvalue).item()),
             "ancova_p": float(np.asarray(anc_f.pvalue).item()),
             "lmm_p": lmm_p,
-            "tost_by_margin": tost_by_margin,
-            "p_tost50_max": p_tost50_max,
-            "p_tost32_max": p_tost32_max,
-            "p_tost17_max": p_tost17_max,
         }
 
-    res_i = _run_ip("di", "i1", "i2")
-    res_b = _run_ip("db", "b1", "b2")
+    res_i = _run_anova_suite("di", "i1", "i2")
+    res_b = _run_anova_suite("db", "b1", "b2")
     _, p_b1 = stats.f_oneway(*[df.loc[df["IMC"] == g, "b1"].to_numpy() for g in ["control", "spreader", "spreading"]])
     _, p_i1 = stats.f_oneway(*[df.loc[df["IMC"] == g, "i1"].to_numpy() for g in ["control", "spreader", "spreading"]])
     nc_df = df[df["i1"] < 6.0]
@@ -197,7 +180,90 @@ def audit_case_15(data_dir: Path | None = None) -> dict[str, Any]:
     _, alpha_b1 = _psychometrics(df[b1_cols])
     _, alpha_i1 = _psychometrics(df[i1_cols])
 
-    # Secondary PVD comparison (author bug vs corrected reverse-scoring)
+    return {
+        "n_ip": n_ip,
+        "n_control": int(cnt["control"]),
+        "n_spreader": int(cnt["spreader"]),
+        "n_spreading": int(cnt["spreading"]),
+        "chi2_unif": round(float(chi_unif.statistic), 4),
+        "chi2_unif_p": round(float(chi_unif.pvalue), 4),
+        "chi2_calendar": round(float(chi_cal.statistic), 4),
+        "chi2_calendar_p": round(float(chi_cal.pvalue), 4),
+        "w1_intention_balance_p": round(float(p_i1), 4),
+        "w1_behaviour_balance_p": round(float(p_b1), 4),
+        "ip_intention_f": round(res_i["f"], 4),
+        "ip_intention_p": round(res_i["p"], 4),
+        "ip_intention_eta_p2": round(res_i["eta_p2"], 5),
+        "ip_intention_ancova_p": round(res_i["ancova_p"], 4),
+        "ip_intention_kw_p": round(res_i["kw_p"], 4),
+        "ip_intention_lmm_p": round(res_i["lmm_p"], 4),
+        "ip_intention_nonceiling_n": int(len(nc_df)),
+        "ip_intention_nonceiling_p": round(float(p_nc_i), 4),
+        "ip_intention_w1_alpha": round(alpha_i1, 4),
+        "ip_behaviour_f": round(res_b["f"], 4),
+        "ip_behaviour_p": round(res_b["p"], 4),
+        "ip_behaviour_eta_p2": round(res_b["eta_p2"], 5),
+        "ip_behaviour_ancova_p": round(res_b["ancova_p"], 4),
+        "ip_behaviour_kw_p": round(res_b["kw_p"], 4),
+        "ip_behaviour_lmm_p": round(res_b["lmm_p"], 4),
+        "ip_behaviour_w1_alpha": round(alpha_b1, 4),
+    }
+
+
+def audit_rct_tost_margins(
+    data_dir: Path | None = None,
+    _tables: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit TOST equivalence tests across all 3 arm pairs and 3 margins (+/-0.50, +/-0.32, +/-0.17)."""
+    warnings.filterwarnings("ignore")
+    t = _tables if _tables is not None else _load_archive_tables(data_dir)
+    df = t["df"]
+    pairs = [
+        ("spreading", "control"),
+        ("spreading", "spreader"),
+        ("spreader", "control"),
+    ]
+    out: dict[str, Any] = {}
+    for out_prefix, col in [("ip_intention", "di"), ("ip_behaviour", "db")]:
+        tost_by_margin: dict[str, dict[str, dict[str, Any]]] = {}
+        for m_key, bound in [("50", 0.50), ("32", 0.32), ("17", 0.17)]:
+            tost_by_margin[m_key] = {}
+            for a, b in pairs:
+                res_pair = _tost_d(
+                    df.loc[df["IMC"] == a, col].to_numpy(),
+                    df.loc[df["IMC"] == b, col].to_numpy(),
+                    bound,
+                )
+                tost_by_margin[m_key][f"{a}_vs_{b}"] = res_pair
+                base_k = f"{out_prefix}_tost{m_key}_{a}_vs_{b}"
+                out[f"{base_k}_df"] = res_pair["df"]
+                out[f"{base_k}_diff"] = res_pair["diff"]
+                out[f"{base_k}_d"] = res_pair["d"]
+                out[f"{base_k}_t"] = res_pair["t"]
+                out[f"{base_k}_p"] = res_pair["p"]
+        tost_cs = tost_by_margin["50"]["spreading_vs_control"]
+        out[f"{out_prefix}_tost50_ctrl_spdg_df"] = tost_cs["df"]
+        out[f"{out_prefix}_tost50_ctrl_spdg_t"] = tost_cs["t"]
+        out[f"{out_prefix}_tost50_ctrl_spdg_p"] = tost_cs["p"]
+        p_tost50_max = float(max(v["p_raw"] for v in tost_by_margin["50"].values()))
+        p_tost32_max = float(max(v["p_raw"] for v in tost_by_margin["32"].values()))
+        p_tost17_max = float(max(v["p_raw"] for v in tost_by_margin["17"].values()))
+        out[f"{out_prefix}_tost50_worst_p"] = float(f"{p_tost50_max:.4e}")
+        out[f"{out_prefix}_tost32_worst_p"] = float(f"{p_tost32_max:.4e}")
+        out[f"{out_prefix}_tost17_worst_p"] = round(p_tost17_max, 4)
+    return out
+
+
+def audit_secondary_pvd_coding_bug(
+    data_dir: Path | None = None,
+    _tables: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit secondary PVD reverse-scoring bug in analysis.R lines 325-338 and df discrepancy."""
+    warnings.filterwarnings("ignore")
+    t = _tables if _tables is not None else _load_archive_tables(data_dir)
+    pb, pa, r_text = t["pb"], t["pa"], t["r_text"]
+    bug_confirmed = ("PVDchange.after <- PVD.after" in r_text) and ("PVDa.sum <- PVD.after" in r_text)
+
     pb_rev = pb.copy()
     for q in ["Q3", "Q5", "Q11", "Q12", "Q13", "Q14"]:
         pb_rev[q] = 8 - pb_rev[q]
@@ -229,59 +295,7 @@ def audit_case_15(data_dir: Path | None = None) -> dict[str, Any]:
     pi_fem = _pvd_compare(pb_fem[pi_b_cols].mean(axis=1), pa_rev[pi_a_cols].mean(axis=1))
     ga_fem = _pvd_compare(pb_fem[ga_b_cols].mean(axis=1), pa_rev[ga_a_cols].mean(axis=1))
 
-    tost_i_cs = res_i["tost_by_margin"]["50"]["spreading_vs_control"]
-    tost_b_cs = res_b["tost_by_margin"]["50"]["spreading_vs_control"]
-
-    pair_tost_flat: dict[str, Any] = {}
-    for out_prefix, res_obj in [("ip_intention", res_i), ("ip_behaviour", res_b)]:
-        for m_key in ("50", "32", "17"):
-            for pair_key, vals in res_obj["tost_by_margin"][m_key].items():
-                base_k = f"{out_prefix}_tost{m_key}_{pair_key}"
-                pair_tost_flat[f"{base_k}_df"] = vals["df"]
-                pair_tost_flat[f"{base_k}_diff"] = vals["diff"]
-                pair_tost_flat[f"{base_k}_d"] = vals["d"]
-                pair_tost_flat[f"{base_k}_t"] = vals["t"]
-                pair_tost_flat[f"{base_k}_p"] = vals["p"]
-
-    out_metrics: dict[str, Any] = {
-        "n_ip": n_ip,
-        "n_control": int(cnt["control"]),
-        "n_spreader": int(cnt["spreader"]),
-        "n_spreading": int(cnt["spreading"]),
-        "chi2_unif": round(float(chi_unif.statistic), 4),
-        "chi2_unif_p": round(float(chi_unif.pvalue), 4),
-        "chi2_calendar": round(float(chi_cal.statistic), 4),
-        "chi2_calendar_p": round(float(chi_cal.pvalue), 4),
-        "w1_intention_balance_p": round(float(p_i1), 4),
-        "w1_behaviour_balance_p": round(float(p_b1), 4),
-        "ip_intention_f": round(res_i["f"], 4),
-        "ip_intention_p": round(res_i["p"], 4),
-        "ip_intention_eta_p2": round(res_i["eta_p2"], 5),
-        "ip_intention_ancova_p": round(res_i["ancova_p"], 4),
-        "ip_intention_kw_p": round(res_i["kw_p"], 4),
-        "ip_intention_lmm_p": round(res_i["lmm_p"], 4),
-        "ip_intention_nonceiling_n": int(len(nc_df)),
-        "ip_intention_nonceiling_p": round(float(p_nc_i), 4),
-        "ip_intention_w1_alpha": round(alpha_i1, 4),
-        "ip_intention_tost50_ctrl_spdg_df": tost_i_cs["df"],
-        "ip_intention_tost50_ctrl_spdg_t": tost_i_cs["t"],
-        "ip_intention_tost50_ctrl_spdg_p": tost_i_cs["p"],
-        "ip_intention_tost50_worst_p": float(f"{res_i['p_tost50_max']:.4e}"),
-        "ip_intention_tost32_worst_p": float(f"{res_i['p_tost32_max']:.4e}"),
-        "ip_intention_tost17_worst_p": round(res_i["p_tost17_max"], 4),
-        "ip_behaviour_f": round(res_b["f"], 4),
-        "ip_behaviour_p": round(res_b["p"], 4),
-        "ip_behaviour_eta_p2": round(res_b["eta_p2"], 5),
-        "ip_behaviour_ancova_p": round(res_b["ancova_p"], 4),
-        "ip_behaviour_kw_p": round(res_b["kw_p"], 4),
-        "ip_behaviour_lmm_p": round(res_b["lmm_p"], 4),
-        "ip_behaviour_w1_alpha": round(alpha_b1, 4),
-        "ip_behaviour_tost50_ctrl_spdg_df": tost_b_cs["df"],
-        "ip_behaviour_tost50_ctrl_spdg_t": tost_b_cs["t"],
-        "ip_behaviour_tost50_ctrl_spdg_p": tost_b_cs["p"],
-        "ip_behaviour_tost50_worst_p": float(f"{res_b['p_tost50_max']:.4e}"),
-        "ip_behaviour_tost32_worst_p": float(f"{res_b['p_tost32_max']:.4e}"),
-        "ip_behaviour_tost17_worst_p": round(res_b["p_tost17_max"], 4),
+    return {
         "n_pvd_before": int(len(pb)),
         "n_pvd_after": int(len(pa)),
         "df_pvd_archived": pi_cor["df"],
@@ -326,16 +340,154 @@ def audit_case_15(data_dir: Path | None = None) -> dict[str, Any]:
         "pvd_ga_female_d": round(ga_fem["cohens_d"], 4),
         "pvd_ga_female_p": float(f"{ga_fem['p_student']:.4e}"),
     }
-    out_metrics.update(pair_tost_flat)
-    return out_metrics
+
+
+def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Run all modular audit functions and return (flat_audit_metrics, intermediate_results)."""
+    tables = _load_archive_tables(data_dir)
+    c_rct = audit_rct_randomization_and_anova(_tables=tables)
+    c_tost = audit_rct_tost_margins(_tables=tables)
+    c_pvd = audit_secondary_pvd_coding_bug(_tables=tables)
+
+    metrics: dict[str, Any] = {}
+    for block in (c_rct, c_tost, c_pvd):
+        metrics.update(block)
+
+    n_planned_pair = c_rct["n_spreading"] + c_rct["n_control"]
+    n_pvd_total = c_pvd["n_pvd_before"] + c_pvd["n_pvd_after"]
+
+    intermediates: dict[str, Any] = {
+        "schema_version": "public_intermediates_v1",
+        "case_id": CASE_ID,
+        "regeneration_command": f"uv run --frozen python {CASE_ID}/reproduce_audit.py",
+        "redistribution_policy": "aggregate_only_no_patient_level_records",
+        "cohort_accounting": {
+            "rct_messaging": {
+                "eligible_n": c_rct["n_ip"],
+                "evaluated_n": c_rct["n_ip"],
+                "note": "Primary 3-arm messaging RCT (control=409, spreader=355, spreading=340; N=1,104).",
+            },
+            "rct_planned_pair": {
+                "eligible_n": n_planned_pair,
+                "evaluated_n": n_planned_pair,
+                "note": "Planned TOST equivalence pair: spreading (n=340) vs control (n=409), df=747.",
+            },
+            "pvd_cross_sectional": {
+                "eligible_n": n_pvd_total,
+                "evaluated_n": n_pvd_total,
+                "note": "Archived PVD cross-sectional comparison: pre-pandemic N=1,382 vs during-pandemic N=1,304 (df=2,684 vs manuscript df=3,177).",
+            },
+        },
+        "model_settings_and_seeds": {
+            "alpha": 0.05,
+            "estimator": "One-way ANOVA, ANCOVA, Kruskal-Wallis, ML Linear Mixed Model, Student pooled-SD TOST (+/-0.50, +/-0.32, +/-0.17), two-sample Student t",
+            "notes": "Fully deterministic analytical estimators with zero stochastic resampling.",
+        },
+        "sensitivity_checks": [
+            {
+                "check_id": "S1_TOST_INTENTION_50_VS_17",
+                "label": "IP-Intention worst-of-3 TOST p-value: preregistered +/-0.50 vs post-hoc +/-0.17",
+                "assumption_changed": "Tighten TOST equivalence margin from preregistered d=+/-0.50 to post-hoc literature benchmark d=+/-0.17",
+                "baseline_value": c_tost["ip_intention_tost50_worst_p"],
+                "perturbed_value": c_tost["ip_intention_tost17_worst_p"],
+                "delta": round(c_tost["ip_intention_tost17_worst_p"] - c_tost["ip_intention_tost50_worst_p"], 6),
+                "baseline_metric_key": "ip_intention_tost50_worst_p",
+                "perturbed_metric_key": "ip_intention_tost17_worst_p",
+                "p_value": None,
+                "n_evaluated": c_rct["n_ip"],
+                "direction_preserved": False,
+                "note": "Passes decisively at +/-0.50 (p=1.25e-8) and +/-0.32 (p=7.66e-4), but fails equivalence at +/-0.17 (p=0.1281).",
+            },
+            {
+                "check_id": "S2_TOST_BEHAVIOUR_50_VS_17",
+                "label": "IP-Behaviour worst-of-3 TOST p-value: preregistered +/-0.50 vs post-hoc +/-0.17",
+                "assumption_changed": "Tighten TOST equivalence margin from preregistered d=+/-0.50 to post-hoc literature benchmark d=+/-0.17",
+                "baseline_value": c_tost["ip_behaviour_tost50_worst_p"],
+                "perturbed_value": c_tost["ip_behaviour_tost17_worst_p"],
+                "delta": round(c_tost["ip_behaviour_tost17_worst_p"] - c_tost["ip_behaviour_tost50_worst_p"], 6),
+                "baseline_metric_key": "ip_behaviour_tost50_worst_p",
+                "perturbed_metric_key": "ip_behaviour_tost17_worst_p",
+                "p_value": None,
+                "n_evaluated": c_rct["n_ip"],
+                "direction_preserved": False,
+                "note": "Passes decisively at +/-0.50 (p=1.99e-9) and +/-0.32 (p=2.72e-4), but is inconclusive at +/-0.17 (p=0.0801).",
+            },
+            {
+                "check_id": "S3_PVD_PI_BUG_VS_CORRECTED",
+                "label": "PVD Perceived Infectability d: bugged un-reversed PVD.after vs corrected PVDchange.after",
+                "assumption_changed": "Use reverse-coded PVDchange.after instead of un-reversed PVD.after (fixing analysis.R lines 325-338)",
+                "baseline_value": c_pvd["pvd_pi_bug_d"],
+                "perturbed_value": c_pvd["pvd_pi_corr_d"],
+                "delta": round(c_pvd["pvd_pi_corr_d"] - c_pvd["pvd_pi_bug_d"], 6),
+                "baseline_metric_key": "pvd_pi_bug_d",
+                "perturbed_metric_key": "pvd_pi_corr_d",
+                "p_value": c_pvd["pvd_pi_corr_p"],
+                "p_value_metric_key": "pvd_pi_corr_p",
+                "n_evaluated": n_pvd_total,
+                "direction_preserved": False,
+                "note": "Fixing the reverse-scoring bug flips PVD-PI from -0.2873 to +0.2004 (+0.4877 d shift) and restores alpha from -0.0982 to 0.8601.",
+            },
+            {
+                "check_id": "S4_PVD_GA_BUG_VS_CORRECTED",
+                "label": "PVD Germ Aversion d: bugged un-reversed PVD.after vs corrected PVDchange.after",
+                "assumption_changed": "Use reverse-coded PVDchange.after instead of un-reversed PVD.after (fixing analysis.R lines 325-338)",
+                "baseline_value": c_pvd["pvd_ga_bug_d"],
+                "perturbed_value": c_pvd["pvd_ga_corr_d"],
+                "delta": round(c_pvd["pvd_ga_corr_d"] - c_pvd["pvd_ga_bug_d"], 6),
+                "baseline_metric_key": "pvd_ga_bug_d",
+                "perturbed_metric_key": "pvd_ga_corr_d",
+                "p_value": c_pvd["pvd_ga_corr_p"],
+                "p_value_metric_key": "pvd_ga_corr_p",
+                "n_evaluated": n_pvd_total,
+                "direction_preserved": True,
+                "note": "Fixing the bug increases PVD-GA 18.28-fold from +0.0416 (p=0.2816) to +0.7603 (p=9.45e-81) and restores alpha from -0.0247 to 0.7686.",
+            },
+            {
+                "check_id": "S5_PVD_PI_CORR_VS_BALANCED_FR",
+                "label": "PVD Perceived Infectability corrected d: standard mean vs balanced forward/reverse estimator",
+                "assumption_changed": "Weight forward-coded and reverse-coded items equally (0.5 each) to check keying asymmetry",
+                "baseline_value": c_pvd["pvd_pi_corr_d"],
+                "perturbed_value": c_pvd["pvd_pi_balanced_fr_d"],
+                "delta": round(c_pvd["pvd_pi_balanced_fr_d"] - c_pvd["pvd_pi_corr_d"], 6),
+                "baseline_metric_key": "pvd_pi_corr_d",
+                "perturbed_metric_key": "pvd_pi_balanced_fr_d",
+                "p_value": c_pvd["pvd_pi_balanced_fr_p"],
+                "p_value_metric_key": "pvd_pi_balanced_fr_p",
+                "n_evaluated": n_pvd_total,
+                "direction_preserved": True,
+                "note": "Corrected positive shift holds under balanced forward/reverse weighting (d=+0.2319, p=2.14e-9).",
+            },
+            {
+                "check_id": "S6_PVD_GA_CORR_VS_FEMALE_ONLY",
+                "label": "PVD Germ Aversion corrected d: full pre-pandemic baseline vs female-only baseline",
+                "assumption_changed": "Restrict pre-pandemic baseline to female respondents to check sex composition sensitivity",
+                "baseline_value": c_pvd["pvd_ga_corr_d"],
+                "perturbed_value": c_pvd["pvd_ga_female_d"],
+                "delta": round(c_pvd["pvd_ga_female_d"] - c_pvd["pvd_ga_corr_d"], 6),
+                "baseline_metric_key": "pvd_ga_corr_d",
+                "perturbed_metric_key": "pvd_ga_female_d",
+                "p_value": c_pvd["pvd_ga_female_p"],
+                "p_value_metric_key": "pvd_ga_female_p",
+                "n_evaluated": n_pvd_total,
+                "direction_preserved": True,
+                "note": "Large positive Germ Aversion increase persists against female-only baseline (d=+0.5543, p=2.54e-26).",
+            },
+        ],
+        "paired_trials": {},
+    }
+    return metrics, intermediates
 
 
 def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
-    """Run the full offline audit and write audit_metrics.json."""
-    metrics = audit_case_15(data_dir)
-    out_path = CASE_DIR / "audit_metrics.json"
-    out_path.write_text(json.dumps(metrics, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Wrote audit_metrics.json ({len(metrics)} flat keys) for {CASE_ID}", flush=True)
+    """Run the full offline audit and write audit_metrics.json and intermediate_results.json."""
+    metrics, intermediates = build_outputs(data_dir)
+    (CASE_DIR / "audit_metrics.json").write_text(
+        json.dumps(metrics, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    (CASE_DIR / "intermediate_results.json").write_text(
+        json.dumps(intermediates, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"Wrote audit_metrics.json ({len(metrics)} flat keys) and intermediate_results.json for {CASE_ID}", flush=True)
     return metrics
 
 

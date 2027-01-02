@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Independent offline audit reproduction script for Wave 2 case_25.
+"""Independent offline audit reproduction script for negative_controls_v1 case_25.
 
 Audits Torta et al., Nature Communications (2024) (PMC11449902, ils-ceramide-ring-trial).
-Reads all 39 active laboratory Excel workbooks (34 unique laboratories), computes
-consensus SRM 1950 concentrations, intra/inter-lab CVs, calibration stoichiometry,
-authentic vs non-authentic IS normalization, SRM 1950 recalibration (including LOO),
-matched paired fold changes, and lab-clustered protocol outlier inference.
-Writes deterministic flat metrics to `audit_metrics.json`.
+Reads all 39 active laboratory Excel workbooks (34 unique laboratories) from DATA_DIR
+(via SCIENCE_BUDDY_DATA_DIR, DATA_DIR, or ../data/case_25 fallback), computes consensus
+SRM 1950 concentrations, intra/inter-lab CVs, calibration stoichiometry, authentic vs
+non-authentic IS normalization, SRM 1950 recalibration (including LOO), matched paired
+fold changes, and lab-clustered protocol outlier inference. Writes flat deterministic
+metrics to `audit_metrics.json` and aggregate summaries to `intermediate_results.json`.
+
+All core analytical stages are exposed as modular, callable `audit_*()` functions so
+`analysis.ipynb` and `reproduce_audit.py` execute the exact same code paths.
 """
 from __future__ import annotations
 
@@ -49,10 +53,7 @@ def resolve_data_dir(data_dir: Path | None = None) -> Path:
     env_override = os.environ.get("SCIENCE_BUDDY_DATA_DIR") or os.environ.get("DATA_DIR")
     if env_override:
         return Path(env_override)
-    candidates = [
-        CASE_DIR.parent / "data" / CASE_ID,
-        CASE_DIR.parents[1].joinpath("benchmarks", "nc_v2_pack", "cases", CASE_ID, "data"),
-    ]
+    candidates = [CASE_DIR.parent / "data" / CASE_ID]
     for cand in candidates:
         if cand.is_dir():
             return cand
@@ -168,9 +169,7 @@ def _calc_conc(nist_df: pd.DataFrame, coef_df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
-    """Run the deterministic offline audit for case_25 and write audit_metrics.json."""
-    warnings.filterwarnings("ignore")
+def _load_ring_trial_tables(data_dir: Path | None = None) -> dict[str, Any]:
     d = resolve_data_dir(data_dir)
     repo = d / "ils-ceramide-ring-trial"
 
@@ -233,16 +232,39 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
     lab_agg = lab_agg.merge(prot_def[["LabId", "LabNum", "LC", "MassAnalyzerType"]], on="LabId", how="left").merge(
         instr_def[["LabId", "Vendor"]], on="LabId", how="left"
     )
+    srm_ref = {
+        cid: float(lab_agg[(lab_agg.SampleType == "NIST SRM") & (lab_agg.ceramideId == cid)].pipe(lambda x: x[_tukey_mask(x["MP"])]["MP"].mean()))
+        for cid in [1, 2, 3, 4]
+    }
+    return {
+        "raw_f": raw_f,
+        "cal_long": cal_long,
+        "is_def": is_def,
+        "instr_def": instr_def,
+        "std_ids": std_ids,
+        "pref_ids": pref_ids,
+        "coef_w2": coef_w2,
+        "lab_agg": lab_agg,
+        "srm_ref": srm_ref,
+    }
+
+
+def audit_srm1950_consensus_and_stoichiometry(
+    data_dir: Path | None = None,
+    _tables: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit SRM 1950 consensus concentrations, inter/intra-lab CVs, stoichiometry K, and SOP vs OTHER means."""
+    warnings.filterwarnings("ignore")
+    t = _tables if _tables is not None else _load_ring_trial_tables(data_dir)
+    lab_agg, coef_w2, is_def, instr_def = t["lab_agg"], t["coef_w2"], t["is_def"], t["instr_def"]
 
     metrics: dict[str, Any] = {
         "n_active_workbooks": int(lab_agg["LabId"].nunique()),
-        "n_sop_workbooks": int(len(std_ids)),
-        "n_other_workbooks": int(len(pref_ids)),
+        "n_sop_workbooks": int(len(t["std_ids"])),
+        "n_other_workbooks": int(len(t["pref_ids"])),
         "n_unique_labs": int(lab_agg["LabNum"].nunique()),
     }
 
-    # 1. SRM 1950 consensus concentrations, inter-lab CV, intra-lab CV, and unique-34-lab CV
-    srm_ref: dict[int, float] = {}
     for cid in [1, 2, 3, 4]:
         slug = CER[cid]
         sub = lab_agg[(lab_agg.SampleType == "NIST SRM") & (lab_agg.ceramideId == cid)]
@@ -253,7 +275,6 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
         icv = float(sf.intra_CV_MP.median())
         m_sp = float(sp_f.SP.mean())
         u_sf = sf.groupby("LabNum")["MP"].mean()
-        srm_ref[cid] = m_mp
         metrics[f"srm_{slug}_mp_mean_uM"] = round(m_mp, 4)
         metrics[f"srm_{slug}_mp_inter_cv_pct"] = round(cv_mp, 2)
         metrics[f"srm_{slug}_mp_intra_cv_pct"] = round(icv, 2)
@@ -262,7 +283,6 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
         metrics[f"srm_{slug}_uniq34_cv_pct"] = round(float(100.0 * u_sf.std(ddof=1) / u_sf.mean()), 2)
         metrics[f"srm_{slug}_sp_mp_ratio"] = round(m_sp / m_mp, 4)
 
-    # 2. Calibration stoichiometry K = Slope * ISConc & vendor Kruskal-Wallis
     coef_k = coef_w2.merge(
         is_def[["ceramideId", "Concentration"]].rename(columns={"Concentration": "ISConc"}), on="ceramideId"
     ).merge(instr_def[["LabId", "Vendor"]], on="LabId", how="left")
@@ -279,7 +299,6 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
         metrics[f"stoich_{slug}_n"] = int(len(gf))
         metrics[f"stoich_{slug}_vendor_kw_p"] = round(pv, 4)
 
-    # 3. SOP vs OTHER mean invariance across all 16 cells
     sop_p_flt, sop_p_unf = [], []
     for mat in MATS:
         for cid in [1, 2, 3, 4]:
@@ -289,17 +308,29 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
             sop_p_unf.append(float(stats.ttest_ind(sub[sub.Protocol == "SOP"].MP, sub[sub.Protocol == "OTHER"].MP, equal_var=False).pvalue))
     metrics["sop_vs_other_min_welch_p_flt"] = round(min(sop_p_flt), 4)
     metrics["sop_vs_other_min_welch_p_unf"] = round(min(sop_p_unf), 4)
+    return metrics
 
-    # 4. Authentic vs non-authentic IS normalization (Cer24:0 with D7-Cer16:0 IS1)
+
+def audit_nonauthentic_is_normalization(
+    data_dir: Path | None = None,
+    _tables: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit authentic vs non-authentic IS normalization (Cer 24:0 normalized to D7-Cer 16:0 IS1)."""
+    warnings.filterwarnings("ignore")
+    t = _tables if _tables is not None else _load_ring_trial_tables(data_dir)
+    raw_f, cal_long, lab_agg = t["raw_f"], t["cal_long"], t["lab_agg"]
+
+    sub3 = lab_agg[(lab_agg.SampleType == "NIST SRM") & (lab_agg.ceramideId == 3)]
+    sf3 = sub3[_tukey_mask(sub3["MP"])]
+    auth_cv_c3 = round(float(100.0 * sf3.MP.std(ddof=1) / sf3.MP.mean()), 2)
+    keep_c3 = set(sf3["LabId"])
+
     h_piv = raw_f.pivot_table(
         index=["LabId", "Protocol", "SampleType", "Sample", "replicate"], columns="ceramideId", values="area_h"
     ).reset_index()
     h_piv.columns = ["LabId", "Protocol", "SampleType", "Sample", "replicate", "h1", "h2", "h3", "h4"]
     rm = raw_f.merge(h_piv, on=["LabId", "Protocol", "SampleType", "Sample", "replicate"], how="left")
-    keep_c3 = set(
-        lab_agg[(lab_agg.SampleType == "NIST SRM") & (lab_agg.ceramideId == 3)]
-        .pipe(lambda x: x[_tukey_mask(x["MP"])]["LabId"])
-    )
+
     sc = rm[(rm.ceramideId == 3) & (rm.SampleType.str.startswith("Calibration Line"))].copy()
     sc["Sample"] = sc["Sample"].str.replace(r"\s+", " ", regex=True).str.strip()
     sc = sc.merge(cal_long[["ceramideId", "Sample", "Concentration"]], on=["ceramideId", "Sample"], how="left")
@@ -314,12 +345,24 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
     la_is1 = la_is1[la_is1.index.isin(keep_c3)].dropna()
     c3_is1_mean = float(la_is1.mean())
     c3_is1_cv = float(100.0 * la_is1.std(ddof=1) / c3_is1_mean)
-    metrics["cer24_0_nonauth_is1_mean_uM"] = round(c3_is1_mean, 4)
-    metrics["cer24_0_nonauth_is1_cv_pct"] = round(c3_is1_cv, 2)
-    metrics["cer24_0_nonauth_is1_n"] = int(len(la_is1))
-    metrics["cer24_0_nonauth_to_auth_cv_ratio"] = round(c3_is1_cv / metrics["srm_cer24_0_mp_inter_cv_pct"], 2)
+    return {
+        "cer24_0_nonauth_is1_mean_uM": round(c3_is1_mean, 4),
+        "cer24_0_nonauth_is1_cv_pct": round(c3_is1_cv, 2),
+        "cer24_0_nonauth_is1_n": int(len(la_is1)),
+        "cer24_0_nonauth_to_auth_cv_ratio": round(c3_is1_cv / auth_cv_c3, 2),
+    }
 
-    # 5. SRM 1950 Recalibration harmonization (all, filtered, LOO)
+
+def audit_srm1950_recalibration(
+    data_dir: Path | None = None,
+    _tables: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit SRM 1950 recalibration CV reductions across DB, hTAG, and YAA (unfiltered, filtered, and LOO)."""
+    warnings.filterwarnings("ignore")
+    t = _tables if _tables is not None else _load_ring_trial_tables(data_dir)
+    lab_agg, srm_ref = t["lab_agg"], t["srm_ref"]
+
+    metrics: dict[str, Any] = {}
     for mat, mslug in [("NIST T1D", "db"), ("NIST hTAG", "htag"), ("NIST YAA", "yaa")]:
         folds, flt_folds, loo_cvs = [], [], []
         for cid in [1, 2, 3, 4]:
@@ -343,8 +386,19 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
         metrics[f"recal_{mslug}_flt_min_fold"] = round(float(min(flt_folds)), 2)
         metrics[f"recal_{mslug}_flt_max_fold"] = round(float(max(flt_folds)), 2)
         metrics[f"recal_{mslug}_max_loo_cv_pct"] = round(float(max(loo_cvs)), 2)
+    return metrics
 
-    # 6. Matched paired fold changes on intersections (hTAG, YAA, DB vs SRM 1950)
+
+def audit_matched_paired_fold_changes(
+    data_dir: Path | None = None,
+    _tables: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit matched paired fold changes on Tukey-filtered intersections (hTAG, YAA, DB vs SRM 1950)."""
+    warnings.filterwarnings("ignore")
+    t = _tables if _tables is not None else _load_ring_trial_tables(data_dir)
+    lab_agg = t["lab_agg"]
+
+    metrics: dict[str, Any] = {}
     for mat, mslug in [("NIST hTAG", "htag"), ("NIST YAA", "yaa"), ("NIST T1D", "db")]:
         pvals = []
         for cid in [1, 2, 3, 4]:
@@ -354,7 +408,6 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
             s0f, s1f = s0[_tukey_mask(s0["MP"])], s1[_tukey_mask(s1["MP"])]
             mf = s0f[["LabId", "MP"]].merge(s1f[["LabId", "MP"]], on="LabId", suffixes=("_s", "_r"))
             pf = float(stats.ttest_rel(mf.MP_r, mf.MP_s).pvalue)
-            # Strictly matched paired intersection ratio of means & geometric mean of ratios
             fc_matched_ratio_means = float(mf.MP_r.mean() / mf.MP_s.mean())
             fc_matched_gmean = float(np.exp(np.mean(np.log(mf.MP_r / mf.MP_s))))
             pvals.append(pf)
@@ -363,8 +416,18 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
             metrics[f"{mslug}_vs_srm_{slug}_paired_p"] = float(f"{pf:.4e}")
             metrics[f"{mslug}_vs_srm_{slug}_matched_n"] = int(len(mf))
         metrics[f"{mslug}_vs_srm_max_paired_p"] = float(f"{max(pvals):.4e}")
+    return metrics
 
-    # 7. Lab-clustered outlier-rate inference (SOP vs OTHER)
+
+def audit_protocol_outlier_clustering(
+    data_dir: Path | None = None,
+    _tables: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit SOP vs OTHER Tukey outlier rates with lab-clustered LPM/logit and workbook-level MWU."""
+    warnings.filterwarnings("ignore")
+    t = _tables if _tables is not None else _load_ring_trial_tables(data_dir)
+    lab_agg = t["lab_agg"]
+
     cell_rows = []
     for mat in MATS:
         for cid in [1, 2, 3, 4]:
@@ -377,20 +440,9 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
     sop_cells = cells[cells["Protocol"] == "SOP"]
     oth_cells = cells[cells["Protocol"] == "OTHER"]
     fia_cells = cells[cells["LC"] == "FIA"]
-    metrics["outlier_cell_total_n"] = int(len(cells))
-    metrics["outlier_cell_total_out_n"] = int(cells["is_outlier"].sum())
-    metrics["outlier_cell_sop_out_n"] = int(sop_cells["is_outlier"].sum())
-    metrics["outlier_cell_sop_n"] = int(len(sop_cells))
-    metrics["outlier_cell_sop_pct"] = round(100.0 * float(sop_cells["is_outlier"].mean()), 2)
-    metrics["outlier_cell_other_out_n"] = int(oth_cells["is_outlier"].sum())
-    metrics["outlier_cell_other_n"] = int(len(oth_cells))
-    metrics["outlier_cell_other_pct"] = round(100.0 * float(oth_cells["is_outlier"].mean()), 2)
-    metrics["outlier_cell_fia_pct"] = round(100.0 * float(fia_cells["is_outlier"].mean()), 2)
-    metrics["outlier_rate_other_to_sop_ratio"] = round(
-        metrics["outlier_cell_other_pct"] / metrics["outlier_cell_sop_pct"], 2
-    )
+    sop_pct = round(100.0 * float(sop_cells["is_outlier"].mean()), 2)
+    oth_pct = round(100.0 * float(oth_cells["is_outlier"].mean()), 2)
 
-    # Lab-clustered inference: (a) LabNum-clustered OLS/LPM on 624 cells, (b) workbook-level Mann-Whitney U
     cells["is_other"] = (cells["Protocol"] == "OTHER").astype(float)
     cl_ols = sm.OLS(cells["is_outlier"], sm.add_constant(cells[["is_other"]])).fit(
         cov_type="cluster", cov_kwds={"groups": cells["LabNum"]}
@@ -406,16 +458,156 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
             alternative="two-sided",
         ).pvalue
     )
-    metrics["outlier_lab_clustered_lpm_diff_pp"] = round(float(cl_ols.params["is_other"]) * 100.0, 2)
-    metrics["outlier_lab_clustered_lpm_p"] = round(float(cl_ols.pvalues["is_other"]), 4)
-    metrics["outlier_lab_clustered_logit_or"] = round(float(np.exp(cl_glm.params["is_other"])), 3)
-    metrics["outlier_lab_clustered_logit_p"] = round(float(cl_glm.pvalues["is_other"]), 4)
-    metrics["outlier_workbook_mwu_p"] = round(mwu_wb_p, 4)
+    return {
+        "outlier_cell_total_n": int(len(cells)),
+        "outlier_cell_total_out_n": int(cells["is_outlier"].sum()),
+        "outlier_cell_sop_out_n": int(sop_cells["is_outlier"].sum()),
+        "outlier_cell_sop_n": int(len(sop_cells)),
+        "outlier_cell_sop_pct": sop_pct,
+        "outlier_cell_other_out_n": int(oth_cells["is_outlier"].sum()),
+        "outlier_cell_other_n": int(len(oth_cells)),
+        "outlier_cell_other_pct": oth_pct,
+        "outlier_cell_fia_pct": round(100.0 * float(fia_cells["is_outlier"].mean()), 2),
+        "outlier_rate_other_to_sop_ratio": round(oth_pct / sop_pct, 2),
+        "outlier_lab_clustered_lpm_diff_pp": round(float(cl_ols.params["is_other"]) * 100.0, 2),
+        "outlier_lab_clustered_lpm_p": round(float(cl_ols.pvalues["is_other"]), 4),
+        "outlier_lab_clustered_logit_or": round(float(np.exp(cl_glm.params["is_other"])), 3),
+        "outlier_lab_clustered_logit_p": round(float(cl_glm.pvalues["is_other"]), 4),
+        "outlier_workbook_mwu_p": round(mwu_wb_p, 4),
+    }
 
+
+def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Run all modular audit functions and return (flat_audit_metrics, intermediate_results)."""
+    tables = _load_ring_trial_tables(data_dir)
+    c1 = audit_srm1950_consensus_and_stoichiometry(_tables=tables)
+    c2 = audit_nonauthentic_is_normalization(_tables=tables)
+    c3 = audit_srm1950_recalibration(_tables=tables)
+    c4 = audit_matched_paired_fold_changes(_tables=tables)
+    c5 = audit_protocol_outlier_clustering(_tables=tables)
+
+    metrics: dict[str, Any] = {}
+    for blk in (c1, c2, c3, c4, c5):
+        metrics.update(blk)
+
+    intermediates: dict[str, Any] = {
+        "schema_version": "public_intermediates_v1",
+        "case_id": CASE_ID,
+        "regeneration_command": f"uv run --frozen python {CASE_ID}/reproduce_audit.py",
+        "redistribution_policy": "aggregate_only_no_patient_level_records",
+        "cohort_accounting": {
+            "srm1950_cer16_0_retained": {
+                "eligible_n": c1["n_active_workbooks"],
+                "evaluated_n": c1["srm_cer16_0_mp_n"],
+                "note": "39 active laboratory workbooks (34 distinct labs: 23 SOP, 16 OTHER); 34 workbooks (30 unique labs) retained after Tukey 1.5xIQR filtering for Cer 16:0.",
+            },
+            "stoichiometry_cer16_0": {
+                "eligible_n": c1["n_active_workbooks"],
+                "evaluated_n": c1["stoich_cer16_0_n"],
+                "note": "36 Tukey-filtered laboratory calibration curves for Cer 16:0 stoichiometry K = Slope * ISConc.",
+            },
+            "srm1950_cer24_0_nonauth": {
+                "eligible_n": c1["n_active_workbooks"],
+                "evaluated_n": c2["cer24_0_nonauth_is1_n"],
+                "note": "34 Tukey-retained SRM 1950 workbooks for Cer 24:0 evaluated under both authentic D7-Cer 24:0 and non-authentic D7-Cer 16:0 (IS1).",
+            },
+            "recalibration_all_39_workbooks": {
+                "eligible_n": c1["n_active_workbooks"],
+                "evaluated_n": c1["n_active_workbooks"],
+                "note": "All 39 active workbooks evaluated for SRM 1950 recalibration across RM 8231 pools (DB, hTAG, YAA), including leave-one-workbook-out rescaling.",
+            },
+            "matched_paired_htag_cer24_0": {
+                "eligible_n": c1["n_active_workbooks"],
+                "evaluated_n": c4["htag_vs_srm_cer24_0_matched_n"],
+                "note": "34 matched Tukey-retained workbooks present in both NIST hTAG and NIST SRM 1950 for Cer 24:0.",
+            },
+            "outlier_cells_624": {
+                "eligible_n": c5["outlier_cell_total_n"],
+                "evaluated_n": c5["outlier_cell_total_n"],
+                "events": c5["outlier_cell_total_out_n"],
+                "non_events": c5["outlier_cell_total_n"] - c5["outlier_cell_total_out_n"],
+                "note": "624 workbook-matrix-analyte cells (39 workbooks x 4 matrices x 4 ceramides): 368 SOP cells (36 outliers) vs 256 OTHER cells (70 outliers), clustered on 34 unique LabNum IDs.",
+            },
+        },
+        "model_settings_and_seeds": {
+            "estimator": "1/x^2 weighted least-squares calibration curves, Tukey 1.5xIQR outlier filtering, Welch two-sample t-test, Kruskal-Wallis vendor test, paired t-test, LabNum-clustered OLS/Binomial GLM, workbook-level Mann-Whitney U",
+            "alpha": 0.05,
+            "notes": "Fully deterministic analytical recomputation from all 39 raw Excel workbooks; no stochastic resampling.",
+        },
+        "sensitivity_checks": [
+            {
+                "check_id": "S1_UNIQUE_LAB_DEDUP_CER16",
+                "label": "SRM 1950 Cer 16:0 inter-lab CV: 34 retained workbooks vs 30 unique laboratories",
+                "assumption_changed": "Average multi-workbook submissions to 1 value per unique LabNum before computing inter-lab CV",
+                "baseline_value": c1["srm_cer16_0_mp_inter_cv_pct"],
+                "perturbed_value": c1["srm_cer16_0_uniq34_cv_pct"],
+                "delta": round(c1["srm_cer16_0_uniq34_cv_pct"] - c1["srm_cer16_0_mp_inter_cv_pct"], 6),
+                "baseline_metric_key": "srm_cer16_0_mp_inter_cv_pct",
+                "perturbed_metric_key": "srm_cer16_0_uniq34_cv_pct",
+                "p_value": None,
+                "n_evaluated": c1["srm_cer16_0_mp_n_unique_labs"],
+                "direction_preserved": True,
+                "note": "Deduplicating multi-workbook labs leaves inter-lab CV virtually unchanged (13.69% -> 13.62%).",
+            },
+            {
+                "check_id": "S2_CER24_0_AUTH_VS_NONAUTH_IS",
+                "label": "SRM 1950 Cer 24:0 inter-lab CV: Authentic D7-Cer 24:0 vs non-authentic D7-Cer 16:0",
+                "assumption_changed": "Replace authentic D7-Cer 24:0 internal standard with mismatched D7-Cer 16:0 (IS1)",
+                "baseline_value": c1["srm_cer24_0_mp_inter_cv_pct"],
+                "perturbed_value": c2["cer24_0_nonauth_is1_cv_pct"],
+                "delta": round(c2["cer24_0_nonauth_is1_cv_pct"] - c1["srm_cer24_0_mp_inter_cv_pct"], 6),
+                "baseline_metric_key": "srm_cer24_0_mp_inter_cv_pct",
+                "perturbed_metric_key": "cer24_0_nonauth_is1_cv_pct",
+                "p_value": None,
+                "n_evaluated": c2["cer24_0_nonauth_is1_n"],
+                "direction_preserved": False,
+                "note": "Mismatched IS inflates Cer 24:0 inter-lab CV 5.16-fold (11.29% -> 58.28%).",
+            },
+            {
+                "check_id": "S3_RECAL_DB_UNFILTERED_VS_FILTERED",
+                "label": "SRM 1950 recalibration DB CV fold reduction: Unfiltered (39 wb) vs Tukey-filtered",
+                "assumption_changed": "Apply Tukey 1.5xIQR outlier filtering before measuring SRM 1950 recalibration CV fold reduction",
+                "baseline_value": c3["recal_db_mean_fold"],
+                "perturbed_value": c3["recal_db_flt_mean_fold"],
+                "delta": round(c3["recal_db_flt_mean_fold"] - c3["recal_db_mean_fold"], 6),
+                "baseline_metric_key": "recal_db_mean_fold",
+                "perturbed_metric_key": "recal_db_flt_mean_fold",
+                "p_value": None,
+                "n_evaluated": c1["n_active_workbooks"],
+                "direction_preserved": True,
+                "note": "Substantial CV reduction persists even after Tukey filtering (6.23x unfiltered -> 2.85x filtered; max LOO CV 5.69%).",
+            },
+            {
+                "check_id": "S4_OUTLIER_RATE_SOP_VS_OTHER",
+                "label": "Multi-point Tukey outlier rate: SOP cells vs OTHER protocol cells",
+                "assumption_changed": "Compare OTHER in-house protocol cells (n=256) against SOP cells (n=368) with LabNum-clustered logit",
+                "baseline_value": c5["outlier_cell_sop_pct"],
+                "perturbed_value": c5["outlier_cell_other_pct"],
+                "delta": round(c5["outlier_cell_other_pct"] - c5["outlier_cell_sop_pct"], 6),
+                "baseline_metric_key": "outlier_cell_sop_pct",
+                "perturbed_metric_key": "outlier_cell_other_pct",
+                "p_value": c5["outlier_lab_clustered_logit_p"],
+                "p_value_metric_key": "outlier_lab_clustered_logit_p",
+                "n_evaluated": c5["outlier_cell_total_n"],
+                "direction_preserved": True,
+                "note": "OTHER has 2.80x higher raw cell outlier rate (27.34% vs 9.78%); lab-clustered logit p=0.1487 vs workbook MWU p=0.0216.",
+            },
+        ],
+        "paired_trials": {},
+    }
+    return metrics, intermediates
+
+
+def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
+    """Run the full offline audit and write audit_metrics.json and intermediate_results.json."""
+    metrics, intermediates = build_outputs(data_dir)
     (CASE_DIR / "audit_metrics.json").write_text(
         json.dumps(metrics, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
-    print(f"Wrote audit_metrics.json ({len(metrics)} keys) for {CASE_ID}", flush=True)
+    (CASE_DIR / "intermediate_results.json").write_text(
+        json.dumps(intermediates, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"Wrote audit_metrics.json ({len(metrics)} flat keys) and intermediate_results.json for {CASE_ID}", flush=True)
     return metrics
 
 

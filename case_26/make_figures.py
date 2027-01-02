@@ -21,7 +21,6 @@ def make_fig1_brca_survival(out_path: Path) -> None:
     import numpy as np
 
     m = _load_metrics()
-    c5 = m["c5_survival"]
 
     rows = [
         ("Published median split\n(unstratified, age + stage)", "author_median_split", "#1f4e79", "o"),
@@ -43,9 +42,9 @@ def make_fig1_brca_survival(out_path: Path) -> None:
     ):
         ax.axvline(1.0, color="#666666", linestyle="--", linewidth=1.0, zorder=1)
         for idx, (label, key_prefix, color, marker) in enumerate(rows):
-            rec = c5[f"{key_prefix}_{ep}"]
+            pfx = f"c5_{key_prefix}_{ep}"
             y = y_pos[idx]
-            hr, lo, hi, pv = rec["hr"], rec["ci_lo"], rec["ci_hi"], rec["p"]
+            hr, lo, hi, pv = m[f"{pfx}_hr"], m[f"{pfx}_ci_lo"], m[f"{pfx}_ci_hi"], m[f"{pfx}_p"]
             ax.errorbar(
                 hr,
                 y,

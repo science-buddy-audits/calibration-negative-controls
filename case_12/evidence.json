@@ -1,0 +1,472 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_12",
+  "study": {
+    "title": "Risk communication in tables versus text: a registered report randomized trial on 'fact boxes'",
+    "citation": "Brick, McDowell, & Freeman, Royal Society Open Science (2020) \u00b7 Negative Control",
+    "doi": "10.1098/rsos.190876",
+    "pmcid": "PMC7137953",
+    "journal": "Royal Society Open Science",
+    "pub_year": 2020
+  },
+  "verdict": {
+    "final_verdict": "FRAGILE",
+    "badge_label": "FRAGILE",
+    "mixed_evidence": true,
+    "combination_rule": "Study-level verdict is FRAGILE because two primary comprehension pillars\u2014immediate comprehension (C1/H1: d=0.3921, p=3.28e-21, HOLDS) and 6-week open-book comprehension (C2/H3: d=0.4252, p=3.24e-18, HOLDS)\u2014reproduce strongly after repairing the archived Flu item 8 scoring bug, whereas the co-primary 6-week closed-book recall claim (C3/H2: d=0.1269, FRAGILE) has a reconstructed 95% CI 3.21x wider than published and loses significance under marginal Type II ANCOVA (p=0.1506) and YouGov W8 survey weighting (p=0.0973).",
+    "rationale": "Deterministic re-execution on the unmodified OSF archive (fb3_tidy.rda; T1 N=2,305, T2 N=1,666, 72.28% retention) confirms robust Fact-box comprehension advantages at baseline (79.64% vs 69.67%, d=0.392073, W8 +9.76 pp) and 6-week open-book follow-up (d=0.4252, W8 ANCOVA p=0.003245, IPAW ANCOVA p=9.15e-6) after fixing the archived Text Flu item 8 bug (172 T1 / 112 T2 responses of 62). However, co-primary 6-week closed-book recall (H2: d=0.1269, 95% CI [0.0307, 0.2231]) has a CI 3.21x wider than published (0.09-0.15) and loses significance under Type II ANCOVA (F=2.068, p=0.15061) and W8 survey weights (total p=0.097259, ANCOVA -1.59 pp)."
+  },
+  "inputs": [
+    {
+      "relative_path": "osf_n3r5g/CONSORT-SPI_2018.docx",
+      "source_url": "https://osf.io/download/acb9w/",
+      "fetch_mode": "http",
+      "sha256": "1fe0eb0e506d3e28405fdcee94b0e224ae76698e9c334d8fc573f075b5432aca",
+      "size_bytes": 17564,
+      "release": "OSF n3r5g CONSORT-SPI 2018 trial reporting checklist"
+    },
+    {
+      "relative_path": "osf_n3r5g/data.zip",
+      "source_url": "https://osf.io/download/trabw/",
+      "fetch_mode": "http",
+      "sha256": "ab18004b443aac935151d32bd1caea7a8acfd2516ae71941bfb3503f9767a0a5",
+      "size_bytes": 2671064,
+      "release": "OSF n3r5g primary Stage 2 data and R Markdown analysis archive (data.zip)"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0005,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "All OLS, WLS, GLM, and TOST calculations are fully deterministic with zero stochastic resampling; exact agreement within 1e-6 on locked Python 3.11."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_H1_BASELINE_COMPREHENSION",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "After repairing the archived Text Flu item 8 scoring bug (172 T1 responses of 62), Fact boxes strongly improve immediate comprehension (79.64% vs 69.67%, Cohen's d = 0.3921, 95% CI [0.3096, 0.4745], p = 3.279e-21), holding under YouGov W8 weighting (+9.76 pp) and Binomial GLM (OR = 1.712).",
+      "paper_claim": "Fact boxes improve immediate comprehension of treatment benefits and harms compared with prose text (H1: d = 0.39, 95% CI 0.31-0.47).",
+      "paper_or_code_location": "Abstract & Results H1; OSF n3r5g data.zip (data/fb3_tidy.rda, baseline.Rmd)",
+      "input_version": {
+        "source_label": "Brick, McDowell, & Freeman (2020) OSF n3r5g",
+        "version_or_commit": "OSF n3r5g data.zip (sha256-pinned)",
+        "manifest_paths": [
+          "osf_n3r5g/data.zip"
+        ],
+        "file_checksums": {
+          "osf_n3r5g/data.zip": "ab18004b443aac935151d32bd1caea7a8acfd2516ae71941bfb3503f9767a0a5"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_comprehension_h1_h3",
+      "metric": {
+        "name": "cohens_d",
+        "metric_key": "h1_d_fix",
+        "value": 0.392073,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Standardized mean difference (Cohen's d, Fact box minus Text)",
+        "paper_reported_value": 0.39,
+        "direction_check": {
+          "operator": ">=",
+          "threshold": 0.2,
+          "rationale": "Repaired baseline comprehension d (0.3921) exceeds the preregistered 0.20 SESOI and matches reported 0.39."
+        }
+      },
+      "denominator": {
+        "cohort": "Full randomized UK trial baseline sample at T1 (N=2,305: 1,177 Fact box, 1,128 Text)",
+        "cohort_accounting_key": "baseline_t1",
+        "eligible_n": 2305,
+        "evaluated_n": 2305,
+        "events": null,
+        "exclusions_or_missing": "Complete 2,305 randomized participants evaluated; Flu item 8 Text responses recoded to credit 62."
+      },
+      "uncertainty": {
+        "estimand": "Pooled-SD Cohen's d between Fact box and Text on repaired 12-item T1 comprehension",
+        "estimate_type": "cohens_d_and_two_way_anova",
+        "interval_type": "wald_95_ci",
+        "ci_lower": 0.309627,
+        "ci_upper": 0.47452,
+        "ci_lower_metric_key": "h1_ci_low_fix",
+        "ci_upper_metric_key": "h1_ci_high_fix",
+        "p_value": 3.279e-21,
+        "p_value_metric_key": "h1_p_fix",
+        "p_test": "Two-way Type II ANOVA format main effect F=91.145 (p=3.279e-21); YouGov W8 HC3 WLS +9.7567 pp (p=1.3548e-14); Mann-Whitney p=4.7685e-22.",
+        "paired_split_summary": "Unfixed archived data inflates d to 0.4467 (Text mean 68.43%); repaired data matches published means (79.64% vs 69.67%).",
+        "notes": "Manuscript printed F(2, 2302)=113 whereas single-df format main effect is F=91.145."
+      },
+      "limitations": "Requires repairing the archived OSF Flu item 8 scoring bug (172 T1 Text responses of 62 scored 0) before reproducing published means.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Repaired H1 comprehension reproduces the published effect size (0.3921 vs 0.39) and persists under W8 survey weights, Binomial GLM, and non-parametric tests.",
+      "brief_anchors": [
+        "0.3921",
+        "79.64%",
+        "69.67%",
+        "172"
+      ]
+    },
+    {
+      "claim_id": "C2_H3_FOLLOWUP_COMPREHENSION",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "At 6-week open-book follow-up among returning respondents (N=1,666), Fact boxes maintain a robust comprehension advantage (Cohen's d = 0.4252, 95% CI [0.328, 0.5223], total p = 3.2391e-18; Type II ANCOVA F = 20.746, p = 5.6261e-06), surviving W8 and IPAW weighting.",
+      "paper_claim": "Fact boxes maintain a comprehension advantage at 6-week follow-up when participants view the materials again (H3: d = 0.43, 95% CI 0.33-0.52).",
+      "paper_or_code_location": "Results H3; OSF n3r5g data.zip (data/fb3_tidy.rda, follow-up.Rmd)",
+      "input_version": {
+        "source_label": "Brick, McDowell, & Freeman (2020) OSF n3r5g",
+        "version_or_commit": "OSF n3r5g data.zip (sha256-pinned)",
+        "manifest_paths": [
+          "osf_n3r5g/data.zip"
+        ],
+        "file_checksums": {
+          "osf_n3r5g/data.zip": "ab18004b443aac935151d32bd1caea7a8acfd2516ae71941bfb3503f9767a0a5"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_comprehension_h1_h3",
+      "metric": {
+        "name": "cohens_d",
+        "metric_key": "h3_d_fix",
+        "value": 0.4252,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Standardized mean difference (Cohen's d, Fact box minus Text at T2)",
+        "paper_reported_value": 0.43,
+        "direction_check": {
+          "operator": ">=",
+          "threshold": 0.2,
+          "rationale": "Repaired T2 open-book comprehension d (0.4252) exceeds 0.20 and matches reported 0.43."
+        }
+      },
+      "denominator": {
+        "cohort": "Returning 6-week follow-up respondents (N=1,666 of 2,305; 861 Fact box, 805 Text; 72.28% retention)",
+        "cohort_accounting_key": "followup_t2",
+        "eligible_n": 2305,
+        "evaluated_n": 1666,
+        "events": null,
+        "exclusions_or_missing": "639 T1 participants (27.72%) did not return at 6 weeks; IPAW sensitivity check adjusts for attrition."
+      },
+      "uncertainty": {
+        "estimand": "Pooled-SD Cohen's d on repaired 12-item T2 open-book comprehension among returning respondents",
+        "estimate_type": "cohens_d_and_ancova",
+        "interval_type": "wald_95_ci",
+        "ci_lower": 0.328,
+        "ci_upper": 0.5223,
+        "ci_lower_metric_key": "h3_ci_low_fix",
+        "ci_upper_metric_key": "h3_ci_high_fix",
+        "p_value": 3.2391e-18,
+        "p_value_metric_key": "h3_tot_p_fix",
+        "p_test": "Two-way Type II total ANOVA F=77.513 (p=3.2391e-18); Type II ANCOVA F=20.746 (p=5.6261e-06); W8 ANCOVA p=0.003245; IPAW ANCOVA p=9.1516e-06.",
+        "paired_split_summary": "Unfixed archived data inflates H3 d to 0.4704; repaired d=0.4252 holds across unweighted, W8, and IPAW specifications.",
+        "notes": "Follow-up contrasts are comparisons among returning respondents (72.28% retention)."
+      },
+      "limitations": "27.72% follow-up attrition means T2 estimates reflect returning respondents, though IPAW sensitivity confirms robustness.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Repaired H3 comprehension matches reported d (0.4252 vs 0.43) and stays strongly significant under Type II ANCOVA, W8, and IPAW.",
+      "brief_anchors": [
+        "0.4252",
+        "20.746",
+        "1,666",
+        "112"
+      ]
+    },
+    {
+      "claim_id": "C3_H2_SIX_WEEK_RECALL",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Co-primary 6-week closed-book recall (H2: Cohen's d = 0.1269, approximate 95% CI [0.0307, 0.2231]) has a reconstructed CI 3.21x wider than published (0.09-0.15) and loses significance under marginal Type II ANCOVA (F = 2.068, p = 0.15061) and YouGov W8 survey weighting (total p = 0.097259).",
+      "paper_claim": "Fact boxes improve 6-week closed-book factual recall compared with text in a two-way ANCOVA adjusting for topic and T1 comprehension (H2: F=7.62, p=0.006, d=0.12, 95% CI 0.09-0.15).",
+      "paper_or_code_location": "Abstract & Results H2; OSF n3r5g data.zip (data/fb3_tidy.rda, follow-up.Rmd)",
+      "input_version": {
+        "source_label": "Brick, McDowell, & Freeman (2020) OSF n3r5g",
+        "version_or_commit": "OSF n3r5g data.zip (sha256-pinned)",
+        "manifest_paths": [
+          "osf_n3r5g/data.zip"
+        ],
+        "file_checksums": {
+          "osf_n3r5g/data.zip": "ab18004b443aac935151d32bd1caea7a8acfd2516ae71941bfb3503f9767a0a5"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_recall_h2_decomposition",
+      "metric": {
+        "name": "cohens_d",
+        "metric_key": "h2_d_fix",
+        "value": 0.1269,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Standardized mean difference (Cohen's d, 6-week closed-book recall)",
+        "paper_reported_value": 0.12,
+        "direction_check": {
+          "operator": "<",
+          "threshold": 0.2,
+          "rationale": "Point estimate d=0.1269 falls below the preregistered 0.20 SESOI, while reconstructed 95% CI [0.0307, 0.2231] is 3.21x wider than published and crosses 0.20."
+        }
+      },
+      "denominator": {
+        "cohort": "Returning 6-week follow-up respondents (N=1,666 of 2,305; 861 Fact box, 805 Text)",
+        "cohort_accounting_key": "followup_t2",
+        "eligible_n": 2305,
+        "evaluated_n": 1666,
+        "events": null,
+        "exclusions_or_missing": "Evaluated on all 1,666 returning respondents; IPAW sensitivity adjusts for 27.72% attrition."
+      },
+      "uncertainty": {
+        "estimand": "Pooled-SD Cohen's d and Type II ANCOVA p-value for 6-week closed-book recall",
+        "estimate_type": "cohens_d_and_ancova_decomposition",
+        "interval_type": "wald_95_ci",
+        "ci_lower": 0.0307,
+        "ci_upper": 0.2231,
+        "ci_lower_metric_key": "h2_ci_low_fix",
+        "ci_upper_metric_key": "h2_ci_high_fix",
+        "p_value": 0.15061,
+        "p_value_metric_key": "h2_type2_fix_p",
+        "p_test": "Repaired manuscript Type II ANCOVA F=2.068 (p=0.15061) vs sequential Type I F=8.988 (p=0.002758); unweighted total ANOVA p=0.01044; W8 total p=0.097259; W8 ANCOVA -1.5909 pp (p=0.055382).",
+        "paired_split_summary": "Archived format*comp unfixed Type I F=7.544 (p=0.006084) approximates published F=7.62, while Type II is F=2.686 (p=0.101407); repaired archived Type II is F=1.119 (p=0.29019).",
+        "notes": "Reconstructed 95% CI width (0.1924) is 3.21x the published width (0.06) and crosses 0.20."
+      },
+      "limitations": "Conditioning on post-assignment T1 comprehension alters the causal estimand, and non-significance under Type II SS or W8 weighting does not prove zero effect.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "H2 recall is sensitive to Type I vs Type II SS, post-assignment conditioning, and YouGov W8 survey weighting, and its published 95% CI is 3.21x too narrow.",
+      "brief_anchors": [
+        "0.1269",
+        "3.21",
+        "0.15061",
+        "0.097259"
+      ]
+    },
+    {
+      "claim_id": "C4_SECONDARY_ENGAGEMENT_AND_DECISIONS",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Secondary baseline outcomes replicate cleanly\u2014higher engagement (H7: d = 0.2526, p = 1.5799e-09), equivalent T1 treatment decisions (H5 TOST max p = 9.1e-05), and null trust (p = 0.458683)\u2014while T2 treatment decisions differ (+6.88 pp, p = 0.003853) and 0/6 H8 topic-equivalence tests pass.",
+      "paper_claim": "Fact boxes increase engagement (H7) without changing treatment decisions (H5) or trust, with numeracy predicting comprehension (H9).",
+      "paper_or_code_location": "Results H4, H5, H7, H8, H9 & Table 1; OSF n3r5g data.zip",
+      "input_version": {
+        "source_label": "Brick, McDowell, & Freeman (2020) OSF n3r5g",
+        "version_or_commit": "OSF n3r5g data.zip (sha256-pinned)",
+        "manifest_paths": [
+          "osf_n3r5g/data.zip"
+        ],
+        "file_checksums": {
+          "osf_n3r5g/data.zip": "ab18004b443aac935151d32bd1caea7a8acfd2516ae71941bfb3503f9767a0a5"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_secondary_and_moderation",
+      "metric": {
+        "name": "cohens_d",
+        "metric_key": "h7_engage_d",
+        "value": 0.2526,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Standardized mean difference (Cohen's d, baseline engagement)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.0,
+          "rationale": "Fact boxes significantly increase baseline engagement (d=0.2526, p=1.58e-9)."
+        }
+      },
+      "denominator": {
+        "cohort": "Baseline T1 randomized sample (N=2,305) for H4/H5/H7/H9/Trust; T2 respondents (N=1,666) for T2 decision",
+        "cohort_accounting_key": "baseline_t1",
+        "eligible_n": 2305,
+        "evaluated_n": 2305,
+        "events": null,
+        "exclusions_or_missing": "Complete-case pairwise evaluation per outcome."
+      },
+      "uncertainty": {
+        "estimand": "Baseline engagement Cohen's d (Fact box minus Text) and two-way ANOVA format p-value",
+        "estimate_type": "cohens_d_and_tost_checks",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 1.5799e-09,
+        "p_value_metric_key": "h7_engage_p",
+        "p_test": "Two-way ANOVA format p=1.5799e-09; H5 TOST max p=9.1e-05 (equiv=True); T2 binary treatment decision +6.8798 pp (p=0.003853); H9 numeracy F=145.155 (p=3.9934e-86).",
+        "paired_split_summary": "H4 inform p=0.089965; trust p=0.458683 (Text mean 3.5873 vs Table 1 typo 3.69); H8 topic equivalence 0/6 passed; numeracy x format OLS p=0.011372 vs Binomial GLM p=0.230403.",
+        "notes": "Follow-up T2 treatment decision difference (+6.88 pp, p=0.0039) was not highlighted in the paper's summary."
+      },
+      "limitations": "0 of 6 preregistered topic-equivalence tests (H8) passed, and T2 binary treatment decision differed by +6.88 pp.",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "Core baseline secondary findings (H7, H5, H4, trust, H9) replicate, with minor caveats on T2 treatment decision (+6.88 pp), H8 topic equivalence (0/6), and Table 1 trust typo.",
+      "brief_anchors": [
+        "0.2526",
+        "0.458683",
+        "6.8798"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_FLU8_SCORING_BUG",
+      "title": "Archived OSF Text Flu Item 8 Scoring Bug Audit (T1 N=2,305; T2 N=1,666)",
+      "kind": "provenance_check",
+      "selection_rationale": "Checks whether the archived OSF dataset fb3_tidy.rda scores open-response Flu item 8 (correct answer 62) consistently across Fact box and Text arms.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_cohort_and_scoring_bug",
+      "metric_key": "flu8_t1_62_wrong",
+      "observed_value": 172,
+      "expected_benchmark": "0 mis-scored responses of 62 in the archived Text Flu item 8 column",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "172 T1 and 112 T2 open-book Text responses of 62 were scored 0 in the archive, inflating unfixed H1 d from 0.3921 to 0.4467 and H3 d from 0.4252 to 0.4704.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_12'); import reproduce_audit as ra; print(ra.audit_cohort_and_scoring_bug()['flu8_t1_62_wrong'])\""
+    },
+    {
+      "challenge_id": "CH2_H2_TYPE2_ANCOVA_REVERSAL",
+      "title": "H2 6-Week Recall Marginal Type II ANCOVA vs Sequential Type I SS (N=1,666)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether the co-primary H2 6-week recall ANCOVA remains significant when evaluated with marginal Type II SS rather than sequential Type I SS entering format first.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_recall_h2_decomposition",
+      "metric_key": "h2_type2_fix_p",
+      "observed_value": 0.15061,
+      "expected_benchmark": "p < 0.05 matching reported H2 ANCOVA F=7.62, p=0.006",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Type II ANCOVA on repaired scores is non-significant (F=2.068, p=0.15061; archived formula Type II p=0.29019), demonstrating dependence on sequential Type I SS.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_12'); import reproduce_audit as ra; print(ra.audit_recall_h2_decomposition()['h2_type2_fix_p'])\""
+    },
+    {
+      "challenge_id": "CH3_H2_W8_SURVEY_WEIGHTING",
+      "title": "H2 6-Week Recall Census-Matched YouGov W8 Survey Weighting (N=1,666)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Evaluates whether the modest unweighted H2 recall total effect persists under census-matched YouGov W8 survey weights with HC3 robust SEs.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_recall_h2_decomposition",
+      "metric_key": "h2_w8_tot_p",
+      "observed_value": 0.097259,
+      "expected_benchmark": "p < 0.05 consistent with unweighted recall advantage",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Under YouGov W8 survey weights, even the H2 total effect is non-significant (+1.6185 pp, p=0.097259), and W8 ANCOVA yields -1.5909 pp (p=0.055382).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_12'); import reproduce_audit as ra; print(ra.audit_recall_h2_decomposition()['h2_w8_tot_p'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_H1_W8_SURVEY_WEIGHTED_ROBUSTNESS",
+      "summary": "Immediate comprehension advantage (H1) persists strongly under census-matched YouGov W8 survey weighting (+9.7567 pp, p=1.3548e-14), Binomial GLM (OR=1.712), and Mann-Whitney U (p=4.7685e-22).",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_comprehension_h1_h3",
+      "metric_key": "h1_w8_beta_pp",
+      "observed_value": 9.7567,
+      "how_it_supports_authors_or_temp_criticism": "Confirms that the core immediate comprehension gain is rock-solid even after repairing the Flu item 8 bug and applying population weights."
+    },
+    {
+      "counterevidence_id": "CE2_H2_IPAW_TOTAL_RECALL",
+      "summary": "Removing post-assignment T1 comprehension and applying inverse-probability-of-attrition weights (IPAW) retains a small positive total recall difference (+2.0935 pp, p=0.015305; unweighted total p=0.01044), tempering any claim of zero recall effect.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_recall_h2_decomposition",
+      "metric_key": "h2_ipaw_tot_p",
+      "observed_value": 0.015305,
+      "how_it_supports_authors_or_temp_criticism": "Shows H2 is fragile rather than decisively invalidated, since unweighted and IPAW total-effect models stay below p=0.05."
+    }
+  ],
+  "allowed_metric_keys": [
+    "flu8_t1_62_wrong",
+    "flu8_t2_62_wrong",
+    "h1_ci_high_fix",
+    "h1_ci_high_orig",
+    "h1_ci_low_fix",
+    "h1_ci_low_orig",
+    "h1_d_fix",
+    "h1_d_orig",
+    "h1_f_fix",
+    "h1_f_orig",
+    "h1_fb_mean_fix_pct",
+    "h1_glm_or",
+    "h1_mw_p",
+    "h1_p_fix",
+    "h1_p_orig",
+    "h1_txt_mean_fix_pct",
+    "h1_txt_mean_orig_pct",
+    "h1_w8_beta_pp",
+    "h1_w8_p",
+    "h2_arch_type2_fix_f",
+    "h2_arch_type2_fix_p",
+    "h2_arch_type2_orig_f",
+    "h2_arch_type2_orig_p",
+    "h2_basecov_f_fix",
+    "h2_basecov_p_fix",
+    "h2_ci_high_fix",
+    "h2_ci_high_orig",
+    "h2_ci_low_fix",
+    "h2_ci_low_orig",
+    "h2_ci_width_ratio_vs_pub",
+    "h2_d_fix",
+    "h2_d_orig",
+    "h2_exact4_d",
+    "h2_ipaw_anc_beta_pp",
+    "h2_ipaw_anc_p",
+    "h2_ipaw_tot_beta_pp",
+    "h2_ipaw_tot_p",
+    "h2_mc8_d",
+    "h2_ms_type1_fix_f",
+    "h2_ms_type1_fix_p",
+    "h2_ms_type1_orig_f",
+    "h2_ms_type1_orig_p",
+    "h2_reported_f",
+    "h2_reported_p",
+    "h2_tot_f_fix",
+    "h2_tot_f_orig",
+    "h2_tot_p_fix",
+    "h2_tot_p_orig",
+    "h2_type1_fix_f",
+    "h2_type1_fix_p",
+    "h2_type1_orig_f",
+    "h2_type1_orig_p",
+    "h2_type2_fix_f",
+    "h2_type2_fix_p",
+    "h2_type2_orig_f",
+    "h2_type2_orig_p",
+    "h2_w8_anc_beta_pp",
+    "h2_w8_anc_p",
+    "h2_w8_tot_beta_pp",
+    "h2_w8_tot_p",
+    "h3_ancova_t2_f_fix",
+    "h3_ancova_t2_p_fix",
+    "h3_ci_high_fix",
+    "h3_ci_low_fix",
+    "h3_d_fix",
+    "h3_d_orig",
+    "h3_ipaw_anc_beta_pp",
+    "h3_ipaw_anc_p",
+    "h3_tot_f_fix",
+    "h3_tot_p_fix",
+    "h3_w8_anc_beta_pp",
+    "h3_w8_anc_p",
+    "h3_w8_tot_beta_pp",
+    "h3_w8_tot_p",
+    "h4_inform_p",
+    "h5_dec_d",
+    "h5_dec_nhst_p",
+    "h5_equiv_pass",
+    "h5_tost_max_p",
+    "h7_engage_d",
+    "h7_engage_p",
+    "h8_equiv_passed",
+    "h9_num_f_fix",
+    "h9_num_p_fix",
+    "int_edu_ols_p",
+    "int_num_glm_p",
+    "int_num_ols_p",
+    "n_t1",
+    "n_t1_factbox",
+    "n_t1_text",
+    "n_t2",
+    "n_t2_factbox",
+    "n_t2_text",
+    "t2_dec_diff_pp",
+    "t2_dec_p",
+    "t2_retention_pct",
+    "trust_p",
+    "trust_txt_mean"
+  ]
+}

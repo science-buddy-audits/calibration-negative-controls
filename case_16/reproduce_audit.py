@@ -2,17 +2,12 @@
 """Independent offline audit reproduction script for negative_controls_v1 Wave 2 case_16.
 
 Audits Tabandeh, Veitch, & Spitschan, npj Biological Timing and Sleep (2026) (`PMC13675208`).
-Reads the archived CODECHECK repository from DATA_DIR and writes flat deterministic
-metrics to `audit_metrics.json`.
+Reads the archived CODECHECK repository from DATA_DIR (default: `../data/case_16`) and writes
+flat deterministic metrics to `audit_metrics.json` and safe aggregate summaries to
+`intermediate_results.json`.
 
-Clarifies and separates:
-  1. 63 empirical calibrated spectroradiometric measurements over 3 observed days in Ottawa, Canada
-     (22 half-hour schedule slots, 6 assignment rules, 100,000 resampled simulated profiles per rule,
-     thresholds 250 / 1,000 / 10,000 lx)
-  2. Cell 34 `Indoor (car)` pool misclassification (7,474.6 & 6,155.2 lx entering Morning Home / Home pools)
-     versus Monte Carlo sampling uncertainty
-  3. Persistence of the broad spread-vs-center conclusion alongside quantitative scenario shifts
-  4. Workbook/Methods provenance checks, undisclosed wildfire smoke (26/63 rows), and day-office confounding
+All core analytical stages are exposed as modular, callable functions so
+`analysis.ipynb` and `reproduce_audit.py` execute the exact same code paths.
 """
 from __future__ import annotations
 
@@ -37,6 +32,7 @@ PLACEHOLDERS: tuple[str, ...] = (
     "AH20", "AH21", "AH22",
 )
 SLOT_TIMES: tuple[str, ...] = tuple(f"{8 + i // 2:02d}:{30 * (i % 2):02d}" for i in range(22))
+MEDI_COL = "X v,mel,D65 (MEDI) [lx]"
 
 
 def resolve_data_dir(data_dir: Path | None = None) -> Path:
@@ -49,7 +45,6 @@ def resolve_data_dir(data_dir: Path | None = None) -> Path:
             return Path(env_val)
     candidates = [
         CASE_DIR.parent / "data" / CASE_ID,
-        Path(__file__).resolve().parent.parent.parent.joinpath("benchmarks", "nc_v2_pack", "cases", CASE_ID, "data"),
     ]
     for cand in candidates:
         if cand.is_dir():
@@ -84,14 +79,10 @@ def _run_rule(pools: list[np.ndarray], rng: np.random.Generator, n_sim: int = 10
     }
 
 
-def audit_case_16(data_dir: Path | None = None) -> dict[str, Any]:
-    """Run all deterministic audit checks for case_16 and return flat metrics."""
-    warnings.filterwarnings("ignore")
+def _load_case16_data(data_dir: Path | None = None) -> dict[str, Any]:
     d = resolve_data_dir(data_dir)
     root = d / "TabandehEtAl_npjBiolTimingSleep_2026"
     raw = pd.read_csv(root / "data" / "metadata_jeti_scenes.csv", index_col=0)
-    medi_col = "X v,mel,D65 (MEDI) [lx]"
-
     df = raw[
         (raw["location"] == "Ottawa-CA")
         & (raw["protocol"] == "Trajectory")
@@ -103,16 +94,25 @@ def audit_case_16(data_dir: Path | None = None) -> dict[str, Any]:
     )
     df = df.sort_values("dt").reset_index(drop=True)
     df["hour_min"] = df["dt"].dt.hour * 100 + df["dt"].dt.minute
-    df["medi"] = df[medi_col].astype(float)
+    df["medi"] = df[MEDI_COL].astype(float)
     df["slot_time"] = df["dt"].dt.floor("30min").dt.strftime("%H:%M")
     df["is_outdoor"] = df["view"].astype(str) == "Outdoor"
     df["is_indoor"] = df["view"].astype(str).str.contains("Indoor", na=False)
+    return {"root": root, "raw": raw, "df": df}
 
-    # 1. Observed-day summaries (3 days, 63 measurements)
+
+def audit_observed_and_resampling(
+    data_dir: Path | None = None,
+    _ctx: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit observed 3-day doses, 6 original resampling rules, and Cell 34 car-pool bug fix."""
+    warnings.filterwarnings("ignore")
+    ctx = _ctx if _ctx is not None else _load_case16_data(data_dir)
+    df = ctx["df"].copy()
+
     day_doses = [float(g["medi"].values.sum() * 0.5) for _, g in df.groupby("date_x")]
     t1_mean_dose = round(float(np.mean(day_doses)), 2)
 
-    # 2. Author Cell 34 classification vs Fixed classification (Indoor (car) -> MC)
     morn = df["hour_min"] <= 1259
     aft = df["hour_min"] >= 1359
     noon = (df["hour_min"] > 1259) & (df["hour_min"] < 1359)
@@ -158,10 +158,64 @@ def audit_case_16(data_dir: Path | None = None) -> dict[str, Any]:
     h_fix_mean = round(float(df.loc[df["lg_fix"].isin(["MH", "AH"]), "medi"].mean()), 2)
     h_inflation = round(h_orig_mean / h_fix_mean, 2)
 
-    # 3. Table 3 tailored scenarios & provenance audit
+    out: dict[str, Any] = {
+        "n_obs_total": int(len(df)),
+        "n_obs_days": 3,
+        "n_obs_indoor": int(df["is_indoor"].sum()),
+        "n_obs_outdoor": int(df["is_outdoor"].sum()),
+        "n_schedule_slots": 22,
+        "n_assignment_rules": 6,
+        "n_resampled_profiles_per_rule": 100000,
+        "t1_mean_observed_dose_lxh": t1_mean_dose,
+        "span95_ratio_unrestricted_vs_exact": span_ratio,
+        "singleton_exact_slot_bins": singleton_bins,
+        "car_obs_val1_lx": car_vals[0] if len(car_vals) > 0 else float("nan"),
+        "car_obs_val2_lx": car_vals[1] if len(car_vals) > 1 else float("nan"),
+        "mh_orig_mean_lx": mh_orig_mean,
+        "mh_fix_mean_lx": mh_fix_mean,
+        "mh_inflation_ratio": mh_inflation,
+        "h_orig_mean_lx": h_orig_mean,
+        "h_fix_mean_lx": h_fix_mean,
+        "h_inflation_ratio": h_inflation,
+        "broad_context_delta_med_lxh": round(orig_res["broad_context"]["med"] - fix_res["broad_context"]["med"], 1),
+        "activity_block_delta_med_lxh": round(orig_res["activity_block"]["med"] - fix_res["activity_block"]["med"], 1),
+    }
+
+    for rname, r in orig_res.items():
+        out[f"orig_{rname}_med_lxh"] = r["med"]
+        out[f"orig_{rname}_p25_lxh"] = r["p25"]
+        out[f"orig_{rname}_p975_lxh"] = r["p975"]
+        out[f"orig_{rname}_span95_lxh"] = r["span95"]
+        out[f"orig_{rname}_exp_lxh"] = r["exp"]
+        out[f"orig_{rname}_tat250_h"] = r["t250"]
+        out[f"orig_{rname}_tat1000_h"] = r["t1k"]
+        out[f"orig_{rname}_tat10000_h"] = r["t10k"]
+
+    for rname, r in fix_res.items():
+        out[f"fix_{rname}_med_lxh"] = r["med"]
+        out[f"fix_{rname}_p25_lxh"] = r["p25"]
+        out[f"fix_{rname}_p975_lxh"] = r["p975"]
+        out[f"fix_{rname}_span95_lxh"] = r["span95"]
+        out[f"fix_{rname}_exp_lxh"] = r["exp"]
+        out[f"fix_{rname}_tat250_h"] = r["t250"]
+        out[f"fix_{rname}_tat1000_h"] = r["t1k"]
+        out[f"fix_{rname}_tat10000_h"] = r["t10k"]
+
+    return out
+
+
+def audit_table3_and_provenance(
+    data_dir: Path | None = None,
+    _ctx: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit Table 3 tailored commute/lunch contrasts and workbook/metadata provenance."""
+    warnings.filterwarnings("ignore")
+    ctx = _ctx if _ctx is not None else _load_case16_data(data_dir)
+    root, raw, df = ctx["root"], ctx["raw"], ctx["df"]
+
     car_all = raw[raw["scene"].astype(str).str.contains("car", case=False, na=False)]
     n_car_all = int(len(car_all))
-    car_mean_2 = round(float(car_all[medi_col].astype(float).mean()), 2)
+    car_mean_2 = round(float(car_all[MEDI_COL].astype(float).mean()), 2)
     tail = pd.read_excel(root / "data" / "tailored_trajectory_sequences.xlsx", header=1)
 
     def _table3_contrasts(fix_provenance: bool = False) -> dict[str, float]:
@@ -205,7 +259,31 @@ def audit_case_16(data_dir: Path | None = None) -> dict[str, Any]:
     )
     day19_0900_out = round(float(tail.loc[2, "19_commute_out_lunch_out"]), 1)
 
-    # 4. Undisclosed wildfire smoke, rooftop radiometer, and day-office confounding
+    return {
+        "t3_orig_comb_med_lxh": t3_orig["comb_med"],
+        "t3_orig_comm_med_lxh": t3_orig["comm_med"],
+        "t3_orig_lunch_med_lxh": t3_orig["lunch_med"],
+        "t3_fix_comb_med_lxh": t3_fix["comb_med"],
+        "t3_fix_comm_med_lxh": t3_fix["comm_med"],
+        "t3_fix_lunch_med_lxh": t3_fix["lunch_med"],
+        "n_metadata_rows_total": int(len(raw)),
+        "n_car_rows_in_metadata": n_car_all,
+        "car_mean_2_lx": car_mean_2,
+        "car_hardcoded_excel_lx": 6813.4,
+        "has_unmatched_1184_9_lx": has_1184_9,
+        "day19_0900_outdoor_slot_lx": day19_0900_out,
+    }
+
+
+def audit_environmental_confounding(
+    data_dir: Path | None = None,
+    _ctx: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit undisclosed wildfire-smoke flags, rooftop radiometer logs, and day-office confounding."""
+    warnings.filterwarnings("ignore")
+    ctx = _ctx if _ctx is not None else _load_case16_data(data_dir)
+    root, df = ctx["root"], ctx["df"]
+
     smoke_n = int((df["technotes"] == "wildfire smoke").sum())
     smoke_out_mean = round(float(df.loc[(df["technotes"] == "wildfire smoke") & df["is_outdoor"], "medi"].mean()), 2)
     nosmoke_out_mean = round(float(df.loc[(df["technotes"] != "wildfire smoke") & df["is_outdoor"], "medi"].mean()), 2)
@@ -224,39 +302,7 @@ def audit_case_16(data_dir: Path | None = None) -> dict[str, Any]:
     off_means = {int(dt_val): round(float(g["medi"].mean()), 2) for dt_val, g in df[df["scene"] == "Indoor (office)"].groupby("date_x")}
     office_ratio = round(max(off_means.values()) / min(off_means.values()), 2)
 
-    out: dict[str, Any] = {
-        "n_obs_total": int(len(df)),
-        "n_obs_days": 3,
-        "n_obs_indoor": int(df["is_indoor"].sum()),
-        "n_obs_outdoor": int(df["is_outdoor"].sum()),
-        "n_schedule_slots": 22,
-        "n_assignment_rules": 6,
-        "n_resampled_profiles_per_rule": 100000,
-        "t1_mean_observed_dose_lxh": t1_mean_dose,
-        "span95_ratio_unrestricted_vs_exact": span_ratio,
-        "singleton_exact_slot_bins": singleton_bins,
-        "car_obs_val1_lx": car_vals[0] if len(car_vals) > 0 else float("nan"),
-        "car_obs_val2_lx": car_vals[1] if len(car_vals) > 1 else float("nan"),
-        "mh_orig_mean_lx": mh_orig_mean,
-        "mh_fix_mean_lx": mh_fix_mean,
-        "mh_inflation_ratio": mh_inflation,
-        "h_orig_mean_lx": h_orig_mean,
-        "h_fix_mean_lx": h_fix_mean,
-        "h_inflation_ratio": h_inflation,
-        "broad_context_delta_med_lxh": round(orig_res["broad_context"]["med"] - fix_res["broad_context"]["med"], 1),
-        "activity_block_delta_med_lxh": round(orig_res["activity_block"]["med"] - fix_res["activity_block"]["med"], 1),
-        "t3_orig_comb_med_lxh": t3_orig["comb_med"],
-        "t3_orig_comm_med_lxh": t3_orig["comm_med"],
-        "t3_orig_lunch_med_lxh": t3_orig["lunch_med"],
-        "t3_fix_comb_med_lxh": t3_fix["comb_med"],
-        "t3_fix_comm_med_lxh": t3_fix["comm_med"],
-        "t3_fix_lunch_med_lxh": t3_fix["lunch_med"],
-        "n_metadata_rows_total": int(len(raw)),
-        "n_car_rows_in_metadata": n_car_all,
-        "car_mean_2_lx": car_mean_2,
-        "car_hardcoded_excel_lx": 6813.4,
-        "has_unmatched_1184_9_lx": has_1184_9,
-        "day19_0900_outdoor_slot_lx": day19_0900_out,
+    return {
         "wildfire_smoke_obs_n": smoke_n,
         "wildfire_smoke_obs_pct": round(100.0 * smoke_n / len(df), 1),
         "wildfire_smoke_outdoor_medi_pct_diff": smoke_out_pct,
@@ -272,35 +318,138 @@ def audit_case_16(data_dir: Path | None = None) -> dict[str, Any]:
         "office_day_confounding_ratio": office_ratio,
     }
 
-    for rname, r in orig_res.items():
-        out[f"orig_{rname}_med_lxh"] = r["med"]
-        out[f"orig_{rname}_p25_lxh"] = r["p25"]
-        out[f"orig_{rname}_p975_lxh"] = r["p975"]
-        out[f"orig_{rname}_span95_lxh"] = r["span95"]
-        out[f"orig_{rname}_exp_lxh"] = r["exp"]
-        out[f"orig_{rname}_tat250_h"] = r["t250"]
-        out[f"orig_{rname}_tat1000_h"] = r["t1k"]
-        out[f"orig_{rname}_tat10000_h"] = r["t10k"]
 
-    for rname, r in fix_res.items():
-        out[f"fix_{rname}_med_lxh"] = r["med"]
-        out[f"fix_{rname}_p25_lxh"] = r["p25"]
-        out[f"fix_{rname}_p975_lxh"] = r["p975"]
-        out[f"fix_{rname}_span95_lxh"] = r["span95"]
-        out[f"fix_{rname}_exp_lxh"] = r["exp"]
-        out[f"fix_{rname}_tat250_h"] = r["t250"]
-        out[f"fix_{rname}_tat1000_h"] = r["t1k"]
-        out[f"fix_{rname}_tat10000_h"] = r["t10k"]
+def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Run all modular audit functions and return (flat_audit_metrics, intermediate_results)."""
+    ctx = _load_case16_data(data_dir)
+    c1 = audit_observed_and_resampling(_ctx=ctx)
+    c2 = audit_table3_and_provenance(_ctx=ctx)
+    c3 = audit_environmental_confounding(_ctx=ctx)
 
-    return out
+    metrics: dict[str, Any] = {}
+    for block in (c1, c2, c3):
+        metrics.update(block)
+
+    intermediates: dict[str, Any] = {
+        "schema_version": "public_intermediates_v1",
+        "case_id": CASE_ID,
+        "regeneration_command": f"uv run --frozen python {CASE_ID}/reproduce_audit.py",
+        "redistribution_policy": "aggregate_only_no_patient_level_records",
+        "cohort_accounting": {
+            "ottawa_trajectory_3days": {
+                "eligible_n": c1["n_obs_total"],
+                "evaluated_n": c1["n_obs_total"],
+                "events": c1["n_obs_outdoor"],
+                "non_events": c1["n_obs_indoor"],
+                "note": "63 calibrated Ottawa-CA Trajectory spectroradiometric measurements across 3 days (June 14, 16, 19, 2023): 18 outdoor, 45 indoor (including 2 Indoor (car) rows and 26 wildfire-smoke-flagged rows).",
+            },
+            "resampled_profiles_per_rule": {
+                "eligible_n": c1["n_resampled_profiles_per_rule"],
+                "evaluated_n": c1["n_resampled_profiles_per_rule"],
+                "note": "100,000 simulated 22-slot (08:00-18:30, dt=0.5 h) daily melanopic dose profiles per rule (6 original + 2 corrected rules = 800,000 generated profiles via successive default_rng(42) draws).",
+            },
+            "metadata_full_catalog": {
+                "eligible_n": c2["n_metadata_rows_total"],
+                "evaluated_n": c2["n_metadata_rows_total"],
+                "events": c2["n_car_rows_in_metadata"],
+                "non_events": c2["n_metadata_rows_total"] - c2["n_car_rows_in_metadata"],
+                "note": "All 737 rows in metadata_jeti_scenes.csv audited for Indoor (car) provenance (only 2/737 car rows vs 3 stated in Methods).",
+            },
+        },
+        "model_settings_and_seeds": {
+            "seed": 42,
+            "n_trials": 100000,
+            "estimator": "Slot-wise i.i.d. empirical resampling (np.random.default_rng(42), 22 half-hour slots, dt=0.5 h) for 6 original + 2 bug-fixed assignment rules",
+            "metric_scale": "Daily integrated melanopic dose (lx*h), instantaneous MEDI (lx), and median time above threshold (h)",
+            "notes": "Single default_rng(42) stream across 6 original rules then 2 corrected rules (broad_context, activity_block); p25 denotes the 2.5th percentile.",
+        },
+        "sensitivity_checks": [
+            {
+                "check_id": "S1_BROAD_CONTEXT_CAR_POOL_FIX",
+                "label": "Broad-context median daily dose: Author Cell 34 vs Car-to-Commute fix",
+                "assumption_changed": "Reassign the two Indoor (car) commute readings (7474.6 & 6155.2 lx) from Home (H) to Commute (C)",
+                "baseline_value": c1["orig_broad_context_med_lxh"],
+                "perturbed_value": c1["fix_broad_context_med_lxh"],
+                "delta": round(c1["fix_broad_context_med_lxh"] - c1["orig_broad_context_med_lxh"], 6),
+                "baseline_metric_key": "orig_broad_context_med_lxh",
+                "perturbed_metric_key": "fix_broad_context_med_lxh",
+                "p_value": None,
+                "n_evaluated": c1["n_resampled_profiles_per_rule"],
+                "direction_preserved": True,
+                "note": "Drops broad-context median by 3503.2 lx*h (48444.1 -> 44940.9 lx*h) and lowers median TAT > 1000 lx from 5.5 h to 5.0 h.",
+            },
+            {
+                "check_id": "S2_ACTIVITY_BLOCK_CAR_POOL_FIX",
+                "label": "Activity-block median daily dose: Author Cell 34 vs Car-to-MC fix",
+                "assumption_changed": "Reassign the two Indoor (car) commute readings from Morning Home (MH) to Morning Commute (MC)",
+                "baseline_value": c1["orig_activity_block_med_lxh"],
+                "perturbed_value": c1["fix_activity_block_med_lxh"],
+                "delta": round(c1["fix_activity_block_med_lxh"] - c1["orig_activity_block_med_lxh"], 6),
+                "baseline_metric_key": "orig_activity_block_med_lxh",
+                "perturbed_metric_key": "fix_activity_block_med_lxh",
+                "p_value": None,
+                "n_evaluated": c1["n_resampled_profiles_per_rule"],
+                "direction_preserved": True,
+                "note": "Drops activity-block median by 3277.9 lx*h (47176.7 -> 43898.8 lx*h) and lowers median TAT > 1000 lx from 5.5 h to 5.0 h.",
+            },
+            {
+                "check_id": "S3_MH_POOL_MEAN_INFLATION",
+                "label": "Morning Home (MH) pool mean illuminance: Author Cell 34 vs Car-to-MC fix",
+                "assumption_changed": "Remove two Indoor (car) rows from the Morning Home (MH) illuminance pool",
+                "baseline_value": c1["mh_orig_mean_lx"],
+                "perturbed_value": c1["mh_fix_mean_lx"],
+                "delta": round(c1["mh_fix_mean_lx"] - c1["mh_orig_mean_lx"], 6),
+                "baseline_metric_key": "mh_orig_mean_lx",
+                "perturbed_metric_key": "mh_fix_mean_lx",
+                "p_value": None,
+                "n_evaluated": c1["n_obs_total"],
+                "direction_preserved": False,
+                "note": "Cell 34 car leakage inflated Morning Home mean illuminance 34.12-fold (51.05 -> 1742.01 lx).",
+            },
+            {
+                "check_id": "S4_BROAD_H_POOL_MEAN_INFLATION",
+                "label": "Broad Home (H) pool mean illuminance: Author Cell 34 vs Car-to-Commute fix",
+                "assumption_changed": "Remove two Indoor (car) rows from the Broad Home (H = MH + AH) illuminance pool",
+                "baseline_value": c1["h_orig_mean_lx"],
+                "perturbed_value": c1["h_fix_mean_lx"],
+                "delta": round(c1["h_fix_mean_lx"] - c1["h_orig_mean_lx"], 6),
+                "baseline_metric_key": "h_orig_mean_lx",
+                "perturbed_metric_key": "h_fix_mean_lx",
+                "p_value": None,
+                "n_evaluated": c1["n_obs_total"],
+                "direction_preserved": False,
+                "note": "Cell 34 car leakage inflated Broad Home mean illuminance 24.20-fold (38.95 -> 942.41 lx).",
+            },
+            {
+                "check_id": "S5_TABLE3_PROVENANCE_FIX",
+                "label": "Table 3 combined commute+lunch median delta: Author Excel vs Provenance-fixed Excel",
+                "assumption_changed": "Replace hardcoded car mean (6813.4 -> 6814.9 lx) and unmatched Day 19 value (1184.9 -> 1185.9 lx)",
+                "baseline_value": c2["t3_orig_comb_med_lxh"],
+                "perturbed_value": c2["t3_fix_comb_med_lxh"],
+                "delta": round(c2["t3_fix_comb_med_lxh"] - c2["t3_orig_comb_med_lxh"], 6),
+                "baseline_metric_key": "t3_orig_comb_med_lxh",
+                "perturbed_metric_key": "t3_fix_comb_med_lxh",
+                "p_value": None,
+                "n_evaluated": c1["n_obs_days"],
+                "direction_preserved": True,
+                "note": "Workbook provenance corrections alter Table 3 combined median delta by only -4.5 lx*h (28600.2 -> 28595.7 lx*h).",
+            },
+        ],
+        "paired_trials": {},
+    }
+    return metrics, intermediates
 
 
 def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
-    """Run the full offline audit and write audit_metrics.json."""
-    metrics = audit_case_16(data_dir)
-    out_path = CASE_DIR / "audit_metrics.json"
-    out_path.write_text(json.dumps(metrics, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Wrote audit_metrics.json ({len(metrics)} flat keys) for {CASE_ID}", flush=True)
+    """Run the full offline audit and write audit_metrics.json and intermediate_results.json."""
+    metrics, intermediates = build_outputs(data_dir)
+    (CASE_DIR / "audit_metrics.json").write_text(
+        json.dumps(metrics, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    (CASE_DIR / "intermediate_results.json").write_text(
+        json.dumps(intermediates, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"Wrote audit_metrics.json ({len(metrics)} flat keys) and intermediate_results.json for {CASE_ID}", flush=True)
     return metrics
 
 

@@ -1,0 +1,857 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_20",
+  "study": {
+    "title": "Wastewater Speaks: Evaluating SARS-CoV-2 Surveillance, Sampling Methods, and Seasonal Infection Trends on a University Campus",
+    "citation": "Bhatia et al., Microorganisms (2025) \u00b7 Code Ocean Executable Capsule",
+    "doi": "10.3390/microorganisms13040924",
+    "pmcid": "PMC12029416",
+    "journal": "Microorganisms",
+    "pub_year": 2025
+  },
+  "verdict": {
+    "final_verdict": "INVALIDATED",
+    "badge_label": "INVALIDATED",
+    "mixed_evidence": true,
+    "combination_rule": "Frozen automated Rev. 1 verdict is INVALIDATED because 48/148 mixed-format DD/MM/YY dates (C2: INVALIDATED), across-dormitory date-adjusted ANOVA heterogeneity (C4: INVALIDATED), and the Spring 2022 vs Spring 2021 +2.3304 log10 (214.0x) reversal coinciding with a PCR instrument switch (C5: INVALIDATED) overturn central epidemiological inferences, even though Grab-vs-Composite rank tracking holds cleanly (C1: HOLDS) and post-execution review noted date-only repair preserves the raw LME null (C3: FRAGILE).",
+    "rationale": "Direct offline re-execution on FodorLab/SARS-CoV-2_wastewater_NCAT@5c862d389c56 confirms Grab vs Composite rank tracking (Aggie V4 rho^2=0.8466, Barbee rho^2=0.8079; partial r=0.7032/0.6581) and shows that date-only repair preserves the authors' raw-scale LME null (p=0.704570 -> 0.714655) while log10 scaling drives significance (p=9e-6 author dates, 2e-6 repaired dates). However, 48/148 DD/MM/YY dates cause 29 chronological reversals (29 -> 0 repaired) and 45.5% month-rounding shifts, date-adjusted dormitory ANOVA flips from F=0.8614 (p=0.5694) to F=4.8256 (p=9.26e-7), and Spring 2022 positive geometric means exceed Spring 2021 by +2.3304 log10 (214.0x, p=4.13e-28) alongside a CFX Connect to CFX96 Touch instrument switch."
+  },
+  "inputs": [
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/.codeocean/environment.json",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "a490929dae73b8d53514f2c0f38ee24a030cbfc487e668ac1b230c3442c37c80",
+      "size_bytes": 881,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/.gitignore",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "870f7c3b139f5f12e9e16260d68e05e7fd0245f0fb7d8045ca65c4792a56b510",
+      "size_bytes": 954,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/README.md",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "67af11561069e1e48e439caa23bc4b40f65adac82076cde12be8f9691525ee97",
+      "size_bytes": 7831,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/00_Input_checksums/script/checksums.sh",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "8a0305c9483834ddbb75e335e1aafba153626dcc7e8f354c3ecbe16592e6eb74",
+      "size_bytes": 261,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/01_Clincial_cases/01_Clincial_cases.Rproj",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "84e01c4d5ae4b68d3fd44c792a15dc651b27ba552e5c284f05c0012ffa2c51ee",
+      "size_bytes": 205,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/01_Clincial_cases/script/clincial-cases.Rmd",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "34616402e00096c32b84c63d629228cbeb43b42475ee8e7fca8ae6f2f1b0811d",
+      "size_bytes": 9429,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/02_SARS-in-wastewater/02_SARS-in-wastewater.Rproj",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "84e01c4d5ae4b68d3fd44c792a15dc651b27ba552e5c284f05c0012ffa2c51ee",
+      "size_bytes": 205,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/02_SARS-in-wastewater/script/SARS_wastewater_ncat.Rmd",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "ec2078369bfa3ff7be2bb42e85899b18a9d29c8da57ea81becedd0eef955d9da",
+      "size_bytes": 39161,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/03_Dorms-and-methods/03_Dorms-and-methods.Rproj",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "84e01c4d5ae4b68d3fd44c792a15dc651b27ba552e5c284f05c0012ffa2c51ee",
+      "size_bytes": 205,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/03_Dorms-and-methods/script/Dorm-to-dorm-correlations.Rmd",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "6474444256e2ffe2ed749bb3b5646c4c59d2f12ef7ff7a11553f2945afb7b096",
+      "size_bytes": 9858,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/04_Campus-wide-cases/campus-wide-cases.Rproj",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "84e01c4d5ae4b68d3fd44c792a15dc651b27ba552e5c284f05c0012ffa2c51ee",
+      "size_bytes": 205,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/04_Campus-wide-cases/script/campus-wide-cases.Rmd",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "cde0767431c6c3a52f4c5d28a1d4054eb614bae1bb9229fd25a21be40cf716ea",
+      "size_bytes": 14535,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/05_PMMoV-in-AS-vs-Grab/PMMoV-in-AS-vs-Grab.Rproj",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "84e01c4d5ae4b68d3fd44c792a15dc651b27ba552e5c284f05c0012ffa2c51ee",
+      "size_bytes": 205,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/05_PMMoV-in-AS-vs-Grab/script/Methods-AS-Grab-PMMoV.Rmd",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "7c144703eee0b9457bf733cd4b358df03ac3ad7685d7a84807aca88ca7a5e8d7",
+      "size_bytes": 9079,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/Gather_Figures/script/gather.sh",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "e9f79e59839efe6efe0375384849f333999fc26351a6be37f068a3a7c2f86dda",
+      "size_bytes": 1234,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/LICENSE",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "575d8427aa8a4e33137b62333b19c2d73e18a5beef68034e3be2934bf1ab953a",
+      "size_bytes": 1070,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/covid_wastewater_NCAT.config",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "85173a2039991416d8375556d710dac434d7fbc078047dc33a0e14ae875c1f67",
+      "size_bytes": 1036,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_covid19.ncdhhs.gov/README.txt",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "d403137eb5266b0e3ddf73d345ceeac88b61e42f59fb425a019513edc3bb2733",
+      "size_bytes": 202,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_covid19.ncdhhs.gov/TABLE_DAILY_CASE-DEATHS_METRICS.txt",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "273c3a4327900182e7b6495e5c51370bb6a0768ca782aa32eee89f4782b9cf52",
+      "size_bytes": 33258,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/PMMoV/PMMoV_2022_by-dorm_2024-07-08.txt",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "efeb7383761753a2722b8005cae3b4697841dcd8079dc77adee1ee15dfff7e46",
+      "size_bytes": 27206,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/PMMoV/PMMoV_2023_by-dorm_2024-07-08.txt",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "57184277e9323a71d401b680141f36a456336d1f93690112e5448a6b45dbb89f",
+      "size_bytes": 12278,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/PMMoV/PMMoV_SARS_2022-2023.txt",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "52f0048e4fe8db307bd660b4a4069b774d105bc974e2dcdd370a43c860f73023",
+      "size_bytes": 4957,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/SARS-CoV-2_RNA-copies/RNA_copies_2021-2023.txt",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "0cbbed073e9edf911bf441ef76a89a6f4fc54367092d508b695f511ef31d8428",
+      "size_bytes": 14985,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/campus_clinical-cases/clinical_cases_2021-2023.txt",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "92a82e74a0c297e66b8f454b7784650b6271757804f8ddc80e52d7b98c45e63f",
+      "size_bytes": 335,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/campus_clinical-cases/reported-pos-tests_all_2021_byWeek.txt",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "f9a12cdd0fb628c398eef2773d8115c91be5ba1bd648cc8ccbf0ade937516deb",
+      "size_bytes": 1897,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_www/README.md",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "89a69d6ca2e32660010ea90113bf111d56b923168e87e69c7e9c42d235612e99",
+      "size_bytes": 215,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/input/from_www/ncat_class-sessions.txt",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "711b65c48eb4b022d1c80436034d69d56d22684513edb785c77104e8a55acae5",
+      "size_bytes": 306,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/code/run",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "b0bb820d567b7e8d038d7ee4c7482926e29f906bcb3b010950187ce3cedd620c",
+      "size_bytes": 252,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/environment/Dockerfile",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "dd3f8af70042852c2091206b57608db19cf18d3bb5b41109f8f4b5af74717003",
+      "size_bytes": 894,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/environment/postInstall",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "3706947428b98a1128f4d28080ef5bce6be4606d87ce451834a87d16951c9102",
+      "size_bytes": 578,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    },
+    {
+      "relative_path": "SARS-CoV-2_wastewater_NCAT/metadata/metadata.yml",
+      "source_url": "https://github.com/FodorLab/SARS-CoV-2_wastewater_NCAT.git",
+      "fetch_mode": "git",
+      "sha256": "89a5e0437421ceae8e689dc79739bd17bc432360f8cdf1992910dbdb4623d2f6",
+      "size_bytes": 3607,
+      "git_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+      "release": "GitHub SARS-CoV-2_wastewater_NCAT@5c862d389c56"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [
+    {
+      "item": "Raw RT-ddPCR/RT-qPCR Ct traces and standard-curve calibration files for CFX Connect (2021) vs CFX96 Touch (2022-2023)",
+      "status": "not_deposited_upstream",
+      "impact_on_audit": "Prevents decomposing the +2.0394 log10 (109.5x) 2022 vs 2021 shift into instrument calibration vs true epidemiological variant differences.",
+      "manual_review_or_reopening_path": "Deposit raw instrument calibration curves and cross-platform control standards to separate batch calibration from seasonal incidence."
+    }
+  ],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0005,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "Fully deterministic analytical estimators (profiled REML, Spearman, OLS/ANOVA, Kruskal-Wallis/Mann-Whitney U); matches within 1e-6 on locked Python 3.11."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_GRAB_VS_COMPOSITE_CONCORDANCE",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Paired Grab vs 24-h Composite wastewater SARS-CoV-2 rank tracking reproduces cleanly at Aggie Village 4 (Spearman rho^2=0.8466, p=6.32e-27, N=64) and Barbee Hall (rho^2=0.8079, p=3.17e-28, N=76), with strong residual partial correlations (r=0.7032 and 0.6581).",
+      "paper_claim": "Grab and 24-hour composite wastewater sampling show strong concordance at Aggie Village 4 (R2=0.84) and Barbee Hall (R2=0.80), and PMMoV normalization does not improve concordance.",
+      "paper_or_code_location": "Results / Fig. 3 & SARS-CoV-2_wastewater_NCAT/code/03_Dorms-and-methods/script/Dorm-to-dorm-correlations.Rmd",
+      "input_version": {
+        "source_label": "FodorLab/SARS-CoV-2_wastewater_NCAT",
+        "version_or_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "manifest_paths": [
+          "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/SARS-CoV-2_RNA-copies/RNA_copies_2021-2023.txt",
+          "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/PMMoV/PMMoV_2022_by-dorm_2024-07-08.txt",
+          "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/PMMoV/PMMoV_2023_by-dorm_2024-07-08.txt"
+        ],
+        "file_checksums": {
+          "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/SARS-CoV-2_RNA-copies/RNA_copies_2021-2023.txt": "0cbbed073e9edf911bf441ef76a89a6f4fc54367092d508b695f511ef31d8428",
+          "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/PMMoV/PMMoV_2022_by-dorm_2024-07-08.txt": "efeb7383761753a2722b8005cae3b4697841dcd8079dc77adee1ee15dfff7e46",
+          "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/PMMoV/PMMoV_2023_by-dorm_2024-07-08.txt": "57184277e9323a71d401b680141f36a456336d1f93690112e5448a6b45dbb89f"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_grab_vs_composite",
+      "metric": {
+        "name": "spearman_rho2",
+        "metric_key": "av4_raw_rho2",
+        "value": 0.8466,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Squared Spearman rank correlation [0, 1]",
+        "paper_reported_value": 0.84,
+        "direction_check": {
+          "operator": ">=",
+          "threshold": 0.8,
+          "rationale": "Reproduces published Aggie Village 4 Grab vs Composite R2=0.84."
+        }
+      },
+      "denominator": {
+        "cohort": "Paired Grab and Composite sampling dates at Aggie Village 4 (N=64; Barbee Hall N=76)",
+        "cohort_accounting_key": "grab_vs_composite_av4",
+        "eligible_n": 64,
+        "evaluated_n": 64,
+        "events": null,
+        "exclusions_or_missing": "Partial correlation excludes >=1e12 outliers (N=62 AV4, N=75 Barbee); true SARS/PMMoV ratio evaluates N=53 AV4, N=58 Barbee."
+      },
+      "uncertainty": {
+        "estimand": "Squared Spearman rank correlation between paired Grab and Composite RNA copies/L at Aggie Village 4",
+        "estimate_type": "spearman_rank_correlation",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 6.32131502308391e-27,
+        "p_value_metric_key": "av4_raw_p",
+        "p_test": "Two-sided Spearman rank correlation test (Aggie V4 p=6.32e-27; Barbee p=3.17e-28).",
+        "paired_split_summary": "Aggie V4: raw rho^2=0.8466, partial r=0.7032, true SARS/PMMoV rho^2=0.8153; Barbee: raw rho^2=0.8079, partial r=0.6581, true SARS/PMMoV rho^2=0.7849.",
+        "notes": "High rank correlation confirms trend tracking without proving identical absolute measurements."
+      },
+      "limitations": "Rank correlation establishes monotonic trend tracking rather than identical quantitative agreement.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Both dormitories reproduce raw Spearman rho^2 (0.8466 and 0.8079), strong residual tracking, and lack of PMMoV normalization gain.",
+      "brief_anchors": [
+        "0.8466",
+        "0.8079",
+        "0.7032",
+        "0.6581"
+      ]
+    },
+    {
+      "claim_id": "C2_DATE_PARSING_INTEGRITY",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Exactly 48 of 148 sampling date rows in RNA_copies_2021-2023.txt are stored in DD/MM/YY format and misparsed by lubridate::mdy(), creating 29 chronological reversals (reduced to 0 upon repair) and shifting 45.5% of observations under month rounding.",
+      "paper_claim": "Sampling dates in RNA_copies_2021-2023.txt are chronologically aligned across 2021-2023 for weekly, monthly, and PMMoV merges.",
+      "paper_or_code_location": "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/SARS-CoV-2_RNA-copies/RNA_copies_2021-2023.txt & SARS_wastewater_ncat.Rmd",
+      "input_version": {
+        "source_label": "FodorLab/SARS-CoV-2_wastewater_NCAT",
+        "version_or_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "manifest_paths": [
+          "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/SARS-CoV-2_RNA-copies/RNA_copies_2021-2023.txt",
+          "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/PMMoV/PMMoV_2022_by-dorm_2024-07-08.txt"
+        ],
+        "file_checksums": {
+          "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/SARS-CoV-2_RNA-copies/RNA_copies_2021-2023.txt": "0cbbed073e9edf911bf441ef76a89a6f4fc54367092d508b695f511ef31d8428",
+          "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/PMMoV/PMMoV_2022_by-dorm_2024-07-08.txt": "efeb7383761753a2722b8005cae3b4697841dcd8079dc77adee1ee15dfff7e46"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_date_integrity",
+      "metric": {
+        "name": "misparsed_date_row_count",
+        "metric_key": "dates_changed_by_repair",
+        "value": 48,
+        "direction": "count_or_proportion",
+        "unit_or_scale": "Count of date rows altered by DD/MM/YY repair (out of 148)",
+        "paper_reported_value": 0,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0,
+          "rationale": "48 of 148 rows are misparsed by uniform mdy() parsing."
+        }
+      },
+      "denominator": {
+        "cohort": "All 148 sampling date rows in RNA_copies_2021-2023.txt (1,090 non-missing RNA observations)",
+        "cohort_accounting_key": "date_rows_2021_2023",
+        "eligible_n": 148,
+        "evaluated_n": 148,
+        "events": null,
+        "exclusions_or_missing": "All 148 date rows inspected; 2022 PMMoV overlap rises from 42/61 to 60/61 upon repair."
+      },
+      "uncertainty": {
+        "estimand": "Exact count of misparsed DD/MM/YY date rows in the primary viral-load table",
+        "estimate_type": "deterministic_data_integrity_audit",
+        "interval_type": "exact_count",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Deterministic format and monotonicity audit (reversals 29 -> 0; weekday consistency 138/148 -> 148/148; 2022 PMMoV overlap 42 -> 60).",
+        "paired_split_summary": "48/148 rows misparsed; 43.92% row-weighted and 45.50% observation-weighted month-rounding shifts; 15 readings > 1e12 copies/L.",
+        "notes": "Verified directly against weekday sampling schedule and 2022 PMMoV table overlap."
+      },
+      "limitations": "Does not by itself flip the raw-scale 2021 LME p-value when isolated from log10 scaling.",
+      "verdict": "INVALIDATED",
+      "verdict_rationale": "Nearly one-third (48/148) of sampling dates are misparsed by mdy(), corrupting chronological order and downstream merges.",
+      "brief_anchors": [
+        "48",
+        "148",
+        "29",
+        "45.5"
+      ]
+    },
+    {
+      "claim_id": "C3_WEEKLY_CLINICAL_CASES_LME",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Across a 32-specification 2^5 factorial decomposition of 2021 dormitory cases vs RNA, date-only repair preserves the raw-scale profiled REML LME null (p=0.714655 vs author 0.704570), whereas log10 scaling flips every specification to significant (p=9e-6 author dates; 2e-6 repaired).",
+      "paper_claim": "In 2021, weekly dormitory SARS-CoV-2 RNA shows only a weak correlation (Rs2=0.03, p=0.006) and a non-significant mixed linear model (p=0.704) with clinical cases.",
+      "paper_or_code_location": "Results / SARS_wastewater_ncat.Rmd:L892-894 (nlme::lme clinical.cases ~ RNA.copies)",
+      "input_version": {
+        "source_label": "FodorLab/SARS-CoV-2_wastewater_NCAT",
+        "version_or_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "manifest_paths": [
+          "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/SARS-CoV-2_RNA-copies/RNA_copies_2021-2023.txt",
+          "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/campus_clinical-cases/reported-pos-tests_all_2021_byWeek.txt"
+        ],
+        "file_checksums": {
+          "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/SARS-CoV-2_RNA-copies/RNA_copies_2021-2023.txt": "0cbbed073e9edf911bf441ef76a89a6f4fc54367092d508b695f511ef31d8428",
+          "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/campus_clinical-cases/reported-pos-tests_all_2021_byWeek.txt": "f9a12cdd0fb628c398eef2773d8115c91be5ba1bd648cc8ccbf0ade937516deb"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_factorial_clinical_lme",
+      "metric": {
+        "name": "p_value",
+        "metric_key": "date_only_repair_raw_lme_p",
+        "value": 0.714655,
+        "direction": "two_sided_difference",
+        "unit_or_scale": "Two-sided finite-sample t p-value (profiled REML LME, df=179)",
+        "paper_reported_value": 0.704,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.05,
+          "rationale": "Date-only repair preserves the raw-scale LME null (p=0.714655), isolating log10 scaling as the driver of significance."
+        }
+      },
+      "denominator": {
+        "cohort": "2021 weekly dormitory-case panel across 11 dormitories (209 author dorm-weeks; 191 date-repaired dorm-weeks)",
+        "cohort_accounting_key": "weekly_clinical_2021_repaired",
+        "eligible_n": 209,
+        "evaluated_n": 191,
+        "events": null,
+        "exclusions_or_missing": "Date-only repair changes merged dorm-weeks from 209 to 191; drop-NA floor-week mean (Rev. 1 spec) evaluates N=59."
+      },
+      "uncertainty": {
+        "estimand": "Profiled REML LME finite-sample t-test p-value for 2021 clinical cases ~ RNA copies under date-only repair",
+        "estimate_type": "profiled_reml_lme_factorial",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.714655,
+        "p_value_metric_key": "date_only_repair_raw_lme_p",
+        "p_test": "Exact profiled REML finite-sample t-test (df=N-11-1): all 16 raw specs p in [0.0906, 0.7147]; all 16 log10 specs p in [2e-6, 0.0075].",
+        "paired_split_summary": "Author raw p=0.704570 (N=209); Date-only raw p=0.714655 (N=191); Author log10 p=9e-6; Repaired log10 p=2e-6; Rev. 1 drop-NA log10 p=0.007539 (SM z p=0.008172, N=59).",
+        "notes": "Post-execution review identified that the Rev. 1 verifier changed 5 settings simultaneously; RNA scale (raw vs log10), not date repair alone, flips LME significance."
+      },
+      "limitations": "Clinical significance depends entirely on raw vs log10 scaling of heavy-tailed viral concentrations.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Raw-scale LME remains null under date-only repair (p=0.7147), but every log10-scale specification (16/16) is strongly significant (p<=0.0075).",
+      "brief_anchors": [
+        "0.704570",
+        "0.714655",
+        "209",
+        "191"
+      ]
+    },
+    {
+      "claim_id": "C4_ACROSS_DORMITORY_ANOVA",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Controlling for sampling date and removing >=1e12 outliers flips across-dormitory log10(RNA) ANOVA from the paper's unadjusted null (F=0.8614, p=0.5694, N=933) to highly significant heterogeneity (F=4.8256, p=9.26e-7, N=921).",
+      "paper_claim": "Viral RNA concentrations do not differ significantly across university dormitories (reported as Kruskal-Wallis F=0.86, p=0.569).",
+      "paper_or_code_location": "Results / Across-dormitory comparison & SARS_wastewater_ncat.Rmd",
+      "input_version": {
+        "source_label": "FodorLab/SARS-CoV-2_wastewater_NCAT",
+        "version_or_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "manifest_paths": [
+          "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/SARS-CoV-2_RNA-copies/RNA_copies_2021-2023.txt"
+        ],
+        "file_checksums": {
+          "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/SARS-CoV-2_RNA-copies/RNA_copies_2021-2023.txt": "0cbbed073e9edf911bf441ef76a89a6f4fc54367092d508b695f511ef31d8428"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_dormitory_anova",
+      "metric": {
+        "name": "f_statistic",
+        "metric_key": "dorm_date_adjusted_lt1e12_f",
+        "value": 4.8256,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Type-I ANOVA F-statistic for dormitory main effect after date fixed effects",
+        "paper_reported_value": 0.86,
+        "direction_check": {
+          "operator": ">",
+          "comparator_metric_key": "dorm_unadjusted_1way_f",
+          "rationale": "Date-adjusted dormitory F (4.8256) strongly exceeds unadjusted 1-way F (0.8614)."
+        }
+      },
+      "denominator": {
+        "cohort": "Grab-sample positive log10(RNA) observations across 11 dormitories (N=933 all; N=921 excluding >=1e12 outliers)",
+        "cohort_accounting_key": "dormitory_grab_observations",
+        "eligible_n": 933,
+        "evaluated_n": 921,
+        "events": null,
+        "exclusions_or_missing": "12 Grab observations >=1e12 copies/L excluded alongside date fixed-effect adjustment."
+      },
+      "uncertainty": {
+        "estimand": "Type-I ANOVA F-statistic for across-dormitory log10(RNA) differences adjusted for sampling date (RNA < 1e12)",
+        "estimate_type": "type1_anova_f_test",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 9.26168147353828e-07,
+        "p_value_metric_key": "dorm_date_adjusted_lt1e12_p",
+        "p_test": "Type-I ANOVA F-test (F=4.8256, p=9.26e-7, N=921) vs unadjusted 1-way ANOVA (F=0.8614, p=0.5694, N=933).",
+        "paired_split_summary": "Unadjusted 1-way ANOVA reproduces the manuscript's mislabeled Kruskal-Wallis F=0.86, p=0.569; date adjustment reveals strong dormitory differences.",
+        "notes": "Change reflects both sampling-date adjustment and excluding >=1e12 copies/L outliers."
+      },
+      "limitations": "Combined adjustment (date fixed effects + <1e12 outlier exclusion) reduces N from 933 to 921.",
+      "verdict": "INVALIDATED",
+      "verdict_rationale": "Paper's reported F=0.86, p=0.569 is an unadjusted 1-way ANOVA confounded by massive temporal variance; controlling for date yields F=4.8256, p=9.26e-7.",
+      "brief_anchors": [
+        "0.8614",
+        "4.8256",
+        "933",
+        "921"
+      ]
+    },
+    {
+      "claim_id": "C5_SEASONAL_SPRING_2022_SHIFT",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "On repaired dates across sampling methods, Spring 2022 geometric-mean positive viral load (6,718,326.18 copies/L, N=183) exceeds Spring 2021 (31,391.45, N=91) by +2.3304 log10 (214.0x, p=4.13e-28), reversing a prose claim while coinciding with a PCR instrument switch.",
+      "paper_claim": "Wastewater SARS-CoV-2 viral load was higher in Spring 2021 than in Spring 2022 and showed consistent seasonal trends.",
+      "paper_or_code_location": "Results / Seasonal trends & SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/SARS-CoV-2_RNA-copies/RNA_copies_2021-2023.txt",
+      "input_version": {
+        "source_label": "FodorLab/SARS-CoV-2_wastewater_NCAT",
+        "version_or_commit": "5c862d389c56670f8e15f80f18632f2f54763519",
+        "manifest_paths": [
+          "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/SARS-CoV-2_RNA-copies/RNA_copies_2021-2023.txt"
+        ],
+        "file_checksums": {
+          "SARS-CoV-2_wastewater_NCAT/code/input/from_ncat/SARS-CoV-2_RNA-copies/RNA_copies_2021-2023.txt": "0cbbed073e9edf911bf441ef76a89a6f4fc54367092d508b695f511ef31d8428"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_seasonal_and_year_shift",
+      "metric": {
+        "name": "log10_mean_shift",
+        "metric_key": "spring_2022_minus_2021_log10",
+        "value": 2.3304,
+        "direction": "two_sided_difference",
+        "unit_or_scale": "Mean log10(RNA copies/L) difference (Spring 2022 minus Spring 2021)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 2.0,
+          "rationale": "Spring 2022 exceeds Spring 2021 by +2.3304 log10 (214.0x), opposite to the prose claim."
+        }
+      },
+      "denominator": {
+        "cohort": "Positive SARS-CoV-2 wastewater readings in Jan-Apr Spring 2021 (N=91) and Jan-Apr Spring 2022 (N=183)",
+        "cohort_accounting_key": "spring_2021_vs_2022_positive",
+        "eligible_n": 274,
+        "evaluated_n": 274,
+        "events": null,
+        "exclusions_or_missing": "Positive readings (>0 copies/L) across sampling methods using manuscript-aligned Jan-Apr Spring windows on repaired dates."
+      },
+      "uncertainty": {
+        "estimand": "Mean log10(RNA copies/L) shift from Spring 2021 to Spring 2022 (+2.3304 log10, 214.0x)",
+        "estimate_type": "mann_whitney_u_and_kruskal_wallis",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 4.134843345115654e-28,
+        "p_value_metric_key": "spring_2022_vs_2021_p",
+        "p_test": "Two-sided Mann-Whitney U test (Spring 2022 vs 2021 p=4.13e-28; overall 2022 vs 2021 +2.0394 log10, 109.5x, p=1.57e-66).",
+        "paired_split_summary": "Within-year Kruskal-Wallis: 2021 p=0.630923 (null); 2022 p=8.60e-6 (Spring vs Summer p=5.58e-6; Spring vs Fall p=0.1498).",
+        "notes": "Coincides with PCR instrument switch from CFX Connect (2021) to CFX96 Touch (2022-2023)."
+      },
+      "limitations": "Without raw Ct/standard-curve files, the +2.3304 log10 jump cannot be decomposed into instrument calibration vs true epidemiological wave.",
+      "verdict": "INVALIDATED",
+      "verdict_rationale": "Spring 2022 geometric-mean positive load is 214x higher than Spring 2021 (+2.3304 log10, p=4.13e-28), directly contradicting the prose statement.",
+      "brief_anchors": [
+        "2.3304",
+        "214",
+        "31,391.45",
+        "6,718,326.18"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_MIXED_DATE_REPAIR_INTEGRITY",
+      "title": "Mixed DD/MM/YY Date Parsing & Chronological Reversal Audit (148 Date Rows)",
+      "kind": "provenance_check",
+      "selection_rationale": "Tests whether lubridate::mdy() misparses two-digit-year DD/MM/YY dates in RNA_copies_2021-2023.txt.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_date_integrity",
+      "metric_key": "chronological_reversals_author",
+      "observed_value": 29,
+      "expected_benchmark": "0 chronological reversals and 60/61 PMMoV date overlap under correct date parsing",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "48/148 rows are misparsed, causing 29 chronological reversals (29 -> 0 repaired) and dropping 2022 PMMoV overlap from 60 to 42.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_20'); import reproduce_audit as ra; print(ra.audit_date_integrity()['chronological_reversals_author'])\""
+    },
+    {
+      "challenge_id": "CH2_FACTORIAL_LOG10_SCALE_SENSITIVITY",
+      "title": "32-Specification Factorial Isolation of RNA log10 Scaling vs Date Repair",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Separates the effect of date-only repair from log10 scaling and the Rev. 1 multi-change specification.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_factorial_clinical_lme",
+      "metric_key": "author_scale_only_log10_lme_p",
+      "observed_value": 9e-06,
+      "expected_benchmark": "Null LME p > 0.05 if clinical-case association is truly absent across scales",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "All 16 raw-scale specs remain null (p=0.091-0.715) including date-only repair (0.7147), whereas all 16 log10 specs are strongly significant (p=2e-6 to 0.0075).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_20'); import reproduce_audit as ra; print(ra.audit_factorial_clinical_lme()['author_scale_only_log10_lme_p'])\""
+    },
+    {
+      "challenge_id": "CH3_SPRING_2022_INSTRUMENT_SHIFT",
+      "title": "Spring 2022 vs Spring 2021 Shift & PCR Platform Confounding Check",
+      "kind": "counterevidence_check",
+      "selection_rationale": "Tests the manuscript's claim of higher Spring 2021 viral load and quantifies the 2021-to-2022 instrument shift.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_seasonal_and_year_shift",
+      "metric_key": "spring_2022_vs_2021_fold",
+      "observed_value": 214.0,
+      "expected_benchmark": "Fold < 1.0 if Spring 2021 exceeded Spring 2022",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Spring 2022 is 214.0x higher than Spring 2021 (+2.3304 log10, p=4.13e-28), contradicting the prose and coinciding with CFX Connect -> CFX96 Touch.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_20'); import reproduce_audit as ra; print(ra.audit_seasonal_and_year_shift()['spring_2022_vs_2021_fold'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_GRAB_COMPOSITE_TRACKING_HOLDS",
+      "summary": "Grab vs 24-h Composite rank tracking holds strongly in both Aggie Village 4 (rho^2=0.8466, partial r=0.7032) and Barbee Hall (rho^2=0.8079, partial r=0.6581).",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_grab_vs_composite",
+      "metric_key": "barbee_raw_rho2",
+      "observed_value": 0.8079,
+      "how_it_supports_authors_or_temp_criticism": "Confirms the study's methodological conclusion that grab sampling tracks composite sampling trends."
+    },
+    {
+      "counterevidence_id": "CE2_DATE_ONLY_REPAIR_PRESERVES_RAW_NULL",
+      "summary": "Isolating date-only repair without changing RNA scale or aggregation preserves the authors' raw-scale profiled REML LME null (p=0.704570 -> 0.714655), correcting the Rev. 1 verifier's multi-change error.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_factorial_clinical_lme",
+      "metric_key": "date_only_repair_raw_lme_p",
+      "observed_value": 0.714655,
+      "how_it_supports_authors_or_temp_criticism": "Demonstrates why post-execution review separately endorsed FRAGILE rather than attributing the LME reversal solely to date corruption."
+    }
+  ],
+  "allowed_metric_keys": [
+    "author_faithful_raw_lme_coef",
+    "author_faithful_raw_lme_df",
+    "author_faithful_raw_lme_p",
+    "author_faithful_raw_lme_se",
+    "author_faithful_raw_lme_t",
+    "author_faithful_raw_n",
+    "author_faithful_raw_n_dorms",
+    "author_faithful_raw_spearman_p",
+    "author_faithful_raw_spearman_rho",
+    "author_faithful_raw_spearman_rho2",
+    "author_scale_only_log10_lme_coef",
+    "author_scale_only_log10_lme_df",
+    "author_scale_only_log10_lme_p",
+    "author_scale_only_log10_lme_se",
+    "author_scale_only_log10_lme_t",
+    "author_scale_only_log10_n",
+    "author_scale_only_log10_n_dorms",
+    "author_scale_only_log10_spearman_p",
+    "author_scale_only_log10_spearman_rho",
+    "author_scale_only_log10_spearman_rho2",
+    "av4_n_partial_lt1e12",
+    "av4_n_pmmov_true_ratio",
+    "av4_n_raw",
+    "av4_partial_p",
+    "av4_partial_r",
+    "av4_pmmov_true_ratio_p",
+    "av4_pmmov_true_ratio_rho2",
+    "av4_raw_p",
+    "av4_raw_rho",
+    "av4_raw_rho2",
+    "barbee_n_partial_lt1e12",
+    "barbee_n_pmmov_true_ratio",
+    "barbee_n_raw",
+    "barbee_partial_p",
+    "barbee_partial_r",
+    "barbee_pmmov_true_ratio_p",
+    "barbee_pmmov_true_ratio_rho2",
+    "barbee_raw_p",
+    "barbee_raw_rho",
+    "barbee_raw_rho2",
+    "chronological_reversals_author",
+    "chronological_reversals_repaired",
+    "date_and_scale_log10_lme_coef",
+    "date_and_scale_log10_lme_df",
+    "date_and_scale_log10_lme_p",
+    "date_and_scale_log10_lme_se",
+    "date_and_scale_log10_lme_t",
+    "date_and_scale_log10_n",
+    "date_and_scale_log10_n_dorms",
+    "date_and_scale_log10_spearman_p",
+    "date_and_scale_log10_spearman_rho",
+    "date_and_scale_log10_spearman_rho2",
+    "date_only_repair_raw_lme_coef",
+    "date_only_repair_raw_lme_df",
+    "date_only_repair_raw_lme_p",
+    "date_only_repair_raw_lme_se",
+    "date_only_repair_raw_lme_t",
+    "date_only_repair_raw_n",
+    "date_only_repair_raw_n_dorms",
+    "date_only_repair_raw_spearman_p",
+    "date_only_repair_raw_spearman_rho",
+    "date_only_repair_raw_spearman_rho2",
+    "dates_changed_by_repair",
+    "dorm_date_adjusted_lt1e12_f",
+    "dorm_date_adjusted_lt1e12_p",
+    "dorm_unadjusted_1way_f",
+    "dorm_unadjusted_1way_p",
+    "factorial_lme_p_log10_author",
+    "factorial_lme_p_log10_repaired",
+    "factorial_lme_p_raw_author",
+    "factorial_lme_p_raw_repaired",
+    "factorial_log10_max_lme_p",
+    "factorial_log10_min_lme_p",
+    "factorial_matrix_n_specs",
+    "factorial_raw_max_lme_p",
+    "factorial_raw_min_lme_p",
+    "kw_2021_p",
+    "kw_2022_p",
+    "mw_2022_spring_vs_fall_p",
+    "mw_2022_spring_vs_summer_p",
+    "n_grab_all",
+    "n_grab_lt1e12",
+    "n_rna_nonmissing_obs",
+    "obs_weighted_month_round_shift_pct",
+    "outliers_gt_1e12",
+    "overall_2022_minus_2021_log10",
+    "overall_2022_vs_2021_fold",
+    "overall_2022_vs_2021_p",
+    "pmmov22_overlap_author",
+    "pmmov22_overlap_repaired",
+    "rev1_profiled_reml_log10_lme_coef",
+    "rev1_profiled_reml_log10_lme_df",
+    "rev1_profiled_reml_log10_lme_p",
+    "rev1_profiled_reml_log10_lme_se",
+    "rev1_profiled_reml_log10_lme_t",
+    "rev1_profiled_reml_log10_n",
+    "rev1_profiled_reml_log10_n_dorms",
+    "rev1_profiled_reml_log10_spearman_p",
+    "rev1_profiled_reml_log10_spearman_rho",
+    "rev1_profiled_reml_log10_spearman_rho2",
+    "rev1_profiled_reml_raw_lme_coef",
+    "rev1_profiled_reml_raw_lme_df",
+    "rev1_profiled_reml_raw_lme_p",
+    "rev1_profiled_reml_raw_lme_se",
+    "rev1_profiled_reml_raw_lme_t",
+    "rev1_profiled_reml_raw_n",
+    "rev1_profiled_reml_raw_n_dorms",
+    "rev1_profiled_reml_raw_spearman_p",
+    "rev1_profiled_reml_raw_spearman_rho",
+    "rev1_profiled_reml_raw_spearman_rho2",
+    "rev1_sm_log10_coef",
+    "rev1_sm_log10_converged",
+    "rev1_sm_log10_n",
+    "rev1_sm_log10_p_z",
+    "rev1_sm_log10_z",
+    "rev1_sm_raw_coef",
+    "rev1_sm_raw_converged",
+    "rev1_sm_raw_n",
+    "rev1_sm_raw_p_z",
+    "rev1_sm_raw_z",
+    "row_weighted_month_round_shift_pct",
+    "sem_2021_fall_geom_mean",
+    "sem_2021_fall_mean_log10",
+    "sem_2021_fall_n",
+    "sem_2021_spring_geom_mean",
+    "sem_2021_spring_mean_log10",
+    "sem_2021_spring_n",
+    "sem_2021_summer_geom_mean",
+    "sem_2021_summer_mean_log10",
+    "sem_2021_summer_n",
+    "sem_2022_fall_geom_mean",
+    "sem_2022_fall_mean_log10",
+    "sem_2022_fall_n",
+    "sem_2022_spring_geom_mean",
+    "sem_2022_spring_mean_log10",
+    "sem_2022_spring_n",
+    "sem_2022_summer_geom_mean",
+    "sem_2022_summer_mean_log10",
+    "sem_2022_summer_n",
+    "sem_2023_spring_geom_mean",
+    "sem_2023_spring_mean_log10",
+    "sem_2023_spring_n",
+    "spring_2022_minus_2021_log10",
+    "spring_2022_vs_2021_fold",
+    "spring_2022_vs_2021_p",
+    "total_date_rows",
+    "weekday_consistency_author",
+    "weekday_consistency_repaired"
+  ]
+}

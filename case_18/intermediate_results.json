@@ -1,0 +1,110 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_18",
+  "regeneration_command": "uv run --frozen python case_18/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "all_datasets_48cohorts": {
+      "eligible_n": 2179,
+      "evaluated_n": 2179,
+      "note": "All 2,179 public bulk RNA-seq datasets across 48 cancer cohorts in survey_data.2020-12-24_13.49.16.txt."
+    },
+    "encode_mapped_gt30m": {
+      "eligible_n": 2179,
+      "evaluated_n": 2078,
+      "events": 339,
+      "non_events": 1739,
+      "note": "2,078 datasets meeting the ENCODE >30M mapped-read threshold; 339 (16.31%) have <25% MEND reads."
+    },
+    "normal_qc_gene_proxy": {
+      "eligible_n": 2179,
+      "evaluated_n": 2081,
+      "note": "2,081 normal-QC datasets (>=1,000 detected genes and <=90% duplicates) across 35 cohorts with n>=10."
+    },
+    "runtime_paired_all_depth": {
+      "eligible_n": 382,
+      "evaluated_n": 297,
+      "note": "297 paired MEND and full-expression runtime records (out of 382 expression timings); 191 paired in the 51-71M read band."
+    }
+  },
+  "model_settings_and_seeds": {
+    "seed": 42,
+    "n_bootstrap": 1000,
+    "alpha": 0.05,
+    "estimator": "Exact compositional accounting, 1,000-draw cohort-clustered bootstrap 95% CIs (default_rng(42)), Spearman rank correlations, cohort-clustered OLS, and HC3 cohort-FE OLS",
+    "notes": "Sequential loss fractions use shrinking denominators ((1-unmap)*(1-dup)*(1-nonex)=mend to 2.22e-16)."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_MEND_COUNT_VECTOR_DEDUP",
+      "label": "Median MEND %: All 2,179 datasets vs count-vector deduplicated (n=2,170)",
+      "assumption_changed": "Drop 9 exact numeric count-vector ties across (Total_reads, Mapped, MND, MEND)",
+      "baseline_value": 50.224698,
+      "perturbed_value": 50.210554,
+      "delta": -0.014144,
+      "baseline_metric_key": "dataset_weighted_mend_median_pct",
+      "perturbed_metric_key": "count_vector_dedup_mend_median_pct",
+      "p_value": null,
+      "n_evaluated": 2170,
+      "direction_preserved": true,
+      "note": "Deduplication leaves median MEND virtually unchanged (50.22% -> 50.21%)."
+    },
+    {
+      "check_id": "S2_MEND_EXCL_COHORT4",
+      "label": "Median MEND %: All 2,179 datasets vs excluding outlier Cohort 4 (n=2,052)",
+      "assumption_changed": "Exclude Cohort 4 (n=127, containing 72 libraries with >98% duplicates)",
+      "baseline_value": 50.224698,
+      "perturbed_value": 52.055755,
+      "delta": 1.831057,
+      "baseline_metric_key": "dataset_weighted_mend_median_pct",
+      "perturbed_metric_key": "excl_cohort4_mend_median_pct",
+      "p_value": null,
+      "n_evaluated": 2052,
+      "direction_preserved": true,
+      "note": "Excluding Cohort 4 shifts median MEND modestly from 50.22% to 52.06% (+1.83 pp)."
+    },
+    {
+      "check_id": "S3_MEND_COHORT_EQUAL_WEIGHTING",
+      "label": "Median MEND %: Dataset-weighted (n=2,179) vs equal cohort weighting (k=48)",
+      "assumption_changed": "Weight each of the 48 cohorts equally instead of weighting each dataset equally",
+      "baseline_value": 50.224698,
+      "perturbed_value": 58.910576,
+      "delta": 8.685878,
+      "baseline_metric_key": "dataset_weighted_mend_median_pct",
+      "perturbed_metric_key": "cohort_weighted_mend_median_pct",
+      "p_value": null,
+      "n_evaluated": 48,
+      "direction_preserved": true,
+      "note": "Equal cohort weighting yields median MEND 58.91% (IQR 40.95%-63.23%), still confirming ~41% non-MEND loss."
+    },
+    {
+      "check_id": "S4_DEPTH_DUP_POOLED_TO_WITHIN_COHORT",
+      "label": "Depth vs duplicate Spearman rho: Pooled (N=2,179) vs median within-cohort (k=45)",
+      "assumption_changed": "Compute Spearman correlation strictly within each cohort rather than pooling across cohorts",
+      "baseline_value": 0.516086,
+      "perturbed_value": 0.219867,
+      "delta": -0.296219,
+      "baseline_metric_key": "spearman_depth_dup_pooled",
+      "perturbed_metric_key": "within_cohort_median_spearman_depth_dup",
+      "p_value": null,
+      "n_evaluated": 45,
+      "direction_preserved": true,
+      "note": "Pooled Spearman 0.5161 attenuates to median within-cohort 0.2199, consistent with between-cohort confounding."
+    },
+    {
+      "check_id": "S5_ENCODE_LT25_EXCL_COHORT4",
+      "label": "ENCODE >30M mapped with <25% MEND: All cohorts vs excluding Cohort 4",
+      "assumption_changed": "Remove outlier Cohort 4 from the ENCODE Mapped > 30M qualifying subset",
+      "baseline_value": 16.313763,
+      "perturbed_value": 12.147617,
+      "delta": -4.166146,
+      "baseline_metric_key": "encode_mapped_gt30m_lt25_mend_pct",
+      "perturbed_metric_key": "encode_mapped_gt30m_excl_c4_lt25_mend_pct",
+      "p_value": null,
+      "n_evaluated": 1951,
+      "direction_preserved": true,
+      "note": "Even excluding Cohort 4, 237/1,951 (12.15%) of ENCODE-qualifying libraries still have <25% MEND."
+    }
+  ],
+  "paired_trials": {}
+}

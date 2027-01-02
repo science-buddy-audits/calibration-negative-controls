@@ -1,0 +1,943 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_16",
+  "study": {
+    "title": "Constructing melanopic light exposure profiles from sparse daily-route measurements",
+    "citation": "Tabandeh, Veitch, & Spitschan, npj Biological Timing and Sleep (2026) \u00b7 Negative Control",
+    "doi": "10.1038/s44323-026-00108-x",
+    "pmcid": "PMC13675208",
+    "journal": "npj Biological Timing and Sleep",
+    "pub_year": 2026
+  },
+  "verdict": {
+    "final_verdict": "FRAGILE",
+    "badge_label": "FRAGILE",
+    "mixed_evidence": true,
+    "combination_rule": "Study-level verdict is FRAGILE because although the qualitative spread-versus-center finding across mixed indoor/outdoor slot-assignment rules reproduces cleanly (C1: HOLDS, 95% span ratio 1.8623 vs 1.8693 reported; 3-day observed mean 44508.55 lx*h) and Table 3 tailored contrasts shift minimally under workbook fixes (C3: HOLDS_WITH_CAVEATS), a verified deterministic bug in trajectory.ipynb Cell 34 misfiles both Indoor (car) commute readings into Home pools (inflating MH 34.12x and H 24.20x), shifting broad-context and activity-block median doses by 3503.2 and 3277.9 lx*h and adding an artificial 0.5 h above 1000 lx (C2: FRAGILE), alongside undisclosed wildfire-smoke flags on 26/63 rows and 56.46x office day variation (C4: HOLDS_WITH_CAVEATS).",
+    "rationale": "Independent offline replication on the commit-pinned CODECHECK repository (63 Ottawa trajectory readings over 3 days; 8 x 100,000 simulated profiles) reproduces the 3-day observed mean dose (44508.55 vs 44508 lx*h) and unrestricted-vs-exact-slot 95% span ratio (1.8623 vs 1.8693). However, Cell 34 of trajectory.ipynb assigns all indoor non-office rows to Home, leaking two bright Indoor (car) readings (7474.6 and 6155.2 lx) into Morning Home (mean 51.05 -> 1742.01 lx, 34.12x) and Broad Home (38.95 -> 942.41 lx, 24.20x). Reassigning both rows to Commute lowers broad-context median dose by 3503.2 lx*h (48444.1 -> 44940.9 lx*h) and activity-block median by 3277.9 lx*h (47176.7 -> 43898.8 lx*h), dropping median TAT > 1000 lx from 5.5 h to 5.0 h in both rules."
+  },
+  "inputs": [
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/.Rprofile",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "3f9d62fc3f1bf5888a09816101b705f9844ef4cd44ee5ad157f4168dac4af4d4",
+      "size_bytes": 26,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/.gitignore",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "81dc9ee5f1dc88dd2219642075b2ab042bc7b29c6fbe6ca9854877d1fd6e565a",
+      "size_bytes": 467,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/LICENSE",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "aa9cbc9876808a3cf9d209bf69983d0427620f741be457c8397a129230cf2f9f",
+      "size_bytes": 1114,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/README.md",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "f5a1f498a5a19a005423cfc4181ae4212f3de835cfc9c60732223c966f33b474",
+      "size_bytes": 10583,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/TabandehEtAl_npjBiolTimingSleep_2026.Rproj",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "3a81ccc25a62f1a31c7d3404389935ced50831abea5e848408745ad1a1bf6126",
+      "size_bytes": 205,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/code/LightLogR.qmd",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "cb7e75433adc4dc9f95f9500f79aa68de81c2b211f15b0547ab0f144b23485b5",
+      "size_bytes": 4481,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/code/trajectory.ipynb",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "828e351837866763b9e23241cdb45ce84530fc6b4033f61e50e5ef848b8f12a3",
+      "size_bytes": 2647039,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck.yml",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "680025423f280c4927fb3aff71d44e28619690d7008d593d845397c379af0f72",
+      "size_bytes": 7720,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/codecheck.ipynb",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "c090cdd586dc7c9ecc3ba55aa577036d5fb7fae825f5e8cbd61ca3e8ebb18ea5",
+      "size_bytes": 7133,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/codecheck.py",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "9fa85a3204fa34d1706b22a684d4bd841515208149ea60358501b5499a5e235a",
+      "size_bytes": 13395,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/codecheck.typ",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "a2fc8af5aecaeeb6fb42748aace23e02d86e76404e2854fb7318f3714ac8ff7d",
+      "size_bytes": 2869,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/manifest.py",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "48ae6a1e2ac75ff0e9449811354a7d3d6d5d96cc2195934cd7778f46ea496218",
+      "size_bytes": 8859,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/nbconvert_template.tex.j2",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "eb65003571169e61b38b4fd74abc5b0024b998c13d6d3725b31f8ce56977bbd4",
+      "size_bytes": 406,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/notebook_to_pdf.sh",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "733df80a30d2d071fa7e4ebb1d0dcb104ed14780582d84f69a9b9f4a41a3abe7",
+      "size_bytes": 894,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/validation.py",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "7ae80cace2c856b2bddb8fe4861a737205f2dc0798e880cc90018abf9cbbbac3",
+      "size_bytes": 30140,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/.codecheck/validation_config.py",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "e2c389018e32dd9564b59d7190e260d79a40bcc2bc31adc4eddb168697c2532c",
+      "size_bytes": 1440,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/CLAUDE.md",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "97fecfb9f06543cbbe816875a49809214391874fa82bce70b55bc98829e95429",
+      "size_bytes": 4694,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/LICENSE",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "94a82b920218a33856d6574530aba9761d02d8b8babbf287cb8a511c2fc98b51",
+      "size_bytes": 1066,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/README.md",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "2b78d0f96c163c76ddc0dae429b0a15be3a2363e7924b0a17df58db6b0ea8364",
+      "size_bytes": 11409,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/codecheck.ipynb",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "a9477ac9f6d2923521cfa365135d0e996f0ecf0247bc49ef1a7e78a0c7a96b5d",
+      "size_bytes": 7415,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/codecheck.md",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "10f91ef4839e5e3faad1470a2b0d5cc188733fa4700fa632a45b17eb9d03a112",
+      "size_bytes": 39074,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/codecheck.py",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "00902c1236f35c3e33114cd708b84162b2f93a0bcf0ec37a0351e89f7b06cca3",
+      "size_bytes": 13775,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/codecheck.typ",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "a2fc8af5aecaeeb6fb42748aace23e02d86e76404e2854fb7318f3714ac8ff7d",
+      "size_bytes": 2869,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/codecheck.yml",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "9f78687322a51a363d4bfe18410d769bb80a996860ac38b27c957dfe8b86d540",
+      "size_bytes": 9796,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/environment.yml",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "b96aa4ffdd86cc1fb31117ce026b2fae9909e48f7577e0d3b7e88f190e892476",
+      "size_bytes": 276,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/manifest.py",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "48ae6a1e2ac75ff0e9449811354a7d3d6d5d96cc2195934cd7778f46ea496218",
+      "size_bytes": 8859,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/nbconvert_template.tex.j2",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "eb65003571169e61b38b4fd74abc5b0024b998c13d6d3725b31f8ce56977bbd4",
+      "size_bytes": 406,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/notebook_to_pdf.sh",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "733df80a30d2d071fa7e4ebb1d0dcb104ed14780582d84f69a9b9f4a41a3abe7",
+      "size_bytes": 894,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/postBuild",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "d4a7e5d51e14c68d4922221b7079e012c39af9e5c3ebb1a1106e579c1d85c8d7",
+      "size_bytes": 418,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/__init__.py",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "7510651f3b460e5734021daef0c5da9deeedc39d4af83a3153958ee65a8b896f",
+      "size_bytes": 36,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/fixtures/invalid_formats.yml",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "a19bd993c3b6a9aa76ffe2f5d20d076b199ba07c7e1200174515c2b882c93d73",
+      "size_bytes": 589,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/fixtures/invalid_syntax.yml",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "32cc0381c3fc32ccd1ba04b6691300fab59c02375120c2ab95039c7328efaf43",
+      "size_bytes": 184,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/fixtures/missing_fields.yml",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "dbf67c62e89193da3b4b213263ffdba38b5a821699956b3fcd1fe47bd4b2230c",
+      "size_bytes": 222,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/fixtures/placeholder_values.yml",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "670623299e4bd16d971ad7f831245714d21c30de9ac47e67a861566df7268a62",
+      "size_bytes": 487,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/fixtures/valid_codecheck.yml",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "1ff6561cee61597ad0f012e8dab3ad8d4d1dccae76c51a717b85ef49d1f5a002",
+      "size_bytes": 642,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/test_integration.py",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "dc2f18992f2f689ffe67e245b5af90edb2237e290052d9487b952e62b0e271f2",
+      "size_bytes": 7548,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/test_manifest.py",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "acc088df8cb935311e9ef070681b5e21939996d5438bc16cc23317a4ebb3b0b4",
+      "size_bytes": 9855,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/test_notebook_pdf.py",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "676fb182829af38d311287411f16bbdc94eca856411466dcfca84f095fa8ffe3",
+      "size_bytes": 13532,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/test_register.py",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "08ea909b274952b813915794b440c6f6ef248aadcd29b716b12a7ebfdd67e73e",
+      "size_bytes": 11282,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/tests/test_validation.py",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "c08eae0189c5fda5d400a13f7c4c2286a93a0456b618095112f2d05586655486",
+      "size_bytes": 10048,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/validation.py",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "7ae80cace2c856b2bddb8fe4861a737205f2dc0798e880cc90018abf9cbbbac3",
+      "size_bytes": 30140,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/codecheck/validation_config.py",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "e2c389018e32dd9564b59d7190e260d79a40bcc2bc31adc4eddb168697c2532c",
+      "size_bytes": 1440,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/data/20230614RoofBox1min.csv",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "d974de2cfff9fac6c8e424da58cff3c01f3bd2f87fcef18afeb8b64f3e2c5623",
+      "size_bytes": 160839,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/data/20230616RoofBox1min.csv",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "12f58ebec1164446ccf36619af88b160a07eb458d3551f59bf99688926054cfd",
+      "size_bytes": 162364,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/data/20230619RoofBox1min.csv",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "adafbda3937b37c4cfb396f94e4c409ca088320fa998061188e16ca4c7375b5f",
+      "size_bytes": 161243,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/data/metadata_jeti_scenes.csv",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "fc960c765202e3f87d3b8b01a479110879a84252980a796f04ab03077be61d57",
+      "size_bytes": 931062,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/data/real_world_dataset.csv",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "c9eea1b0140e6629961aea4d47caae20bab9320b203a9a20a4b8d8487955241b",
+      "size_bytes": 4802413,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/data/tailored_trajectory_sequences.xlsx",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "d9fd242895273b5e46af2070d67f35314dd37fa50f9e98a685df78346e07989c",
+      "size_bytes": 23003,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/environment.yml",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "17de635d38e59ce685ac2530567b0bf6e865b9a040407ad2f42b38a84bd51c56",
+      "size_bytes": 246,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/renv.lock",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "68c4e9d7c2d341f6cbf7266cc478f4fd90f3083e586d68d0aedfea9b9e6a69a9",
+      "size_bytes": 348502,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/renv/.gitignore",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "2c31e978189a98022566bd6084936f5608222b2bb9230b8d189b5a1c97a2c2da",
+      "size_bytes": 56,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/renv/activate.R",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "72b65f4dae2573cc846dda898a43b2dd6a4a71ab6b0a53dfb5632e34d58220c4",
+      "size_bytes": 36745,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    },
+    {
+      "relative_path": "TabandehEtAl_npjBiolTimingSleep_2026/renv/settings.json",
+      "source_url": "https://github.com/codecheckers/TabandehEtAl_npjBiolTimingSleep_2026.git",
+      "fetch_mode": "git",
+      "sha256": "965ebd30972d4dee75c91a2ba32242c64d5d0a4c6f1d386f6c73b3979ee4dc19",
+      "size_bytes": 412,
+      "git_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+      "release": "GitHub TabandehEtAl_npjBiolTimingSleep_2026@7cb3c9802702"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0005,
+    "brief_display_rounding_tol": 0.005,
+    "notes": "Deterministic seeded numpy default_rng(42) resampling and exact CSV/Excel arithmetic match within 1e-6 on locked Python 3.11; 5e-4 across platforms; 5e-3 for rounded brief display."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_SPREAD_VS_CENTER_RESAMPLING",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Across 100,000 resampled profiles per rule from 63 Ottawa readings (3-day observed mean 44508.55 lx*h), unrestricted pooling yields a 1.8623x wider central 95% daily dose span than exact-slot matching (55466.4 vs 29783.7 lx*h), confirming that mixed indoor/outdoor grouping rules primarily alter spread rather than typical centers.",
+      "paper_claim": "Slot-assignment granularity across mixed indoor/outdoor rules changes the central 95% spread of simulated daily melanopic doses far more than median centers (unrestricted-to-exact-slot 95% span ratio 1.8693, 3-day observed mean 44,508 lx*h).",
+      "paper_or_code_location": "Results / Tables 1-2 & TabandehEtAl_npjBiolTimingSleep_2026/code/trajectory.ipynb",
+      "input_version": {
+        "source_label": "codecheckers/TabandehEtAl_npjBiolTimingSleep_2026",
+        "version_or_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "manifest_paths": [
+          "TabandehEtAl_npjBiolTimingSleep_2026/data/metadata_jeti_scenes.csv"
+        ],
+        "file_checksums": {
+          "TabandehEtAl_npjBiolTimingSleep_2026/data/metadata_jeti_scenes.csv": "fc960c765202e3f87d3b8b01a479110879a84252980a796f04ab03077be61d57"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_observed_and_resampling",
+      "metric": {
+        "name": "span95_ratio",
+        "metric_key": "span95_ratio_unrestricted_vs_exact",
+        "value": 1.8623,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Ratio of unrestricted to exact-slot 95% dose span (dimensionless)",
+        "paper_reported_value": 1.8693,
+        "direction_check": {
+          "operator": ">=",
+          "threshold": 1.8,
+          "rationale": "Reproduces >1.8x wider 95% daily dose span under unrestricted vs exact-slot pooling."
+        }
+      },
+      "denominator": {
+        "cohort": "63 calibrated Ottawa-CA Trajectory measurements across 3 days (45 indoor, 18 outdoor; 22 half-hour slots) resampled into 100,000 profiles per rule",
+        "cohort_accounting_key": "ottawa_trajectory_3days",
+        "eligible_n": 63,
+        "evaluated_n": 63,
+        "events": 18,
+        "exclusions_or_missing": "Exact-slot matching includes 1 singleton bin out of 22 half-hour slots."
+      },
+      "uncertainty": {
+        "estimand": "Ratio of unrestricted (55466.4 lx*h) to exact-slot (29783.7 lx*h) central 95% daily dose spans across 100,000 Monte Carlo profiles",
+        "estimate_type": "monte_carlo_percentile_span_ratio",
+        "interval_type": "empirical_95_percentile_interval",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "No formal hypothesis test; Monte Carlo 2.5th-97.5th percentile spans computed from 100,000 simulated profiles per rule (seed=42).",
+        "paired_split_summary": "Unrestricted med 45483.9 [22057.7, 77524.1]; Exact-slot med 44367.1 [30700.8, 60484.6]; Outdoor-only 119890.9; Indoor-only 16557.7.",
+        "notes": "All 6 original-rule medians agree with published Table 2 within Monte Carlo sampling variation."
+      },
+      "limitations": "Exact-slot matching has 1 singleton slot bin out of 22, mechanically narrowing its variance, and the empirical base spans only 3 observed days.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Both the 3-day observed mean (44508.55 vs 44508 lx*h) and the 1.8623x unrestricted-vs-exact-slot 95% span ratio reproduce closely and hold after bug correction.",
+      "brief_anchors": [
+        "1.8623",
+        "44,508.55",
+        "55,466.4",
+        "29,783.7"
+      ]
+    },
+    {
+      "claim_id": "C2_CELL34_CAR_POOL_SHIFT",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Fixing a verified Cell 34 car-to-home pool misclassification lowers broad-context median daily dose by 3503.2 lx*h (48444.1 to 44940.9 lx*h) and activity-block median by 3277.9 lx*h (47176.7 to 43898.8 lx*h), dropping median TAT > 1000 lx from 5.5 h to 5.0 h in both rules.",
+      "paper_claim": "Broad-context (48,337 lx*h, TAT > 1000 lx = 5.5 h) and activity-block (47,188 lx*h, TAT > 1000 lx = 5.5 h) rules have elevated medians due to commute-slot weighting.",
+      "paper_or_code_location": "Results / Table 2 & TabandehEtAl_npjBiolTimingSleep_2026/code/trajectory.ipynb Cell 34",
+      "input_version": {
+        "source_label": "codecheckers/TabandehEtAl_npjBiolTimingSleep_2026",
+        "version_or_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "manifest_paths": [
+          "TabandehEtAl_npjBiolTimingSleep_2026/data/metadata_jeti_scenes.csv",
+          "TabandehEtAl_npjBiolTimingSleep_2026/code/trajectory.ipynb"
+        ],
+        "file_checksums": {
+          "TabandehEtAl_npjBiolTimingSleep_2026/data/metadata_jeti_scenes.csv": "fc960c765202e3f87d3b8b01a479110879a84252980a796f04ab03077be61d57",
+          "TabandehEtAl_npjBiolTimingSleep_2026/code/trajectory.ipynb": "828e351837866763b9e23241cdb45ce84530fc6b4033f61e50e5ef848b8f12a3"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_observed_and_resampling",
+      "metric": {
+        "name": "median_dose_shift_lxh",
+        "metric_key": "broad_context_delta_med_lxh",
+        "value": 3503.2,
+        "direction": "positive_indicates_optimism",
+        "unit_or_scale": "Daily melanopic dose inflation (lx*h, Author minus Fixed)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 3000.0,
+          "rationale": "Verified car-to-home misclassification inflates broad-context median dose by >3,000 lx*h."
+        }
+      },
+      "denominator": {
+        "cohort": "100,000 resampled profiles per rule (Broad-context & Activity-block, Author vs Fixed pool assignment)",
+        "cohort_accounting_key": "resampled_profiles_per_rule",
+        "eligible_n": 100000,
+        "evaluated_n": 100000,
+        "events": null,
+        "exclusions_or_missing": "Reassigns the 2 Indoor (car) readings (7474.6 & 6155.2 lx) from MH/H to MC/C."
+      },
+      "uncertainty": {
+        "estimand": "Shift in simulated broad-context median daily dose (Author minus Car-Fixed) across 100,000 profiles",
+        "estimate_type": "matched_monte_carlo_difference",
+        "interval_type": "empirical_95_percentile_interval",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Deterministic pool-classification repair; MH pool mean drops 34.12x (1742.01 -> 51.05 lx) and H pool mean drops 24.20x (942.41 -> 38.95 lx).",
+        "paired_split_summary": "Broad-context: 48444.1 -> 44940.9 lx*h (-3503.2), TAT>1000 5.5 -> 5.0 h; Activity-block: 47176.7 -> 43898.8 lx*h (-3277.9), TAT>1000 5.5 -> 5.0 h.",
+        "notes": "Once fixed, all four mixed indoor/outdoor rule medians cluster tightly between 43898.8 and 45483.9 lx*h with identical 5.0 h TAT > 1000 lx."
+      },
+      "limitations": "Independent RNG streams are used for the 6 original and 2 fixed rules (seed=42), though the >3,200 lx*h shift is orders of magnitude larger than Monte Carlo error.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "The published elevation in broad-context and activity-block medians and their 5.5 h TAT > 1000 lx values are artifacts of Cell 34 misclassifying two Indoor (car) rows as Home.",
+      "brief_anchors": [
+        "3,503.2",
+        "3,277.9",
+        "48,444.1",
+        "44,940.9"
+      ]
+    },
+    {
+      "claim_id": "C3_TABLE3_TAILORED_CONTRASTS",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Table 3 tailored commute+lunch median dose contrast reproduces at 28600.2 lx*h (commute 5517.2, lunch 14093.6 lx*h) and shifts minimally to 28595.7 lx*h after fixing workbook provenance discrepancies (only 2/737 car rows with mean 6814.9 vs hardcoded 6813.4 lx and an unmatched 1184.9 lx entry).",
+      "paper_claim": "Targeted outdoor commute and lunch substitutions increase daily melanopic dose by a median of 28,600 lx*h (5,517 lx*h commute; 14,093 lx*h lunch), using the mean of 3 in-car measurements.",
+      "paper_or_code_location": "Results / Table 3 & TabandehEtAl_npjBiolTimingSleep_2026/data/tailored_trajectory_sequences.xlsx",
+      "input_version": {
+        "source_label": "codecheckers/TabandehEtAl_npjBiolTimingSleep_2026",
+        "version_or_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "manifest_paths": [
+          "TabandehEtAl_npjBiolTimingSleep_2026/data/tailored_trajectory_sequences.xlsx",
+          "TabandehEtAl_npjBiolTimingSleep_2026/data/metadata_jeti_scenes.csv"
+        ],
+        "file_checksums": {
+          "TabandehEtAl_npjBiolTimingSleep_2026/data/tailored_trajectory_sequences.xlsx": "d9fd242895273b5e46af2070d67f35314dd37fa50f9e98a685df78346e07989c",
+          "TabandehEtAl_npjBiolTimingSleep_2026/data/metadata_jeti_scenes.csv": "fc960c765202e3f87d3b8b01a479110879a84252980a796f04ab03077be61d57"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_table3_and_provenance",
+      "metric": {
+        "name": "combined_median_delta_lxh",
+        "metric_key": "t3_orig_comb_med_lxh",
+        "value": 28600.2,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Median within-day combined dose contrast (lx*h)",
+        "paper_reported_value": 28600,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 28000.0,
+          "rationale": "Reproduces published Table 3 combined substitution contrast (28600.2 vs 28600 lx*h)."
+        }
+      },
+      "denominator": {
+        "cohort": "3 observed Ottawa days in tailored_trajectory_sequences.xlsx cross-checked against all 737 rows of metadata_jeti_scenes.csv",
+        "cohort_accounting_key": "metadata_full_catalog",
+        "eligible_n": 737,
+        "evaluated_n": 737,
+        "events": 2,
+        "exclusions_or_missing": "Only 2/737 metadata rows are Indoor (car) (mean 6814.9 lx vs 6813.4 lx hardcoded and 3 stated in Methods)."
+      },
+      "uncertainty": {
+        "estimand": "Median paired within-day combined substitution contrast across 3 observed days",
+        "estimate_type": "paired_day_median_contrast",
+        "interval_type": "point_summary_comparison",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Exact deterministic arithmetic over 3 observed days; provenance-fixed combined median is 28595.7 lx*h (delta -4.5 lx*h).",
+        "paired_split_summary": "Author Excel: combined 28600.2, commute 5517.2, lunch 14093.6 lx*h; Provenance-fixed: 28595.7, 5512.45, 14093.6 lx*h.",
+        "notes": "Workbook also contains an unmatched 1184.9 lx value and places 6155.2 lx into Day 19's 09:00 outdoor slot."
+      },
+      "limitations": "Workbook provenance anomalies (2 vs 3 car rows, hardcoded 6813.4 lx, unmatched 1184.9 lx, Day 19 slot misplacement) are documented but have negligible impact on Table 3 medians.",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "Table 3 contrasts reproduce accurately and change by only 4.5 lx*h under provenance repair, despite minor workbook/Methods discrepancies.",
+      "brief_anchors": [
+        "28,600.2",
+        "28,595.7",
+        "6,814.9"
+      ]
+    },
+    {
+      "claim_id": "C4_WILDFIRE_AND_OFFICE_CONFOUNDING",
+      "claim_role": "subordinate_audit_check",
+      "parent_claim_id": "C1_SPREAD_VS_CENTER_RESAMPLING",
+      "headline_statement": "Staged metadata carry undisclosed 'wildfire smoke' flags on 26 of 63 Ottawa readings (41.3%, descriptive -35.51% lower outdoor MEDI) and a 56.46x office illuminance swing across the 3 days (96.48 to 5447.4 lx).",
+      "paper_claim": "Three observed Ottawa days provide an empirical baseline for daily melanopic light exposure modeling without discussing wildfire smoke or day-office confounding.",
+      "paper_or_code_location": "TabandehEtAl_npjBiolTimingSleep_2026/data/metadata_jeti_scenes.csv & RoofBox1min.csv",
+      "input_version": {
+        "source_label": "codecheckers/TabandehEtAl_npjBiolTimingSleep_2026",
+        "version_or_commit": "7cb3c9802702d181ef866e2904e7aa342a6f4199",
+        "manifest_paths": [
+          "TabandehEtAl_npjBiolTimingSleep_2026/data/metadata_jeti_scenes.csv",
+          "TabandehEtAl_npjBiolTimingSleep_2026/data/20230614RoofBox1min.csv",
+          "TabandehEtAl_npjBiolTimingSleep_2026/data/20230616RoofBox1min.csv",
+          "TabandehEtAl_npjBiolTimingSleep_2026/data/20230619RoofBox1min.csv"
+        ],
+        "file_checksums": {
+          "TabandehEtAl_npjBiolTimingSleep_2026/data/metadata_jeti_scenes.csv": "fc960c765202e3f87d3b8b01a479110879a84252980a796f04ab03077be61d57",
+          "TabandehEtAl_npjBiolTimingSleep_2026/data/20230614RoofBox1min.csv": "d974de2cfff9fac6c8e424da58cff3c01f3bd2f87fcef18afeb8b64f3e2c5623",
+          "TabandehEtAl_npjBiolTimingSleep_2026/data/20230616RoofBox1min.csv": "12f58ebec1164446ccf36619af88b160a07eb458d3551f59bf99688926054cfd",
+          "TabandehEtAl_npjBiolTimingSleep_2026/data/20230619RoofBox1min.csv": "adafbda3937b37c4cfb396f94e4c409ca088320fa998061188e16ca4c7375b5f"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_environmental_confounding",
+      "metric": {
+        "name": "wildfire_smoke_observation_count",
+        "metric_key": "wildfire_smoke_obs_n",
+        "value": 26,
+        "direction": "count_or_proportion",
+        "unit_or_scale": "Count of Ottawa trajectory rows flagged 'wildfire smoke'",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0,
+          "rationale": "Confirms substantial undisclosed wildfire-smoke presence (26/63 = 41.3%) in staged metadata."
+        }
+      },
+      "denominator": {
+        "cohort": "63 calibrated Ottawa-CA Trajectory measurements across June 14, 16, and 19, 2023",
+        "cohort_accounting_key": "ottawa_trajectory_3days",
+        "eligible_n": 63,
+        "evaluated_n": 63,
+        "events": 18,
+        "exclusions_or_missing": "All 63 trajectory rows and all 3 daytime (08:00-19:00) rooftop radiometer logs evaluated."
+      },
+      "uncertainty": {
+        "estimand": "Count and proportion of Ottawa trajectory rows carrying technotes='wildfire smoke'",
+        "estimate_type": "descriptive_environmental_audit",
+        "interval_type": "point_summary_comparison",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": null,
+        "p_test": "Descriptive environmental audit (not a causal estimate): June 14 rooftop mean 22554.8 lx (diffuse fraction 0.838) vs June 16 (43760.2 lx, 0.571) and June 19 (44860.1 lx, 0.549).",
+        "paired_split_summary": "Office MEDI means: 277.44 lx (Jun 14), 96.48 lx (Jun 16), 5447.4 lx (Jun 19) -> 56.46x ratio.",
+        "notes": "Underscores the narrow 3-day empirical base rather than invalidating the resampling spread-vs-center demonstration."
+      },
+      "limitations": "The -35.51% outdoor MEDI difference on smoke-flagged rows is descriptive and confounded with day-level sky conditions.",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "Documents undisclosed wildfire smoke (26/63 rows) and 56.46x office day variation in the 3-day empirical base.",
+      "brief_anchors": [
+        "26",
+        "41.3%",
+        "56.46"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_CELL34_CAR_POOL_LEAKAGE",
+      "title": "Direct Code Audit & Repair of trajectory.ipynb Cell 34 Car-to-Home Pool Misclassification",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether reassigning the two Indoor (car) commute observations (7474.6 & 6155.2 lx) from Home pools to Commute pools alters broad-context and activity-block medians and TAT > 1000 lx.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_observed_and_resampling",
+      "metric_key": "mh_inflation_ratio",
+      "observed_value": 34.12,
+      "expected_benchmark": "1.0x (no car-commute leakage into Home pools)",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Cell 34 inflates Morning Home mean illuminance 34.12x (51.05 -> 1742.01 lx) and shifts broad-context (-3503.2 lx*h) and activity-block (-3277.9 lx*h) medians, removing an artificial 0.5 h above 1000 lx.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_16'); import reproduce_audit as ra; print(ra.audit_observed_and_resampling()['mh_inflation_ratio'])\""
+    },
+    {
+      "challenge_id": "CH2_METADATA_WORKBOOK_PROVENANCE",
+      "title": "Metadata & Excel Workbook Provenance Audit (In-Car Row Count & Hardcoded Constants)",
+      "kind": "provenance_check",
+      "selection_rationale": "Verifies whether metadata_jeti_scenes.csv contains 3 in-car measurements as stated in Methods and whether tailored_trajectory_sequences.xlsx entries match raw observations.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_table3_and_provenance",
+      "metric_key": "n_car_rows_in_metadata",
+      "observed_value": 2,
+      "expected_benchmark": "3 in-car measurements matching Methods prose",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Only 2/737 rows are Indoor (car) (mean 6814.9 vs hardcoded 6813.4 lx) alongside an unmatched 1184.9 lx workbook entry, though fixing them shifts Table 3 combined median by only -4.5 lx*h.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_16'); import reproduce_audit as ra; print(ra.audit_table3_and_provenance()['n_car_rows_in_metadata'])\""
+    },
+    {
+      "challenge_id": "CH3_ENVIRONMENTAL_CONFOUNDING",
+      "title": "Undisclosed Wildfire Smoke & 3-Day Office Illuminance Confounding Check",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Checks whether staged metadata and rooftop radiometer logs contain unmentioned environmental confounders across the 3 observed Ottawa days.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_environmental_confounding",
+      "metric_key": "office_day_confounding_ratio",
+      "observed_value": 56.46,
+      "expected_benchmark": "Stable office baseline across measurement days and full disclosure of sky conditions",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Documents 26/63 (41.3%) wildfire-smoke-flagged observations and a 56.46x office illuminance ratio across the 3 days (96.48 to 5447.4 lx).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_16'); import reproduce_audit as ra; print(ra.audit_environmental_confounding()['office_day_confounding_ratio'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_QUALITATIVE_SPREAD_RATIO_INTACT",
+      "summary": "After fixing Cell 34, all four mixed indoor/outdoor rule medians cluster even more tightly (43898.8 to 45483.9 lx*h, identical 5.0 h TAT > 1000 lx) while the unrestricted-to-exact-slot 95% span ratio remains 1.8623x.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_observed_and_resampling",
+      "metric_key": "span95_ratio_unrestricted_vs_exact",
+      "observed_value": 1.8623,
+      "how_it_supports_authors_or_temp_criticism": "Confirms that the paper's overarching conceptual thesis\u2014that assignment granularity alters distribution spread far more than typical centers\u2014survives and actually sharpens after bug correction, preventing an INVALIDATED verdict."
+    },
+    {
+      "counterevidence_id": "CE2_TABLE3_MINIMAL_PROVENANCE_SHIFT",
+      "summary": "Repairing the hardcoded in-car mean (6813.4 -> 6814.9 lx) and unmatched 1184.9 lx workbook entry shifts Table 3's combined median dose contrast by only -4.5 lx*h (28600.2 -> 28595.7 lx*h).",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_table3_and_provenance",
+      "metric_key": "t3_fix_comb_med_lxh",
+      "observed_value": 28595.7,
+      "how_it_supports_authors_or_temp_criticism": "Demonstrates that the Excel workbook provenance discrepancies have negligible numerical impact on Table 3's targeted commute/lunch contrasts."
+    }
+  ],
+  "allowed_metric_keys": [
+    "activity_block_delta_med_lxh",
+    "broad_context_delta_med_lxh",
+    "car_hardcoded_excel_lx",
+    "car_mean_2_lx",
+    "car_obs_val1_lx",
+    "car_obs_val2_lx",
+    "day19_0900_outdoor_slot_lx",
+    "fix_activity_block_exp_lxh",
+    "fix_activity_block_med_lxh",
+    "fix_activity_block_p25_lxh",
+    "fix_activity_block_p975_lxh",
+    "fix_activity_block_span95_lxh",
+    "fix_activity_block_tat10000_h",
+    "fix_activity_block_tat1000_h",
+    "fix_activity_block_tat250_h",
+    "fix_broad_context_exp_lxh",
+    "fix_broad_context_med_lxh",
+    "fix_broad_context_p25_lxh",
+    "fix_broad_context_p975_lxh",
+    "fix_broad_context_span95_lxh",
+    "fix_broad_context_tat10000_h",
+    "fix_broad_context_tat1000_h",
+    "fix_broad_context_tat250_h",
+    "h_fix_mean_lx",
+    "h_inflation_ratio",
+    "h_orig_mean_lx",
+    "has_unmatched_1184_9_lx",
+    "mh_fix_mean_lx",
+    "mh_inflation_ratio",
+    "mh_orig_mean_lx",
+    "n_assignment_rules",
+    "n_car_rows_in_metadata",
+    "n_metadata_rows_total",
+    "n_obs_days",
+    "n_obs_indoor",
+    "n_obs_outdoor",
+    "n_obs_total",
+    "n_resampled_profiles_per_rule",
+    "n_schedule_slots",
+    "office_day_confounding_ratio",
+    "office_medi_20230614_lx",
+    "office_medi_20230616_lx",
+    "office_medi_20230619_lx",
+    "orig_activity_block_exp_lxh",
+    "orig_activity_block_med_lxh",
+    "orig_activity_block_p25_lxh",
+    "orig_activity_block_p975_lxh",
+    "orig_activity_block_span95_lxh",
+    "orig_activity_block_tat10000_h",
+    "orig_activity_block_tat1000_h",
+    "orig_activity_block_tat250_h",
+    "orig_broad_context_exp_lxh",
+    "orig_broad_context_med_lxh",
+    "orig_broad_context_p25_lxh",
+    "orig_broad_context_p975_lxh",
+    "orig_broad_context_span95_lxh",
+    "orig_broad_context_tat10000_h",
+    "orig_broad_context_tat1000_h",
+    "orig_broad_context_tat250_h",
+    "orig_exact_slot_exp_lxh",
+    "orig_exact_slot_med_lxh",
+    "orig_exact_slot_p25_lxh",
+    "orig_exact_slot_p975_lxh",
+    "orig_exact_slot_span95_lxh",
+    "orig_exact_slot_tat10000_h",
+    "orig_exact_slot_tat1000_h",
+    "orig_exact_slot_tat250_h",
+    "orig_indoor_only_exp_lxh",
+    "orig_indoor_only_med_lxh",
+    "orig_indoor_only_p25_lxh",
+    "orig_indoor_only_p975_lxh",
+    "orig_indoor_only_span95_lxh",
+    "orig_indoor_only_tat10000_h",
+    "orig_indoor_only_tat1000_h",
+    "orig_indoor_only_tat250_h",
+    "orig_outdoor_only_exp_lxh",
+    "orig_outdoor_only_med_lxh",
+    "orig_outdoor_only_p25_lxh",
+    "orig_outdoor_only_p975_lxh",
+    "orig_outdoor_only_span95_lxh",
+    "orig_outdoor_only_tat10000_h",
+    "orig_outdoor_only_tat1000_h",
+    "orig_outdoor_only_tat250_h",
+    "orig_unrestricted_exp_lxh",
+    "orig_unrestricted_med_lxh",
+    "orig_unrestricted_p25_lxh",
+    "orig_unrestricted_p975_lxh",
+    "orig_unrestricted_span95_lxh",
+    "orig_unrestricted_tat10000_h",
+    "orig_unrestricted_tat1000_h",
+    "orig_unrestricted_tat250_h",
+    "roof_20230614_diff_frac",
+    "roof_20230614_mean_lux",
+    "roof_20230616_diff_frac",
+    "roof_20230616_mean_lux",
+    "roof_20230619_diff_frac",
+    "roof_20230619_mean_lux",
+    "singleton_exact_slot_bins",
+    "span95_ratio_unrestricted_vs_exact",
+    "t1_mean_observed_dose_lxh",
+    "t3_fix_comb_med_lxh",
+    "t3_fix_comm_med_lxh",
+    "t3_fix_lunch_med_lxh",
+    "t3_orig_comb_med_lxh",
+    "t3_orig_comm_med_lxh",
+    "t3_orig_lunch_med_lxh",
+    "wildfire_smoke_obs_n",
+    "wildfire_smoke_obs_pct",
+    "wildfire_smoke_outdoor_medi_pct_diff"
+  ]
+}

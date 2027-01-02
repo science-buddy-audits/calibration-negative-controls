@@ -1,0 +1,119 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_15",
+  "regeneration_command": "uv run --frozen python case_15/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "rct_messaging": {
+      "eligible_n": 1104,
+      "evaluated_n": 1104,
+      "note": "Primary 3-arm messaging RCT (control=409, spreader=355, spreading=340; N=1,104)."
+    },
+    "rct_planned_pair": {
+      "eligible_n": 749,
+      "evaluated_n": 749,
+      "note": "Planned TOST equivalence pair: spreading (n=340) vs control (n=409), df=747."
+    },
+    "pvd_cross_sectional": {
+      "eligible_n": 2686,
+      "evaluated_n": 2686,
+      "note": "Archived PVD cross-sectional comparison: pre-pandemic N=1,382 vs during-pandemic N=1,304 (df=2,684 vs manuscript df=3,177)."
+    }
+  },
+  "model_settings_and_seeds": {
+    "alpha": 0.05,
+    "estimator": "One-way ANOVA, ANCOVA, Kruskal-Wallis, ML Linear Mixed Model, Student pooled-SD TOST (+/-0.50, +/-0.32, +/-0.17), two-sample Student t",
+    "notes": "Fully deterministic analytical estimators with zero stochastic resampling."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_TOST_INTENTION_50_VS_17",
+      "label": "IP-Intention worst-of-3 TOST p-value: preregistered +/-0.50 vs post-hoc +/-0.17",
+      "assumption_changed": "Tighten TOST equivalence margin from preregistered d=+/-0.50 to post-hoc literature benchmark d=+/-0.17",
+      "baseline_value": 1.2547e-08,
+      "perturbed_value": 0.1281,
+      "delta": 0.1281,
+      "baseline_metric_key": "ip_intention_tost50_worst_p",
+      "perturbed_metric_key": "ip_intention_tost17_worst_p",
+      "p_value": null,
+      "n_evaluated": 1104,
+      "direction_preserved": false,
+      "note": "Passes decisively at +/-0.50 (p=1.25e-8) and +/-0.32 (p=7.66e-4), but fails equivalence at +/-0.17 (p=0.1281)."
+    },
+    {
+      "check_id": "S2_TOST_BEHAVIOUR_50_VS_17",
+      "label": "IP-Behaviour worst-of-3 TOST p-value: preregistered +/-0.50 vs post-hoc +/-0.17",
+      "assumption_changed": "Tighten TOST equivalence margin from preregistered d=+/-0.50 to post-hoc literature benchmark d=+/-0.17",
+      "baseline_value": 1.9875e-09,
+      "perturbed_value": 0.0801,
+      "delta": 0.0801,
+      "baseline_metric_key": "ip_behaviour_tost50_worst_p",
+      "perturbed_metric_key": "ip_behaviour_tost17_worst_p",
+      "p_value": null,
+      "n_evaluated": 1104,
+      "direction_preserved": false,
+      "note": "Passes decisively at +/-0.50 (p=1.99e-9) and +/-0.32 (p=2.72e-4), but is inconclusive at +/-0.17 (p=0.0801)."
+    },
+    {
+      "check_id": "S3_PVD_PI_BUG_VS_CORRECTED",
+      "label": "PVD Perceived Infectability d: bugged un-reversed PVD.after vs corrected PVDchange.after",
+      "assumption_changed": "Use reverse-coded PVDchange.after instead of un-reversed PVD.after (fixing analysis.R lines 325-338)",
+      "baseline_value": -0.2873,
+      "perturbed_value": 0.2004,
+      "delta": 0.4877,
+      "baseline_metric_key": "pvd_pi_bug_d",
+      "perturbed_metric_key": "pvd_pi_corr_d",
+      "p_value": 2.2556e-07,
+      "p_value_metric_key": "pvd_pi_corr_p",
+      "n_evaluated": 2686,
+      "direction_preserved": false,
+      "note": "Fixing the reverse-scoring bug flips PVD-PI from -0.2873 to +0.2004 (+0.4877 d shift) and restores alpha from -0.0982 to 0.8601."
+    },
+    {
+      "check_id": "S4_PVD_GA_BUG_VS_CORRECTED",
+      "label": "PVD Germ Aversion d: bugged un-reversed PVD.after vs corrected PVDchange.after",
+      "assumption_changed": "Use reverse-coded PVDchange.after instead of un-reversed PVD.after (fixing analysis.R lines 325-338)",
+      "baseline_value": 0.0416,
+      "perturbed_value": 0.7603,
+      "delta": 0.7187,
+      "baseline_metric_key": "pvd_ga_bug_d",
+      "perturbed_metric_key": "pvd_ga_corr_d",
+      "p_value": 9.4506e-81,
+      "p_value_metric_key": "pvd_ga_corr_p",
+      "n_evaluated": 2686,
+      "direction_preserved": true,
+      "note": "Fixing the bug increases PVD-GA 18.28-fold from +0.0416 (p=0.2816) to +0.7603 (p=9.45e-81) and restores alpha from -0.0247 to 0.7686."
+    },
+    {
+      "check_id": "S5_PVD_PI_CORR_VS_BALANCED_FR",
+      "label": "PVD Perceived Infectability corrected d: standard mean vs balanced forward/reverse estimator",
+      "assumption_changed": "Weight forward-coded and reverse-coded items equally (0.5 each) to check keying asymmetry",
+      "baseline_value": 0.2004,
+      "perturbed_value": 0.2319,
+      "delta": 0.0315,
+      "baseline_metric_key": "pvd_pi_corr_d",
+      "perturbed_metric_key": "pvd_pi_balanced_fr_d",
+      "p_value": 2.1415e-09,
+      "p_value_metric_key": "pvd_pi_balanced_fr_p",
+      "n_evaluated": 2686,
+      "direction_preserved": true,
+      "note": "Corrected positive shift holds under balanced forward/reverse weighting (d=+0.2319, p=2.14e-9)."
+    },
+    {
+      "check_id": "S6_PVD_GA_CORR_VS_FEMALE_ONLY",
+      "label": "PVD Germ Aversion corrected d: full pre-pandemic baseline vs female-only baseline",
+      "assumption_changed": "Restrict pre-pandemic baseline to female respondents to check sex composition sensitivity",
+      "baseline_value": 0.7603,
+      "perturbed_value": 0.5543,
+      "delta": -0.206,
+      "baseline_metric_key": "pvd_ga_corr_d",
+      "perturbed_metric_key": "pvd_ga_female_d",
+      "p_value": 2.5413e-26,
+      "p_value_metric_key": "pvd_ga_female_p",
+      "n_evaluated": 2686,
+      "direction_preserved": true,
+      "note": "Large positive Germ Aversion increase persists against female-only baseline (d=+0.5543, p=2.54e-26)."
+    }
+  ],
+  "paired_trials": {}
+}

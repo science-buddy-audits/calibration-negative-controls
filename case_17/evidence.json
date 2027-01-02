@@ -1,0 +1,573 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_17",
+  "study": {
+    "title": "Immune Determinants of the Association between Tumor Mutational Burden and Immunotherapy Response across Cancer Types",
+    "citation": "Sinha et al., Cancer Research (2022) \u00b7 Negative Control (Wave 2)",
+    "doi": "10.1158/0008-5472.CAN-21-2542",
+    "pmcid": "PMC9177633",
+    "journal": "Cancer Research",
+    "pub_year": 2022
+  },
+  "verdict": {
+    "final_verdict": "FRAGILE",
+    "badge_label": "FRAGILE",
+    "mixed_evidence": true,
+    "combination_rule": "Study-level verdict is FRAGILE because although the manuscript-aligned multi-endpoint reconstruction recovers all 4 published modulators and the M1+RDC model (non-nested LOOCV rho=+0.7637, R2=+0.6817) and survives the NSCLC LUAD+LUSC bug fix and clinical Cox/WLS adjustment, 0/31 individual features pass OS or PFS BH-FDR < 0.1 (C1: FRAGILE), genuinely nested LOOCV drops to rho=+0.3681 (p=0.2159, R2=-0.1827) with non-significant matched non-nested permutation rho (p=0.0655; C2: FRAGILE), and alternative TMB cutoffs, well-powered restriction, and recomputed TCGA PanImmune matrices reverse or break the signal (C3: FRAGILE).",
+    "rationale": "Independent offline audit of 2,277 MSK-IMPACT ICI-treated patients across 14 cancer types (13 OS-analyzable, 12 PFS, 11 finite ORR) and 31 non-constant immune features reproduces the published non-nested M1+RDC fit (rho=+0.7637, p=0.0024, R2=+0.6817) and confirms robustness to the s0_Build_Immune_matrix.Rmd NSCLC copy-paste bug (+0.7912) and multivariable Cox adjustment (+0.7637). However, 0/31 features survive OS BH-FDR < 0.1 (M1 q=0.4401), genuinely nested LOOCV drops to rho=+0.3681 (p=0.2159, R2=-0.1827; recovering M1+RDC in only 7/13 folds), matched B=2,000 joint-outcome permutation of the non-nested workflow yields rho p=0.0655 (R2 p=0.0080), within-cancer top-20% TMB reverses the correlation to -0.7253 (R2=-0.7799), continuous log1p(TMB) yields -0.0220, and recomputed TCGA PanImmune means attenuate to +0.4560 (p=0.1173). Figure 3C (5-cancer literature validation) was not archived."
+  },
+  "inputs": [
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/.DS_Store",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "92374a820f7ff84252feb1cd60ec324495eb6fdb880241620d1d7035512db5d3",
+      "size_bytes": 8196,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    },
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/.RData",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "2358a5b0f8156513c21ab0d503d5fb0034be204f85bf0d42d5639c7bb066b65f",
+      "size_bytes": 354806,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    },
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/.Rhistory",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "47b34b99eb47377dcf486a6409bb74df07abcc739ad8ff0be14a4d9542f6123c",
+      "size_bytes": 23355,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    },
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/README.md",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "ff5d06a3f27b639cb0d7e7b7719fe37df8f9db28adeb6c963f52067ed2c62ece",
+      "size_bytes": 4223,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    },
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/code/.DS_Store",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "23b81e59e06e5bd9822edc854ebf3a729bce61b050606e5a1c2eca6a92b3a444",
+      "size_bytes": 6148,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    },
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/code/.RData",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "38b9f9539cc4240a7f46ebdca2d6070f23f66e63693d47d267c230864307536a",
+      "size_bytes": 6734562,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    },
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/code/.Rhistory",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "98ce2af82cad8bd71188d70b992e04b01e917b7e103524e24b019c53246e515d",
+      "size_bytes": 26414,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    },
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/code/Additional_analysis.Rmd",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "9854b567f1cfc893c0e6412f0a94cc13a68f66911aab1a31570be937a54dc5c7",
+      "size_bytes": 22419,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    },
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/code/Figure2_and_sup_figure_2.Rmd",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "a6fcda601973069f5919317f877cb4ba4b2f95780f8a5aec6fce984f5cf6c105",
+      "size_bytes": 14638,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    },
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/code/Figure_1_forest_plot_ICI_response.Rmd",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "fde576a83329697dad60430fa5580c00731c2e8f993a93282c3e18ad3e3c4c5a",
+      "size_bytes": 24816,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    },
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/code/Figure_3_mulivariate_model.Rmd",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "cd36576af9c7be5f4504ccf2822f78ad9cb1dbdf987a515eadbc62dfcb094da0",
+      "size_bytes": 12045,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    },
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/code/Run.sh",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "6aef8444be0ee69847c918f9b566ad2debff0c61dc7e2751281392a782f8ff78",
+      "size_bytes": 457,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    },
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/code/s0_Build_Immune_matrix.Rmd",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "610da034950fed0f3eb5a5b9d11df7ebb39137d5eac05b6e84ad117fb7aedb07",
+      "size_bytes": 4724,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    },
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/code/s1_Load_Preprocess_MSKCC.Rmd",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "2f664a25cca0ccbb72f3a4abd21979863c36ffded00b690e40f9bdf29abfa39f",
+      "size_bytes": 12877,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    },
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/data/.DS_Store",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "8d2034289f98d02cc5314660563392d900ee016310c6d039365308ad044c51ff",
+      "size_bytes": 6148,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    },
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/data/1-s2.0-S1074761318301213-mmc2.xlsx",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "86fd9fc2b1eacbb8f24a6a382464b33f65d5be727beb4a177780eb4a3dc609c1",
+      "size_bytes": 6525970,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    },
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/data/Survival_SupplementalTable_S1_20171025_xena_sp.txt",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "a5e704158bb5c51cded8a368accd999dfb259d428e88bbb0c4386078c5df9617",
+      "size_bytes": 2419504,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    },
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/data/immune_factors_response_joo.xlsx",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "5e168ade462df40f1bda6e6c5b76a63958259700e68908c38380bf1bbd293996",
+      "size_bytes": 17728,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    },
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/data/immune_factors_response_joo_v2.csv",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "97fbe3b17d288554651994c6a253a030352c2f31c47cb1356a21295a6e763c0c",
+      "size_bytes": 4480,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    },
+    {
+      "relative_path": "Immune_determinant_for_power_of_TMB/data/mskcc_combined_updated.csv",
+      "source_url": "https://github.com/ruppinlab/Immune_determinant_for_power_of_TMB.git",
+      "fetch_mode": "git",
+      "sha256": "274e6c1268e451772d65bf0b091cd0cd1d7584cee935a1750bb61ab1199d3641",
+      "size_bytes": 180096,
+      "git_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+      "release": "GitHub Immune_determinant_for_power_of_TMB@90074bddac81"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [
+    {
+      "item": "Figure 3C 5-cancer external literature-curated clinical-trial validation dataset and script (MESO, CHOL, PRAD, STAD, CESC)",
+      "status": "unstaged_external_artifact",
+      "impact_on_audit": "The 5-cancer literature validation (reported rho = 1.00, p = 0.017) is absent from the public repository and could neither be verified nor refuted by the 13-cancer MSKCC audit.",
+      "manual_review_or_reopening_path": "Archive the curated 5-cancer trial table and analysis script in the upstream repository and re-run independent verification."
+    }
+  ],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0005,
+    "brief_display_rounding_tol": 0.005,
+    "notes": "Deterministic Cox PH, OLS LOOCV, and seeded B=2,000 permutation tests (default_rng(42), 12-decimal tie canonicalization) match within 1e-6 on locked Python 3.11; 5e-4 across platforms; 5e-3 for rounded brief display."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_UNIVARIATE_MODULATORS_AND_FDR",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "M1 macrophage correlates with OS TMB power across 13 analyzable cancer types at Spearman rho = 0.6052 (unadjusted p = 0.0284), but 0 of 31 valid immune features pass BH-FDR < 0.1 for OS (M1 q = 0.4401; min q = 0.1891) or PFS (min q = 0.4092).",
+      "paper_claim": "M1 macrophages (rho = 0.61, P = 0.02) and resting dendritic cells (rho = -0.38, P = 0.21) are significant immune modulators of TMB predictive power across cancer types, with FDR-corrected P values reported throughout.",
+      "paper_or_code_location": "Results / Fig. 2 & Immune_determinant_for_power_of_TMB/code/Figure2_and_sup_figure_2.Rmd",
+      "input_version": {
+        "source_label": "ruppinlab/Immune_determinant_for_power_of_TMB",
+        "version_or_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "manifest_paths": [
+          "Immune_determinant_for_power_of_TMB/data/mskcc_combined_updated.csv",
+          "Immune_determinant_for_power_of_TMB/data/immune_factors_response_joo_v2.csv"
+        ],
+        "file_checksums": {
+          "Immune_determinant_for_power_of_TMB/data/mskcc_combined_updated.csv": "274e6c1268e451772d65bf0b091cd0cd1d7584cee935a1750bb61ab1199d3641",
+          "Immune_determinant_for_power_of_TMB/data/immune_factors_response_joo_v2.csv": "97fbe3b17d288554651994c6a253a030352c2f31c47cb1356a21295a6e763c0c"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_cohort_and_univariate",
+      "metric": {
+        "name": "spearman_rho",
+        "metric_key": "m1_os_spearman_rho",
+        "value": 0.6052,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Spearman rank correlation [-1, 1] across 13 OS cancer types",
+        "paper_reported_value": 0.61,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.5,
+          "rationale": "Reproduces unadjusted M1 macrophage OS Spearman correlation (+0.6052 vs +0.61 reported), though BH-FDR q=0.4401 fails multiplicity control."
+        }
+      },
+      "denominator": {
+        "cohort": "13 OS-analyzable cancer types (of 14 total; 2,277 MSK-IMPACT ICI patients; KIRC excluded for complete separation) across 31 valid immune features",
+        "cohort_accounting_key": "os_analyzable_cancers",
+        "eligible_n": 14,
+        "evaluated_n": 13,
+        "events": null,
+        "exclusions_or_missing": "KIRC excluded from OS/PFS due to complete separation; Hydrophobicity of neoantigen dropped as constant across cancer types."
+      },
+      "uncertainty": {
+        "estimand": "Univariate Spearman correlation between cancer-type M1 macrophage abundance and OS TMB power (1/HR)",
+        "estimate_type": "spearman_rank_correlation_with_bh_fdr",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.0284,
+        "p_value_metric_key": "m1_os_spearman_p",
+        "p_test": "Two-sided Spearman p=0.0284; BH-FDR across 31 features gives M1 q=0.4401 (0/31 OS features pass q<0.1; 0/31 PFS; 2/31 ORR).",
+        "paired_split_summary": "Fixed 2-feature M1+RDC non-nested LOOCV survives NSCLC bug fix (+0.7912, p=0.0013), adjusted Cox (+0.7637, p=0.0024), and IV-WLS (R2=0.5719, p=0.0144).",
+        "notes": "All 2,277 patients received ICI therapy, so within-treated associations cannot isolate treatment-specific benefit."
+      },
+      "limitations": "Screening 31 immune features across 13 cancer types yields 0/31 OS and 0/31 PFS features passing BH-FDR < 0.1.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Unadjusted M1 correlation reproduces (+0.6052, p=0.0284), but fails multiple-testing correction across the 31 immune features (q=0.4401; 0/31 OS features pass q<0.1).",
+      "brief_anchors": [
+        "0.6052",
+        "0.4401",
+        "0.1891",
+        "2,277"
+      ]
+    },
+    {
+      "claim_id": "C2_NESTED_LOOCV_AND_PERMUTATION_NULL",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Reconstructing the 12-analysis selection recovers M1+RDC internally (non-nested rho = 0.7637, R2 = 0.6817), but genuinely nested LOOCV drops to rho = 0.3681 (p = 0.2159, R2 = -0.1827) and B = 2,000 matched non-nested permutations yield rho p = 0.0655.",
+      "paper_claim": "A two-feature immune model (M1 macrophage + resting dendritic cells) predicts cross-cancer OS TMB power with LOOCV Spearman rho = 0.76 (P = 0.0036).",
+      "paper_or_code_location": "Results / Fig. 3A-B & Immune_determinant_for_power_of_TMB/code/Figure_3_mulivariate_model.Rmd",
+      "input_version": {
+        "source_label": "ruppinlab/Immune_determinant_for_power_of_TMB",
+        "version_or_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "manifest_paths": [
+          "Immune_determinant_for_power_of_TMB/data/mskcc_combined_updated.csv",
+          "Immune_determinant_for_power_of_TMB/data/immune_factors_response_joo_v2.csv"
+        ],
+        "file_checksums": {
+          "Immune_determinant_for_power_of_TMB/data/mskcc_combined_updated.csv": "274e6c1268e451772d65bf0b091cd0cd1d7584cee935a1750bb61ab1199d3641",
+          "Immune_determinant_for_power_of_TMB/data/immune_factors_response_joo_v2.csv": "97fbe3b17d288554651994c6a253a030352c2f31c47cb1356a21295a6e763c0c"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_faithful_nested_and_permutations",
+      "metric": {
+        "name": "nested_loocv_spearman_rho",
+        "metric_key": "faithful_nested_loocv_rho",
+        "value": 0.3681,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Genuinely nested LOOCV Spearman rho [-1, 1] across 13 OS cancer types",
+        "paper_reported_value": 0.76,
+        "direction_check": {
+          "operator": "<",
+          "comparator_metric_key": "faithful_obs_loocv_rho",
+          "rationale": "Removing selection leakage via genuinely nested LOOCV cuts Spearman rho from +0.7637 to +0.3681 and turns R2 negative (-0.1827)."
+        }
+      },
+      "denominator": {
+        "cohort": "13 OS-analyzable cancer types (13/13 valid nested folds excluding each held-out cancer from OS, PFS, and ORR simultaneously)",
+        "cohort_accounting_key": "os_analyzable_cancers",
+        "eligible_n": 14,
+        "evaluated_n": 13,
+        "events": null,
+        "exclusions_or_missing": "All 13 OS folds converge; M1+RDC recovered in only 7/13 folds (5 distinct models)."
+      },
+      "uncertainty": {
+        "estimand": "Out-of-sample Spearman correlation of genuinely nested multi-endpoint LOOCV predictions",
+        "estimate_type": "nested_loocv_and_joint_permutation_null",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.2159,
+        "p_value_metric_key": "faithful_nested_loocv_p",
+        "p_test": "Nominal nested LOOCV p=0.2159 (R2=-0.1827); matched B=2,000 joint-outcome permutation of non-nested workflow gives rho p=0.0655 (130/2,000; null med +0.4560) and R2 p=0.0080 (15/2,000).",
+        "paired_split_summary": "OS-only 31->4->15 nested sensitivity drops further to rho=-0.1978 (p=0.5171, R2=-0.7091).",
+        "notes": "Permutation p-values are 100% invariant across 10, 12, and 14 decimal tie-rounding precisions."
+      },
+      "limitations": "Figure 3C's separate 5-cancer literature validation is absent from the staged repository and is neither verified nor refuted by this 13-cancer nested CV.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "Excluding each held-out cancer during feature selection halves Spearman rho (+0.7637 -> +0.3681, p=0.2159) and yields negative R2 (-0.1827), while non-nested permutation rho is non-significant (p=0.0655).",
+      "brief_anchors": [
+        "0.3681",
+        "0.2159",
+        "0.1827",
+        "0.0655"
+      ]
+    },
+    {
+      "claim_id": "C3_TMB_CUTOFF_AND_PANIMMUNE_SENSITIVITY",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Replacing binary TMB >= 10 with within-cancer top-20% TMB reverses the fixed M1+RDC LOOCV correlation to -0.7253 (p = 0.0050, R2 = -0.7799), continuous log1p(TMB) yields -0.0220, and recomputed TCGA PanImmune means attenuate to +0.4560 (p = 0.1173).",
+      "paper_claim": "The M1 macrophage and resting dendritic cell immune determinants robustly explain cross-cancer TMB predictive power across TMB definitions and TCGA PanImmune profiles.",
+      "paper_or_code_location": "Results / Fig. 3 & Immune_determinant_for_power_of_TMB/data/1-s2.0-S1074761318301213-mmc2.xlsx",
+      "input_version": {
+        "source_label": "ruppinlab/Immune_determinant_for_power_of_TMB",
+        "version_or_commit": "90074bddac819d72a05c60fe16ae7a3537f4dd17",
+        "manifest_paths": [
+          "Immune_determinant_for_power_of_TMB/data/mskcc_combined_updated.csv",
+          "Immune_determinant_for_power_of_TMB/data/1-s2.0-S1074761318301213-mmc2.xlsx"
+        ],
+        "file_checksums": {
+          "Immune_determinant_for_power_of_TMB/data/mskcc_combined_updated.csv": "274e6c1268e451772d65bf0b091cd0cd1d7584cee935a1750bb61ab1199d3641",
+          "Immune_determinant_for_power_of_TMB/data/1-s2.0-S1074761318301213-mmc2.xlsx": "86fd9fc2b1eacbb8f24a6a382464b33f65d5be727beb4a177780eb4a3dc609c1"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_tmb_and_panimmune_sensitivity",
+      "metric": {
+        "name": "top20_tmb_loocv_spearman_rho",
+        "metric_key": "top20_incancer_loocv_rho",
+        "value": -0.7253,
+        "direction": "negative_indicates_attenuation",
+        "unit_or_scale": "LOOCV Spearman rho [-1, 1] under within-cancer top-20% TMB cutoff",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": "<",
+          "threshold": 0.0,
+          "rationale": "Within-cancer top-20% TMB reverses the M1+RDC LOOCV correlation from +0.7637 to -0.7253."
+        }
+      },
+      "denominator": {
+        "cohort": "13 OS-analyzable cancer types (plus 7 well-powered cancer types with TMB-high n >= 10)",
+        "cohort_accounting_key": "os_analyzable_cancers",
+        "eligible_n": 14,
+        "evaluated_n": 13,
+        "events": null,
+        "exclusions_or_missing": "Well-powered subgroup restricts to 7/13 OS cancer types with >= 10 TMB-high patients."
+      },
+      "uncertainty": {
+        "estimand": "Fixed M1+RDC LOOCV Spearman correlation under alternative TMB cutoffs and recomputed TCGA PanImmune matrices",
+        "estimate_type": "specification_sensitivity_loocv",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.005,
+        "p_value_metric_key": "top20_incancer_loocv_p",
+        "p_test": "Top-20% TMB p=0.0050 (negative); continuous log1p(TMB) rho=-0.0220 (p=0.9432); TCGA means rho=+0.4560 (p=0.1173); TCGA absolute rho=+0.1319 (p=0.6676).",
+        "paired_split_summary": "Well-powered (N=7): M1 alone rho=0.0000 (p=1.0000), 2-feature model rho=+0.5714 (R2=-0.8528).",
+        "notes": "Demonstrates strong dependence on the binary TMB >= 10 cutoff, low-count TMB-high strata, and the staged Joo immune table."
+      },
+      "limitations": "Alternative TMB cutoffs and TCGA PanImmune recalculations test fixed M1+RDC generalizability across standard alternative definitions.",
+      "verdict": "FRAGILE",
+      "verdict_rationale": "The M1+RDC signal reverses under within-cancer top-20% TMB (-0.7253), vanishes under continuous log1p(TMB) (-0.0220), and loses significance under recomputed TCGA PanImmune means (+0.4560, p=0.1173) and absolute abundance (+0.1319).",
+      "brief_anchors": [
+        "0.7253",
+        "0.0220",
+        "0.4560",
+        "0.1319"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_GENUINELY_NESTED_LOOCV",
+      "title": "Genuinely Nested Multi-Endpoint LOOCV (Excluding Held-Out Cancer from OS, PFS & ORR)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Eliminates feature-selection leakage by re-running the full 12-analysis signed-rank and 15-subset selection strictly inside each leave-one-cancer-out training fold.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_faithful_nested_and_permutations",
+      "metric_key": "faithful_nested_loocv_r2",
+      "observed_value": -0.1827,
+      "expected_benchmark": "Positive out-of-sample R2 comparable to non-nested R2 (+0.6817)",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Out-of-sample R2 drops from +0.6817 to -0.1827 (worse than predicting the mean) and Spearman rho drops to +0.3681 (p=0.2159).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_17'); import reproduce_audit as ra; print(ra.audit_faithful_nested_and_permutations()['faithful_nested_loocv_r2'])\""
+    },
+    {
+      "challenge_id": "CH2_MATCHED_JOINT_PERMUTATION_NULL",
+      "title": "B = 2,000 Joint-Outcome Permutation Null of the Reconstructed Non-Nested Pipeline",
+      "kind": "negative_control",
+      "selection_rationale": "Permutes the 14 cancer-type OS/PFS/ORR outcome rows jointly and re-runs the identical 12-analysis -> top-4 -> best-of-15 selection to measure selection optimism.",
+      "analysis_type": "simulation",
+      "execution_mode": "simulation",
+      "analysis_function": "audit_faithful_nested_and_permutations",
+      "metric_key": "faithful_perm2000_matched_rho_p",
+      "observed_value": 0.0655,
+      "expected_benchmark": "Selection-corrected permutation p < 0.05 (null median rho near 0)",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Under the null, selection alone yields median rho = +0.4560 (95th pct +0.7747), making observed non-nested rho = +0.7637 non-significant (p = 0.0655), although non-nested R2 retains p = 0.0080.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_17'); import reproduce_audit as ra; print(ra.audit_faithful_nested_and_permutations()['faithful_perm2000_matched_rho_p'])\""
+    },
+    {
+      "challenge_id": "CH3_TOP20_TMB_CUTOFF_REVERSAL",
+      "title": "Within-Cancer Top-20% TMB Cutoff Sensitivity Stress Test",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether the fixed M1+RDC relationship generalizes from the FDA TMB >= 10 threshold to within-cancer top-20% TMB.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_tmb_and_panimmune_sensitivity",
+      "metric_key": "top20_incancer_loocv_rho",
+      "observed_value": -0.7253,
+      "expected_benchmark": "Positive LOOCV Spearman correlation matching TMB >= 10 (+0.7637)",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Reverses the M1+RDC LOOCV correlation to -0.7253 (p=0.0050, R2=-0.7799), showing sharp sensitivity to the fixed 10 mut/Mb cutoff.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_17'); import reproduce_audit as ra; print(ra.audit_tmb_and_panimmune_sensitivity()['top20_incancer_loocv_rho'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_NSCLC_BUG_FIX_AND_CLINICAL_COX",
+      "summary": "Repairing the s0_Build_Immune_matrix.Rmd NSCLC LUAD+LUAD bug increases fixed-pair LOOCV rho to +0.7912 (p=0.0013), and multivariable Cox adjustment (Age/Sex/stage/year) preserves rho=+0.7637 (p=0.0024, R2=+0.5849) alongside IV-WLS R2=0.5719 (p=0.0144).",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_cohort_and_univariate",
+      "metric_key": "fixed2_fix_nsclc_loocv_rho",
+      "observed_value": 0.7912,
+      "how_it_supports_authors_or_temp_criticism": "Confirms that the internal M1+RDC association is not an artifact of the NSCLC copy-paste bug or unadjusted patient demographics."
+    },
+    {
+      "counterevidence_id": "CE2_NONNESTED_PERMUTATION_R2",
+      "summary": "In the matched B = 2,000 joint-outcome permutation test of the reconstructed non-nested workflow, non-nested LOOCV R2 (+0.6817) retains nominal significance (p = 0.0080, 15/2,000 exceedances; null median -0.0124).",
+      "analysis_type": "simulation",
+      "execution_mode": "simulation",
+      "analysis_function": "audit_faithful_nested_and_permutations",
+      "metric_key": "faithful_perm2000_matched_r2_p",
+      "observed_value": 0.008,
+      "how_it_supports_authors_or_temp_criticism": "Indicates some variance-explained signal beyond pure rank-based selection optimism, supporting a FRAGILE rather than INVALIDATED verdict."
+    }
+  ],
+  "allowed_metric_keys": [
+    "continuous_log1p_tmb_loocv_p",
+    "continuous_log1p_tmb_loocv_r2",
+    "continuous_log1p_tmb_loocv_rho",
+    "faithful_nested_exact_model_recovery_n",
+    "faithful_nested_failed_folds",
+    "faithful_nested_loocv_p",
+    "faithful_nested_loocv_r2",
+    "faithful_nested_loocv_rho",
+    "faithful_nested_split_tie_entries",
+    "faithful_nested_unique_models_n",
+    "faithful_nested_valid_folds",
+    "faithful_obs_loocv_r2",
+    "faithful_obs_loocv_rho",
+    "faithful_obs_n_ranking_analyses",
+    "faithful_obs_selected_model_k",
+    "faithful_obs_split_tie_entries",
+    "faithful_perm2000_matched_r2_p",
+    "faithful_perm2000_matched_rho_p",
+    "faithful_perm2000_n_draws",
+    "faithful_perm2000_null_median_r2",
+    "faithful_perm2000_null_median_rho",
+    "faithful_perm2000_null_p95_r2",
+    "faithful_perm2000_null_p95_rho",
+    "faithful_perm2000_r2_exceedances",
+    "faithful_perm2000_rho_exceedances",
+    "faithful_perm2000_seed",
+    "faithful_sig_subset_orr_n",
+    "faithful_sig_subset_os_n",
+    "faithful_sig_subset_pfs_n",
+    "fixed2_adj_cox_loocv_p",
+    "fixed2_adj_cox_loocv_r2",
+    "fixed2_adj_cox_loocv_rho",
+    "fixed2_author_loocv_p",
+    "fixed2_author_loocv_r2",
+    "fixed2_author_loocv_rho",
+    "fixed2_fix_nsclc_loocv_p",
+    "fixed2_fix_nsclc_loocv_r2",
+    "fixed2_fix_nsclc_loocv_rho",
+    "m1_os_bh_fdr_q",
+    "m1_os_spearman_p",
+    "m1_os_spearman_rho",
+    "mcgrail_cd8_snvneo_p",
+    "mcgrail_cd8_snvneo_rho",
+    "n_cancer_types_orr_analyzable",
+    "n_cancer_types_orr_finite",
+    "n_cancer_types_os_analyzable",
+    "n_cancer_types_pfs_analyzable",
+    "n_cancer_types_total",
+    "n_patients_mskcc",
+    "n_valid_immune_features",
+    "orr_min_bh_fdr_q",
+    "orr_n_features_fdr_lt01",
+    "os_min_bh_fdr_q",
+    "os_n_features_fdr_lt01",
+    "os_only_sensitivity_nested_loocv_p",
+    "os_only_sensitivity_nested_loocv_r2",
+    "os_only_sensitivity_nested_loocv_rho",
+    "os_only_sensitivity_obs_selected_k",
+    "os_only_sensitivity_obs_selected_r2",
+    "os_only_sensitivity_obs_selected_rho",
+    "os_only_sensitivity_perm2000_matched_r2_p",
+    "os_only_sensitivity_perm2000_matched_rho_p",
+    "os_only_sensitivity_perm2000_max31_univariate_p",
+    "os_only_sensitivity_perm2000_null_median_r2",
+    "os_only_sensitivity_perm2000_null_median_rho",
+    "os_sig_hr_lt1_fdr01_n",
+    "paad_os_fdr",
+    "panimmune_abs_loocv_p",
+    "panimmune_abs_loocv_r2",
+    "panimmune_abs_loocv_rho",
+    "panimmune_mean_loocv_p",
+    "panimmune_mean_loocv_r2",
+    "panimmune_mean_loocv_rho",
+    "permutation_exceedance_tolerance",
+    "pfs_min_bh_fdr_q",
+    "pfs_n_features_fdr_lt01",
+    "rdc_os_bh_fdr_q",
+    "rdc_os_spearman_p",
+    "rdc_os_spearman_rho",
+    "tie_handling_decimals",
+    "top20_incancer_loocv_p",
+    "top20_incancer_loocv_r2",
+    "top20_incancer_loocv_rho",
+    "well_powered_loocv_r2",
+    "well_powered_loocv_rho",
+    "well_powered_m1_p",
+    "well_powered_m1_rho",
+    "well_powered_n_cancers",
+    "wls_iv_nloghr_f_p",
+    "wls_iv_nloghr_r2"
+  ]
+}

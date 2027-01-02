@@ -65,15 +65,18 @@ def make_fig1_survival_sensitivity(out_path: Path) -> None:
     ax1.tick_params(axis="y", labelsize=8.2)
 
     # Panel B: Forest plot of BRCA Ball_Hall & SKCM Banfeld_Raftery vs simple log_til
+    def _rec(pfx: str) -> dict[str, Any]:
+        return {"hr": m[f"{pfx}_hr"], "ci_lo": m[f"{pfx}_ci_lo"], "ci_hi": m[f"{pfx}_ci_hi"], "p": m[f"{pfx}_p"]}
+
     rows_b = [
-        ("BRCA Ball_Hall_Adj (base)", m["brca_base"], "#2b6cb0", "o"),
-        ("BRCA Ball_Hall (log_til+area)", m["brca_nl"], "#c53030", "s"),
-        ("BRCA Ball_Hall_Adj (TSS strata)", m["brca_tss"], "#c53030", "s"),
-        ("BRCA simple log_til", m["brca_log_til"], "#2f855a", "D"),
-        ("SKCM Banfeld_R_Adj (base)", m["skcm_base"], "#2b6cb0", "o"),
-        ("SKCM Banfeld_R (log_til+area)", m["skcm_nl"], "#d69e2e", "s"),
-        ("SKCM Banfeld_R_Adj (TSS strata)", m["skcm_tss"], "#2b6cb0", "s"),
-        ("SKCM simple log_til", m["skcm_log_til"], "#2f855a", "D"),
+        ("BRCA Ball_Hall_Adj (base)", _rec("brca_base"), "#2b6cb0", "o"),
+        ("BRCA Ball_Hall (log_til+area)", _rec("brca_nl"), "#c53030", "s"),
+        ("BRCA Ball_Hall_Adj (TSS strata)", _rec("brca_tss"), "#c53030", "s"),
+        ("BRCA simple log_til", _rec("brca_log_til"), "#2f855a", "D"),
+        ("SKCM Banfeld_R_Adj (base)", _rec("skcm_base"), "#2b6cb0", "o"),
+        ("SKCM Banfeld_R (log_til+area)", _rec("skcm_nl"), "#d69e2e", "s"),
+        ("SKCM Banfeld_R_Adj (TSS strata)", _rec("skcm_tss"), "#2b6cb0", "s"),
+        ("SKCM simple log_til", _rec("skcm_log_til"), "#2f855a", "D"),
     ]
     # Leave a visual gap between BRCA (top 4) and SKCM (bottom 4)
     y_pos = np.array([8.0, 7.0, 6.0, 5.0, 3.5, 2.5, 1.5, 0.5])
@@ -176,7 +179,7 @@ def make_fig2_forensics_and_descriptive(out_path: Path) -> None:
 
     # Panel B (top): Replicated Pan-Cancer Mean Spatial TIL %
     til_studies = ["STAD", "READ", "LUSC", "SKCM", "BRCA", "UVM"]
-    til_vals = [m["study_til_means"][st] for st in til_studies]
+    til_vals = [m[f"{st.lower()}_til_mean"] for st in til_studies]
     til_colors = ["#2b6cb0", "#2b6cb0", "#2b6cb0", "#3182ce", "#63b3ed", "#718096"]
     x_b1 = np.arange(len(til_studies))
     b1 = ax_b1.bar(x_b1, til_vals, width=0.62, color=til_colors, edgecolor="#222222", linewidth=0.7)
@@ -196,14 +199,14 @@ def make_fig2_forensics_and_descriptive(out_path: Path) -> None:
 
     # Panel B (bottom): Replicated Global Structural Pattern Counts (N = 5,202 slides)
     pat_order = [
-        ("Brisk Diffuse", "Brisk Diffuse"),
-        ("Brisk Band-like", "Brisk Band"),
-        ("Non-Brisk Multifocal", "Non-Brisk Multi"),
-        ("Non-Brisk Focal", "Non-Brisk Focal"),
-        ("None", "None"),
-        ("Indeterminate", "Indeterminate"),
+        ("pat_count_brisk_diffuse", "Brisk Diffuse"),
+        ("pat_count_brisk_band_like", "Brisk Band"),
+        ("pat_count_non_brisk_multifocal", "Non-Brisk Multi"),
+        ("pat_count_non_brisk_focal", "Non-Brisk Focal"),
+        ("pat_count_none", "None"),
+        ("pat_count_indeterminate", "Indeterminate"),
     ]
-    pat_counts = [m["pattern_counts_5202"][k] for k, _ in pat_order]
+    pat_counts = [m[k] for k, _ in pat_order]
     pat_labels = [short for _, short in pat_order]
     y_b2 = np.arange(len(pat_labels))[::-1]
     pat_colors = ["#2f855a", "#38a169", "#3182ce", "#63b3ed", "#a0aec0", "#cbd5e0"]

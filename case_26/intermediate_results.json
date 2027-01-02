@@ -1,0 +1,132 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_26",
+  "regeneration_command": "uv run --frozen python case_26/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "brca_survival": {
+      "eligible_n": 886,
+      "evaluated_n": 869,
+      "events": 161,
+      "non_events": 708,
+      "note": "TCGA BRCA patients with complete stage, age, PFS (161 events), and OS (119 events)."
+    },
+    "intercancer_bp_matched": {
+      "eligible_n": 1278,
+      "evaluated_n": 1272,
+      "note": "MPP-matched 40x (0.245-0.255) BRCA vs PRAD slides; 0 shared TCGA Tissue Source Sites across cohorts."
+    },
+    "pancancer_instability": {
+      "eligible_n": 1704,
+      "evaluated_n": 1536,
+      "note": "Pooled BRCA+LUAD+PRAD patients with complete cancer nuclear area STD, aneuploidy, and HRD scores."
+    },
+    "luad_instability": {
+      "eligible_n": 426,
+      "evaluated_n": 400,
+      "note": "LUAD patients with complete cancer nuclear area STD, mean area, aneuploidy, and HRD scores."
+    },
+    "brca_wgd": {
+      "eligible_n": 886,
+      "evaluated_n": 770,
+      "events": 335,
+      "non_events": 435,
+      "note": "BRCA patients with non-missing whole-genome doubling status (335 WGD+)."
+    },
+    "prad_wgd": {
+      "eligible_n": 392,
+      "evaluated_n": 366,
+      "events": 29,
+      "non_events": 337,
+      "note": "PRAD patients with non-missing whole-genome doubling status (29 WGD+)."
+    },
+    "brca_pam50": {
+      "eligible_n": 886,
+      "evaluated_n": 789,
+      "note": "BRCA patients with PAM50 subtype and complete nuclear features across cancer, fibroblast, and lymphocyte cells."
+    }
+  },
+  "model_settings_and_seeds": {
+    "seed": 42,
+    "n_splits": 5,
+    "alpha": 0.05,
+    "estimator": "lifelines.CoxPHFitter (penalizer ladder 0.0/0.01/0.1), RandomForestClassifier (n_estimators=100, class_weight=balanced, random_state=42), partial Spearman",
+    "notes": "5-fold StratifiedKFold (random_state=42), 5-fold GroupKFold(groups=tss), and 5x5 repeated StratifiedKFold (seeds=0..4) for PRAD WGD."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_BRCA_PFS_TSS_STRATIFICATION",
+      "label": "BRCA continuous fibroblast nuclear area PFS HR: unstratified vs TSS-stratified",
+      "assumption_changed": "Stratify Cox baseline hazard by TCGA Tissue Source Site (TSS)",
+      "baseline_value": 1.250341,
+      "perturbed_value": 1.090759,
+      "delta": -0.159582,
+      "baseline_metric_key": "c5_author_cont_rz_pfs_hr",
+      "perturbed_metric_key": "c5_tss_strata_cont_rz_pfs_hr",
+      "p_value": 0.32638586903160594,
+      "p_value_metric_key": "c5_tss_strata_cont_rz_pfs_p",
+      "n_evaluated": 869,
+      "direction_preserved": true,
+      "note": "Continuous uncalibrated fibroblast area attenuates from HR=1.250 (p=0.0026) to HR=1.091 (p=0.326) under TSS stratification."
+    },
+    {
+      "check_id": "S2_BRCA_PFS_LYMPH_RATIO_RECOVERY",
+      "label": "BRCA TSS-stratified PFS HR: uncalibrated fibroblast area vs fibroblast/lymphocyte ratio",
+      "assumption_changed": "Normalize fibroblast nuclear area by internal slide lymphocyte nuclear area",
+      "baseline_value": 1.090759,
+      "perturbed_value": 1.269797,
+      "delta": 0.179038,
+      "baseline_metric_key": "c5_tss_strata_cont_rz_pfs_hr",
+      "perturbed_metric_key": "c5_tss_strata_fib_lymph_ratio_pfs_hr",
+      "p_value": 0.0028714443671284924,
+      "p_value_metric_key": "c5_tss_strata_fib_lymph_ratio_pfs_p",
+      "n_evaluated": 869,
+      "direction_preserved": true,
+      "note": "Same-slide lymphocyte ratio calibration restores a significant TSS-stratified PFS signal (HR=1.270, p=0.00287)."
+    },
+    {
+      "check_id": "S3_BP_LYMPH_STD_TAIL_ABLATION",
+      "label": "BRCA vs PRAD lymphocyte AUROC: Morph14 (MEAN+STD) vs MEAN7 (no STD tail features)",
+      "assumption_changed": "Drop STD morphometric tail features (including STD_SOLIDITY) leaving only MEAN7 features",
+      "baseline_value": 0.973265,
+      "perturbed_value": 0.711003,
+      "delta": -0.262262,
+      "baseline_metric_key": "c1_bp_lymph_morph14_auc",
+      "perturbed_metric_key": "c1_bp_lymph_mean7_auc",
+      "p_value": null,
+      "n_evaluated": 1278,
+      "direction_preserved": true,
+      "note": "Removing STD tail features drops BRCA-PRAD lymphocyte AUROC sharply from 0.973 to 0.711."
+    },
+    {
+      "check_id": "S4_PANCANCER_ANEUPLOIDY_FULL_ADJ",
+      "label": "Pan-cancer cancer area STD vs aneuploidy Spearman r: pooled vs full covariate adjustment",
+      "assumption_changed": "Control for cancer type, TSS, mean cancer nuclear area, and mean lymphocyte nuclear area",
+      "baseline_value": 0.46168,
+      "perturbed_value": 0.154189,
+      "delta": -0.307491,
+      "baseline_metric_key": "c2_pan_aneu_r",
+      "perturbed_metric_key": "c2_pan_aneu_adj_r",
+      "p_value": 1.2444973758601944e-09,
+      "p_value_metric_key": "c2_pan_aneu_adj_p",
+      "n_evaluated": 1536,
+      "direction_preserved": true,
+      "note": "Pan-cancer correlation attenuates from 0.462 to 0.154 but remains significant (p=1.24e-9); LUAD mean-area adjusted r drops to 0.031 (p=0.542)."
+    },
+    {
+      "check_id": "S5_PRAD_WGD_STAIN_VS_MORPH",
+      "label": "PRAD WGD 5x5 CV AUROC: Stain16 color features vs Morph14 pure shape/size features",
+      "assumption_changed": "Restrict PRAD WGD classifier to pure nuclear morphometry (Morph14) without slide stain/color features",
+      "baseline_value": 0.682503,
+      "perturbed_value": 0.567203,
+      "delta": -0.1153,
+      "baseline_metric_key": "c3_prad_wgd_stain16_auc",
+      "perturbed_metric_key": "c3_prad_wgd_morph14_auc",
+      "p_value": null,
+      "n_evaluated": 366,
+      "direction_preserved": true,
+      "note": "PRAD WGD discrimination relies on stain/color features (0.683) rather than pure morphometry (0.567)."
+    }
+  ],
+  "paired_trials": {}
+}

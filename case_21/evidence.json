@@ -1,0 +1,553 @@
+{
+  "schema_version": "public_evidence_v1",
+  "case_id": "case_21",
+  "study": {
+    "title": "Effect of Targeted Behavioral Science Messages on COVID-19 Vaccination Registration Among Employees of a Large Health System",
+    "citation": "Santos, Goren, Chabris, & Meyer, JAMA Network Open (2021) \u00b7 Negative Control (Wave 2)",
+    "doi": "10.1001/jamanetworkopen.2021.18702",
+    "pmcid": "PMC8319759",
+    "journal": "JAMA Network Open",
+    "pub_year": 2021
+  },
+  "verdict": {
+    "final_verdict": "HOLDS",
+    "badge_label": "HOLDS",
+    "mixed_evidence": false,
+    "combination_rule": "Study-level verdict is HOLDS because both prespecified primary 3-day RCT contrasts\u2014Social Norms A1 vs Delayed Control (C1: HOLDS, OR=2.1084, p=1.82e-9) and Reframing Risks B1 vs Delayed Control (C2: HOLDS, OR=2.2567, p=3.55e-11)\u2014reproduce cleanly from participant-level OSF microdata (N=9,566) and survive Jobfamilygroup adjustment, exact 72-hour cutoff shifting, and Manski worst-case ITT bounds on all N=9,723 randomized employees (C4: HOLDS), with only minor secondary qualifications on Phase 1 equivalence framing (C3: HOLDS_WITH_CAVEATS) and Phase 2 crossover / survey recoding (C5: HOLDS_WITH_CAVEATS).",
+    "rationale": "Same-data replication on OSF qg5m6 microdata (N=9,566) reproduces primary 3-day vaccination appointment registrations: Social Norms A1 207/3,198 (6.47%, OR=2.1084, 95% CI 1.6533-2.6888, p=1.824e-9) and Reframing Risks B1 220/3,190 (6.90%, OR=2.2567, 95% CI 1.7736-2.8714, p=3.552e-11) vs Delayed Control C1 101/3,178 (3.18%; pooled RD=+3.5063 pp). Both arms remain statistically significant under exact 72h cutoff (OR=1.9063 / 2.0092) and Manski worst-case ITT bounds across all 9,723 randomized employees (OR=1.2801 p=0.0246; OR=1.3663 p=0.0038)."
+  },
+  "inputs": [
+    {
+      "relative_path": "osf_qg5m6/COVID-19_Employee_Vaccine_Public_Syntax_20210713.R",
+      "source_url": "https://osf.io/download/nxjhg/",
+      "fetch_mode": "http",
+      "sha256": "9c54b03c4ef393c97326ac14655d9810bcf756c626c65dc35f6cfaedabb132f9",
+      "size_bytes": 11117,
+      "release": "OSF qg5m6 complete author R statistical analysis script"
+    },
+    {
+      "relative_path": "osf_qg5m6/COVID_Vaccine_Employee_Data_All_DeID_20210519_OSF_Version.csv",
+      "source_url": "https://osf.io/download/uwsr4/",
+      "fetch_mode": "http",
+      "sha256": "bd53293999d6e5fd1bdfdc85b7d03c34e179ade3b72aef864bc1e078227dfa76",
+      "size_bytes": 992141,
+      "release": "OSF qg5m6 primary de-identified participant-level RCT dataset (N=9,566 employees)"
+    },
+    {
+      "relative_path": "osf_qg5m6/COVID_Vaccine_Employee_Data_Dictionary_20210720.xlsx",
+      "source_url": "https://osf.io/download/gnzf3/",
+      "fetch_mode": "http",
+      "sha256": "fa7e067a0c3ee51f6659e6703ea61463210378986868a95c125205e25e78544d",
+      "size_bytes": 34695,
+      "release": "OSF qg5m6 variable codebook across all three CSV datasets"
+    },
+    {
+      "relative_path": "osf_qg5m6/COVID_Vaccine_Employee_Data_by_Date_20210519_OSF_Version.csv",
+      "source_url": "https://osf.io/download/8qs9d/",
+      "fetch_mode": "http",
+      "sha256": "5d6d97b0206f0fb73c260624d0d93bee6791fa5be15d11e29be3e1763c61c5e8",
+      "size_bytes": 41860,
+      "release": "OSF qg5m6 daily cumulative registration time-series dataset (935 rows)"
+    },
+    {
+      "relative_path": "osf_qg5m6/COVID_Vaccine_Employee_Survey_20210202_OSF.csv",
+      "source_url": "https://osf.io/download/g7bn4/",
+      "fetch_mode": "http",
+      "sha256": "13d3eb21fe3f7d86049d1c8c6749cb5ff002ea907f27477452547f6e8df4a634",
+      "size_bytes": 84699,
+      "release": "OSF qg5m6 employee vaccine-hesitancy survey dataset (N=1,229 respondents)"
+    },
+    {
+      "relative_path": "osf_qg5m6/Note_on_Open_and_Click_Data.rtf",
+      "source_url": "https://osf.io/download/dwkhf/",
+      "fetch_mode": "http",
+      "sha256": "a0ed5c819d573f9049369ad244039fb2eca677920d09aff2790126fe374954ba",
+      "size_bytes": 721,
+      "release": "OSF qg5m6 documentation note on email open and click tracking variables"
+    },
+    {
+      "relative_path": "osf_qg5m6/README.rtf",
+      "source_url": "https://osf.io/download/3u7ha/",
+      "fetch_mode": "http",
+      "sha256": "15ca8cc1b042dbe277eb2b5d77be30f49f43734395c40869bfb1c9895b5c9d1a",
+      "size_bytes": 12372,
+      "release": "OSF qg5m6 deposit README"
+    }
+  ],
+  "unavailable_inputs_and_manual_review": [
+    {
+      "item": "Unresolved 1-person Delayed Control count difference (3,179 reported in manuscript vs 3,178 in OSF CSV and author R script) and confirmed vaccine dose receipt records",
+      "status": "minor_upstream_discrepancy",
+      "impact_on_audit": "Analytic cohort is N=9,566 (98.39% of 9,723 randomized); bounded directly via Manski worst-case ITT on all N=9,723 randomized employees.",
+      "manual_review_or_reopening_path": "Clarify the 1-row Delayed Control omission in OSF deposit notes and link registrations to confirmed vaccination receipt."
+    }
+  ],
+  "numerical_tolerances": {
+    "locked_env_abs_tol": 1e-06,
+    "cross_platform_abs_tol": 0.0005,
+    "brief_display_rounding_tol": 0.001,
+    "notes": "Fully deterministic Binomial/Poisson GLM, HC3 OLS, chi-square, and Fisher exact tests on OSF microdata; matches within 1e-6."
+  },
+  "headline_claims": [
+    {
+      "claim_id": "C1_SOCIAL_NORMS_3DAY_OR",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Social Norms email (A1) more than doubled 3-day vaccine appointment registrations vs Delayed Control (6.47% vs 3.18%; OR=2.1084, 95% CI 1.6533-2.6888, p=1.82e-9; RR=2.0367; RD=+3.2947 pp).",
+      "paper_claim": "The Social Norms email increased 3-day vaccine appointment registrations relative to Delayed Control (6.47% vs 3.17%, OR=2.11, 95% CI 1.65-2.69, P<0.001).",
+      "paper_or_code_location": "Results / Fig. 1 & osf_qg5m6/COVID-19_Employee_Vaccine_Public_Syntax_20210713.R",
+      "input_version": {
+        "source_label": "OSF qg5m6 (Santos et al., 2021)",
+        "version_or_commit": "OSF qg5m6 2021-05-19 release",
+        "manifest_paths": [
+          "osf_qg5m6/COVID_Vaccine_Employee_Data_All_DeID_20210519_OSF_Version.csv"
+        ],
+        "file_checksums": {
+          "osf_qg5m6/COVID_Vaccine_Employee_Data_All_DeID_20210519_OSF_Version.csv": "bd53293999d6e5fd1bdfdc85b7d03c34e179ade3b72aef864bc1e078227dfa76"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_primary_3day_outcomes",
+      "metric": {
+        "name": "odds_ratio",
+        "metric_key": "pub_cutoff_or_A_vs_delay",
+        "value": 2.1084,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Unadjusted Binomial GLM Odds Ratio (A1 vs Delay)",
+        "paper_reported_value": 2.11,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 1.0,
+          "rationale": "Reproduces published A1 vs Delay OR=2.11 (computed 2.1084)."
+        }
+      },
+      "denominator": {
+        "cohort": "OSF analytic Social Norms A1 (n=3,198; 207 registrations) vs Delayed Control C1 (n=3,178; 101 registrations)",
+        "cohort_accounting_key": "osf_social_norms_vs_delay",
+        "eligible_n": 6482,
+        "evaluated_n": 6376,
+        "events": 308,
+        "exclusions_or_missing": "43 missing in A1 and 63 missing in Delay from 3,241/arm randomized; JFG adjustment yields OR=2.1126."
+      },
+      "uncertainty": {
+        "estimand": "Unadjusted 3-day registration odds ratio for Social Norms (A1) vs Delayed Control (C1)",
+        "estimate_type": "binomial_glm_wald_ci",
+        "interval_type": "wald_95pct_ci",
+        "ci_lower": 1.6533,
+        "ci_upper": 2.6888,
+        "ci_lower_metric_key": "pub_cutoff_or_A_ci_low",
+        "ci_upper_metric_key": "pub_cutoff_or_A_ci_high",
+        "p_value": 1.824403e-09,
+        "p_value_metric_key": "pub_cutoff_p_A_vs_delay",
+        "p_test": "Two-sided Wald z-test from Binomial GLM (p=1.824e-9); JFG-adjusted OR=2.1126 (p=1.760e-9).",
+        "paired_split_summary": "A1: 207/3,198 (6.47%) vs Delay: 101/3,178 (3.18%); OR=2.1084 [1.6533, 2.6888], RR=2.0367, RD=+3.2947 pp.",
+        "notes": "Endpoint is 3-day appointment registration rather than confirmed vaccine dose receipt."
+      },
+      "limitations": "Measures 3-day appointment scheduling rather than confirmed vaccine administration; 1-person control count discrepancy vs manuscript prose (3,178 vs 3,179).",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Exact odds ratio (2.1084 vs 2.11), 95% CI, and p-value reproduce cleanly and survive JFG adjustment.",
+      "brief_anchors": [
+        "2.1084",
+        "6.47%",
+        "3.18%",
+        "3,198"
+      ]
+    },
+    {
+      "claim_id": "C2_REFRAMING_RISKS_3DAY_OR",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Reframing Risks email (B1) more than doubled 3-day vaccine appointment registrations vs Delayed Control (6.90% vs 3.18%; OR=2.2567, 95% CI 1.7736-2.8714, p=3.55e-11; RR=2.1700; RD=+3.7185 pp).",
+      "paper_claim": "The Reframing Risks email increased 3-day vaccine appointment registrations relative to Delayed Control (6.90% vs 3.17%, OR=2.26, 95% CI 1.77-2.87, P<0.001).",
+      "paper_or_code_location": "Results / Fig. 1 & osf_qg5m6/COVID-19_Employee_Vaccine_Public_Syntax_20210713.R",
+      "input_version": {
+        "source_label": "OSF qg5m6 (Santos et al., 2021)",
+        "version_or_commit": "OSF qg5m6 2021-05-19 release",
+        "manifest_paths": [
+          "osf_qg5m6/COVID_Vaccine_Employee_Data_All_DeID_20210519_OSF_Version.csv"
+        ],
+        "file_checksums": {
+          "osf_qg5m6/COVID_Vaccine_Employee_Data_All_DeID_20210519_OSF_Version.csv": "bd53293999d6e5fd1bdfdc85b7d03c34e179ade3b72aef864bc1e078227dfa76"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_primary_3day_outcomes",
+      "metric": {
+        "name": "odds_ratio",
+        "metric_key": "pub_cutoff_or_B_vs_delay",
+        "value": 2.2567,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Unadjusted Binomial GLM Odds Ratio (B1 vs Delay)",
+        "paper_reported_value": 2.26,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 1.0,
+          "rationale": "Reproduces published B1 vs Delay OR=2.26 (computed 2.2567)."
+        }
+      },
+      "denominator": {
+        "cohort": "OSF analytic Reframing Risks B1 (n=3,190; 220 registrations) vs Delayed Control C1 (n=3,178; 101 registrations)",
+        "cohort_accounting_key": "osf_reframing_vs_delay",
+        "eligible_n": 6482,
+        "evaluated_n": 6368,
+        "events": 321,
+        "exclusions_or_missing": "51 missing in B1 and 63 missing in Delay from 3,241/arm randomized; JFG adjustment yields OR=2.2509."
+      },
+      "uncertainty": {
+        "estimand": "Unadjusted 3-day registration odds ratio for Reframing Risks (B1) vs Delayed Control (C1)",
+        "estimate_type": "binomial_glm_wald_ci",
+        "interval_type": "wald_95pct_ci",
+        "ci_lower": 1.7736,
+        "ci_upper": 2.8714,
+        "ci_lower_metric_key": "pub_cutoff_or_B_ci_low",
+        "ci_upper_metric_key": "pub_cutoff_or_B_ci_high",
+        "p_value": 3.552196e-11,
+        "p_value_metric_key": "pub_cutoff_p_B_vs_delay",
+        "p_test": "Two-sided Wald z-test from Binomial GLM (p=3.552e-11); JFG-adjusted OR=2.2509 (p=4.402e-11).",
+        "paired_split_summary": "B1: 220/3,190 (6.90%) vs Delay: 101/3,178 (3.18%); OR=2.2567 [1.7736, 2.8714], RR=2.1700, RD=+3.7185 pp; pooled RD=+3.5063 pp.",
+        "notes": "One Discussion sentence prints 3.17% (control rate) rather than the +3.51 pp pooled risk difference."
+      },
+      "limitations": "Measures 3-day appointment scheduling rather than confirmed vaccine receipt; minor Discussion typo on pooled absolute increase.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Exact odds ratio (2.2567 vs 2.26), 95% CI, and p-value reproduce cleanly and survive JFG adjustment.",
+      "brief_anchors": [
+        "2.2567",
+        "6.90%",
+        "3,190",
+        "3.5063"
+      ]
+    },
+    {
+      "claim_id": "C3_HEAD_TO_HEAD_FRAMING",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Phase 1 head-to-head comparison between Reframing Risks (B1) and Social Norms (A1) is non-significant (OR=1.0703, 95% CI 0.8794-1.3027, p=0.4978, N=6,388), though non-significance does not establish equivalence.",
+      "paper_claim": "There was no significant difference in 3-day registrations between the Reframing Risks and Social Norms emails (OR=1.07, 95% CI 0.88-1.30, P=0.50).",
+      "paper_or_code_location": "Results / Phase 1 framing contrast & osf_qg5m6/COVID-19_Employee_Vaccine_Public_Syntax_20210713.R",
+      "input_version": {
+        "source_label": "OSF qg5m6 (Santos et al., 2021)",
+        "version_or_commit": "OSF qg5m6 2021-05-19 release",
+        "manifest_paths": [
+          "osf_qg5m6/COVID_Vaccine_Employee_Data_All_DeID_20210519_OSF_Version.csv"
+        ],
+        "file_checksums": {
+          "osf_qg5m6/COVID_Vaccine_Employee_Data_All_DeID_20210519_OSF_Version.csv": "bd53293999d6e5fd1bdfdc85b7d03c34e179ade3b72aef864bc1e078227dfa76"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_primary_3day_outcomes",
+      "metric": {
+        "name": "odds_ratio",
+        "metric_key": "pub_cutoff_or_B_vs_A",
+        "value": 1.0703,
+        "direction": "two_sided_difference",
+        "unit_or_scale": "Unadjusted Binomial GLM Odds Ratio (B1 vs A1)",
+        "paper_reported_value": 1.07,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 0.8,
+          "rationale": "Reproduces published B1 vs A1 OR=1.07 (computed 1.0703, p=0.4978)."
+        }
+      },
+      "denominator": {
+        "cohort": "OSF analytic early-email arms: Reframing Risks B1 (n=3,190) vs Social Norms A1 (n=3,198); total N=6,388",
+        "cohort_accounting_key": "osf_head_to_head_ab",
+        "eligible_n": 6482,
+        "evaluated_n": 6388,
+        "events": 427,
+        "exclusions_or_missing": "94 missing across A1 and B1 from 6,482 randomized."
+      },
+      "uncertainty": {
+        "estimand": "Head-to-head Phase 1 odds ratio comparing Reframing Risks (B1) vs Social Norms (A1)",
+        "estimate_type": "binomial_glm_wald_ci",
+        "interval_type": "wald_95pct_ci",
+        "ci_lower": 0.8794,
+        "ci_upper": 1.3027,
+        "ci_lower_metric_key": "pub_cutoff_or_B_vs_A_ci_low",
+        "ci_upper_metric_key": "pub_cutoff_or_B_vs_A_ci_high",
+        "p_value": 0.4978,
+        "p_value_metric_key": "pub_cutoff_p_B_vs_A",
+        "p_test": "Two-sided Wald z-test from Binomial GLM (p=0.4978).",
+        "paired_split_summary": "Phase 1 B1 vs A1 OR=1.0703 [0.8794, 1.3027], p=0.4978; Phase 1 email clicks higher in A1 (17.57% vs 11.97%, p=3.15e-10).",
+        "notes": "Absence of statistical significance does not establish equivalence, and Phase 2 crossover favors Social Norms (OR=1.3995, p=0.0097)."
+      },
+      "limitations": "Non-significance (p=0.4978) does not prove equivalence, and framing diverged in Phase 2 crossover.",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "Exact Phase 1 estimate (OR=1.0703, p=0.4978) reproduces, with caveat that Phase 2 crossover showed a Social Norms advantage.",
+      "brief_anchors": [
+        "1.0703",
+        "0.4978",
+        "6,388"
+      ]
+    },
+    {
+      "claim_id": "C4_MANSKI_ITT_AND_72H_ROBUSTNESS",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "Both behavioral emails preserve statistically significant 3-day registration advantages under Manski worst-case ITT attrition bounds across all N=9,723 randomized employees (A1 OR=1.2801, p=0.0246; B1 OR=1.3663, p=0.0038) and under an exact 72-hour cutoff (OR=1.9063 / 2.0092).",
+      "paper_claim": "Primary 3-day registration benefits of behavioral emails are robust to missingness/attrition and 3-day window definition.",
+      "paper_or_code_location": "Methods & Results / Cohort flow (N=9,723 randomized) and OSF timestamped registrations",
+      "input_version": {
+        "source_label": "OSF qg5m6 (Santos et al., 2021)",
+        "version_or_commit": "OSF qg5m6 2021-05-19 release",
+        "manifest_paths": [
+          "osf_qg5m6/COVID_Vaccine_Employee_Data_All_DeID_20210519_OSF_Version.csv",
+          "osf_qg5m6/COVID_Vaccine_Employee_Data_by_Date_20210519_OSF_Version.csv"
+        ],
+        "file_checksums": {
+          "osf_qg5m6/COVID_Vaccine_Employee_Data_All_DeID_20210519_OSF_Version.csv": "bd53293999d6e5fd1bdfdc85b7d03c34e179ade3b72aef864bc1e078227dfa76",
+          "osf_qg5m6/COVID_Vaccine_Employee_Data_by_Date_20210519_OSF_Version.csv": "5d6d97b0206f0fb73c260624d0d93bee6791fa5be15d11e29be3e1763c61c5e8"
+        }
+      },
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_attrition_and_manski_itt",
+      "metric": {
+        "name": "odds_ratio",
+        "metric_key": "itt_manski_or_A_vs_delay",
+        "value": 1.2801,
+        "direction": "higher_is_better",
+        "unit_or_scale": "Manski worst-case ITT Fisher exact Odds Ratio (A1 vs Delay, N=3,241/arm)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 1.0,
+          "rationale": "Even under extreme worst-case imputation (all 63 missing controls registered, 0 missing A1 registered), A1 retains OR=1.2801 (p=0.0246)."
+        }
+      },
+      "denominator": {
+        "cohort": "Full randomized A1 (3,241) vs Delayed Control (3,241) under Manski worst-case ITT (N=6,482; full trial N=9,723)",
+        "cohort_accounting_key": "randomized_full_itt_a_vs_delay",
+        "eligible_n": 6482,
+        "evaluated_n": 6482,
+        "events": null,
+        "exclusions_or_missing": "Imputes all 63 missing controls as registered (164/3,241) and all 43 missing A1 / 51 missing B1 as non-registered."
+      },
+      "uncertainty": {
+        "estimand": "Manski worst-case ITT Fisher exact odds ratio for A1 vs Delayed Control (N=3,241/arm)",
+        "estimate_type": "manski_worst_case_fisher_exact",
+        "interval_type": "two_sided_p_value",
+        "ci_lower": null,
+        "ci_upper": null,
+        "p_value": 0.0246,
+        "p_value_metric_key": "itt_manski_p_A_vs_delay",
+        "p_test": "Two-sided Fisher exact test (A1 OR=1.2801, p=0.0246; B1 OR=1.3663, p=0.0038; attrition chi-square p=0.1397).",
+        "paired_split_summary": "Exact 72h cutoff (16:55): 210 A1, 220 B1 vs 113 Delay (OR=1.9063 p=3.56e-8; OR=2.0092 p=1.84e-9); Manski ITT: A1 OR=1.2801, B1 OR=1.3663.",
+        "notes": "Both stress tests preserve direction and significance at reduced magnitude."
+      },
+      "limitations": "Effect magnitudes attenuate under worst-case attrition imputation and exact 72h cutoff.",
+      "verdict": "HOLDS",
+      "verdict_rationale": "Neither differential attrition nor the 15-minute analysis-window shift can overturn the primary 3-day registration advantage.",
+      "brief_anchors": [
+        "1.2801",
+        "1.3663",
+        "1.9063",
+        "2.0092"
+      ]
+    },
+    {
+      "claim_id": "C5_PHASE2_CROSSOVER_AND_SURVEY",
+      "claim_role": "primary_paper_claim",
+      "parent_claim_id": null,
+      "headline_statement": "In Phase 2 delayed-control crossover (N=3,077 eligible), Social Norms (A2) outperformed Reframing Risks (B2) (OR=1.3995, 95% CI 1.0848-1.8055, p=0.0097; Phase x Framing RD=+3.0495 pp), and decline survey counts reconcile via free-text recoding (445/179 post vs 430/165 pre).",
+      "paper_claim": "Secondary Phase 2 crossover, cumulative registrations, and decline survey (N=1,229; 430 unknown risks, 165 pregnancy) characterize employee hesitancy.",
+      "paper_or_code_location": "Results / Secondary outcomes, Fig. 2 & osf_qg5m6/COVID_Vaccine_Employee_Survey_20210202_OSF.csv",
+      "input_version": {
+        "source_label": "OSF qg5m6 (Santos et al., 2021)",
+        "version_or_commit": "OSF qg5m6 2021-05-19 release",
+        "manifest_paths": [
+          "osf_qg5m6/COVID_Vaccine_Employee_Data_All_DeID_20210519_OSF_Version.csv",
+          "osf_qg5m6/COVID_Vaccine_Employee_Survey_20210202_OSF.csv"
+        ],
+        "file_checksums": {
+          "osf_qg5m6/COVID_Vaccine_Employee_Data_All_DeID_20210519_OSF_Version.csv": "bd53293999d6e5fd1bdfdc85b7d03c34e179ade3b72aef864bc1e078227dfa76",
+          "osf_qg5m6/COVID_Vaccine_Employee_Survey_20210202_OSF.csv": "13d3eb21fe3f7d86049d1c8c6749cb5ff002ea907f27477452547f6e8df4a634"
+        }
+      },
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_secondary_crossover_and_survey",
+      "metric": {
+        "name": "odds_ratio",
+        "metric_key": "phase2_or_A2_vs_B2",
+        "value": 1.3995,
+        "direction": "two_sided_difference",
+        "unit_or_scale": "Binomial GLM Odds Ratio (Phase 2 A2 Social Norms vs B2 Reframing Risks)",
+        "paper_reported_value": null,
+        "direction_check": {
+          "operator": ">",
+          "threshold": 1.0,
+          "rationale": "Social Norms A2 significantly outperformed Reframing Risks B2 in Phase 2 (OR=1.3995, p=0.0097)."
+        }
+      },
+      "denominator": {
+        "cohort": "Eligible Phase 2 delayed-control employees (N=3,077 of 3,178 not registered in Phase 1; 1,542 A2, 1,535 B2)",
+        "cohort_accounting_key": "phase2_crossover_eligible",
+        "eligible_n": 3178,
+        "evaluated_n": 3077,
+        "events": null,
+        "exclusions_or_missing": "101 delayed-control employees already registered in Phase 1 excluded from Phase 2 eligibility."
+      },
+      "uncertainty": {
+        "estimand": "Phase 2 crossover odds ratio for Social Norms (A2) vs Reframing Risks (B2)",
+        "estimate_type": "binomial_glm_wald_ci",
+        "interval_type": "wald_95pct_ci",
+        "ci_lower": 1.0848,
+        "ci_upper": 1.8055,
+        "ci_lower_metric_key": "phase2_or_A2_vs_B2_ci_low",
+        "ci_upper_metric_key": "phase2_or_A2_vs_B2_ci_high",
+        "p_value": 0.0097,
+        "p_value_metric_key": "phase2_p_A2_vs_B2",
+        "p_test": "Two-sided Wald z-test from Binomial GLM (p=0.0097); Phase x Framing HC3 LPM interaction p=0.0103.",
+        "paired_split_summary": "Phase 2 A2 vs B2 OR=1.3995 [1.0848, 1.8055]; cumulative regFull early vs delay OR=0.848 (p=0.0178); survey N=1,229 (445/179 post vs 430/165 pre).",
+        "notes": "Secondary nuances do not overturn the prespecified primary 3-day RCT endpoint."
+      },
+      "limitations": "Cumulative registration was slightly higher in the delayed arm (OR=0.848, p=0.0178) after Phase 2 outreach.",
+      "verdict": "HOLDS_WITH_CAVEATS",
+      "verdict_rationale": "Secondary outcomes and survey recoding reconcile cleanly while revealing a Phase 2 framing advantage for Social Norms and lower cumulative early-arm odds.",
+      "brief_anchors": [
+        "1.3995",
+        "3,077",
+        "0.848",
+        "1,229"
+      ]
+    }
+  ],
+  "challenges_and_negative_controls": [
+    {
+      "challenge_id": "CH1_MANSKI_WORST_CASE_ITT",
+      "title": "Manski Worst-Case ITT Attrition Bounds on Full N=9,723 Randomized Cohort",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether the 157 missing randomized employees (43 A1, 51 B1, 63 Delay) could explain away the primary 3-day effect.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_attrition_and_manski_itt",
+      "metric_key": "itt_manski_or_A_vs_delay",
+      "observed_value": 1.2801,
+      "expected_benchmark": "OR > 1.0 and p < 0.05 even under extreme worst-case imputation",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Both A1 (OR=1.2801, p=0.0246) and B1 (OR=1.3663, p=0.0038) remain statistically significant under worst-case bounds.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_21'); import reproduce_audit as ra; print(ra.audit_attrition_and_manski_itt()['itt_manski_or_A_vs_delay'])\""
+    },
+    {
+      "challenge_id": "CH2_EXACT_72H_CUTOFF_WINDOW",
+      "title": "Exact 72-Hour Analysis Window Cutoff Sensitivity (16:55 vs Published 16:40)",
+      "kind": "sensitivity_challenge",
+      "selection_rationale": "Tests whether extending the 3-day analysis window by 15 minutes to exact 72 hours alters the primary conclusion.",
+      "analysis_type": "alternative_specification",
+      "execution_mode": "alternative_specification",
+      "analysis_function": "audit_exact_72h_window",
+      "metric_key": "exact72h_or_A_vs_delay",
+      "observed_value": 1.9063,
+      "expected_benchmark": "Preserved OR > 1.0 and p < 0.001 at exact 72-hour cutoff",
+      "supports_authors": true,
+      "material_effect_on_interpretation": "Counts shift to 210 A1, 220 B1 vs 113 Delay, preserving strong significance at slightly reduced magnitude (OR=1.9063 / 2.0092).",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_21'); import reproduce_audit as ra; print(ra.audit_exact_72h_window()['exact72h_or_A_vs_delay'])\""
+    },
+    {
+      "challenge_id": "CH3_CUMULATIVE_REGFULL_CEILING",
+      "title": "Cumulative Full-Period Registration Check (Early Email vs Delayed Control)",
+      "kind": "counterevidence_check",
+      "selection_rationale": "Tests whether the 3-day early-email advantage persisted as a higher cumulative registration ceiling through study close.",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_secondary_crossover_and_survey",
+      "metric_key": "regfull_or_early_vs_delay",
+      "observed_value": 0.848,
+      "expected_benchmark": "OR >= 1.0 if early outreach produced a permanently higher cumulative ceiling",
+      "supports_authors": false,
+      "material_effect_on_interpretation": "Cumulative registration was slightly lower in early arms (OR=0.848, p=0.0178) after delayed controls received Phase 2 reminders, scoping the verified gain to 3-day acceleration.",
+      "reproduction_command": "uv run --frozen python -c \"import sys; sys.path.insert(0, 'case_21'); import reproduce_audit as ra; print(ra.audit_secondary_crossover_and_survey()['regfull_or_early_vs_delay'])\""
+    }
+  ],
+  "counterevidence_retained": [
+    {
+      "counterevidence_id": "CE1_JFG_COVARIATE_ADJUSTMENT",
+      "summary": "Adjusting for baseline Jobfamilygroup leaves primary 3-day odds ratios virtually unchanged (A1 OR=2.1126, B1 OR=2.2509; balance chi-square p=0.5829; interaction LRT p=0.7928).",
+      "analysis_type": "original_model_reexecution",
+      "execution_mode": "original_model_refit",
+      "analysis_function": "audit_primary_3day_outcomes",
+      "metric_key": "jfg_adj_or_A_vs_delay",
+      "observed_value": 2.1126,
+      "how_it_supports_authors_or_temp_criticism": "Confirms covariate balance and robustness of the primary randomized trial effect."
+    }
+  ],
+  "allowed_metric_keys": [
+    "attrition_chi2_p",
+    "attrition_missing_A",
+    "attrition_missing_B",
+    "attrition_missing_delay",
+    "click_A1_n",
+    "click_A1_pct",
+    "click_B1_n",
+    "click_B1_pct",
+    "click_diff_fisher_p",
+    "delay_k",
+    "delay_n",
+    "delay_rate_pct",
+    "exact72h_A_k",
+    "exact72h_B_k",
+    "exact72h_delay_k",
+    "exact72h_or_A_vs_delay",
+    "exact72h_or_B_vs_delay",
+    "exact72h_p_A_vs_delay",
+    "exact72h_p_B_vs_delay",
+    "itt_manski_or_A_vs_delay",
+    "itt_manski_or_B_vs_delay",
+    "itt_manski_p_A_vs_delay",
+    "itt_manski_p_B_vs_delay",
+    "jfg_adj_or_A_vs_delay",
+    "jfg_adj_or_B_vs_delay",
+    "jfg_adj_p_A_vs_delay",
+    "jfg_adj_p_B_vs_delay",
+    "jfg_balance_chi2_p",
+    "jfg_interaction_lrt_p",
+    "n_control_manuscript",
+    "n_osf_analytic",
+    "n_randomized_manuscript",
+    "n_received_manuscript",
+    "phase2_eligible_n",
+    "phase2_or_A2_vs_B2",
+    "phase2_or_A2_vs_B2_ci_high",
+    "phase2_or_A2_vs_B2_ci_low",
+    "phase2_p_A2_vs_B2",
+    "phase_x_framing_p",
+    "phase_x_framing_rd_pp",
+    "pub_cutoff_or_A_ci_high",
+    "pub_cutoff_or_A_ci_low",
+    "pub_cutoff_or_A_vs_delay",
+    "pub_cutoff_or_B_ci_high",
+    "pub_cutoff_or_B_ci_low",
+    "pub_cutoff_or_B_vs_A",
+    "pub_cutoff_or_B_vs_A_ci_high",
+    "pub_cutoff_or_B_vs_A_ci_low",
+    "pub_cutoff_or_B_vs_delay",
+    "pub_cutoff_p_A_vs_delay",
+    "pub_cutoff_p_B_vs_A",
+    "pub_cutoff_p_B_vs_delay",
+    "rd_A_vs_delay_pp",
+    "rd_B_vs_delay_pp",
+    "rd_pooled_p",
+    "rd_pooled_vs_delay_pp",
+    "reframing_risks_k",
+    "reframing_risks_n",
+    "reframing_risks_rate_pct",
+    "regfull_or_early_vs_delay",
+    "regfull_p_early_vs_delay",
+    "retention_osf_pct",
+    "rr_A_vs_delay",
+    "rr_B_vs_delay",
+    "social_norms_k",
+    "social_norms_n",
+    "social_norms_rate_pct",
+    "survey_ft_reconciled_n",
+    "survey_n",
+    "survey_preg_post_n",
+    "survey_preg_pre_n",
+    "survey_unknown_post_n",
+    "survey_unknown_pre_n"
+  ]
+}

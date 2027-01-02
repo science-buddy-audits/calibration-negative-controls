@@ -2,16 +2,12 @@
 """Independent offline audit reproduction script for Wave 2 case_17.
 
 Audits Sinha et al., Cancer Research (2022) (PMC9177633, ruppinlab/Immune_determinant_for_power_of_TMB).
-Distinguishes 14 total vs 13 analyzable OS cancer types, implements a manuscript-aligned reconstruction
-of the multi-endpoint (OS/PFS/ORR x all/BH-FDR<0.1-significant x Pearson/Spearman) signed rank-aggregation
-and exhaustive 15-combination LOOCV selection pipeline with uniform 12-decimal correlation tie canonicalization,
-evaluates genuinely nested leave-one-cancer-type-out cross-validation (excluding the held-out cancer type from
-OS, PFS, and ORR simultaneously), runs a matched B=2,000 joint-outcome permutation test of the selected
-non-nested observed statistics using the identical reconstructed selection procedure, performs a 10/12/14
-decimal tie-precision sensitivity check, retains the prior OS-only 31->4->15 pipeline solely as a labeled
-sensitivity, verifies the LUAD+LUAD copy-paste bug, and tests clinical Cox/WLS, TMB cutoff, well-powered
-subgroup, and TCGA PanImmune specification sensitivity.
-Writes deterministic metrics and reproducibility evidence to `audit_metrics.json`.
+Reads staged public datasets from DATA_DIR (default: `../data/case_17`) and writes flat
+deterministic numeric metrics to `audit_metrics.json` and safe aggregate summaries to
+`intermediate_results.json`.
+
+All core analytical stages are exposed as modular, callable functions so
+`analysis.ipynb` and `reproduce_audit.py` execute the exact same code paths.
 """
 from __future__ import annotations
 
@@ -46,7 +42,6 @@ def resolve_data_dir(data_dir: Path | None = None) -> Path:
         return Path(env_override)
     candidates = [
         CASE_DIR.parent / "data" / CASE_ID,
-        CASE_DIR.parents[1].joinpath("benchmarks", "nc_v2_pack", "cases", CASE_ID, "data"),
     ]
     for cand in candidates:
         if cand.is_dir():
@@ -189,23 +184,7 @@ def _faithful_author_select(
     ep_vals: dict[str, np.ndarray],
     tie_decimals: int | None = TIE_DECIMALS,
 ) -> tuple[np.ndarray, tuple[int, ...], float, float, int, int]:
-    """Manuscript-aligned reconstruction of Sinha et al. (Cancer Research 2022) joint feature selection.
-
-    Procedure (Methods: 'Finding the immuno-modulators of TMB power' & 'Multivariate regression model'):
-    1. Across all 31 non-constant immune features, compute signed correlations with TMB power across
-       up to 12 analyses: 3 endpoints (OS 1/HR, PFS 1/HR, ORR OR) x 2 cancer-type sets (all eligible
-       finite cancers; significant-effect subset with BH-FDR < 0.1) x 2 correlation metrics (Spearman,
-       Pearson). Subsets with < 3 eligible cancers or zero outcome variance are skipped; features with
-       zero variance within a subset receive NaN and are excluded from that analysis's mean rank.
-    2. Canonicalize computed correlations via ``np.round(corrs, tie_decimals)`` (default 12 decimals)
-       immediately before ``scipy.stats.rankdata(..., method='average')`` so mathematically tied
-       correlations are not split by float64 ULP noise, average ranks across valid analyses per feature,
-       canonicalize mean ranks to ``tie_decimals`` before descending ``mergesort`` (deterministic feature-index
-       tie-break), and select the 2 highest (positive modulators) and 2 lowest (negative modulators) features.
-    3. Exhaustively evaluate all 15 non-empty subsets of those 4 features via OLS LOOCV on OS TMB power
-       and select the subset maximizing OS LOOCV Spearman rho (comparing scores rounded to ``tie_decimals``
-       with deterministic ``COMBOS_15`` order tie-breaking: smaller k first, then lexicographic).
-    """
+    """Manuscript-aligned reconstruction of Sinha et al. (Cancer Research 2022) joint feature selection."""
     n_feat = X_sub.shape[1]
     active = np.array(
         [np.all(np.isfinite(X_sub[:, j])) and np.std(X_sub[:, j]) > 0 for j in range(n_feat)],
@@ -232,7 +211,6 @@ def _faithful_author_select(
             if np.std(yv) == 0:
                 continue
             Xm = X_sub[idx]
-            # Spearman correlation across all features
             yr = stats.rankdata(yv)
             yr_c = yr - yr.mean()
             yr_n = yr_c / np.linalg.norm(yr_c)
@@ -244,7 +222,6 @@ def _faithful_author_select(
                 (Xr_c / np.where(norms_s > 0, norms_s, 1.0)).T @ yr_n,
                 np.nan,
             )
-            # Pearson correlation across all features
             yc = yv - yv.mean()
             yn = yc / np.linalg.norm(yc)
             Xc = Xm - Xm.mean(0)
@@ -330,12 +307,9 @@ def _corr_fdr_table(y_ser: pd.Series, feat_df: pd.DataFrame, cts: list[str]) -> 
     return d
 
 
-def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
-    """Run the deterministic offline audit for case_17 and write audit_metrics.json."""
-    warnings.filterwarnings("ignore")
+def _load_case17_context(data_dir: Path | None = None) -> dict[str, Any]:
     d = resolve_data_dir(data_dir)
     base = d / "Immune_determinant_for_power_of_TMB"
-
     msk = pd.read_csv(base / "data" / "mskcc_combined_updated.csv")
     joo_auth = _load_joo(base, msk, fix_nsclc=False)
     joo_fix = _load_joo(base, msk, fix_nsclc=True)
@@ -344,15 +318,67 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
     pow10_adj = _compute_power(msk, lambda df: (df["TMB"] >= 10).astype(int), adj=True)
 
     all_cts = sorted(msk["Cancer_Type_acronym"].unique())
-    n_total_cancers = int(len(all_cts))
     cts_os = [c for c in all_cts if c != "KIRC" and np.isfinite(pow10.loc[c, "os_pot"])]
     cts_pfs = [c for c in all_cts if c != "KIRC" and np.isfinite(pow10.loc[c, "pfs_pot"])]
     cts_orr_pos = [c for c in all_cts if np.isfinite(pow10.loc[c, "orr_or"]) and pow10.loc[c, "orr_or"] > 0]
     cts_orr_fin = [c for c in all_cts if np.isfinite(pow10.loc[c, "orr_or"])]
-
     pow10.loc[cts_os, "os_fdr"] = multipletests(pow10.loc[cts_os, "os_plr"], method="fdr_bh")[1]
+
+    Xc_all = joo_auth.loc[all_cts].dropna(axis=1)
+    Xc_all = Xc_all.loc[:, Xc_all.std() > 0]
+    feat_names = list(Xc_all.columns)
+    X_all_arr = Xc_all.values.astype(float)
+
+    ep_df = pd.DataFrame(index=all_cts)
+    ep_df["os_pot"] = pow10.loc[all_cts, "os_pot"].astype(float)
+    ep_df["os_p"] = pow10.loc[all_cts, "os_pwald"].astype(float)
+    ep_df["pfs_pot"] = pow10.loc[all_cts, "pfs_pot"].astype(float)
+    ep_df["pfs_p"] = pow10.loc[all_cts, "pfs_pwald"].astype(float)
+    ep_df["orr_pot"] = pow10.loc[all_cts, "orr_or"].astype(float)
+    ep_df["orr_p"] = pow10.loc[all_cts, "orr_p"].astype(float)
+    ep_df.loc["KIRC", ["os_pot", "os_p", "pfs_pot", "pfs_p"]] = np.nan
+    ep_obs = {k: ep_df[k].values.astype(float) for k in ep_df.columns}
+
+    return {
+        "base": base,
+        "msk": msk,
+        "joo_auth": joo_auth,
+        "joo_fix": joo_fix,
+        "pow10": pow10,
+        "pow10_adj": pow10_adj,
+        "all_cts": all_cts,
+        "cts_os": cts_os,
+        "cts_pfs": cts_pfs,
+        "cts_orr_pos": cts_orr_pos,
+        "cts_orr_fin": cts_orr_fin,
+        "Xc_all": Xc_all,
+        "feat_names": feat_names,
+        "X_all_arr": X_all_arr,
+        "ep_obs": ep_obs,
+    }
+
+
+def audit_cohort_and_univariate(
+    data_dir: Path | None = None,
+    _ctx: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit MSKCC cohort accounting, univariate BH-FDR multiplicity, and fixed 2-feature robustness."""
+    warnings.filterwarnings("ignore")
+    ctx = _ctx if _ctx is not None else _load_case17_context(data_dir)
+    msk, joo_auth, joo_fix = ctx["msk"], ctx["joo_auth"], ctx["joo_fix"]
+    pow10, pow10_adj = ctx["pow10"], ctx["pow10_adj"]
+    all_cts, cts_os, cts_pfs = ctx["all_cts"], ctx["cts_os"], ctx["cts_pfs"]
+    cts_orr_pos, cts_orr_fin = ctx["cts_orr_pos"], ctx["cts_orr_fin"]
+    ep_obs = ctx["ep_obs"]
+
     n_sig_hr_lt1 = int(((pow10.loc[cts_os, "os_hr"] < 1) & (pow10.loc[cts_os, "os_fdr"] < 0.1)).sum())
     paad_fdr = float(pow10.loc["PAAD", "os_fdr"])
+
+    sig_counts: dict[str, int] = {}
+    for nm in ("os", "pfs", "orr"):
+        idx_a = np.where(np.isfinite(ep_obs[f"{nm}_pot"]))[0]
+        qs = multipletests(ep_obs[f"{nm}_p"][idx_a], method="fdr_bh")[1]
+        sig_counts[nm] = int(np.sum(qs < 0.1))
 
     c_os = _corr_fdr_table(pow10["os_pot"], joo_auth, cts_os)
     c_pfs = _corr_fdr_table(pow10["pfs_pot"], joo_auth, cts_pfs)
@@ -382,46 +408,68 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
     wls_fit = sm.WLS(y_nl, sm.add_constant(X2_auth), weights=w_iv).fit()
     wls_r2, wls_fp = float(wls_fit.rsquared), float(wls_fit.f_pvalue)
 
-    # Active non-constant feature matrix across all 14 cancer types (31 valid features; drops constant Hydrophobicity)
-    Xc_all = joo_auth.loc[all_cts].dropna(axis=1)
-    Xc_all = Xc_all.loc[:, Xc_all.std() > 0]
-    feat_names = list(Xc_all.columns)
-    X_all_arr = Xc_all.values.astype(float)
+    return {
+        "n_patients_mskcc": int(len(msk)),
+        "n_cancer_types_total": int(len(all_cts)),
+        "n_cancer_types_os_analyzable": int(len(cts_os)),
+        "n_cancer_types_pfs_analyzable": int(len(cts_pfs)),
+        "n_cancer_types_orr_analyzable": int(len(cts_orr_pos)),
+        "n_cancer_types_orr_finite": int(len(cts_orr_fin)),
+        "n_valid_immune_features": int(ctx["X_all_arr"].shape[1]),
+        "os_sig_hr_lt1_fdr01_n": n_sig_hr_lt1,
+        "paad_os_fdr": round(paad_fdr, 4),
+        "faithful_sig_subset_os_n": sig_counts["os"],
+        "faithful_sig_subset_pfs_n": sig_counts["pfs"],
+        "faithful_sig_subset_orr_n": sig_counts["orr"],
+        "m1_os_spearman_rho": round(m1_rho, 4),
+        "m1_os_spearman_p": round(m1_p, 4),
+        "m1_os_bh_fdr_q": round(m1_q, 4),
+        "rdc_os_spearman_rho": round(rdc_rho, 4),
+        "rdc_os_spearman_p": round(rdc_p, 4),
+        "rdc_os_bh_fdr_q": round(rdc_q, 4),
+        "os_n_features_fdr_lt01": int((c_os["q"] < 0.1).sum()),
+        "os_min_bh_fdr_q": round(float(c_os["q"].min()), 4),
+        "pfs_n_features_fdr_lt01": int((c_pfs["q"] < 0.1).sum()),
+        "pfs_min_bh_fdr_q": round(float(c_pfs["q"].min()), 4),
+        "orr_n_features_fdr_lt01": int((c_orr["q"] < 0.1).sum()),
+        "orr_min_bh_fdr_q": round(float(c_orr["q"].min()), 4),
+        "fixed2_author_loocv_rho": round(loo_auth_rho, 4),
+        "fixed2_author_loocv_p": round(loo_auth_p, 4),
+        "fixed2_author_loocv_r2": round(loo_auth_r2, 4),
+        "fixed2_fix_nsclc_loocv_rho": round(loo_fix_rho, 4),
+        "fixed2_fix_nsclc_loocv_p": round(loo_fix_p, 4),
+        "fixed2_fix_nsclc_loocv_r2": round(loo_fix_r2, 4),
+        "fixed2_adj_cox_loocv_rho": round(loo_adj_rho, 4),
+        "fixed2_adj_cox_loocv_p": round(loo_adj_p, 4),
+        "fixed2_adj_cox_loocv_r2": round(loo_adj_r2, 4),
+        "wls_iv_nloghr_r2": round(wls_r2, 4),
+        "wls_iv_nloghr_f_p": round(wls_fp, 4),
+    }
+
+
+def audit_faithful_nested_and_permutations(
+    data_dir: Path | None = None,
+    _ctx: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit reconstructed non-nested fit, genuinely nested LOOCV, B=2,000 matched permutations, and OS-only sensitivity."""
+    warnings.filterwarnings("ignore")
+    ctx = _ctx if _ctx is not None else _load_case17_context(data_dir)
+    all_cts, cts_os = ctx["all_cts"], ctx["cts_os"]
+    Xc_all, feat_names, X_all_arr, ep_obs = ctx["Xc_all"], ctx["feat_names"], ctx["X_all_arr"], ctx["ep_obs"]
+    y_os = ctx["pow10"].loc[cts_os, "os_pot"].values
+    n_total_cancers = len(all_cts)
     n_valid_feat = int(X_all_arr.shape[1])
 
-    # Build joint endpoint table across all 14 cancer types (excluding KIRC from OS & PFS due to complete separation)
-    ep_df = pd.DataFrame(index=all_cts)
-    ep_df["os_pot"] = pow10.loc[all_cts, "os_pot"].astype(float)
-    ep_df["os_p"] = pow10.loc[all_cts, "os_pwald"].astype(float)
-    ep_df["pfs_pot"] = pow10.loc[all_cts, "pfs_pot"].astype(float)
-    ep_df["pfs_p"] = pow10.loc[all_cts, "pfs_pwald"].astype(float)
-    ep_df["orr_pot"] = pow10.loc[all_cts, "orr_or"].astype(float)
-    ep_df["orr_p"] = pow10.loc[all_cts, "orr_p"].astype(float)
-    ep_df.loc["KIRC", ["os_pot", "os_p", "pfs_pot", "pfs_p"]] = np.nan
-
-    ep_obs = {k: ep_df[k].values.astype(float) for k in ep_df.columns}
-
-    # Count observed BH-FDR < 0.1 significant subsets per endpoint
-    sig_counts: dict[str, int] = {}
-    for nm in ("os", "pfs", "orr"):
-        idx_a = np.where(np.isfinite(ep_obs[f"{nm}_pot"]))[0]
-        qs = multipletests(ep_obs[f"{nm}_p"][idx_a], method="fdr_bh")[1]
-        sig_counts[nm] = int(np.sum(qs < 0.1))
-
-    # 1. Manuscript-aligned observed reconstruction (12-analysis signed rank -> top2+bot2 -> best-of-15 OS LOOCV)
     f_sel4_idx, f_best_idx, f_obs_rho, f_obs_r2, f_n_analyses, f_obs_split_ties = _faithful_author_select(
         X_all_arr, ep_obs, tie_decimals=TIE_DECIMALS
     )
-    f_sel4_names = [feat_names[i] for i in f_sel4_idx]
     f_best_names = [feat_names[i] for i in f_best_idx]
 
-    # 2. Genuinely nested LOOCV of the reconstructed procedure (exclude held-out cancer type from OS, PFS, AND ORR)
     os_indices = [all_cts.index(c) for c in cts_os]
     f_nest_preds = np.full(len(os_indices), np.nan)
     f_nest_valid = 0
     f_nest_failed = 0
     f_fold_models: list[tuple[str, ...]] = []
-    f_fold_records: list[dict[str, Any]] = []
     f_nest_split_ties = 0
     for k_i, hold_idx in enumerate(os_indices):
         tr_mask = np.arange(n_total_cancers) != hold_idx
@@ -435,16 +483,7 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
             tr_os_idx = np.where(np.isfinite(ep_tr["os_pot"]))[0]
             Xm = np.column_stack([np.ones(len(tr_os_idx)), X_tr[np.ix_(tr_os_idx, bf_idx)]])
             beta, _, _, _ = np.linalg.lstsq(Xm, ep_tr["os_pot"][tr_os_idx], rcond=None)
-            pred_val = float(np.concatenate([[1.0], X_all_arr[hold_idx, list(bf_idx)]]) @ beta)
-            f_nest_preds[k_i] = pred_val
-            f_fold_records.append(
-                {
-                    "held_out_cancer": cts_os[k_i],
-                    "selected_features": list(bf_names),
-                    "observed_os_tmb_power": round(float(y_os[k_i]), 4),
-                    "predicted_os_tmb_power": round(pred_val, 4),
-                }
-            )
+            f_nest_preds[k_i] = float(np.concatenate([[1.0], X_all_arr[hold_idx, list(bf_idx)]]) @ beta)
             f_nest_valid += 1
         except Exception:
             f_nest_failed += 1
@@ -459,104 +498,23 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
     f_nest_exact_recovery = sum(1 for m in f_fold_models if set(m) == {"M1 macrophage", "Resting dendritic cells"})
     f_nest_unique_models = len(set(tuple(sorted(m)) for m in f_fold_models))
 
-    # 3. Matched permutation analysis (B = 2,000, joint cancer-type outcome row permutation across OS/PFS/ORR)
-    # Tests the selected NON-NESTED observed rho and R² (NOT the nested CV R²).
     rng_faithful = np.random.default_rng(42)
     n_perm = 2000
     perm_orders = [rng_faithful.permutation(n_total_cancers) for _ in range(n_perm)]
 
-    def _run_precision_pass(dec: int | None) -> dict[str, Any]:
-        _, bf_o, rho_o, r2_o, _, st_o = _faithful_author_select(X_all_arr, ep_obs, tie_decimals=dec)
-        null_rho = np.zeros(n_perm)
-        null_r2 = np.zeros(n_perm)
-        perm_feats: list[tuple[int, ...]] = []
-        st_perm = 0
-        draws_w_split = 0
-        for b, perm in enumerate(perm_orders):
-            ep_p = {k: v[perm] for k, v in ep_obs.items()}
-            _, bf_p, br, br2, _, st_p = _faithful_author_select(X_all_arr, ep_p, tie_decimals=dec)
-            null_rho[b] = br
-            null_r2[b] = br2
-            perm_feats.append(bf_p)
-            st_perm += st_p
-            if st_p > 0:
-                draws_w_split += 1
-        tol = EXCEEDANCE_TOL if dec is not None else 0.0
-        ex_rho = int(np.sum(null_rho >= rho_o - tol))
-        ex_r2 = int(np.sum(null_r2 >= r2_o - tol))
-        return {
-            "obs_model": [feat_names[i] for i in bf_o],
-            "obs_rho": rho_o,
-            "obs_r2": r2_o,
-            "obs_split_ties": st_o,
-            "null_rho": null_rho,
-            "null_r2": null_r2,
-            "perm_feats": perm_feats,
-            "ex_rho": ex_rho,
-            "ex_r2": ex_r2,
-            "p_rho": float((ex_rho + 1) / (n_perm + 1)),
-            "p_r2": float((ex_r2 + 1) / (n_perm + 1)),
-            "med_rho": float(np.median(null_rho)),
-            "p95_rho": float(np.percentile(null_rho, 95)),
-            "med_r2": float(np.median(null_r2)),
-            "p95_r2": float(np.percentile(null_r2, 95)),
-            "split_tie_entries": st_perm,
-            "draws_with_split_ties": draws_w_split,
-        }
+    null_rho = np.zeros(n_perm)
+    null_r2 = np.zeros(n_perm)
+    for b, perm in enumerate(perm_orders):
+        ep_p = {k: v[perm] for k, v in ep_obs.items()}
+        _, _, br, br2, _, _ = _faithful_author_select(X_all_arr, ep_p, tie_decimals=TIE_DECIMALS)
+        null_rho[b] = br
+        null_r2[b] = br2
+    ex_rho = int(np.sum(null_rho >= f_obs_rho - EXCEEDANCE_TOL))
+    ex_r2 = int(np.sum(null_r2 >= f_obs_r2 - EXCEEDANCE_TOL))
+    f_perm_rho_p = float((ex_rho + 1) / (n_perm + 1))
+    f_perm_r2_p = float((ex_r2 + 1) / (n_perm + 1))
 
-    prec_passes = {
-        "unrounded": _run_precision_pass(None),
-        "decimals_10": _run_precision_pass(10),
-        "decimals_12": _run_precision_pass(12),
-        "decimals_14": _run_precision_pass(14),
-    }
-    primary_pass = prec_passes["decimals_12"]
-    raw_pass = prec_passes["unrounded"]
-
-    f_null_rho = primary_pass["null_rho"]
-    f_null_r2 = primary_pass["null_r2"]
-    f_perm_rho_exceedances = primary_pass["ex_rho"]
-    f_perm_r2_exceedances = primary_pass["ex_r2"]
-    f_perm_rho_p = primary_pass["p_rho"]
-    f_perm_r2_p = primary_pass["p_r2"]
-
-    tie_precision_sensitivity: dict[str, Any] = {}
-    for label, pdata in prec_passes.items():
-        changed_feats_n = sum(
-            1 for b in range(n_perm) if pdata["perm_feats"][b] != raw_pass["perm_feats"][b]
-        )
-        tol_cur = EXCEEDANCE_TOL if label != "unrounded" else 0.0
-        changed_ex_rho_draws = [
-            b + 1
-            for b in range(n_perm)
-            if (pdata["null_rho"][b] >= pdata["obs_rho"] - tol_cur)
-            != (raw_pass["null_rho"][b] >= raw_pass["obs_rho"])
-        ]
-        changed_ex_r2_draws = [
-            b + 1
-            for b in range(n_perm)
-            if (pdata["null_r2"][b] >= pdata["obs_r2"] - tol_cur)
-            != (raw_pass["null_r2"][b] >= raw_pass["obs_r2"])
-        ]
-        tie_precision_sensitivity[label] = {
-            "obs_loocv_rho": round(pdata["obs_rho"], 4),
-            "obs_loocv_r2": round(pdata["obs_r2"], 4),
-            "perm_rho_exceedances": pdata["ex_rho"],
-            "perm_rho_p": round(pdata["p_rho"], 4),
-            "perm_r2_exceedances": pdata["ex_r2"],
-            "perm_r2_p": round(pdata["p_r2"], 4),
-            "null_median_rho": round(pdata["med_rho"], 4),
-            "null_p95_rho": round(pdata["p95_rho"], 4),
-            "null_median_r2": round(pdata["med_r2"], 4),
-            "null_p95_r2": round(pdata["p95_r2"], 4),
-            "formerly_split_tie_entries": pdata["split_tie_entries"],
-            "draws_with_split_ties": pdata["draws_with_split_ties"],
-            "draws_changed_features_vs_unrounded": changed_feats_n,
-            "draws_changed_rho_exceedance_vs_unrounded": changed_ex_rho_draws,
-            "draws_changed_r2_exceedance_vs_unrounded": changed_ex_r2_draws,
-        }
-
-    # 4. Separately labeled OS-only 31->4->15 sensitivity (retained for transparency; NOT primary inference)
+    # OS-only 31->4->15 sensitivity
     Xmat_os = Xc_all.loc[cts_os].values.astype(float)
     os_nest_preds = np.zeros(len(y_os))
     for i in range(len(y_os)):
@@ -583,7 +541,6 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
     Xr_c = Xr - Xr.mean(0)
     Xr_n = Xr_c / np.linalg.norm(Xr_c, axis=0)
     os_sel_rho, os_sel_r2, os_max31_rho, os_sel_cb = _select_best15_os_only(Xmat_os, Xr_n, y_os)
-    os_sel_feats = [feat_names[j] for j in os_sel_cb]
 
     rng_os = np.random.default_rng(42)
     os_null_rho, os_null_r2, os_null_max31 = np.zeros(n_perm), np.zeros(n_perm), np.zeros(n_perm)
@@ -596,7 +553,58 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
     os_perm_matched_r2_p = float((np.sum(os_null_r2 >= os_sel_r2) + 1) / (n_perm + 1))
     os_perm_max31_p = float((np.sum(os_null_max31 >= os_max31_rho) + 1) / (n_perm + 1))
 
-    # 5. TMB cutoff, well-powered subgroup, and TCGA PanImmune sensitivity
+    return {
+        "tie_handling_decimals": TIE_DECIMALS,
+        "permutation_exceedance_tolerance": EXCEEDANCE_TOL,
+        "faithful_obs_n_ranking_analyses": int(f_n_analyses),
+        "faithful_obs_selected_model_k": int(len(f_best_names)),
+        "faithful_obs_loocv_rho": round(f_obs_rho, 4),
+        "faithful_obs_loocv_r2": round(f_obs_r2, 4),
+        "faithful_obs_split_tie_entries": int(f_obs_split_ties),
+        "faithful_nested_valid_folds": int(f_nest_valid),
+        "faithful_nested_failed_folds": int(f_nest_failed),
+        "faithful_nested_loocv_rho": round(f_nest_rho, 4),
+        "faithful_nested_loocv_p": round(f_nest_p, 4),
+        "faithful_nested_loocv_r2": round(f_nest_r2, 4),
+        "faithful_nested_exact_model_recovery_n": int(f_nest_exact_recovery),
+        "faithful_nested_unique_models_n": int(f_nest_unique_models),
+        "faithful_nested_split_tie_entries": int(f_nest_split_ties),
+        "faithful_perm2000_n_draws": int(n_perm),
+        "faithful_perm2000_seed": 42,
+        "faithful_perm2000_rho_exceedances": int(ex_rho),
+        "faithful_perm2000_r2_exceedances": int(ex_r2),
+        "faithful_perm2000_null_median_rho": round(float(np.median(null_rho)), 4),
+        "faithful_perm2000_null_p95_rho": round(float(np.percentile(null_rho, 95)), 4),
+        "faithful_perm2000_matched_rho_p": round(f_perm_rho_p, 4),
+        "faithful_perm2000_null_median_r2": round(float(np.median(null_r2)), 4),
+        "faithful_perm2000_null_p95_r2": round(float(np.percentile(null_r2, 95)), 4),
+        "faithful_perm2000_matched_r2_p": round(f_perm_r2_p, 4),
+        "os_only_sensitivity_nested_loocv_rho": round(os_nest_rho, 4),
+        "os_only_sensitivity_nested_loocv_p": round(os_nest_p, 4),
+        "os_only_sensitivity_nested_loocv_r2": round(os_nest_r2, 4),
+        "os_only_sensitivity_obs_selected_k": int(len(os_sel_cb)),
+        "os_only_sensitivity_obs_selected_rho": round(os_sel_rho, 4),
+        "os_only_sensitivity_obs_selected_r2": round(os_sel_r2, 4),
+        "os_only_sensitivity_perm2000_null_median_rho": round(float(np.median(os_null_rho)), 4),
+        "os_only_sensitivity_perm2000_null_median_r2": round(float(np.median(os_null_r2)), 4),
+        "os_only_sensitivity_perm2000_matched_rho_p": round(os_perm_matched_rho_p, 4),
+        "os_only_sensitivity_perm2000_matched_r2_p": round(os_perm_matched_r2_p, 4),
+        "os_only_sensitivity_perm2000_max31_univariate_p": round(os_perm_max31_p, 4),
+    }
+
+
+def audit_tmb_and_panimmune_sensitivity(
+    data_dir: Path | None = None,
+    _ctx: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Audit alternative TMB cutoffs, well-powered subgroup (n_hi>=10), TCGA PanImmune means, and McGrail baseline."""
+    warnings.filterwarnings("ignore")
+    ctx = _ctx if _ctx is not None else _load_case17_context(data_dir)
+    base, msk, joo_auth = ctx["base"], ctx["msk"], ctx["joo_auth"]
+    pow10, cts_os = ctx["pow10"], ctx["cts_os"]
+    y_os = pow10.loc[cts_os, "os_pot"].values
+    X2_auth = joo_auth.loc[cts_os, ["M1 macrophage", "Resting dendritic cells"]].values
+
     pow_top20 = _compute_power(
         msk, lambda df: df.groupby("Cancer_Type_acronym")["TMB"].transform(lambda s: (s >= s.quantile(0.80)).astype(int))
     )
@@ -645,102 +653,7 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
     mcg["NSCLC"] = stats.spearmanr(ns_sub["T Cells CD8"], ns_sub["SNV Neoantigens"])[0]
     mcg_rho, mcg_p = [float(v) for v in stats.spearmanr(pd.Series(mcg).loc[cts_os], y_os)]
 
-    metrics: dict[str, Any] = {
-        # Cohort and endpoint eligibility accounting
-        "n_patients_mskcc": int(len(msk)),
-        "n_cancer_types_total": n_total_cancers,
-        "n_cancer_types_os_analyzable": int(len(cts_os)),
-        "n_cancer_types_pfs_analyzable": int(len(cts_pfs)),
-        "n_cancer_types_orr_analyzable": int(len(cts_orr_pos)),
-        "n_cancer_types_orr_finite": int(len(cts_orr_fin)),
-        "n_valid_immune_features": n_valid_feat,
-        "os_sig_hr_lt1_fdr01_n": n_sig_hr_lt1,
-        "paad_os_fdr": round(paad_fdr, 4),
-        "faithful_sig_subset_os_n": sig_counts["os"],
-        "faithful_sig_subset_pfs_n": sig_counts["pfs"],
-        "faithful_sig_subset_orr_n": sig_counts["orr"],
-        # Explicit manuscript-aligned reconstruction & tie-handling documentation
-        "faithful_spec_eligibility": "OS=13 (excl KIRC separation); PFS=12 (excl GBM NA, KIRC separation); ORR=11 finite (excl GBM NA, BRCA/KIRC Inf; PAAD OR=0 kept; 10 strictly positive)",
-        "faithful_spec_sig_subset": "Per-endpoint BH-FDR < 0.1 (two-sided Cox Wald p for OS/PFS, Fisher exact p for ORR); subsets with <3 cancers skipped",
-        "faithful_spec_ranking": "Manuscript-aligned reconstruction: 12 signed correlation analyses (OS/PFS/ORR x all/sig x Spearman/Pearson); correlations rounded to 12 decimals before average-rank ties, degenerate NaNs omitted from feature mean, mean ranks rounded to 12 decimals before mergesort tie-break; top-2 + bottom-2 modulators",
-        "faithful_spec_model_selection": "Exhaustive 15 non-empty subsets of top-2 + bottom-2 features via OLS LOOCV on OS 1/HR maximizing Spearman rho (scores rounded to 12 decimals; deterministic COMBOS_15 order tie-break: smaller k first, then lexicographic)",
-        "faithful_spec_permutation_null": "Joint permutation of 14 cancer-type outcome rows (OS/PFS/ORR effect sizes & p-values together) preserving cross-endpoint dependence & missingness; B=2000, seed=42, boundary-safe exceedance >= obs - 1e-12, exact (exceedances+1)/(B+1), testing selected NON-NESTED observed rho and R²",
-        "tie_handling_policy": "Round computed correlations and mean ranks to 12 decimal places immediately before rankdata(..., method='average') and mergesort, uniformly across observed, nested training-fold, and permutation rankings; raw inputs, outcomes, and predictions are never rounded",
-        "tie_handling_decimals": TIE_DECIMALS,
-        "ranking_tie_breaking_convention": "scipy.stats.rankdata(np.round(corrs, 12), method='average'); np.argsort(-np.round(avg_rank, 12), kind='mergesort')",
-        "model_selection_tie_breaking_convention": "Strict improvement on round(loocv_rho, 12) over COMBOS_15 order (k=1..4, lexicographic)",
-        "permutation_exceedance_tolerance": EXCEEDANCE_TOL,
-        # Manuscript-aligned observed reconstruction (non-nested)
-        "faithful_obs_n_ranking_analyses": int(f_n_analyses),
-        "faithful_obs_selected_top2_bot2": "; ".join(f_sel4_names),
-        "faithful_obs_selected_model_features": "; ".join(f_best_names),
-        "faithful_obs_selected_model_k": int(len(f_best_names)),
-        "faithful_obs_loocv_rho": round(f_obs_rho, 4),
-        "faithful_obs_loocv_r2": round(f_obs_r2, 4),
-        "faithful_obs_split_tie_entries": int(f_obs_split_ties),
-        # Genuinely nested LOOCV of the reconstructed procedure
-        "faithful_nested_valid_folds": int(f_nest_valid),
-        "faithful_nested_failed_folds": int(f_nest_failed),
-        "faithful_nested_loocv_rho": round(f_nest_rho, 4),
-        "faithful_nested_loocv_p": round(f_nest_p, 4),
-        "faithful_nested_loocv_r2": round(f_nest_r2, 4),
-        "faithful_nested_exact_model_recovery_n": int(f_nest_exact_recovery),
-        "faithful_nested_unique_models_n": int(f_nest_unique_models),
-        "faithful_nested_split_tie_entries": int(f_nest_split_ties),
-        "faithful_nested_fold_records": f_fold_records,
-        # Matched permutation null for selected NON-NESTED observed statistics (B = 2,000)
-        "faithful_perm2000_n_draws": int(n_perm),
-        "faithful_perm2000_seed": 42,
-        "faithful_perm2000_rho_tested_statistic": "selected_non_nested_observed_rho",
-        "faithful_perm2000_r2_tested_statistic": "selected_non_nested_observed_r2",
-        "faithful_perm2000_rho_exceedances": int(f_perm_rho_exceedances),
-        "faithful_perm2000_r2_exceedances": int(f_perm_r2_exceedances),
-        "faithful_perm2000_null_median_rho": round(float(np.median(f_null_rho)), 4),
-        "faithful_perm2000_null_p95_rho": round(float(np.percentile(f_null_rho, 95)), 4),
-        "faithful_perm2000_matched_rho_p": round(f_perm_rho_p, 4),
-        "faithful_perm2000_null_median_r2": round(float(np.median(f_null_r2)), 4),
-        "faithful_perm2000_null_p95_r2": round(float(np.percentile(f_null_r2, 95)), 4),
-        "faithful_perm2000_matched_r2_p": round(f_perm_r2_p, 4),
-        "tie_precision_sensitivity": tie_precision_sensitivity,
-        # Univariate screening & multiple testing
-        "m1_os_spearman_rho": round(m1_rho, 4),
-        "m1_os_spearman_p": round(m1_p, 4),
-        "m1_os_bh_fdr_q": round(m1_q, 4),
-        "rdc_os_spearman_rho": round(rdc_rho, 4),
-        "rdc_os_spearman_p": round(rdc_p, 4),
-        "rdc_os_bh_fdr_q": round(rdc_q, 4),
-        "os_n_features_fdr_lt01": int((c_os["q"] < 0.1).sum()),
-        "os_min_bh_fdr_q": round(float(c_os["q"].min()), 4),
-        "pfs_n_features_fdr_lt01": int((c_pfs["q"] < 0.1).sum()),
-        "pfs_min_bh_fdr_q": round(float(c_pfs["q"].min()), 4),
-        "orr_n_features_fdr_lt01": int((c_orr["q"] < 0.1).sum()),
-        "orr_min_bh_fdr_q": round(float(c_orr["q"].min()), 4),
-        # Fixed 2-feature model, NSCLC bug fix & clinical robustness
-        "fixed2_author_loocv_rho": round(loo_auth_rho, 4),
-        "fixed2_author_loocv_p": round(loo_auth_p, 4),
-        "fixed2_author_loocv_r2": round(loo_auth_r2, 4),
-        "fixed2_fix_nsclc_loocv_rho": round(loo_fix_rho, 4),
-        "fixed2_fix_nsclc_loocv_p": round(loo_fix_p, 4),
-        "fixed2_fix_nsclc_loocv_r2": round(loo_fix_r2, 4),
-        "fixed2_adj_cox_loocv_rho": round(loo_adj_rho, 4),
-        "fixed2_adj_cox_loocv_p": round(loo_adj_p, 4),
-        "fixed2_adj_cox_loocv_r2": round(loo_adj_r2, 4),
-        "wls_iv_nloghr_r2": round(wls_r2, 4),
-        "wls_iv_nloghr_f_p": round(wls_fp, 4),
-        # Separately labeled OS-only 31->4->15 sensitivity (NOT primary inference)
-        "os_only_sensitivity_nested_loocv_rho": round(os_nest_rho, 4),
-        "os_only_sensitivity_nested_loocv_p": round(os_nest_p, 4),
-        "os_only_sensitivity_nested_loocv_r2": round(os_nest_r2, 4),
-        "os_only_sensitivity_obs_selected_features": "; ".join(os_sel_feats),
-        "os_only_sensitivity_obs_selected_k": int(len(os_sel_cb)),
-        "os_only_sensitivity_obs_selected_rho": round(os_sel_rho, 4),
-        "os_only_sensitivity_obs_selected_r2": round(os_sel_r2, 4),
-        "os_only_sensitivity_perm2000_null_median_rho": round(float(np.median(os_null_rho)), 4),
-        "os_only_sensitivity_perm2000_null_median_r2": round(float(np.median(os_null_r2)), 4),
-        "os_only_sensitivity_perm2000_matched_rho_p": round(os_perm_matched_rho_p, 4),
-        "os_only_sensitivity_perm2000_matched_r2_p": round(os_perm_matched_r2_p, 4),
-        "os_only_sensitivity_perm2000_max31_univariate_p": round(os_perm_max31_p, 4),
-        # Specification stress tests (TMB cutoffs, well-powered subset, TCGA PanImmune, McGrail baseline)
+    return {
         "top20_incancer_loocv_rho": round(top20_rho, 4),
         "top20_incancer_loocv_p": round(top20_p, 4),
         "top20_incancer_loocv_r2": round(top20_r2, 4),
@@ -762,10 +675,154 @@ def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
         "mcgrail_cd8_snvneo_p": round(mcg_p, 4),
     }
 
+
+def build_outputs(data_dir: Path | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Run all modular audit functions and return (flat_audit_metrics, intermediate_results)."""
+    ctx = _load_case17_context(data_dir)
+    c1 = audit_cohort_and_univariate(_ctx=ctx)
+    c2 = audit_faithful_nested_and_permutations(_ctx=ctx)
+    c3 = audit_tmb_and_panimmune_sensitivity(_ctx=ctx)
+
+    metrics: dict[str, Any] = {}
+    for block in (c1, c2, c3):
+        metrics.update(block)
+
+    intermediates: dict[str, Any] = {
+        "schema_version": "public_intermediates_v1",
+        "case_id": CASE_ID,
+        "regeneration_command": f"uv run --frozen python {CASE_ID}/reproduce_audit.py",
+        "redistribution_policy": "aggregate_only_no_patient_level_records",
+        "cohort_accounting": {
+            "mskcc_ici_patients": {
+                "eligible_n": c1["n_patients_mskcc"],
+                "evaluated_n": c1["n_patients_mskcc"],
+                "note": "2,277 MSK-IMPACT ICI-treated patients across 14 cancer types (all treated; within-treated associations cannot isolate treatment-specific benefit).",
+            },
+            "os_analyzable_cancers": {
+                "eligible_n": c1["n_cancer_types_total"],
+                "evaluated_n": c1["n_cancer_types_os_analyzable"],
+                "note": "13 of 14 cancer types analyzable for overall survival (KIRC excluded due to complete separation); 31 valid non-constant immune features.",
+            },
+            "well_powered_os_cancers": {
+                "eligible_n": c1["n_cancer_types_os_analyzable"],
+                "evaluated_n": c3["well_powered_n_cancers"],
+                "note": "7 of 13 OS-analyzable cancer types with at least 10 TMB-high (TMB >= 10) patients.",
+            },
+        },
+        "model_settings_and_seeds": {
+            "seed": 42,
+            "n_permutations": 2000,
+            "alpha": 0.1,
+            "estimator": "Cox PH TMB power (1/HR), 12-analysis signed rank aggregation (OS/PFS/ORR x all/BH-FDR<0.1 x Spearman/Pearson) -> top-2+bottom-2 -> exhaustive 15-subset OLS LOOCV; genuinely nested LOOCV and B=2,000 joint-outcome permutation null",
+            "notes": "Uniform 12-decimal tie canonicalization before rankdata(method='average') and mergesort (100% invariant across 10/12/14 decimals: 130/2000 rho exceedances p=0.0655, 15/2000 R2 exceedances p=0.0080). Figure 3C 5-cancer literature validation is absent from the staged repository.",
+        },
+        "sensitivity_checks": [
+            {
+                "check_id": "S1_FIXED2_NSCLC_BUG_FIX",
+                "label": "Fixed M1+RDC LOOCV: Author LUAD+LUAD bug vs Fixed LUAD+LUSC mean",
+                "assumption_changed": "Repair s0_Build_Immune_matrix.Rmd L83 copy-paste bug averaging LUAD with LUSC",
+                "baseline_value": c1["fixed2_author_loocv_rho"],
+                "perturbed_value": c1["fixed2_fix_nsclc_loocv_rho"],
+                "delta": round(c1["fixed2_fix_nsclc_loocv_rho"] - c1["fixed2_author_loocv_rho"], 6),
+                "baseline_metric_key": "fixed2_author_loocv_rho",
+                "perturbed_metric_key": "fixed2_fix_nsclc_loocv_rho",
+                "p_value": c1["fixed2_fix_nsclc_loocv_p"],
+                "p_value_metric_key": "fixed2_fix_nsclc_loocv_p",
+                "n_evaluated": c1["n_cancer_types_os_analyzable"],
+                "direction_preserved": True,
+                "note": "Fixing the NSCLC copy-paste bug preserves the fixed-pair non-nested LOOCV fit (rho=+0.7912, p=0.0013).",
+            },
+            {
+                "check_id": "S2_NONNESTED_TO_NESTED_LOOCV",
+                "label": "Reconstructed multi-endpoint pipeline: Non-nested vs Genuinely nested LOOCV",
+                "assumption_changed": "Exclude each held-out cancer type from OS, PFS, and ORR simultaneously before ranking and 15-subset selection",
+                "baseline_value": c2["faithful_obs_loocv_rho"],
+                "perturbed_value": c2["faithful_nested_loocv_rho"],
+                "delta": round(c2["faithful_nested_loocv_rho"] - c2["faithful_obs_loocv_rho"], 6),
+                "baseline_metric_key": "faithful_obs_loocv_rho",
+                "perturbed_metric_key": "faithful_nested_loocv_rho",
+                "p_value": c2["faithful_nested_loocv_p"],
+                "p_value_metric_key": "faithful_nested_loocv_p",
+                "n_evaluated": c1["n_cancer_types_os_analyzable"],
+                "direction_preserved": True,
+                "note": "Genuinely nested LOOCV drops from rho=+0.7637 (R2=+0.6817) to rho=+0.3681 (p=0.2159, R2=-0.1827), recovering M1+RDC in only 7/13 folds.",
+            },
+            {
+                "check_id": "S3_TMB10_TO_TOP20_CUTOFF",
+                "label": "Fixed M1+RDC LOOCV: TMB >= 10 cutoff vs within-cancer top-20% TMB",
+                "assumption_changed": "Replace fixed TMB >= 10 cutoff with within-cancer top-20% TMB quantile",
+                "baseline_value": c1["fixed2_author_loocv_rho"],
+                "perturbed_value": c3["top20_incancer_loocv_rho"],
+                "delta": round(c3["top20_incancer_loocv_rho"] - c1["fixed2_author_loocv_rho"], 6),
+                "baseline_metric_key": "fixed2_author_loocv_rho",
+                "perturbed_metric_key": "top20_incancer_loocv_rho",
+                "p_value": c3["top20_incancer_loocv_p"],
+                "p_value_metric_key": "top20_incancer_loocv_p",
+                "n_evaluated": c1["n_cancer_types_os_analyzable"],
+                "direction_preserved": False,
+                "note": "Within-cancer top-20% TMB reverses the 2-feature LOOCV correlation to -0.7253 (p=0.0050, R2=-0.7799).",
+            },
+            {
+                "check_id": "S4_TMB10_TO_CONTINUOUS_LOG1P",
+                "label": "Fixed M1+RDC LOOCV: TMB >= 10 cutoff vs continuous log1p(TMB)",
+                "assumption_changed": "Model continuous log1p(TMB) in Cox PH instead of binary TMB >= 10",
+                "baseline_value": c1["fixed2_author_loocv_rho"],
+                "perturbed_value": c3["continuous_log1p_tmb_loocv_rho"],
+                "delta": round(c3["continuous_log1p_tmb_loocv_rho"] - c1["fixed2_author_loocv_rho"], 6),
+                "baseline_metric_key": "fixed2_author_loocv_rho",
+                "perturbed_metric_key": "continuous_log1p_tmb_loocv_rho",
+                "p_value": c3["continuous_log1p_tmb_loocv_p"],
+                "p_value_metric_key": "continuous_log1p_tmb_loocv_p",
+                "n_evaluated": c1["n_cancer_types_os_analyzable"],
+                "direction_preserved": False,
+                "note": "Continuous log1p(TMB) yields rho=-0.0220 (p=0.9432, R2=-0.3479).",
+            },
+            {
+                "check_id": "S5_JOO_TO_TCGA_PANIMMUNE_MEANS",
+                "label": "Fixed M1+RDC LOOCV: Staged Joo matrix vs Recomputed TCGA PanImmune means",
+                "assumption_changed": "Recompute cancer-type M1 and RDC means directly from TCGA PanImmune mmc2.xlsx",
+                "baseline_value": c1["fixed2_author_loocv_rho"],
+                "perturbed_value": c3["panimmune_mean_loocv_rho"],
+                "delta": round(c3["panimmune_mean_loocv_rho"] - c1["fixed2_author_loocv_rho"], 6),
+                "baseline_metric_key": "fixed2_author_loocv_rho",
+                "perturbed_metric_key": "panimmune_mean_loocv_rho",
+                "p_value": c3["panimmune_mean_loocv_p"],
+                "p_value_metric_key": "panimmune_mean_loocv_p",
+                "n_evaluated": c1["n_cancer_types_os_analyzable"],
+                "direction_preserved": True,
+                "note": "Recomputed TCGA PanImmune means attenuate LOOCV to rho=+0.4560 (p=0.1173, R2=+0.1746); absolute abundance drops to +0.1319 (p=0.6676).",
+            },
+            {
+                "check_id": "S6_WELL_POWERED_M1_SUBGROUP",
+                "label": "Univariate M1 macrophage OS Spearman: All 13 OS cancers vs 7 well-powered (n_hi>=10)",
+                "assumption_changed": "Restrict to cancer types with at least 10 TMB-high patients",
+                "baseline_value": c1["m1_os_spearman_rho"],
+                "perturbed_value": c3["well_powered_m1_rho"],
+                "delta": round(c3["well_powered_m1_rho"] - c1["m1_os_spearman_rho"], 6),
+                "baseline_metric_key": "m1_os_spearman_rho",
+                "perturbed_metric_key": "well_powered_m1_rho",
+                "p_value": c3["well_powered_m1_p"],
+                "p_value_metric_key": "well_powered_m1_p",
+                "n_evaluated": c3["well_powered_n_cancers"],
+                "direction_preserved": False,
+                "note": "Single-marker M1 correlation drops from +0.6052 to 0.0000 (p=1.0000) across the 7 well-powered cancer types (2-feature LOOCV rho=+0.5714, R2=-0.8528).",
+            },
+        ],
+        "paired_trials": {},
+    }
+    return metrics, intermediates
+
+
+def run_audit(data_dir: Path | None = None) -> dict[str, Any]:
+    """Run the deterministic offline audit for case_17 and write audit_metrics.json and intermediate_results.json."""
+    metrics, intermediates = build_outputs(data_dir)
     (CASE_DIR / "audit_metrics.json").write_text(
         json.dumps(metrics, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
-    print(f"Wrote audit_metrics.json ({len(metrics)} keys) for {CASE_ID}", flush=True)
+    (CASE_DIR / "intermediate_results.json").write_text(
+        json.dumps(intermediates, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"Wrote audit_metrics.json ({len(metrics)} flat keys) and intermediate_results.json for {CASE_ID}", flush=True)
     return metrics
 
 

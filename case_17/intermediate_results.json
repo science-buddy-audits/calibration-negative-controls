@@ -1,0 +1,123 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_17",
+  "regeneration_command": "uv run --frozen python case_17/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "mskcc_ici_patients": {
+      "eligible_n": 2277,
+      "evaluated_n": 2277,
+      "note": "2,277 MSK-IMPACT ICI-treated patients across 14 cancer types (all treated; within-treated associations cannot isolate treatment-specific benefit)."
+    },
+    "os_analyzable_cancers": {
+      "eligible_n": 14,
+      "evaluated_n": 13,
+      "note": "13 of 14 cancer types analyzable for overall survival (KIRC excluded due to complete separation); 31 valid non-constant immune features."
+    },
+    "well_powered_os_cancers": {
+      "eligible_n": 13,
+      "evaluated_n": 7,
+      "note": "7 of 13 OS-analyzable cancer types with at least 10 TMB-high (TMB >= 10) patients."
+    }
+  },
+  "model_settings_and_seeds": {
+    "seed": 42,
+    "n_permutations": 2000,
+    "alpha": 0.1,
+    "estimator": "Cox PH TMB power (1/HR), 12-analysis signed rank aggregation (OS/PFS/ORR x all/BH-FDR<0.1 x Spearman/Pearson) -> top-2+bottom-2 -> exhaustive 15-subset OLS LOOCV; genuinely nested LOOCV and B=2,000 joint-outcome permutation null",
+    "notes": "Uniform 12-decimal tie canonicalization before rankdata(method='average') and mergesort (100% invariant across 10/12/14 decimals: 130/2000 rho exceedances p=0.0655, 15/2000 R2 exceedances p=0.0080). Figure 3C 5-cancer literature validation is absent from the staged repository."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_FIXED2_NSCLC_BUG_FIX",
+      "label": "Fixed M1+RDC LOOCV: Author LUAD+LUAD bug vs Fixed LUAD+LUSC mean",
+      "assumption_changed": "Repair s0_Build_Immune_matrix.Rmd L83 copy-paste bug averaging LUAD with LUSC",
+      "baseline_value": 0.7637,
+      "perturbed_value": 0.7912,
+      "delta": 0.0275,
+      "baseline_metric_key": "fixed2_author_loocv_rho",
+      "perturbed_metric_key": "fixed2_fix_nsclc_loocv_rho",
+      "p_value": 0.0013,
+      "p_value_metric_key": "fixed2_fix_nsclc_loocv_p",
+      "n_evaluated": 13,
+      "direction_preserved": true,
+      "note": "Fixing the NSCLC copy-paste bug preserves the fixed-pair non-nested LOOCV fit (rho=+0.7912, p=0.0013)."
+    },
+    {
+      "check_id": "S2_NONNESTED_TO_NESTED_LOOCV",
+      "label": "Reconstructed multi-endpoint pipeline: Non-nested vs Genuinely nested LOOCV",
+      "assumption_changed": "Exclude each held-out cancer type from OS, PFS, and ORR simultaneously before ranking and 15-subset selection",
+      "baseline_value": 0.7637,
+      "perturbed_value": 0.3681,
+      "delta": -0.3956,
+      "baseline_metric_key": "faithful_obs_loocv_rho",
+      "perturbed_metric_key": "faithful_nested_loocv_rho",
+      "p_value": 0.2159,
+      "p_value_metric_key": "faithful_nested_loocv_p",
+      "n_evaluated": 13,
+      "direction_preserved": true,
+      "note": "Genuinely nested LOOCV drops from rho=+0.7637 (R2=+0.6817) to rho=+0.3681 (p=0.2159, R2=-0.1827), recovering M1+RDC in only 7/13 folds."
+    },
+    {
+      "check_id": "S3_TMB10_TO_TOP20_CUTOFF",
+      "label": "Fixed M1+RDC LOOCV: TMB >= 10 cutoff vs within-cancer top-20% TMB",
+      "assumption_changed": "Replace fixed TMB >= 10 cutoff with within-cancer top-20% TMB quantile",
+      "baseline_value": 0.7637,
+      "perturbed_value": -0.7253,
+      "delta": -1.489,
+      "baseline_metric_key": "fixed2_author_loocv_rho",
+      "perturbed_metric_key": "top20_incancer_loocv_rho",
+      "p_value": 0.005,
+      "p_value_metric_key": "top20_incancer_loocv_p",
+      "n_evaluated": 13,
+      "direction_preserved": false,
+      "note": "Within-cancer top-20% TMB reverses the 2-feature LOOCV correlation to -0.7253 (p=0.0050, R2=-0.7799)."
+    },
+    {
+      "check_id": "S4_TMB10_TO_CONTINUOUS_LOG1P",
+      "label": "Fixed M1+RDC LOOCV: TMB >= 10 cutoff vs continuous log1p(TMB)",
+      "assumption_changed": "Model continuous log1p(TMB) in Cox PH instead of binary TMB >= 10",
+      "baseline_value": 0.7637,
+      "perturbed_value": -0.022,
+      "delta": -0.7857,
+      "baseline_metric_key": "fixed2_author_loocv_rho",
+      "perturbed_metric_key": "continuous_log1p_tmb_loocv_rho",
+      "p_value": 0.9432,
+      "p_value_metric_key": "continuous_log1p_tmb_loocv_p",
+      "n_evaluated": 13,
+      "direction_preserved": false,
+      "note": "Continuous log1p(TMB) yields rho=-0.0220 (p=0.9432, R2=-0.3479)."
+    },
+    {
+      "check_id": "S5_JOO_TO_TCGA_PANIMMUNE_MEANS",
+      "label": "Fixed M1+RDC LOOCV: Staged Joo matrix vs Recomputed TCGA PanImmune means",
+      "assumption_changed": "Recompute cancer-type M1 and RDC means directly from TCGA PanImmune mmc2.xlsx",
+      "baseline_value": 0.7637,
+      "perturbed_value": 0.456,
+      "delta": -0.3077,
+      "baseline_metric_key": "fixed2_author_loocv_rho",
+      "perturbed_metric_key": "panimmune_mean_loocv_rho",
+      "p_value": 0.1173,
+      "p_value_metric_key": "panimmune_mean_loocv_p",
+      "n_evaluated": 13,
+      "direction_preserved": true,
+      "note": "Recomputed TCGA PanImmune means attenuate LOOCV to rho=+0.4560 (p=0.1173, R2=+0.1746); absolute abundance drops to +0.1319 (p=0.6676)."
+    },
+    {
+      "check_id": "S6_WELL_POWERED_M1_SUBGROUP",
+      "label": "Univariate M1 macrophage OS Spearman: All 13 OS cancers vs 7 well-powered (n_hi>=10)",
+      "assumption_changed": "Restrict to cancer types with at least 10 TMB-high patients",
+      "baseline_value": 0.6052,
+      "perturbed_value": 0.0,
+      "delta": -0.6052,
+      "baseline_metric_key": "m1_os_spearman_rho",
+      "perturbed_metric_key": "well_powered_m1_rho",
+      "p_value": 1.0,
+      "p_value_metric_key": "well_powered_m1_p",
+      "n_evaluated": 7,
+      "direction_preserved": false,
+      "note": "Single-marker M1 correlation drops from +0.6052 to 0.0000 (p=1.0000) across the 7 well-powered cancer types (2-feature LOOCV rho=+0.5714, R2=-0.8528)."
+    }
+  ],
+  "paired_trials": {}
+}

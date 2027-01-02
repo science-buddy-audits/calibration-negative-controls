@@ -1,0 +1,114 @@
+{
+  "schema_version": "public_intermediates_v1",
+  "case_id": "case_20",
+  "regeneration_command": "uv run --frozen python case_20/reproduce_audit.py",
+  "redistribution_policy": "aggregate_only_no_patient_level_records",
+  "cohort_accounting": {
+    "date_rows_2021_2023": {
+      "eligible_n": 148,
+      "evaluated_n": 148,
+      "note": "148 sampling date rows in RNA_copies_2021-2023.txt (48 two-digit-year DD/MM/YY rows misparsed by lubridate::mdy())."
+    },
+    "grab_vs_composite_av4": {
+      "eligible_n": 64,
+      "evaluated_n": 64,
+      "note": "Paired Grab vs 24-h Composite sampling dates at Aggie Village 4 (62 dates <1e12 for partial r; 53 common PMMoV dates)."
+    },
+    "weekly_clinical_2021_repaired": {
+      "eligible_n": 209,
+      "evaluated_n": 191,
+      "note": "2021 weekly dormitory-case panel across 11 dormitories (209 author-date dorm-weeks; 191 after date-only repair; 59 under drop-NA floor-week mean)."
+    },
+    "dormitory_grab_observations": {
+      "eligible_n": 933,
+      "evaluated_n": 921,
+      "note": "Grab-sample positive log10(RNA) observations across 11 dormitories (933 total; 921 excluding >=1e12 copies/L outliers)."
+    },
+    "spring_2021_vs_2022_positive": {
+      "eligible_n": 274,
+      "evaluated_n": 274,
+      "note": "Positive SARS-CoV-2 wastewater readings across sampling methods in Jan-Apr Spring 2021 (n=91) vs Jan-Apr Spring 2022 (n=183)."
+    }
+  },
+  "model_settings_and_seeds": {
+    "estimator": "Exact 1D profiled REML random-intercept LME (df = N - n_dorms - 1), statsmodels MixedLM REML asymptotic z, Spearman rank correlation, Type-I date-adjusted ANOVA, Kruskal-Wallis / Mann-Whitney U",
+    "alpha": 0.05,
+    "notes": "Complete deterministic 32-specification (2^5) factorial grid over date_mode x week_binning x weekly_agg x missing_clinical x rna_scale; no stochastic resampling."
+  },
+  "sensitivity_checks": [
+    {
+      "check_id": "S1_DATE_REPAIR_REVERSALS",
+      "label": "Chronological date reversals: Author mdy() vs repaired DD/MM/YY",
+      "assumption_changed": "Repair 48 two-digit-year DD/MM/YY rows instead of applying lubridate::mdy() uniformly",
+      "baseline_value": 29.0,
+      "perturbed_value": 0.0,
+      "delta": -29.0,
+      "baseline_metric_key": "chronological_reversals_author",
+      "perturbed_metric_key": "chronological_reversals_repaired",
+      "p_value": null,
+      "n_evaluated": 148,
+      "direction_preserved": false,
+      "note": "Date repair eliminates all 29 chronological reversals (29 -> 0) and raises 2022 PMMoV overlap from 42 to 60."
+    },
+    {
+      "check_id": "S2_LME_DATE_ONLY_REPAIR_RAW",
+      "label": "2021 LME raw-scale p-value: Author dates vs date-only repair",
+      "assumption_changed": "Repair the 48 misparsed dates while holding week rounding, max aggregation, zero-fill, and raw RNA scale fixed",
+      "baseline_value": 0.70457,
+      "perturbed_value": 0.714655,
+      "delta": 0.010085,
+      "baseline_metric_key": "author_faithful_raw_lme_p",
+      "perturbed_metric_key": "date_only_repair_raw_lme_p",
+      "p_value": null,
+      "n_evaluated": 191,
+      "direction_preserved": true,
+      "note": "Date-only repair preserves the authors' raw-scale LME null (p = 0.704570 -> 0.714655)."
+    },
+    {
+      "check_id": "S3_LME_RAW_TO_LOG10_SCALE",
+      "label": "2021 LME p-value: Author raw scale vs log10 RNA scale (author dates)",
+      "assumption_changed": "Transform predictor from raw RNA copies/L to log10(RNA copies/L) while keeping author dates and aggregation fixed",
+      "baseline_value": 0.70457,
+      "perturbed_value": 9e-06,
+      "delta": -0.704561,
+      "baseline_metric_key": "author_faithful_raw_lme_p",
+      "perturbed_metric_key": "author_scale_only_log10_lme_p",
+      "p_value": 9e-06,
+      "p_value_metric_key": "author_scale_only_log10_lme_p",
+      "n_evaluated": 209,
+      "direction_preserved": false,
+      "note": "Switching to log10(RNA) alone flips LME significance from p=0.704570 to p=9.0e-6 (and 2.0e-6 with repaired dates)."
+    },
+    {
+      "check_id": "S4_GRAB_COMP_PMMOV_NORMALIZATION",
+      "label": "Aggie Village 4 Grab vs Composite rho^2: Raw vs true SARS/PMMoV ratio",
+      "assumption_changed": "Normalize SARS-CoV-2 RNA by PMMoV (true ratio on repaired dates) instead of raw concentration",
+      "baseline_value": 0.8466,
+      "perturbed_value": 0.8153,
+      "delta": -0.0313,
+      "baseline_metric_key": "av4_raw_rho2",
+      "perturbed_metric_key": "av4_pmmov_true_ratio_rho2",
+      "p_value": 2.4304836901879946e-20,
+      "p_value_metric_key": "av4_pmmov_true_ratio_p",
+      "n_evaluated": 53,
+      "direction_preserved": true,
+      "note": "True SARS/PMMoV normalization does not improve Grab-vs-Composite concordance (0.8466 -> 0.8153)."
+    },
+    {
+      "check_id": "S5_DORM_ANOVA_DATE_ADJUSTMENT",
+      "label": "Across-dormitory log10(RNA) ANOVA F-stat: Unadjusted vs date-adjusted (<1e12)",
+      "assumption_changed": "Add sampling-date fixed effects and exclude >=1e12 copies/L outliers (N=933 -> 921)",
+      "baseline_value": 0.8614,
+      "perturbed_value": 4.8256,
+      "delta": 3.9642,
+      "baseline_metric_key": "dorm_unadjusted_1way_f",
+      "perturbed_metric_key": "dorm_date_adjusted_lt1e12_f",
+      "p_value": 9.26168147353828e-07,
+      "p_value_metric_key": "dorm_date_adjusted_lt1e12_p",
+      "n_evaluated": 921,
+      "direction_preserved": false,
+      "note": "Controlling for sampling date and extreme outliers reveals highly significant across-dormitory heterogeneity (F=0.8614 -> 4.8256, p=9.26e-7)."
+    }
+  ],
+  "paired_trials": {}
+}
